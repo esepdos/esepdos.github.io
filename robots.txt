@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://esepdos.github.io/sitemap.xml
+Sitemap: https://esepdos.kz/sitemap.xml

@@ -23,7 +23,7 @@
 - До 31 декабря 2026: первый месяц сопровождения в подарок.
 
 ## Ссылки
-- Сайт: https://esepdos.github.io/
-- Демо учебного центра: https://esepdos.github.io/demo-center.html
-- Демо среднего бизнеса: https://esepdos.github.io/demo-mid.html
+- Сайт: https://esepdos.kz/
+- Демо учебного центра: https://esepdos.kz/demo-center.html
+- Демо среднего бизнеса: https://esepdos.kz/demo-mid.html
 - Связь: Telegram https://t.me/arailym_amerzhan
