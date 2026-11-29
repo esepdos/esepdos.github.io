@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор прибыли и точки безубыточности для бизнеса | EsepDos</title>
+<meta name="description" content="Посчитайте, сколько реально зарабатывает ваш салон, студия или магазин, и какая выручка нужна, чтобы выйти в ноль. Бесплатно, в тенге.">
+<link rel="canonical" href="https://esepdos.kz/kalkulyator-pribyli.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Калькулятор прибыли и точки безубыточности | EsepDos">
+<meta property="og:description" content="Сколько реально зарабатывает бизнес и какая выручка нужна, чтобы выйти в ноль.">
+<meta property="og:image" content="https://esepdos.kz/og-image.png">
+<style>
+  :root{--teal:#1f9e90;--tealbg:#e8f6f4;--gold:#f4c542;--ink:#12161c;--hint:#5b6470;--line:#e4e7eb;--bg:#f6f7f9;--red:#c0563b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:0 18px}
+  header{background:rgba(246,247,249,.95);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+  .brand img{width:34px;height:34px}
+  .brand b{font-size:17px}
+  .hbtn{font-size:14px;font-weight:600;color:var(--teal);text-decoration:none;padding:8px 12px;border-radius:10px;background:var(--tealbg)}
+  h1{font-size:28px;line-height:1.2;margin:24px 0 8px}
+  .lead{color:#2b323b;margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  .grid>*{min-width:0}
+  .in span{white-space:nowrap}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+  .card h2{font-size:18px;margin:0 0 12px}
+  label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+  label small{font-weight:400;color:var(--hint)}
+  .in{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+  .in:focus-within{border-color:var(--teal)}
+  .in input{flex:1;border:0;outline:0;font:inherit;font-size:17px;padding:11px 12px;background:transparent;min-width:0}
+  .in span{padding:0 12px;color:var(--hint);font-size:14px}
+  .res{position:sticky;top:12px}
+  .big{font-size:30px;font-weight:800;line-height:1.1;margin:2px 0 4px}
+  .big.neg{color:var(--red)}
+  .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+  .row:first-of-type{border-top:0}
+  .row b{white-space:nowrap}
+  .muted{color:var(--hint);font-size:13px}
+  .hl{background:var(--tealbg);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px;color:#1d4a45}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:16px;padding:14px;border-radius:14px;margin-top:10px}
+  .btn-wa{background:#25d366;color:#fff}
+  .btn-ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+  .note{font-size:14px;color:#3a424c}
+  footer{padding:24px 0 34px;font-size:13px;color:var(--hint);text-align:center}
+  footer a{color:var(--teal)}
+  @media (min-width:820px){.grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/"><img src="logo.svg" alt="EsepDos"><b>EsepDos</b></a>
+  <a class="hbtn" href="/poleznoe.html">Все калькуляторы</a>
+</div></header>
+
+<main class="wrap">
+  <h1>Калькулятор прибыли и точки безубыточности</h1>
+  <p class="lead">Для салона, студии, учебного центра, магазина или другого небольшого бизнеса. Введите цифры за обычный месяц и увидите, сколько бизнес зарабатывает на самом деле и какая выручка нужна, чтобы выйти в ноль.</p>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Доходы</h2>
+        <label for="rev">Выручка в месяц</label>
+        <div class="in"><input id="rev" inputmode="numeric" value="2 500 000"><span>тг</span></div>
+        <label for="check">Средний чек <small>(для расчёта клиентов)</small></label>
+        <div class="in"><input id="check" inputmode="numeric" value="12 000"><span>тг</span></div>
+        <label for="days">Рабочих дней в месяц</label>
+        <div class="in"><input id="days" inputmode="numeric" value="26"><span>дн.</span></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h2>Расходы, которые растут вместе с выручкой</h2>
+        <label for="pct">Процент сотрудникам от выручки <small>(сдельная оплата)</small></label>
+        <div class="in"><input id="pct" inputmode="decimal" value="40"><span>%</span></div>
+        <label for="mat">Расходники и себестоимость товара</label>
+        <div class="in"><input id="mat" inputmode="decimal" value="8"><span>% от выручки</span></div>
+        <label for="tax">Налог с выручки <small>(упрощёнка обычно 4%)</small></label>
+        <div class="in"><input id="tax" inputmode="decimal" value="4"><span>%</span></div>
+        <label for="acq">Комиссия банка и Kaspi за оплату картой и QR</label>
+        <div class="in"><input id="acq" inputmode="decimal" value="1"><span>%</span></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h2>Постоянные расходы в месяц</h2>
+        <label for="rent">Аренда</label>
+        <div class="in"><input id="rent" inputmode="numeric" value="400 000"><span>тг</span></div>
+        <label for="fix">Оклады с налогами <small>(администратор, бухгалтер и т. п.)</small></label>
+        <div class="in"><input id="fix" inputmode="numeric" value="250 000"><span>тг</span></div>
+        <label for="util">Коммунальные, связь, программы</label>
+        <div class="in"><input id="util" inputmode="numeric" value="60 000"><span>тг</span></div>
+        <label for="ads">Реклама</label>
+        <div class="in"><input id="ads" inputmode="numeric" value="100 000"><span>тг</span></div>
+        <label for="oth">Прочие постоянные <small>(кредит, рассрочка, ремонт)</small></label>
+        <div class="in"><input id="oth" inputmode="numeric" value="50 000"><span>тг</span></div>
+      </div>
+    </div>
+
+    <div class="card res" aria-live="polite">
+      <div class="muted">Прибыль в месяц</div>
+      <div class="big" id="profit">0</div>
+      <div class="muted" id="margin"></div>
+      <div class="row"><span>Выручка</span><b id="o-rev"></b></div>
+      <div class="row"><span>Расходы от выручки</span><b id="o-var"></b></div>
+      <div class="row"><span>Постоянные расходы</span><b id="o-fix"></b></div>
+      <div class="hl" id="be"></div>
+      <div class="row"><span>Клиентов в месяц сейчас</span><b id="o-cl"></b></div>
+      <div class="row"><span>Нужно для выхода в ноль</span><b id="o-becl"></b></div>
+      <div class="row"><span>То же в день</span><b id="o-beday"></b></div>
+      <p class="muted" style="margin:10px 0 0">Расчёт ориентировочный: без учёта ваших личных трат, возвратов, сезонности и разовых покупок. Именно это обычно и съедает «невидимую» часть прибыли.</p>
+      <a class="btn btn-wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/77052747373">Разобрать мои цифры в WhatsApp</a>
+      <a class="btn btn-ghost" href="/kalkulyator-zarplaty.html">Калькулятор зарплаты</a>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h2>Как читать результат</h2>
+    <p class="note"><b>Прибыль</b> это деньги, которые остаются после всех расходов. Это не остаток на счёте: на счёте могут лежать деньги поставщиков, предоплаты клиентов или кредит.</p>
+    <p class="note"><b>Точка безубыточности</b> это выручка, при которой бизнес работает в ноль. Всё, что выше, приносит прибыль. Если ваша обычная выручка близко к ней, любой слабый месяц уводит в минус.</p>
+    <p class="note"><b>Чтобы прибыль росла</b>, двигают три рычага: средний чек, число клиентов и расходы, которые растут вместе с выручкой. Аренду сократить сложнее всего.</p>
+    <p class="note">В EsepDos мы считаем это каждый месяц по вашим настоящим данным из банков и программ учёта, отдельно по каждой точке, и показываем прогноз денег на месяц вперёд.</p>
+  </div>
+</main>
+<footer>© 2026 EsepDos · <a href="/">esepdos.kz</a> · <a href="/privacy.html">Политика конфиденциальности</a></footer>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const num = id => { const v = parseFloat(String($(id).value).replace(/\s/g, '').replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
+  const fmt = v => Math.round(v).toLocaleString('ru-RU').replace(/,/g, ' ') + ' тг';
+  function fmtInput(e) {
+    const el = e.target; if (el.inputMode !== 'numeric') return;
+    const d = el.value.replace(/\D/g, ''); el.value = d ? Number(d).toLocaleString('ru-RU').replace(/,/g, ' ') : '';
+  }
+  function calc() {
+    const rev = num('rev'), check = num('check'), days = num('days') || 26;
+    const varPct = (num('pct') + num('mat') + num('tax') + num('acq')) / 100;
+    const varCost = rev * varPct;
+    const fixCost = num('rent') + num('fix') + num('util') + num('ads') + num('oth');
+    const profit = rev - varCost - fixCost;
+    $('profit').textContent = fmt(profit);
+    $('profit').className = 'big' + (profit < 0 ? ' neg' : '');
+    $('margin').textContent = rev ? 'Рентабельность ' + (profit / rev * 100).toFixed(1).replace('.', ',') + '% от выручки' : '';
+    $('o-rev').textContent = fmt(rev);
+    $('o-var').textContent = fmt(varCost);
+    $('o-fix').textContent = fmt(fixCost);
+    let be = null;
+    if (varPct >= 1) $('be').innerHTML = 'Расходы от выручки 100% и больше: при таких процентах бизнес не выйдет в плюс ни при какой выручке.';
+    else {
+      be = fixCost / (1 - varPct);
+      const gap = rev - be;
+      $('be').innerHTML = '<b>Точка безубыточности: ' + fmt(be) + ' выручки в месяц.</b><br>' +
+        (gap >= 0 ? 'Запас: ' + fmt(gap) + ' (' + (rev ? Math.round(gap / rev * 100) : 0) + '% выручки). Если выручка упадёт больше, чем на эту сумму, месяц будет в минус.'
+                  : 'Сейчас не хватает ' + fmt(-gap) + ' выручки в месяц, чтобы выйти в ноль.');
+    }
+    $('o-cl').textContent = check ? Math.round(rev / check) : '—';
+    $('o-becl').textContent = check && be !== null ? Math.ceil(be / check) : '—';
+    $('o-beday').textContent = check && be !== null ? (be / check / days).toFixed(1).replace('.', ',') + ' клиента' : '—';
+    const msg = 'Здравствуйте! Посчитал(а) прибыль на сайте: выручка ' + fmt(rev) + ', прибыль по расчёту ' + fmt(profit) + (be !== null ? ', точка безубыточности ' + fmt(be) : '') + '. Хочу разобрать свои цифры.';
+    $('wa').href = 'https://wa.me/77052747373?text=' + encodeURIComponent(msg);
+  }
+  document.querySelectorAll('input').forEach(i => { i.addEventListener('input', e => { fmtInput(e); calc(); }); });
+  calc();
+</script>
+</body>
+</html>
