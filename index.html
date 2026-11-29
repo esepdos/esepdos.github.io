@@ -68,6 +68,7 @@
 
   .btn-teal{background:var(--teal);color:#fff;margin-top:10px}
   .btn-ghost{background:var(--card);color:var(--teal);border:1.5px solid var(--teal);margin-top:10px}
+  .btn-wa{background:#25d366;color:#fff;margin-top:10px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
   .name-note{display:flex;gap:10px;align-items:center;background:var(--tealbg);border-radius:14px;padding:12px 14px;font-size:14px;color:#1d4a45;margin-top:18px}
   .me{display:flex;gap:14px;align-items:center;margin-bottom:12px}
@@ -327,6 +328,7 @@
     <h2>Хотите так же у себя?</h2>
     <p>Ответьте на 5 вопросов и сразу увидите примерную стоимость. До 31 декабря первый месяц сопровождения в подарок.</p>
     <a class="btn btn-gold" href="#calc">Рассчитать стоимость</a>
+    <a class="btn btn-wa" href="#" data-wa>Написать в WhatsApp</a>
     <a class="btn btn-ghost" href="#" data-cta>Написать в Telegram</a>
   </div>
 </main>
@@ -346,12 +348,17 @@
 <script>
   // Контакт для заявок, фото и отзыв: заполнить здесь
   const CONTACT = 'https://t.me/arailym_amerzhan';
+  const WA = 'https://wa.me/77052747373';
   const CTA_TEXT = 'Здравствуйте! Хочу обсудить учёт для моего бизнеса.';
   const PHOTO = 'arailym.jpg?v=3';       // фото рядом с этой страницей
   const REVIEW = { text: '', who: '' };   // отзыв клиента (только с его согласия)
 
   document.querySelectorAll('[data-cta]').forEach(a => {
     a.href = CONTACT + '?text=' + encodeURIComponent(CTA_TEXT);
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  document.querySelectorAll('[data-wa]').forEach(a => {
+    a.href = WA + '?text=' + encodeURIComponent(CTA_TEXT);
     a.target = '_blank'; a.rel = 'noopener';
   });
   if (PHOTO) { const img = document.createElement('img'); img.src = PHOTO; img.alt = 'Арайлым'; img.className = 'ava'; document.getElementById('ava').replaceWith(img); }
@@ -361,7 +368,7 @@
     document.getElementById('review').hidden = false;
   }
 
-  // Калькулятор стоимости в отдельном окне: вопросы по одному, в конце расчёт и кнопка в Telegram
+  // Калькулятор стоимости в отдельном окне: вопросы по одному, в конце расчёт и кнопки в Telegram и WhatsApp
   (function () {
     const M = document.getElementById('calcModal'), B = document.getElementById('cmBody'), BAR = document.getElementById('cmBar'), ST = document.getElementById('cmStep'), BACK = document.getElementById('cmBack');
     const Q = {
@@ -410,6 +417,7 @@
         (r.start ? '<p class="muted" style="margin:0 0 6px;font-size:13px">«Старт» для небольшого оборота: сверка выписок и отчёт раз в месяц, вопросы в приложении, созвон по договорённости. Когда бизнес вырастет, перейдёте на «Малый бизнес» с еженедельной сверкой.</p>' : '') +
         '<p class="muted" style="margin:0;font-size:13px">Это примерная цена. Точную назовём после короткого разговора, без вашего согласия она не меняется.</p>' +
         '<a class="btn btn-gold" style="margin-top:14px" target="_blank" rel="noopener" href="' + CONTACT + '?text=' + encodeURIComponent(msg) + '">Хочу так, написать в Telegram</a>' +
+        '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + WA + '?text=' + encodeURIComponent(msg) + '">Написать в WhatsApp</a>' +
         '<button class="btn btn-ghost" id="cmAgain" style="margin-top:8px">Пересчитать</button></div>';
       document.getElementById('cmAgain').onclick = () => { A = {}; i = 0; show(); };
     }
