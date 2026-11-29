@@ -150,7 +150,16 @@
   .final p{color:#d9f3ef;margin:0 0 14px;font-size:15px}
   .final .btn{font-size:16px;padding:13px 12px}
   @media (min-width:600px){h1{font-size:38px}.split{grid-template-columns:1fr 1fr}.contacts{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}}
-  .hero-pic{display:none}
+  .hero-pic{display:flex;justify-content:center;margin:22px 0 4px}
+  .phone{width:250px;border-radius:34px;border:9px solid #12161c;overflow:hidden;box-shadow:0 24px 48px rgba(18,22,28,.2);background:#12161c}
+  .phone img{display:block;width:100%}
+  .shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin:6px 0 4px}
+  .shot{flex:0 0 72%;scroll-snap-align:start;margin:0}
+  .shot img{display:block;width:100%;height:auto;border-radius:20px;border:6px solid #12161c;box-shadow:0 12px 28px rgba(18,22,28,.15)}
+  .shot figcaption{font-size:14px;color:#3a424c;margin-top:8px}
+  details.more{border:0;background:none;padding:0;margin:4px 0 0}
+  details.more summary{padding:8px 26px 4px 0;color:var(--teal);font-weight:600;font-size:15px}
+  .links .cline a{font-weight:600}
   @media (min-width:960px){
     .wrap{max-width:1120px;padding:0 32px}
     section{padding:56px 0 8px}
@@ -160,7 +169,9 @@
     .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:64px}
     .hero-btns{display:flex;gap:12px;max-width:560px}
     .hero-btns .btn{margin-top:0}
-    .hero-pic{display:flex;justify-content:center}
+    .hero-pic{display:flex;justify-content:center;margin:0}
+    .shots{overflow:visible}
+    .shot{flex:1 1 0}
     .phone{width:300px;border-radius:40px;border:10px solid #12161c;overflow:hidden;box-shadow:0 30px 60px rgba(18,22,28,.22);background:#12161c}
     .phone img{display:block;width:100%}
     .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
@@ -185,7 +196,7 @@
     .fgrid{grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px}
   }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "EsepDos", "alternateName": "EsepDos · финансы с Арайлым", "description": "Финансовый директор на аутсорсе для малого и среднего бизнеса: управленческий учёт, прибыль по точкам, платёжный календарь и прогноз денег в приложении. Финансист каждую неделю сверяет банки и программы учёта, раз в месяц присылает ОПиУ, ДДС и выводы.", "url": "https://esepdos.kz/", "telephone": "+77052747373", "email": "info@esepdos.kz", "openingHours": "Mo-Fr 10:00-19:00", "logo": "https://esepdos.kz/logo.svg", "image": "https://esepdos.kz/arailym.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Алматы", "addressCountry": "KZ"}, "areaServed": [{"@type": "City", "name": "Алматы"}, {"@type": "Country", "name": "Казахстан"}], "founder": {"@type": "Person", "name": "Арайлым Ахметова", "jobTitle": "Бухгалтер и финансовый аналитик"}, "knowsLanguage": ["ru", "kk"], "makesOffer": [{"@type": "Offer", "name": "Финансовая диагностика за неделю", "price": "50000", "priceCurrency": "KZT"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "EsepDos", "alternateName": ["EsepDos · финансы с Арайлым", "Есепдос", "Есеп Дос"], "description": "Финансовый директор на аутсорсе для малого и среднего бизнеса: управленческий учёт, прибыль по точкам, платёжный календарь и прогноз денег в приложении. Финансист каждую неделю сверяет банки и программы учёта, раз в месяц присылает ОПиУ, ДДС и выводы.", "url": "https://esepdos.kz/", "telephone": "+77052747373", "email": "info@esepdos.kz", "openingHours": "Mo-Fr 10:00-19:00", "logo": "https://esepdos.kz/logo.svg", "image": "https://esepdos.kz/arailym.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Алматы", "addressCountry": "KZ"}, "areaServed": [{"@type": "City", "name": "Алматы"}, {"@type": "Country", "name": "Казахстан"}], "founder": {"@type": "Person", "name": "Арайлым Ахметова", "jobTitle": "Бухгалтер и финансовый аналитик"}, "knowsLanguage": ["ru", "kk"], "makesOffer": [{"@type": "Offer", "name": "Финансовая диагностика за неделю", "price": "50000", "priceCurrency": "KZT"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Нужно что-то устанавливать?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Бот и приложение открываются прямо в Telegram, на телефоне и на компьютере."}}, {"@type": "Question", "name": "Сколько времени это занимает у меня?", "acceptedAnswer": {"@type": "Answer", "text": "Купили, сразу фото чека боту: 10 секунд. Вопросы финансиста по непонятным платежам приходят в приложение раз в неделю: ответить займёт пару минут."}}, {"@type": "Question", "name": "Я забываю отправлять чеки. Это сработает?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Каждую неделю финансист сверяет выписки банков и находит всё, что не попало через бота. Учёт не рассыпается, даже если вы пропустили неделю."}}, {"@type": "Question", "name": "С какими программами вы работаете?", "acceptedAnswer": {"@type": "Answer", "text": "С любыми: 1С, Altegio, YCLIENTS, МойСклад, Poster, iiko, Kaspi и выписками любых банков. Данные финансист берёт сам из вашей программы или вы присылаете выгрузку. С Altegio уже есть готовая связка: приходы и выручка попадают туда и обратно сами. С другими программами связь настраиваем, если она нужна: часто это входит во внедрение, а если работа большая, скажем стоимость заранее."}}, {"@type": "Question", "name": "Кто видит мои данные?", "acceptedAnswer": {"@type": "Answer", "text": "Только вы, ваш финансист и те, кого вы сами назовёте. Ваши выписки и цифры мы не показываем и не передаём другим людям. Подробнее в блоке «Конфиденциальность» ниже."}}, {"@type": "Question", "name": "Можно только бизнес или только личное?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Бизнес и личные финансы подключаются отдельно. Если нужно и то и другое, объединяем в одном приложении: видно и прибыль бизнеса, и сколько владелец забирает и тратит на семью."}}, {"@type": "Question", "name": "Можно дать доступ бухгалтеру или сотрудникам?", "acceptedAnswer": {"@type": "Answer", "text": "Да: бухгалтеру, финансисту, управляющему, администратору или продавцу. Каждый видит только своё: продавец свои продажи и задачи, но не прибыль и не ваши личные траты."}}, {"@type": "Question", "name": "Чем это лучше Excel или обычного приложения учёта?", "acceptedAnswer": {"@type": "Answer", "text": "В Excel и приложениях всё вносите вы сами, и через месяц учёт обычно бросают. Здесь вы только отправляете чеки, а сверяет, разносит и объясняет цифры ваш финансист."}}, {"@type": "Question", "name": "Вы сдаёте налоговую отчётность?", "acceptedAnswer": {"@type": "Answer", "text": "EsepDos это управленческий учёт: сколько вы зарабатываете, куда уходят деньги и что улучшить. Бухгалтерия и сдача налоговых отчётов в сопровождение не входят. Если нужно, можем взять и их: стоимость обсуждается отдельно."}}, {"@type": "Question", "name": "От чего зависит цена?", "acceptedAnswer": {"@type": "Answer", "text": "От размера бизнеса: сколько сотрудников и точек, есть ли товар и склад, работаете ли в 1С, и в каком состоянии учёт сейчас. Точную сумму называем до начала работы, и без вашего согласия она не меняется. Если нужна доработка приложения под ваш бизнес (свои отчёты, связь с вашей программой учёта), она обсуждается и считается отдельно."}}, {"@type": "Question", "name": "Можно начать прямо с сегодняшнего дня?", "acceptedAnswer": {"@type": "Answer", "text": "Учёт можно вести с сегодняшнего дня, но для внедрения нужна история за прошлые месяцы. Без неё не видно, какие у вас обычные доходы и расходы, и не из чего поставить план и лимиты. Историю берём из выписок банков или, если у бизнеса есть 1С или готовые отчёты, прямо оттуда: тогда внедрение быстрее, и цену считаем индивидуально."}}, {"@type": "Question", "name": "🔒 Как мы обращаемся с вашими данными", "acceptedAnswer": {"@type": "Answer", "text": "Какие данные мы получаем. Выписки банков, фото чеков и накладных, голосовые и сообщения боту, данные о сотрудниках, если подключаете бизнес. Зачем. Только чтобы вести ваш учёт и готовить отчёты. Ни для чего другого ваши данные не используются. Кто видит. Вы, ваш финансист и те, кого вы сами назовёте. Каждый сотрудник видит только своё. Третьим лицам не передаём. Ваши цифры, выписки и имена мы никому не показываем и не пересказываем. Исключение только одно: если этого прямо требует закон. Где хранятся. В Казахстане, как требует закон: на облачном сервере, который мы арендуем у казахстанского провайдера, в дата-центре в Алматы. Telegram-бот подключаем только по вашему желанию. Фото чеков и голосовые распознаёт ИИ-сервис: ему передаётся только файл, который нужно прочитать. Неразглашение. Данные о сотрудниках, отчётность, обороты по счетам, контрагенты, выгрузки из 1С и доступы к кабинету налогоплательщика для нас коммерческая тайна. Каждый, кто работает с вашими данными, подписывает обязательство о неразглашении. По вашему желанию подписываем с вами отдельное соглашение о неразглашении (NDA). После окончания работы. В течение 30 дней по вашей просьбе передаём вам все данные, потом удаляем их у себя. Это краткая версия. Полностью: политика конфиденциальности на странице esepdos.kz/privacy.html. Согласие на обработку данных подписывается в договоре."}}]}</script>
 </head>
 <body>
@@ -236,6 +247,13 @@
       <li><b>Еженедельная сверка</b><span class="muted">Финансист сверяет выписки и задаёт вопросы в приложении.</span></li>
       <li><b>Итоги каждый месяц</b><span class="muted">Сколько пришло, куда ушло, сколько осталось и что улучшить.</span></li>
     </ol>
+    <h3 class="sub">Так это выглядит в приложении</h3>
+    <div class="shots">
+      <figure class="shot"><img src="scr-docs.jpg" alt="Документы в приложении: чеки и накладные на проверке" loading="lazy" width="540" height="783"><figcaption>Чеки и накладные сотрудников: вы проверяете и утверждаете</figcaption></figure>
+      <figure class="shot"><img src="scr-analytics.jpg" alt="Аналитика: на что обратить внимание" loading="lazy" width="540" height="783"><figcaption>Выводы финансиста: на что обратить внимание в этом месяце</figcaption></figure>
+      <figure class="shot"><img src="scr-reports.jpg" alt="Отчёт за месяц: выручка, прибыль, план" loading="lazy" width="540" height="783"><figcaption>Итоги месяца: выручка, прибыль и план-факт</figcaption></figure>
+    </div>
+    <p class="muted" style="margin:0 0 4px">Экраны из демо, цифры вымышленные.</p>
     <h3 class="sub">ИИ только инструмент. Думает финансист</h3>
     <div class="split">
       <div class="card role"><div class="ic">🤖</div><div><b>ИИ</b><span class="muted">Собирает и раскладывает данные: читает чеки, накладные и голосовые, разносит расходы по статьям. Быстро и без ручного ввода.</span></div></div>
@@ -254,9 +272,9 @@
   </section>
 
   <section id="about">
-    <h2>Кто ведёт ваш учёт</h2>
+    <h2>О нас</h2>
     <div class="two"><div class="card">
-      <div class="me"><div class="ava" id="ava">А</div><div><b>Арайлым Ахметова</b><span class="muted">Автор EsepDos</span></div></div>
+      <div class="me"><img class="ava" id="ava" src="arailym.jpg?v=3" alt="Арайлым Ахметова" width="76" height="76"><div><b>Арайлым Ахметова</b><span class="muted">Автор EsepDos</span></div></div>
       <ul class="facts">
         <li><b>12 лет</b> в бухгалтерии и финансах, дипломированный финансист</li>
         <li>Была главным бухгалтером в производстве, торговле и логистике, сейчас веду учёт бизнеса услуг: Kaspi, Altegio, зарплата мастеров</li>
@@ -264,8 +282,8 @@
       </ul>
     </div>
     <div class="card">
-      <h3>Почему я это делаю</h3>
-      <p style="margin:0">1С и другие бухгалтерские программы сделаны для бухгалтера: собственник и продажники в них не разбираются. Я не раз видела, как бизнес платит за внедрение учёта, а через пару месяцев таблицы забрасывают. Я сама долго вела учёт в Excel и знаю, как быстро он превращается в десятки файлов и ссылок. Поэтому я сделала EsepDos: понятную базу, где каждый вносит своё, а собственник видит всю картину. Мне важно, чтобы вы понимали свои деньги и принимали решения увереннее.</p>
+      <details class="more"><summary>Почему я это делаю</summary>
+      <p style="margin:6px 0 0">1С и другие бухгалтерские программы сделаны для бухгалтера: собственник и продажники в них не разбираются. Я не раз видела, как бизнес платит за внедрение учёта, а через пару месяцев таблицы забрасывают. Я сама долго вела учёт в Excel и знаю, как быстро он превращается в десятки файлов и ссылок. Поэтому я сделала EsepDos: понятную базу, где каждый вносит своё, а собственник видит всю картину. Мне важно, чтобы вы понимали свои деньги и принимали решения увереннее.</p></details>
     </div></div>
   </section>
 
@@ -277,9 +295,10 @@
         <li>Записи в программе записи (Altegio), деньги в Kaspi, на личной карте и наличными, расходы в отдельном журнале. Общей картины нет</li>
         <li>Рабочие и личные траты на одной карте</li>
         <li>Зарплату мастерам по процентам считали вручную: сколько заработал каждый, было видно только после подсчёта, а не в любой день</li>
+      </ul><details class="more"><summary>Подробнее</summary><ul class="facts minus">
         <li>Учёт товара не вели: остатки в программе записи не сходились, есть ли недостача, никто не знал</li>
         <li>Владелица не знала, сколько салон зарабатывает и хватит ли денег на следующие месяцы</li>
-      </ul></div>
+      </ul></details></div>
       <div class="card"><h3>Что сделали</h3><ul class="facts">
         <li>Свели выручку, выписки и журнал администратора в одну систему</li>
         <li>Отделили личные траты от рабочих</li>
@@ -290,16 +309,13 @@
         <li>Прибыль и движение денег по месяцам видны в телефоне</li>
         <li>Сколько заработал каждый мастер, видно в приложении в любой день</li>
         <li>Выручка в программе записи сходится с журналом</li>
+      </ul><details class="more"><summary>Подробнее</summary><ul class="facts">
         <li>Есть прогноз денег на полгода вперёд</li>
         <li>На непонятные платежи владелица отвечает кнопками в приложении, пару минут в неделю</li>
-      </ul></div>
+      </ul></details></div>
     </div>
   </section>
 
-  <section id="review" hidden>
-    <h2>Отзыв</h2>
-    <div class="review"><p id="reviewText"></p><b id="reviewWho"></b></div>
-  </section>
 
   <section id="price">
     <h2>Сколько стоит</h2>
@@ -383,8 +399,8 @@
         <h3>Напишите или позвоните</h3>
         <div class="cline"><span class="ic">📞</span><div><a href="tel:+77052747373">+7 705 274 73 73</a><span class="muted">звонок или WhatsApp</span></div></div>
         <div class="cline"><span class="ic">✉️</span><div><a href="mailto:info@esepdos.kz">info@esepdos.kz</a></div></div>
-        <a class="btn btn-wa" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" data-wa>Написать в WhatsApp</a>
-        <a class="btn btn-ghost" href="https://t.me/arailym_amerzhan?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" data-cta>Написать в Telegram</a>
+        <div class="cline"><span class="ic">💬</span><div><a href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" data-wa>Написать в WhatsApp</a><span class="muted">ответим в рабочее время</span></div></div>
+        <div class="cline"><span class="ic">✈️</span><div><a href="https://t.me/arailym_amerzhan?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" data-cta>Написать в Telegram</a><span class="muted">@arailym_amerzhan</span></div></div>
       </div>
       <div class="card">
         <h3>Где и когда</h3>
@@ -414,7 +430,7 @@
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <div class="fbrand"><img class="mark" src="logo.svg" alt="" width="32" height="32"><b>EsepDos</b></div>
+        <div class="fbrand"><img class="mark" src="logo.svg" alt="" width="32" height="32"><b>EsepDos</b><span style="color:#8a939d;font-size:13px">(Есепдос)</span></div>
         <div>Финансовый директор на аутсорсе для малого и среднего бизнеса и для семей. Прибыль по точкам, платёжный календарь и прогноз денег в приложении.</div>
       </div>
       <div>
@@ -477,12 +493,6 @@
     a.href = WA + '?text=' + encodeURIComponent(CTA_TEXT);
     a.target = '_blank'; a.rel = 'noopener';
   });
-  if (PHOTO) { const img = document.createElement('img'); img.src = PHOTO; img.alt = 'Арайлым'; img.className = 'ava'; document.getElementById('ava').replaceWith(img); }
-  if (REVIEW.text) {
-    document.getElementById('reviewText').textContent = '«' + REVIEW.text + '»';
-    document.getElementById('reviewWho').textContent = REVIEW.who;
-    document.getElementById('review').hidden = false;
-  }
 
   // Калькулятор стоимости в отдельном окне: вопросы по одному, в конце расчёт и кнопки в Telegram и WhatsApp
   (function () {
