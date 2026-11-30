@@ -90,6 +90,22 @@
   .rates .rt{font-weight:600}
   .lead{max-width:760px}
   @media (min-width:1000px){.list{grid-template-columns:repeat(4,minmax(0,1fr))}.list .item{flex-direction:column;align-items:flex-start;gap:10px}.list .item .arr{display:none}.links{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .rd summary{list-style:none;cursor:pointer}
+  .rd summary::-webkit-details-marker{display:none}
+  .rates .rall{color:var(--teal);font-weight:700}
+  .rates .rall::after{content:none!important}
+  .rd[open] .rall{display:none}
+  .rd[open] .rates span:nth-last-child(2)::after{content:none}
+  .rtab{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 16px 12px;margin:10px 0 4px}
+  .rg{display:grid;gap:4px 24px}
+  @media (min-width:1000px){.rg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .rtab h4{margin:10px 0 4px;font-size:14px}
+  .rtab table{width:100%;border-collapse:collapse;font-size:14px}
+  .rtab td{padding:6px 8px 6px 0;border-top:1px solid var(--line);vertical-align:top}
+  .rtab td:nth-child(2){font-weight:700;white-space:nowrap}
+  .rtab td:nth-child(3){color:var(--hint);font-size:13px}
+  .rnote{margin:10px 0 0;font-size:14px}
+  .rnote a{color:var(--teal);font-weight:600;text-decoration:none}
 </style>
 </head>
 <body>
@@ -101,7 +117,7 @@
 <main class="wrap">
   <h1>Полезное для бизнеса</h1>
   <p class="lead">Только самое нужное на одной странице: калькуляторы и официальные ссылки для бухгалтера и собственника.</p>
-  <div class="rates"><span class="rt">Ставки 2026:</span><span>МРП <b>4 325 тг</b></span><span>МЗП <b>85 000 тг</b></span><span>НДС <b>16%</b></span><span>ОПВ <b>10%</b></span><span>ИПН <b>10%</b></span></div>
+  <details class="rd"><summary class="rates"><span class="rt">Ставки 2026:</span><span>МРП <b>4 325 тг</b></span><span>МЗП <b>85 000 тг</b></span><span>НДС <b>16%</b></span><span>ОПВ <b>10%</b></span><span>ИПН <b>10%</b></span><span class="rall">Все ставки ›</span></summary><div class="rtab"><div class="rg"><div><h4>Общие</h4><table><tr><td>МРП</td><td>4 325 тг</td><td></td></tr><tr><td>МЗП</td><td>85 000 тг</td><td></td></tr><tr><td>НДС</td><td>16%</td><td>постановка на учёт с оборота 20 000 МРП (86 500 000 тг) за год</td></tr><tr><td>КПН</td><td>20%</td><td></td></tr></table></div><div><h4>Удерживается с сотрудника</h4><table><tr><td>ИПН</td><td>10%</td><td>15% с годового дохода свыше 8 500 МРП; база: начислено минус ОПВ, ВОСМС и вычет 30 МРП (129 750 тг) в месяц</td></tr><tr><td>ОПВ</td><td>10%</td><td>не больше 50 МЗП (4 250 000 тг)</td></tr><tr><td>ВОСМС</td><td>2%</td><td>не больше 20 МЗП (1 700 000 тг)</td></tr></table></div><div><h4>Платит работодатель</h4><table><tr><td>ОПВР</td><td>3,5%</td><td>от 1 до 50 МЗП</td></tr><tr><td>СО</td><td>5%</td><td>начислено минус ОПВ, от 1 до 7 МЗП</td></tr><tr><td>ООСМС</td><td>3%</td><td>не больше 40 МЗП</td></tr><tr><td>Соцналог</td><td>6%</td><td>начислено минус ОПВ и ВОСМС; на упрощёнке не платится</td></tr></table></div></div><p class="rnote">Подробный расчёт: <a href="kalkulyator-zarplaty.html">калькулятор зарплаты ›</a></p></div></details>
 
   <h2 class="hrow"><span>Калькуляторы</span><a href="kalkulyatory.html">Открыть отдельно ›</a></h2>
   <div class="list">
