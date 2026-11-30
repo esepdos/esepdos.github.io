@@ -67,6 +67,13 @@
   .fbk textarea,.fbk input[name=contact]{display:block;width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;resize:vertical;background:#fff}
   .fbk textarea:focus,.fbk input[name=contact]:focus{outline:0;border-color:var(--teal)}
   .fbk .fbl{display:block;font-size:14px;color:var(--hint);margin:4px 0 6px 2px}
+  .fbk summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+  .fbk summary::-webkit-details-marker{display:none}
+  .fbk .fbs{font-size:15px;color:var(--hint)}
+  .fbk .fbs b{color:#15171c}
+  .fbk .fbo{flex:none;font-weight:700;font-size:15px;color:var(--teal);border:1.5px solid var(--teal);border-radius:12px;padding:8px 14px}
+  .fbk[open] .fbo{display:none}
+  .fbk .fbi{margin:14px 0 12px}
   .fbk .hp{position:absolute;left:-9999px;width:1px;height:1px}
   .fbk button{font:inherit;font-weight:700;font-size:16px;color:#fff;background:var(--teal);border:0;border-radius:12px;padding:12px 20px;cursor:pointer}
   .fbk button:disabled{opacity:.6}
@@ -96,9 +103,9 @@
   </div>
 
 
-  <div class="fbk">
-    <h2>Не нашли нужное?</h2>
-    <p>Какой калькулятор или ссылку добавить? Нашли ошибку в расчёте? Отправьте нам, исправим.</p>
+  <details class="fbk">
+    <summary><span class="fbs"><b>Чего здесь не хватает?</b></span><span class="fbo">Подсказать</span></summary>
+    <p class="fbi">Какой калькулятор или ссылку добавить? Нашли ошибку в расчёте? Отправьте нам, исправим.</p>
     <form id="fbForm" novalidate>
       <div class="fbt">
         <label><input type="radio" name="topic" value="calc"><span>Новый калькулятор</span></label>
@@ -113,7 +120,7 @@
       <div class="fbmsg" id="fbMsg" role="status"></div>
       <p class="fbnote">Сообщение хранится на сервере в Казахстане. <a href="/privacy.html">Политика конфиденциальности</a></p>
     </form>
-  </div>
+  </details>
   <p class="sig">EsepDos: финансист на аутсорсе для малого и среднего бизнеса. <a href="/">Подробнее ›</a></p>
 </main>
 <footer>© 2026 EsepDos · <a href="/">esepdos.kz</a> · <a href="/privacy.html">Политика конфиденциальности</a></footer>
