@@ -103,7 +103,6 @@
       <div class="row"><span>ООСМС, 3%</span><b id="o-oosms"></b></div>
       <div class="row"><span>Социальный налог</span><b id="o-sn"></b></div>
       <div class="row tot"><span>Всего стоит работодателю</span><b id="o-total"></b></div>
-      <a class="btn btn-wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/77052747373">Посчитать фонд оплаты труда для моего бизнеса</a>
       <a class="btn btn-ghost" href="/kalkulyator-pribyli.html">Калькулятор прибыли</a>
     </div>
   </div>
@@ -165,8 +164,6 @@
     $('o-oosms').textContent = fmt(x.oosms);
     $('o-sn').textContent = reg === 'snr' ? 'нет на упрощёнке' : fmt(x.sn);
     $('o-total').textContent = fmt(x.total);
-    const msg = 'Здравствуйте! Посчитал(а) зарплату на сайте: начислено ' + fmt(x.g) + ', на руки ' + fmt(x.net) + ', затраты работодателя ' + fmt(x.total) + '. Хочу посчитать фонд оплаты труда для моего бизнеса.';
-    $('wa').href = 'https://wa.me/77052747373?text=' + encodeURIComponent(msg);
   }
   function seg(id, cb) { $(id).querySelectorAll('button').forEach(b => b.onclick = () => { $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset.v); calc(); }); }
   seg('mode', v => { mode = v; $('sumLabel').textContent = v === 'gross' ? 'Зарплата, начислено за месяц' : 'Сколько сотрудник должен получить на руки'; });
