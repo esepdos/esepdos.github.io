@@ -218,6 +218,17 @@
   .cta-end{text-align:center}
   .cta-end p{margin:0 0 10px}
   @media (min-width:960px){h1.ph{font-size:38px}.cta-end .btn{display:inline-block;min-width:260px;margin:6px}}
+  .dd-m{display:flex;flex-direction:column;padding-left:14px}
+  .dd-m a{font-weight:500!important;font-size:15px!important}
+  @media (min-width:960px){
+    .dd{position:relative}
+    .dd-m{display:none;position:absolute;top:100%;left:-14px;padding:8px 0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 24px rgba(18,22,28,.1);min-width:190px;z-index:20}
+    .dd-m a{padding:9px 14px!important;white-space:nowrap}
+    .dd:hover .dd-m,.dd:focus-within .dd-m{display:flex}
+    .dd::after{content:'';position:absolute;left:0;right:0;top:100%;height:10px}
+  }
+  .forwho{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  @media (min-width:960px){.forwho{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "EsepDos", "alternateName": ["EsepDos · финансы с Арайлым", "Есепдос", "Есеп Дос"], "description": "Финансовый директор на аутсорсе для малого и среднего бизнеса: управленческий учёт, прибыль по точкам, платёжный календарь и прогноз денег в приложении. Финансист каждую неделю сверяет банки и программы учёта, раз в месяц присылает ОПиУ, ДДС и выводы.", "url": "https://esepdos.kz/", "telephone": "+77052747373", "email": "info@esepdos.kz", "openingHours": "Mo-Fr 10:00-18:00", "logo": "https://esepdos.kz/logo.svg", "image": "https://esepdos.kz/arailym.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Алматы", "addressCountry": "KZ"}, "areaServed": [{"@type": "City", "name": "Алматы"}, {"@type": "Country", "name": "Казахстан"}], "founder": {"@type": "Person", "name": "Арайлым Ахметова", "jobTitle": "Бухгалтер и финансовый аналитик"}, "knowsLanguage": ["ru", "kk"], "makesOffer": [{"@type": "Offer", "name": "Финансовая диагностика за неделю", "price": "50000", "priceCurrency": "KZT"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Нужно что-то устанавливать?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Приложение открывается в браузере на телефоне и компьютере (app.esepdos.kz), его можно поставить иконкой на экран. Telegram-бот для чеков и голосовых подключаем, если вам так удобнее."}}, {"@type": "Question", "name": "Сколько времени это занимает у меня?", "acceptedAnswer": {"@type": "Answer", "text": "Купили и сразу сфотографировали чек в приложении: 10 секунд. Вопросы финансиста по непонятным платежам приходят раз в неделю, ответить займёт пару минут."}}, {"@type": "Question", "name": "Я забываю отправлять чеки. Это сработает?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Каждую неделю финансист сверяет выписки банков и находит всё, что не попало через бота. Учёт не рассыпается, даже если вы пропустили неделю."}}, {"@type": "Question", "name": "С какими программами вы работаете?", "acceptedAnswer": {"@type": "Answer", "text": "С любыми: 1С, Altegio, YCLIENTS, МойСклад, Poster, iiko, Kaspi и выписками любых банков. Данные финансист берёт сам из вашей программы или вы присылаете выгрузку. С Altegio уже есть готовая связка: приходы и выручка попадают туда и обратно сами. С другими программами связь настраиваем, если она нужна: часто это входит во внедрение, а если работа большая, скажем стоимость заранее."}}, {"@type": "Question", "name": "Кто видит мои данные?", "acceptedAnswer": {"@type": "Answer", "text": "Только вы, ваш финансист и те, кого вы сами назовёте. Ваши выписки и цифры мы не показываем и не передаём другим людям. Подробнее на странице «О нас»."}}, {"@type": "Question", "name": "Можно только бизнес или только личное?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Бизнес и личные финансы подключаются отдельно. Если нужно и то и другое, объединяем в одном приложении: видно и прибыль бизнеса, и сколько владелец забирает и тратит на семью."}}, {"@type": "Question", "name": "Можно дать доступ бухгалтеру или сотрудникам?", "acceptedAnswer": {"@type": "Answer", "text": "Да: бухгалтеру, финансисту, управляющему, администратору или продавцу. Каждый видит только своё: продавец свои продажи и задачи, но не прибыль и не ваши личные траты."}}, {"@type": "Question", "name": "Чем это лучше Excel или обычного приложения учёта?", "acceptedAnswer": {"@type": "Answer", "text": "В Excel и приложениях всё вносите вы сами, и через месяц учёт обычно бросают. Здесь вы только отправляете чеки, а сверяет, разносит и объясняет цифры ваш финансист."}}, {"@type": "Question", "name": "Вы сдаёте налоговую отчётность?", "acceptedAnswer": {"@type": "Answer", "text": "EsepDos это управленческий учёт: сколько вы зарабатываете, куда уходят деньги и что улучшить. Бухгалтерия и сдача отчётов в сопровождение не входят. Если нужно, возьмём их сами или передадим бухгалтеру-партнёру: тогда управленческий и налоговый учёт будут согласованы. Стоимость обсуждается отдельно."}}, {"@type": "Question", "name": "От чего зависит цена?", "acceptedAnswer": {"@type": "Answer", "text": "От размера бизнеса: сколько сотрудников и точек, есть ли товар и склад, работаете ли в 1С, и в каком состоянии учёт сейчас. Точную сумму называем до начала работы, и без вашего согласия она не меняется. Если нужна доработка приложения под ваш бизнес (свои отчёты, связь с вашей программой учёта), она обсуждается и считается отдельно."}}, {"@type": "Question", "name": "Можно начать прямо с сегодняшнего дня?", "acceptedAnswer": {"@type": "Answer", "text": "Учёт можно вести с сегодняшнего дня, но для внедрения нужна история за прошлые месяцы. Без неё не видно, какие у вас обычные доходы и расходы, и не из чего поставить план и лимиты. Историю берём из выписок банков или, если у бизнеса есть 1С или готовые отчёты, прямо оттуда: тогда внедрение быстрее, и цену считаем индивидуально."}}]}</script>
@@ -226,12 +237,11 @@
 <header><div class="wrap">
   <a class="brand" href="/"><img class="mark" src="logo.svg" alt="EsepDos"><div><b>EsepDos</b><small>финансы с Арайлым</small></div></a>
   <nav class="nav" id="nav" aria-label="Разделы">
-    <a href="/#how">Как работает</a>
+    <div class="dd"><a class="dd-t" href="/malyj-biznes.html">Услуги</a><div class="dd-m"><a href="/malyj-biznes.html">Малый бизнес</a><a href="/srednij-biznes.html">Средний бизнес</a><a href="/lichnye-finansy.html">Личные финансы</a></div></div>
     <a href="/demo-vse.html">Демо</a>
     <a href="/tseny.html">Цены</a>
     <a href="/poleznoe.html">Полезное</a>
     <a href="/o-nas.html">О нас</a>
-    <a href="/#faq">Вопросы</a>
     <a href="#contacts">Контакты</a>
     <a class="nav-tel" href="tel:+77052747373">Позвонить: +7 705 274 73 73</a>
   </nav>
@@ -255,6 +265,13 @@
     <p class="safe">🔒 Ваши данные видите только вы и ваш финансист</p>
   </div>
   <div class="hero-pic"><div class="phone"><img src="demo-phone.jpg" alt="Приложение EsepDos: сводка за день"></div></div></section>
+
+  <section>
+    <h2>Для кого</h2>
+    <div class="forwho demos"><a class="demo" href="/malyj-biznes.html"><div class="ic">💇</div><div><b>Малый бизнес</b><span>Салоны, студии, клиники, учебные центры, магазины</span></div><div class="arr">›</div></a>
+    <a class="demo" href="/srednij-biznes.html"><div class="ic">🏢</div><div><b>Средний бизнес</b><span>ТОО с 1С: платёжный календарь, долги, ОПиУ и ДДС</span></div><div class="arr">›</div></a>
+    <a class="demo" href="/lichnye-finansy.html"><div class="ic">👨‍👩‍👧</div><div><b>Личные финансы</b><span>Семейный бюджет, кредиты, накопления</span></div><div class="arr">›</div></a></div>
+  </section>
 
   <section>
     <h2>Что вы получаете</h2>
@@ -388,6 +405,9 @@
       <div>
         <h4>Разделы</h4>
         <ul>
+          <li><a href="/malyj-biznes.html">Малый бизнес</a></li>
+          <li><a href="/srednij-biznes.html">Средний бизнес</a></li>
+          <li><a href="/lichnye-finansy.html">Личные финансы</a></li>
           <li><a href="/#how">Как работает</a></li>
           <li><a href="/demo-vse.html">Демо</a></li>
           <li><a href="/tseny.html">Цены</a></li>
