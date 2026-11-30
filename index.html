@@ -34,6 +34,8 @@
   .hwa{display:none;font-size:14px;font-weight:700;color:#fff;background:#25d366;text-decoration:none;padding:8px 14px;border-radius:10px}
   .hlogin{font-size:14px;font-weight:600;color:var(--teal);text-decoration:none;padding:8px 6px}
   @media (min-width:960px){.hwa{display:inline-block}}
+  .htel{display:none;font-size:15px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;padding:8px 4px}
+  @media (min-width:1240px){.htel{display:inline-block}}
   .burger{width:40px;height:40px;border:0;border-radius:10px;background:transparent;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
   .burger i{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
   .burger[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -200,6 +202,7 @@
     .burger{display:none}
     .nav{display:flex;position:static;flex-direction:row;gap:22px;padding:0;background:none;border:0;box-shadow:none}
     .nav a{font-size:15px;padding:0;border:0;color:#2b323b}
+    .nav a.nav-tel{display:none}
     .contacts{grid-template-columns:repeat(3,1fr)}
     .fgrid{grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px}
   }
@@ -220,10 +223,12 @@
     <a href="#about">О нас</a>
     <a href="#price">Цены</a>
     <a href="#faq">Вопросы</a>
-    <a href="poleznoe.html">Полезное</a>
+    <a href="#calc">Калькуляторы</a>
     <a href="#contacts">Контакты</a>
+    <a class="nav-tel" href="tel:+77052747373">Позвонить: +7 705 274 73 73</a>
   </nav>
   <div class="hright">
+    <a class="htel" href="tel:+77052747373">+7 705 274 73 73</a>
     <a class="hwa" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener">WhatsApp</a>
     <a class="hlogin" href="https://app.esepdos.kz/">Войти</a>
     <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
@@ -367,6 +372,14 @@
     </div></div>
   </section>
 
+  <section id="calc">
+    <h2>Бесплатные калькуляторы</h2>
+    <p class="muted" style="margin-top:-6px">Посчитайте свои цифры за пару минут, без регистрации.</p>
+    <div class="demos"><a class="demo" href="kalkulyator-pribyli.html"><div class="ic">📊</div><div><b>Прибыль и точка безубыточности</b><span>Сколько реально зарабатывает бизнес и какая выручка нужна, чтобы выйти в ноль</span></div><div class="arr">›</div></a>
+    <a class="demo" href="kalkulyator-kassovogo-razryva.html"><div class="ic">📉</div><div><b>Кассовый разрыв</b><span>Хватит ли денег на зарплату и поставщиков в ближайшие 6 месяцев</span></div><div class="arr">›</div></a>
+    <a class="demo" href="kalkulyator-zarplaty.html"><div class="ic">🧮</div><div><b>Зарплата 2026</b><span>Сколько сотрудник получит на руки и сколько стоит работодателю</span></div><div class="arr">›</div></a></div>
+  </section>
+
   <section id="faq">
     <h2>Вопросы и ответы</h2>
     <div class="faq">
@@ -429,7 +442,7 @@
           <li><a href="#demo">Демо</a></li>
           <li><a href="#price">Цены</a></li>
           <li><a href="#faq">Вопросы и ответы</a></li>
-          <li><a href="poleznoe.html">Полезное: калькуляторы</a></li>
+          <li><a href="poleznoe.html">Калькуляторы</a></li>
           <li><a href="https://app.esepdos.kz/">Войти в приложение</a></li>
         </ul>
       </div>
