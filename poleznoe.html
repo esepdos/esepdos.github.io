@@ -15,7 +15,7 @@
   :root{--teal:#1f9e90;--tealbg:#e8f6f4;--ink:#12161c;--hint:#5b6470;--line:#e4e7eb;--bg:#f6f7f9}
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:860px;margin:0 auto;padding:0 18px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
   header{position:sticky;top:0;z-index:30;background:rgba(246,247,249,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
@@ -83,6 +83,13 @@
   .fab{position:fixed;right:16px;bottom:16px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(18,22,28,.28);text-decoration:none;transition:transform .15s}
   .fab:hover{transform:scale(1.06)}
   @media (min-width:960px){.fab{right:28px;bottom:28px;width:62px;height:62px}}
+  .rates{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 4px;font-size:14px;color:var(--hint)}
+  .rates span{white-space:nowrap}
+  .rates span:not(.rt):not(:last-child)::after{content:"·";margin-left:6px;color:#b5bcc5}
+  .rates span b{color:var(--ink)}
+  .rates .rt{font-weight:600}
+  .lead{max-width:760px}
+  @media (min-width:1000px){.list{grid-template-columns:repeat(4,minmax(0,1fr))}.list .item{flex-direction:column;align-items:flex-start;gap:10px}.list .item .arr{display:none}.links{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -94,6 +101,7 @@
 <main class="wrap">
   <h1>Полезное для бизнеса</h1>
   <p class="lead">Только самое нужное на одной странице: калькуляторы и официальные ссылки для бухгалтера и собственника.</p>
+  <div class="rates"><span class="rt">Ставки 2026:</span><span>МРП <b>4 325 тг</b></span><span>МЗП <b>85 000 тг</b></span><span>НДС <b>16%</b></span><span>ОПВ <b>10%</b></span><span>ИПН <b>10%</b></span></div>
 
   <h2 class="hrow"><span>Калькуляторы</span><a href="kalkulyatory.html">Открыть отдельно ›</a></h2>
   <div class="list">
@@ -105,7 +113,7 @@
 
   <h2 id="ssylki" class="hrow"><span>Полезные ссылки</span><a href="ssylki.html">Открыть отдельно ›</a></h2>
   <p class="lead" style="font-size:15px">Официальные сайты госорганов в одном месте.</p>
-  <div class="links"><div class="lg"><h3>Проверить контрагента перед договором</h3><ul><li><a href="https://kgd.gov.kz/ru/pages/info-services/find-information-for-ip-ul" target="_blank" rel="noopener">Сведения по контрагентам</a><span>Данные о компании или ИП по ИИН или БИН</span></li><li><a href="https://kgd.gov.kz/ru/pages/info-services/find-taxpayer" target="_blank" rel="noopener">Поиск налогоплательщика</a><span>Есть ли компания или ИП в базе КГД</span></li><li><a href="https://kgd.gov.kz/ru/pages/info-services/find-nds-payer-service" target="_blank" rel="noopener">Плательщик НДС или нет</a><span>Проверка постановки на учёт по НДС</span></li><li><a href="https://kgd.gov.kz/ru/pages/info-services/unreliable-taxpayers" target="_blank" rel="noopener">Неблагонадёжные налогоплательщики</a><span>Нет ли контрагента в списке</span></li></ul></div><div class="lg"><h3>Налоги и отчёты</h3><ul><li><a href="https://knp.kgd.gov.kz/" target="_blank" rel="noopener">Кабинет налогоплательщика (ИСНА)</a><span>Налоговые отчёты, лицевой счёт, уведомления</span></li><li><a href="https://esf.gov.kz:8443/esf-web/login" target="_blank" rel="noopener">ИС ЭСФ</a><span>Электронные счета-фактуры, СНТ, виртуальный склад</span></li><li><a href="https://kgd.gov.kz/ru/pages/calculators/kalkuljatorpeni" target="_blank" rel="noopener">Расчёт пени</a><span>Официальный калькулятор КГД</span></li><li><a href="https://cabinet.stat.gov.kz/" target="_blank" rel="noopener">Кабинет респондента</a><span>Статистическая отчётность</span></li><li><a href="https://digital.nationalbank.kz/" target="_blank" rel="noopener">Портал отчётности Нацбанка</a><span>Формы 1-ПБ и 10-ПБ по валютным операциям, электронные справки</span></li></ul></div><div class="lg"><h3>Госуслуги и взносы</h3><ul><li><a href="https://egov.kz/cms/ru" target="_blank" rel="noopener">eGov</a><span>Справки и госуслуги для бизнеса и граждан</span></li><li><a href="https://www.enpf.kz/ru/" target="_blank" rel="noopener">ЕНПФ</a><span>Пенсионные взносы, выписка</span></li><li><a href="https://elicense.kz/" target="_blank" rel="noopener">eLicense</a><span>Лицензии и уведомления</span></li></ul></div><div class="lg"><h3>Справочно</h3><ul><li><a href="https://adilet.zan.kz/rus/docs/K2500000214" target="_blank" rel="noopener">Налоговый кодекс РК</a><span>Действующий с 2026 года, на сайте «Әділет»</span></li><li><b>МРП 2026: 4 325 тг</b><span>МЗП 2026: 85 000 тг</span></li><li><a href="https://nationalbank.kz/ru/exchangerates/ezhednevnye-oficialnye-rynochnye-kursy-valyut" target="_blank" rel="noopener">Курсы валют Нацбанка</a><span>Официальные курсы на каждый день</span></li></ul></div></div>
+  <div class="links"><div class="lg"><h3>Проверить контрагента перед договором</h3><ul><li><a href="https://kgd.gov.kz/ru/pages/info-services/find-information-for-ip-ul" target="_blank" rel="noopener">Сведения по контрагентам</a><span>Данные о компании или ИП по ИИН или БИН</span></li><li><a href="https://kgd.gov.kz/ru/pages/info-services/find-taxpayer" target="_blank" rel="noopener">Поиск налогоплательщика</a><span>Есть ли компания или ИП в базе КГД</span></li><li><a href="https://kgd.gov.kz/ru/pages/info-services/find-nds-payer-service" target="_blank" rel="noopener">Плательщик НДС или нет</a><span>Проверка постановки на учёт по НДС</span></li><li><a href="https://kgd.gov.kz/ru/pages/info-services/unreliable-taxpayers" target="_blank" rel="noopener">Неблагонадёжные налогоплательщики</a><span>Нет ли контрагента в списке</span></li></ul></div><div class="lg"><h3>Налоги и отчёты</h3><ul><li><a href="https://knp.kgd.gov.kz/" target="_blank" rel="noopener">Кабинет налогоплательщика (ИСНА)</a><span>Налоговые отчёты, лицевой счёт, уведомления</span></li><li><a href="https://esf.gov.kz:8443/esf-web/login" target="_blank" rel="noopener">ИС ЭСФ</a><span>Электронные счета-фактуры, СНТ, виртуальный склад</span></li><li><a href="https://kgd.gov.kz/ru/pages/calculators/kalkuljatorpeni" target="_blank" rel="noopener">Расчёт пени</a><span>Официальный калькулятор КГД</span></li><li><a href="https://cabinet.stat.gov.kz/" target="_blank" rel="noopener">Кабинет респондента</a><span>Статистическая отчётность</span></li><li><a href="https://digital.nationalbank.kz/" target="_blank" rel="noopener">Портал отчётности Нацбанка</a><span>Формы 1-ПБ и 10-ПБ по валютным операциям, электронные справки</span></li></ul></div><div class="lg"><h3>Госуслуги и взносы</h3><ul><li><a href="https://egov.kz/cms/ru" target="_blank" rel="noopener">eGov</a><span>Справки и госуслуги для бизнеса и граждан</span></li><li><a href="https://www.enpf.kz/ru/" target="_blank" rel="noopener">ЕНПФ</a><span>Пенсионные взносы, выписка</span></li><li><a href="https://elicense.kz/" target="_blank" rel="noopener">eLicense</a><span>Лицензии и уведомления</span></li></ul></div><div class="lg"><h3>Справочно</h3><ul><li><a href="https://adilet.zan.kz/rus/docs/K2500000214" target="_blank" rel="noopener">Налоговый кодекс РК</a><span>Действующий с 2026 года, на сайте «Әділет»</span></li><li><a href="https://nationalbank.kz/ru/exchangerates/ezhednevnye-oficialnye-rynochnye-kursy-valyut" target="_blank" rel="noopener">Курсы валют Нацбанка</a><span>Официальные курсы на каждый день</span></li></ul></div></div>
 
 
   <details class="fbk">
