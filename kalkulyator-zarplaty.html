@@ -82,8 +82,8 @@
     <div class="card">
       <h2>Данные</h2>
       <label>Что вы знаете</label>
-      <div class="seg" id="mode"><button class="on" data-v="gross">Начислено (до налогов)</button><button data-v="net">Сумма на руки</button></div>
-      <label for="sum" id="sumLabel">Зарплата, начислено за месяц</label>
+      <div class="seg" id="mode"><button class="on" data-v="net">Сумма на руки</button><button data-v="gross">Начислено (до налогов)</button></div>
+      <label for="sum" id="sumLabel">Сколько сотрудник должен получить на руки</label>
       <div class="in"><input id="sum" inputmode="numeric" value="300 000"><span>тг</span></div>
       <label>Налоговый режим работодателя</label>
       <div class="seg" id="reg"><button class="on" data-v="our">ОУР</button><button data-v="snr">Упрощёнка (СНР)</button></div>
@@ -140,7 +140,7 @@
   const $ = id => document.getElementById(id);
   const r = v => Math.round(v);
   const fmt = v => r(v).toLocaleString('ru-RU').replace(/,/g, ' ') + ' тг';
-  let mode = 'gross', reg = 'our';
+  let mode = 'net', reg = 'our';
 
   function fromGross(g) {
     const ded = $('ded').checked, noopvr = $('noopvr').checked;
