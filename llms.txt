@@ -43,4 +43,5 @@
 - Пользовательское соглашение: https://esepdos.kz/terms.html
 - Калькулятор прибыли и точки безубыточности: https://esepdos.kz/kalkulyator-pribyli.html
 - Калькулятор зарплаты 2026 (на руки и затраты работодателя): https://esepdos.kz/kalkulyator-zarplaty.html
+- Калькулятор кассового разрыва (прогноз остатка денег на 6 месяцев): https://esepdos.kz/kalkulyator-kassovogo-razryva.html
 - Полезное (все калькуляторы): https://esepdos.kz/poleznoe.html

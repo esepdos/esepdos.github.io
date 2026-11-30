@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор кассового разрыва: хватит ли денег на платежи | EsepDos</title>
+<meta name="description" content="Посчитайте, когда у бизнеса закончатся деньги на счёте из-за отсрочки покупателям, оплаты поставщикам и роста продаж. Прогноз на 6 месяцев, бесплатно, в тенге.">
+<link rel="canonical" href="https://esepdos.kz/kalkulyator-kassovogo-razryva.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Калькулятор кассового разрыва | EsepDos">
+<meta property="og:description" content="Когда закончатся деньги на счёте и сколько нужно, чтобы закрыть разрыв. Прогноз на 6 месяцев.">
+<meta property="og:image" content="https://esepdos.kz/og-image.png">
+<style>
+  :root{--teal:#1f9e90;--tealbg:#e8f6f4;--gold:#f4c542;--ink:#12161c;--hint:#5b6470;--line:#e4e7eb;--bg:#f6f7f9;--red:#c0563b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:0 18px}
+  header{background:rgba(246,247,249,.95);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+  .brand img{width:34px;height:34px}
+  .brand b{font-size:17px}
+  .hbtn{font-size:14px;font-weight:600;color:var(--teal);text-decoration:none;padding:8px 12px;border-radius:10px;background:var(--tealbg)}
+  h1{font-size:28px;line-height:1.2;margin:24px 0 8px}
+  .lead{color:#2b323b;margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  .grid>*{min-width:0}
+  .in span{white-space:nowrap}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+  .card h2{font-size:18px;margin:0 0 12px}
+  label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+  label small{font-weight:400;color:var(--hint)}
+  .in{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+  .in:focus-within{border-color:var(--teal)}
+  .in input{flex:1;border:0;outline:0;font:inherit;font-size:17px;padding:11px 12px;background:transparent;min-width:0}
+  .in span{padding:0 12px;color:var(--hint);font-size:14px}
+  .res{position:sticky;top:12px}
+  .big{font-size:30px;font-weight:800;line-height:1.1;margin:2px 0 4px}
+  .big.neg{color:var(--red)}
+  .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+  .row:first-of-type{border-top:0}
+  .row b{white-space:nowrap}
+  .muted{color:var(--hint);font-size:13px}
+  .hl{background:var(--tealbg);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px;color:#1d4a45}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:16px;padding:14px;border-radius:14px;margin-top:10px}
+  .btn-wa{background:#25d366;color:#fff}
+  .btn-ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+  .note{font-size:14px;color:#3a424c}
+  footer{padding:24px 0 34px;font-size:13px;color:var(--hint);text-align:center}
+  footer a{color:var(--teal)}
+  @media (min-width:820px){.grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}h1{font-size:34px}}
+
+
+  .alert{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+  .alert.bad{background:#fbece8;color:#7a2c1a}
+  .alert.ok{background:var(--tealbg);color:#1d4a45}
+  .chart{width:100%;height:auto;display:block;margin:6px 0 2px}
+  table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+  th,td{padding:8px 4px;border-top:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{font-size:12px;color:var(--hint);font-weight:600}
+  td.neg{color:var(--red);font-weight:700}
+
+
+  .src{margin:14px 0 4px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chips button{font:inherit;font-size:13px;padding:7px 11px;border-radius:20px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  .chips button.on{border-color:var(--teal);background:var(--tealbg);color:#1d4a45;font-weight:600}
+  .fab{position:fixed;right:16px;bottom:16px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(18,22,28,.28);text-decoration:none;transition:transform .15s}
+  .fab:hover{transform:scale(1.06)}
+  @media (min-width:960px){.fab{right:28px;bottom:28px;width:62px;height:62px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/"><img src="logo.svg" alt="EsepDos"><b>EsepDos</b></a>
+  <a class="hbtn" href="/poleznoe.html">Все калькуляторы</a>
+</div></header>
+
+<main class="wrap">
+  <h1>Калькулятор кассового разрыва</h1>
+  <p class="lead">Бизнес может быть прибыльным, а денег на зарплату и поставщиков в какой-то день не хватит: покупатели платят с отсрочкой, а поставщикам и сотрудникам платить нужно сейчас. Введите свои цифры и увидите прогноз остатка денег на 6 месяцев вперёд.</p>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Деньги и продажи</h2>
+        <label for="cash">Деньги на счетах и в кассе сейчас</label>
+        <div class="in"><input id="cash" inputmode="numeric" value="1 500 000"><span>тг</span></div>
+        <label for="rev">Продажи в месяц <small>(отгрузки и оказанные услуги)</small></label>
+        <div class="in"><input id="rev" inputmode="numeric" value="15 000 000"><span>тг</span></div>
+        <label for="grow">Рост продаж каждый месяц <small>(0, если продажи ровные)</small></label>
+        <div class="in"><input id="grow" inputmode="decimal" value="10"><span>%</span></div>
+        <label for="share">Какая часть продаж с отсрочкой оплаты</label>
+        <div class="in"><input id="share" inputmode="decimal" value="70"><span>%</span></div>
+        <label for="dcust">Через сколько дней платят покупатели с отсрочкой</label>
+        <div class="in"><input id="dcust" inputmode="numeric" value="45"><span>дн.</span></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h2>Поставщики</h2>
+        <label for="cogs">Закупка товара и материалов <small>(в % от продаж)</small></label>
+        <div class="in"><input id="cogs" inputmode="decimal" value="75"><span>%</span></div>
+        <label for="dsup">Через сколько дней платим поставщикам <small>(0, если по предоплате)</small></label>
+        <div class="in"><input id="dsup" inputmode="numeric" value="7"><span>дн.</span></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h2>Обязательные платежи в месяц</h2>
+        <label for="sal">Зарплата с налогами <small>(платим 5 и 20 числа)</small></label>
+        <div class="in"><input id="sal" inputmode="numeric" value="1 600 000"><span>тг</span></div>
+        <label for="fix">Аренда, логистика и прочие расходы <small>(10 числа)</small></label>
+        <div class="in"><input id="fix" inputmode="numeric" value="900 000"><span>тг</span></div>
+        <label for="loan">Платёж по кредиту или лизингу <small>(15 числа)</small></label>
+        <div class="in"><input id="loan" inputmode="numeric" value="300 000"><span>тг</span></div>
+        <label for="tax">Налоги в % от продаж <small>(НДС к уплате, КПН и другие, 25 числа следующего месяца)</small></label>
+        <div class="in"><input id="tax" inputmode="decimal" value="4"><span>%</span></div>
+      </div>
+    </div>
+
+    <div class="card res" aria-live="polite">
+      <div class="muted">Самый низкий остаток за 6 месяцев</div>
+      <div class="big" id="min">0</div>
+      <div class="muted" id="mind"></div>
+      <div id="alert" class="alert"></div>
+      <svg class="chart" id="chart" viewBox="0 0 320 150" role="img" aria-label="Остаток денег по дням"></svg>
+      <div class="muted" style="text-align:center">Остаток денег по дням</div>
+      <div class="row"><span>Прибыль в месяц сейчас</span><b id="o-pr"></b></div>
+      <div class="row"><span>Долг покупателей перед вами</span><b id="o-ar"></b></div>
+      <div id="tips"></div>
+      <div class="src"><div class="muted">Как вы о нас узнали?</div><div class="chips" id="chips">
+        <button type="button" data-s="Мы с вами работали раньше.">Работали с Арайлым</button>
+        <button type="button" data-s="Мне вас посоветовали знакомые.">Посоветовали знакомые</button>
+        <button type="button" data-s="Увидел(а) вас в Instagram.">Instagram</button>
+        <button type="button" data-s="Нашёл(ла) вас в Google.">Google</button>
+      </div></div>
+      <a class="btn btn-wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/77052747373">Разобрать мои цифры в WhatsApp</a>
+      <a class="btn btn-ghost" href="/kalkulyator-pribyli.html">Калькулятор прибыли</a>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h2>По месяцам</h2>
+    <table>
+      <thead><tr><th>Месяц</th><th>Пришло</th><th>Ушло</th><th>Мин. остаток</th><th>На конец</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <p class="muted" style="margin:10px 0 0">Расчёт ориентировочный. Считаем, что до сегодняшнего дня продажи шли ровно, а все платят точно в срок. В жизни покупатели задерживают оплату, и разрыв бывает глубже.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h2>Как читать результат</h2>
+    <p class="note"><b>Кассовый разрыв</b> это день, когда платежей больше, чем денег на счёте. Бизнес при этом может быть прибыльным: деньги «заморожены» в долгах покупателей и в товаре.</p>
+    <p class="note"><b>Рост продаж увеличивает разрыв.</b> Товар для новых продаж нужно оплатить сейчас, а деньги за них придут позже. Поэтому в разрыв чаще всего попадают как раз быстро растущие компании.</p>
+    <p class="note"><b>Что помогает:</b> сократить отсрочку покупателям или брать предоплату, договориться о большей отсрочке у поставщиков, перенести крупные платежи, заранее открыть кредитную линию или овердрафт на сумму разрыва, а не искать деньги в последний день.</p>
+    <p class="note">В EsepDos мы ведём платёжный календарь по вашим настоящим данным из банков и 1С, видим разрыв за несколько недель и заранее говорим, что сделать.</p>
+  </div>
+</main>
+<footer>© 2026 EsepDos · <a href="/">esepdos.kz</a> · <a href="/privacy.html">Политика конфиденциальности</a></footer>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const num = id => { const v = parseFloat(String($(id).value).replace(/\s/g, '').replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
+  const sp = s => s.replace(/[\s,  ]/g, ' ');
+  const fmt = v => (v < 0 ? '−' : '') + sp(Math.round(Math.abs(v)).toLocaleString('ru-RU')) + ' тг';
+  const short = v => { const a = Math.abs(v); return (v < 0 ? '−' : '') + (a >= 1e6 ? (a / 1e6).toFixed(1).replace('.', ',') + ' млн' : Math.round(a / 1e3) + ' тыс'); };
+  const MON = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+  const GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  function fmtInput(e) {
+    const el = e.target; if (el.inputMode !== 'numeric') return;
+    const d = el.value.replace(/\D/g, ''); el.value = d ? sp(Number(d).toLocaleString('ru-RU')) : '';
+  }
+  const T0 = new Date(); T0.setHours(12, 0, 0, 0);
+  const day = i => { const d = new Date(T0); d.setDate(d.getDate() + i); return d; };
+  const N = 183, B = 200;
+
+  function sim(p) {
+    const L = B + N + 400, inflow = new Float64Array(L), out = new Float64Array(L);
+    const monthIdx = d => (d.getFullYear() - T0.getFullYear()) * 12 + d.getMonth() - T0.getMonth();
+    const salesOn = i => { const d = day(i); const dim = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+      return p.rev * Math.pow(1 + p.grow, Math.max(0, monthIdx(d))) / dim; };
+    const taxBase = {};
+    for (let i = -B; i < N; i++) {
+      const s = salesOn(i), k = i + B, d = day(i), key = d.getFullYear() * 12 + d.getMonth(), dd = d.getDate();
+      inflow[k] += s * (1 - p.share);
+      inflow[k + p.dcust] += s * p.share;
+      out[k + p.dsup] += s * p.cogs;
+      taxBase[key] = (taxBase[key] || 0) + s;
+      if (dd === 5 || dd === 20) out[k] += p.sal / 2;
+      if (dd === 10) out[k] += p.fix;
+      if (dd === 15) out[k] += p.loan;
+      if (dd === 25) out[k] += (taxBase[key - 1] || p.rev) * p.tax;
+    }
+    let bal = p.cash, min = Infinity, minDay = 0, firstNeg = -1, ar = 0;
+    const bals = [], months = [];
+    for (let i = 0; i < N; i++) {
+      const k = i + B, d = day(i), mi = monthIdx(d);
+      bal += inflow[k] - out[k];
+      bals.push(bal);
+      if (bal < min) { min = bal; minDay = i; }
+      if (bal < 0 && firstNeg < 0) firstNeg = i;
+      if (!months[mi]) months[mi] = { label: MON[d.getMonth()], inc: 0, out: 0, min: Infinity, end: 0, days: 0 };
+      const M = months[mi]; M.days++; M.inc += inflow[k]; M.out += out[k]; M.min = Math.min(M.min, bal); M.end = bal;
+    }
+    for (let j = 1; j <= p.dcust; j++) ar += salesOn(-j) * p.share;
+    return { bals, min, minDay, firstNeg, months: merge(months.filter(Boolean)), ar };
+  }
+
+  function merge(ms) {
+    if (ms.length > 1 && ms[0].days < 7) { const a = ms.shift(), b = ms[0]; b.inc += a.inc; b.out += a.out; b.min = Math.min(a.min, b.min); }
+    return ms;
+  }
+
+  function chart(bals) {
+    const W = 320, H = 150, pad = 6, mx = Math.max(0, ...bals), mn = Math.min(0, ...bals), r = (mx - mn) || 1;
+    const x = i => pad + i * (W - 2 * pad) / (bals.length - 1), y = v => pad + (mx - v) * (H - 2 * pad) / r;
+    const z = y(0);
+    let s = '<rect x="0" y="' + z.toFixed(1) + '" width="' + W + '" height="' + Math.max(0, H - z).toFixed(1) + '" fill="#fbece8"/>';
+    s += '<line x1="0" x2="' + W + '" y1="' + z.toFixed(1) + '" y2="' + z.toFixed(1) + '" stroke="#c0563b" stroke-dasharray="4 3" stroke-width="1"/>';
+    s += '<polyline points="' + bals.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' ') + '" fill="none" stroke="#1f9e90" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<text x="' + (W - 4) + '" y="' + (z - 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#c0563b">0</text>';
+    $('chart').innerHTML = s;
+  }
+
+  function calc() {
+    const p = { cash: num('cash'), rev: num('rev'), grow: Math.min(num('grow'), 100) / 100, share: Math.min(num('share'), 100) / 100,
+      dcust: Math.min(Math.round(num('dcust')), 180), cogs: num('cogs') / 100, dsup: Math.min(Math.round(num('dsup')), 180),
+      sal: num('sal'), fix: num('fix'), loan: num('loan'), tax: num('tax') / 100 };
+    const r = sim(p);
+    $('min').textContent = fmt(r.min);
+    $('min').className = 'big' + (r.min < 0 ? ' neg' : '');
+    const md = day(r.minDay);
+    $('mind').textContent = 'Будет около ' + md.getDate() + ' ' + GEN[md.getMonth()];
+    const al = $('alert');
+    if (r.firstNeg >= 0) {
+      const fd = day(r.firstNeg);
+      al.className = 'alert bad';
+      al.innerHTML = '<b>Кассовый разрыв около ' + fd.getDate() + ' ' + GEN[fd.getMonth()] + '.</b><br>Чтобы его закрыть, понадобится ' + fmt(-r.min) + ' дополнительно: предоплата покупателей, кредитная линия или перенос платежей.';
+    } else {
+      al.className = 'alert ok';
+      al.innerHTML = '<b>Разрыва нет.</b> Денег на платежи хватает все 6 месяцев. Запас в самый узкий день: ' + fmt(r.min) + '.';
+    }
+    chart(r.bals);
+    $('o-pr').textContent = fmt(p.rev * (1 - p.cogs - p.tax) - p.sal - p.fix - p.loan);
+    $('o-ar').textContent = fmt(r.ar);
+    const tips = [];
+    if (r.min < p.sal) {
+      if (p.dcust > 0 && p.share > 0) tips.push(['Покупатели платят на 15 дней быстрее', sim({ ...p, dcust: Math.max(0, p.dcust - 15) }).min]);
+      tips.push(['Поставщики дают на 15 дней больше', sim({ ...p, dsup: p.dsup + 15 }).min]);
+      if (p.grow > 0) tips.push(['Продажи растут вдвое медленнее', sim({ ...p, grow: p.grow / 2 }).min]);
+    }
+    $('tips').innerHTML = tips.length ? '<div class="muted" style="margin-top:12px">Самый низкий остаток, если:</div>' +
+      tips.map(t => '<div class="row"><span>' + t[0] + '</span><b' + (t[1] < 0 ? ' style="color:var(--red)"' : '') + '>' + fmt(t[1]) + '</b></div>').join('') : '';
+    $('tb').innerHTML = r.months.map(m => '<tr><td>' + m.label + '</td><td>' + short(m.inc) + '</td><td>' + short(m.out) +
+      '</td><td' + (m.min < 0 ? ' class="neg"' : '') + '>' + short(m.min) + '</td><td' + (m.end < 0 ? ' class="neg"' : '') + '>' + short(m.end) + '</td></tr>').join('');
+    const msg = 'Здравствуйте! Посчитал(а) кассовый разрыв на сайте: продажи ' + fmt(p.rev) + ' в месяц, самый низкий остаток по расчёту ' + fmt(r.min) + '. Хочу разобрать свой платёжный календарь.';
+    $('wa').href = 'https://wa.me/77052747373?text=' + encodeURIComponent(SRC ? msg.replace('Здравствуйте! ', 'Здравствуйте! ' + SRC + ' ') : msg);
+  }
+  document.querySelectorAll('input').forEach(i => { i.addEventListener('input', e => { fmtInput(e); calc(); }); });
+  let SRC = '';
+  document.querySelectorAll('#chips button').forEach(b => b.addEventListener('click', () => {
+    const on = !b.classList.contains('on');
+    document.querySelectorAll('#chips button').forEach(x => x.classList.remove('on'));
+    if (on) b.classList.add('on');
+    SRC = on ? b.dataset.s : '';
+    calc();
+  }));
+  calc();
+</script>
+
+<a class="fab" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="Написать в WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+</body>
+</html>
