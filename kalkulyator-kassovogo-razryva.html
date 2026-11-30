@@ -123,7 +123,6 @@
       <div class="row"><span>Прибыль в месяц сейчас</span><b id="o-pr"></b></div>
       <div class="row"><span>Долг покупателей перед вами</span><b id="o-ar"></b></div>
       <div id="tips"></div>
-      <a class="btn btn-wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/77052747373">Разобрать мои цифры в WhatsApp</a>
       <a class="btn btn-ghost" href="/kalkulyator-pribyli.html">Калькулятор прибыли</a>
     </div>
   </div>
@@ -242,8 +241,6 @@
       tips.map(t => '<div class="row"><span>' + t[0] + '</span><b' + (t[1] < 0 ? ' style="color:var(--red)"' : '') + '>' + fmt(t[1]) + '</b></div>').join('') : '';
     $('tb').innerHTML = r.months.map(m => '<tr><td>' + m.label + '</td><td>' + short(m.inc) + '</td><td>' + short(m.out) +
       '</td><td' + (m.min < 0 ? ' class="neg"' : '') + '>' + short(m.min) + '</td><td' + (m.end < 0 ? ' class="neg"' : '') + '>' + short(m.end) + '</td></tr>').join('');
-    const msg = 'Здравствуйте! Посчитал(а) кассовый разрыв на сайте: продажи ' + fmt(p.rev) + ' в месяц, самый низкий остаток по расчёту ' + fmt(r.min) + '. Хочу разобрать свой платёжный календарь.';
-    $('wa').href = 'https://wa.me/77052747373?text=' + encodeURIComponent(msg);
   }
   document.querySelectorAll('input').forEach(i => { i.addEventListener('input', e => { fmtInput(e); calc(); }); });
   calc();

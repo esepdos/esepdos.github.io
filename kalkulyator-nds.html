@@ -139,7 +139,6 @@
     <p class="note">Если одна сделка превысит порог, заявление о постановке на учёт подают до этой сделки, а не после.</p>
     <p class="note">Расчёт ориентировочный и не заменяет консультацию: есть обороты без НДС и особые случаи. Для постановки на учёт и зачёта лучше проверить свою ситуацию с бухгалтером.</p>
     <p class="note">В EsepDos финансист следит за оборотом и заранее говорит, когда вы приближаетесь к порогу НДС, чтобы это не стало сюрпризом.</p>
-    <a class="btn btn-wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/77052747373">Обсудить НДС для моего бизнеса в WhatsApp</a>
   </div>
 </main>
 <footer>© 2026 EsepDos · <a href="/">esepdos.kz</a> · <a href="/privacy.html">Политика конфиденциальности</a></footer>
@@ -201,8 +200,6 @@
 
   function all() {
     vat(); offers(); thr();
-    const msg = 'Здравствуйте! Посчитал(а) НДС на сайте: оборот с начала года ' + fmt(val($('ytd'))) + '. Хочу обсудить НДС для моего бизнеса.';
-    $('wa').href = 'https://wa.me/77052747373?text=' + encodeURIComponent(msg);
   }
   document.querySelectorAll('#rate button').forEach(b => b.onclick = () => {
     document.querySelectorAll('#rate button').forEach(x => x.classList.remove('on')); b.classList.add('on'); RATE = +b.dataset.v; all();

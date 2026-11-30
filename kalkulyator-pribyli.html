@@ -116,7 +116,6 @@
       <div class="row"><span>Нужно для выхода в ноль</span><b id="o-becl"></b></div>
       <div class="row"><span>То же в день</span><b id="o-beday"></b></div>
       <p class="muted" style="margin:10px 0 0">Расчёт ориентировочный: без учёта ваших личных трат, возвратов, сезонности и разовых покупок. Именно это обычно и съедает «невидимую» часть прибыли.</p>
-      <a class="btn btn-wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/77052747373">Разобрать мои цифры в WhatsApp</a>
       <a class="btn btn-ghost" href="/kalkulyator-zarplaty.html">Калькулятор зарплаты</a>
     </div>
   </div>
@@ -163,8 +162,6 @@
     $('o-cl').textContent = check ? Math.round(rev / check) : '—';
     $('o-becl').textContent = check && be !== null ? Math.ceil(be / check) : '—';
     $('o-beday').textContent = check && be !== null ? (be / check / days).toFixed(1).replace('.', ',') + ' клиента' : '—';
-    const msg = 'Здравствуйте! Посчитал(а) прибыль на сайте: выручка ' + fmt(rev) + ', прибыль по расчёту ' + fmt(profit) + (be !== null ? ', точка безубыточности ' + fmt(be) : '') + '. Хочу разобрать свои цифры.';
-    $('wa').href = 'https://wa.me/77052747373?text=' + encodeURIComponent(msg);
   }
   document.querySelectorAll('input').forEach(i => { i.addEventListener('input', e => { fmtInput(e); calc(); }); });
   calc();
