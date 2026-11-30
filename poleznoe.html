@@ -66,6 +66,7 @@
   .fbt input:checked+span{border-color:var(--teal);background:var(--tealbg);color:#1d4a45}
   .fbk textarea,.fbk input[name=contact]{display:block;width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;resize:vertical;background:#fff}
   .fbk textarea:focus,.fbk input[name=contact]:focus{outline:0;border-color:var(--teal)}
+  .fbk .fbl{display:block;font-size:14px;color:var(--hint);margin:4px 0 6px 2px}
   .fbk .hp{position:absolute;left:-9999px;width:1px;height:1px}
   .fbk button{font:inherit;font-weight:700;font-size:16px;color:#fff;background:var(--teal);border:0;border-radius:12px;padding:12px 20px;cursor:pointer}
   .fbk button:disabled{opacity:.6}
@@ -110,7 +111,8 @@
         <label><input type="radio" name="topic" value="improve" checked><span>Ошибка или идея</span></label>
       </div>
       <textarea name="text" rows="3" maxlength="2000" placeholder="Ваше предложение" required></textarea>
-      <input name="contact" maxlength="100" placeholder="Как с вами связаться, если нужен ответ (необязательно)">
+      <label class="fbl" for="fb-contact">Если нужен ответ (необязательно)</label>
+      <input id="fb-contact" name="contact" maxlength="100" placeholder="Имя и WhatsApp">
       <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit">Отправить</button>
       <div class="fbmsg" id="fbMsg" role="status"></div>
