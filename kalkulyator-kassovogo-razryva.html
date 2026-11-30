@@ -63,10 +63,6 @@
   td.neg{color:var(--red);font-weight:700}
 
 
-  .src{margin:14px 0 4px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-  .chips button{font:inherit;font-size:13px;padding:7px 11px;border-radius:20px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-  .chips button.on{border-color:var(--teal);background:var(--tealbg);color:#1d4a45;font-weight:600}
   .fab{position:fixed;right:16px;bottom:16px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(18,22,28,.28);text-decoration:none;transition:transform .15s}
   .fab:hover{transform:scale(1.06)}
   @media (min-width:960px){.fab{right:28px;bottom:28px;width:62px;height:62px}}
@@ -127,12 +123,6 @@
       <div class="row"><span>Прибыль в месяц сейчас</span><b id="o-pr"></b></div>
       <div class="row"><span>Долг покупателей перед вами</span><b id="o-ar"></b></div>
       <div id="tips"></div>
-      <div class="src"><div class="muted">Как вы о нас узнали?</div><div class="chips" id="chips">
-        <button type="button" data-s="Мы с вами работали раньше.">Работали с Арайлым</button>
-        <button type="button" data-s="Мне вас посоветовали знакомые.">Посоветовали знакомые</button>
-        <button type="button" data-s="Увидел(а) вас в Instagram.">Instagram</button>
-        <button type="button" data-s="Нашёл(ла) вас в Google.">Google</button>
-      </div></div>
       <a class="btn btn-wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/77052747373">Разобрать мои цифры в WhatsApp</a>
       <a class="btn btn-ghost" href="/kalkulyator-pribyli.html">Калькулятор прибыли</a>
     </div>
@@ -253,17 +243,9 @@
     $('tb').innerHTML = r.months.map(m => '<tr><td>' + m.label + '</td><td>' + short(m.inc) + '</td><td>' + short(m.out) +
       '</td><td' + (m.min < 0 ? ' class="neg"' : '') + '>' + short(m.min) + '</td><td' + (m.end < 0 ? ' class="neg"' : '') + '>' + short(m.end) + '</td></tr>').join('');
     const msg = 'Здравствуйте! Посчитал(а) кассовый разрыв на сайте: продажи ' + fmt(p.rev) + ' в месяц, самый низкий остаток по расчёту ' + fmt(r.min) + '. Хочу разобрать свой платёжный календарь.';
-    $('wa').href = 'https://wa.me/77052747373?text=' + encodeURIComponent(SRC ? msg.replace('Здравствуйте! ', 'Здравствуйте! ' + SRC + ' ') : msg);
+    $('wa').href = 'https://wa.me/77052747373?text=' + encodeURIComponent(msg);
   }
   document.querySelectorAll('input').forEach(i => { i.addEventListener('input', e => { fmtInput(e); calc(); }); });
-  let SRC = '';
-  document.querySelectorAll('#chips button').forEach(b => b.addEventListener('click', () => {
-    const on = !b.classList.contains('on');
-    document.querySelectorAll('#chips button').forEach(x => x.classList.remove('on'));
-    if (on) b.classList.add('on');
-    SRC = on ? b.dataset.s : '';
-    calc();
-  }));
   calc();
 </script>
 

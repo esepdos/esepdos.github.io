@@ -59,10 +59,6 @@
   @media (min-width:820px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}h1{font-size:34px}}
 
 
-  .src{margin:14px 0 4px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-  .chips button{font:inherit;font-size:13px;padding:7px 11px;border-radius:20px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-  .chips button.on{border-color:var(--teal);background:var(--tealbg);color:#1d4a45;font-weight:600}
   .fab{position:fixed;right:16px;bottom:16px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(18,22,28,.28);text-decoration:none;transition:transform .15s}
   .fab:hover{transform:scale(1.06)}
   @media (min-width:960px){.fab{right:28px;bottom:28px;width:62px;height:62px}}
@@ -107,12 +103,6 @@
       <div class="row"><span>ООСМС, 3%</span><b id="o-oosms"></b></div>
       <div class="row"><span>Социальный налог</span><b id="o-sn"></b></div>
       <div class="row tot"><span>Всего стоит работодателю</span><b id="o-total"></b></div>
-      <div class="src"><div class="muted">Как вы о нас узнали?</div><div class="chips" id="chips">
-        <button type="button" data-s="Мы с вами работали раньше.">Работали с Арайлым</button>
-        <button type="button" data-s="Мне вас посоветовали знакомые.">Посоветовали знакомые</button>
-        <button type="button" data-s="Увидел(а) вас в Instagram.">Instagram</button>
-        <button type="button" data-s="Нашёл(ла) вас в Google.">Google</button>
-      </div></div>
       <a class="btn btn-wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/77052747373">Посчитать фонд оплаты труда для моего бизнеса</a>
       <a class="btn btn-ghost" href="/kalkulyator-pribyli.html">Калькулятор прибыли</a>
     </div>
@@ -176,21 +166,13 @@
     $('o-sn').textContent = reg === 'snr' ? 'нет на упрощёнке' : fmt(x.sn);
     $('o-total').textContent = fmt(x.total);
     const msg = 'Здравствуйте! Посчитал(а) зарплату на сайте: начислено ' + fmt(x.g) + ', на руки ' + fmt(x.net) + ', затраты работодателя ' + fmt(x.total) + '. Хочу посчитать фонд оплаты труда для моего бизнеса.';
-    $('wa').href = 'https://wa.me/77052747373?text=' + encodeURIComponent(SRC ? msg.replace('Здравствуйте! ', 'Здравствуйте! ' + SRC + ' ') : msg);
+    $('wa').href = 'https://wa.me/77052747373?text=' + encodeURIComponent(msg);
   }
   function seg(id, cb) { $(id).querySelectorAll('button').forEach(b => b.onclick = () => { $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset.v); calc(); }); }
   seg('mode', v => { mode = v; $('sumLabel').textContent = v === 'gross' ? 'Зарплата, начислено за месяц' : 'Сколько сотрудник должен получить на руки'; });
   seg('reg', v => { reg = v; });
   $('sum').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, ''); e.target.value = d ? Number(d).toLocaleString('ru-RU').replace(/,/g, ' ') : ''; calc(); });
   $('ded').onchange = calc; $('noopvr').onchange = calc;
-  let SRC = '';
-  document.querySelectorAll('#chips button').forEach(b => b.addEventListener('click', () => {
-    const on = !b.classList.contains('on');
-    document.querySelectorAll('#chips button').forEach(x => x.classList.remove('on'));
-    if (on) b.classList.add('on');
-    SRC = on ? b.dataset.s : '';
-    calc();
-  }));
   calc();
 </script>
 

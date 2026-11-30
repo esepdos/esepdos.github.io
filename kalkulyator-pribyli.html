@@ -52,10 +52,6 @@
   @media (min-width:820px){.grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}h1{font-size:34px}}
 
 
-  .src{margin:14px 0 4px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-  .chips button{font:inherit;font-size:13px;padding:7px 11px;border-radius:20px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-  .chips button.on{border-color:var(--teal);background:var(--tealbg);color:#1d4a45;font-weight:600}
   .fab{position:fixed;right:16px;bottom:16px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(18,22,28,.28);text-decoration:none;transition:transform .15s}
   .fab:hover{transform:scale(1.06)}
   @media (min-width:960px){.fab{right:28px;bottom:28px;width:62px;height:62px}}
@@ -120,12 +116,6 @@
       <div class="row"><span>Нужно для выхода в ноль</span><b id="o-becl"></b></div>
       <div class="row"><span>То же в день</span><b id="o-beday"></b></div>
       <p class="muted" style="margin:10px 0 0">Расчёт ориентировочный: без учёта ваших личных трат, возвратов, сезонности и разовых покупок. Именно это обычно и съедает «невидимую» часть прибыли.</p>
-      <div class="src"><div class="muted">Как вы о нас узнали?</div><div class="chips" id="chips">
-        <button type="button" data-s="Мы с вами работали раньше.">Работали с Арайлым</button>
-        <button type="button" data-s="Мне вас посоветовали знакомые.">Посоветовали знакомые</button>
-        <button type="button" data-s="Увидел(а) вас в Instagram.">Instagram</button>
-        <button type="button" data-s="Нашёл(ла) вас в Google.">Google</button>
-      </div></div>
       <a class="btn btn-wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/77052747373">Разобрать мои цифры в WhatsApp</a>
       <a class="btn btn-ghost" href="/kalkulyator-zarplaty.html">Калькулятор зарплаты</a>
     </div>
@@ -174,17 +164,9 @@
     $('o-becl').textContent = check && be !== null ? Math.ceil(be / check) : '—';
     $('o-beday').textContent = check && be !== null ? (be / check / days).toFixed(1).replace('.', ',') + ' клиента' : '—';
     const msg = 'Здравствуйте! Посчитал(а) прибыль на сайте: выручка ' + fmt(rev) + ', прибыль по расчёту ' + fmt(profit) + (be !== null ? ', точка безубыточности ' + fmt(be) : '') + '. Хочу разобрать свои цифры.';
-    $('wa').href = 'https://wa.me/77052747373?text=' + encodeURIComponent(SRC ? msg.replace('Здравствуйте! ', 'Здравствуйте! ' + SRC + ' ') : msg);
+    $('wa').href = 'https://wa.me/77052747373?text=' + encodeURIComponent(msg);
   }
   document.querySelectorAll('input').forEach(i => { i.addEventListener('input', e => { fmtInput(e); calc(); }); });
-  let SRC = '';
-  document.querySelectorAll('#chips button').forEach(b => b.addEventListener('click', () => {
-    const on = !b.classList.contains('on');
-    document.querySelectorAll('#chips button').forEach(x => x.classList.remove('on'));
-    if (on) b.classList.add('on');
-    SRC = on ? b.dataset.s : '';
-    calc();
-  }));
   calc();
 </script>
 
