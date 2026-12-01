@@ -258,7 +258,7 @@
   <section id="about">
     <h1 class="ph">О нас</h1>
     <div class="two"><div class="card">
-      <div class="me"><img class="ava" id="ava" src="arailym.jpg?v=3" alt="Арайлым Ахметова" width="76" height="76"><div><b>Арайлым Ахметова</b><span class="muted">Основатель EsepDos</span></div></div>
+      <div class="me"><div class="ava" aria-hidden="true">А</div><div><b>Арайлым Ахметова</b><span class="muted">Основатель EsepDos</span></div></div>
       <ul class="facts">
         <li><b>12 лет</b> в бухгалтерии и финансах, высшее экономическое образование</li>
         <li><b>Строю управленческий учёт для собственников:</b> движение денег, прибыль, бюджеты, платёжный календарь и финансовые модели</li>
@@ -360,7 +360,7 @@
   const CONTACT = 'https://t.me/arailym_amerzhan';
   const WA = 'https://wa.me/77052747373';
   const CTA_TEXT = 'Здравствуйте! Хочу обсудить учёт для моего бизнеса.';
-  const PHOTO = 'arailym.jpg?v=3';       // фото рядом с этой страницей
+  const PHOTO = '';       // фото рядом с этой страницей
   const REVIEW = { text: '', who: '' };
   const faqBtn = document.getElementById('faqBtn');
   if (faqBtn) faqBtn.onclick = () => { document.getElementById('faqMore').hidden = false; faqBtn.remove(); };   // отзыв клиента (только с его согласия)
