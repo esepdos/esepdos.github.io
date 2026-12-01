@@ -235,6 +235,8 @@
 <style>.chat{display:flex;flex-direction:column;gap:8px}.msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.4}.msg.me{align-self:flex-end;background:#d8f5d0}.msg.bot{align-self:flex-start;background:#fff}.kb{display:flex;gap:6px;margin-top:8px}.kb span{flex:1;text-align:center;background:#eef3f6;border-radius:8px;padding:6px;font-size:13px}.file{background:#eef3f6;border-radius:8px;padding:6px 8px;margin:6px 0}.tt{width:100%;border-collapse:collapse;font-size:15px}.tt td{padding:9px 0;border-top:1px solid #e3e7ea}.tt td:last-child{text-align:right;font-weight:700;white-space:nowrap}.price{font-size:26px;font-weight:700;margin:4px 0}.price span{font-size:15px;font-weight:400;color:#5b6470}.three{display:grid;gap:14px}@media (min-width:760px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}}.four{display:grid;gap:14px}@media (min-width:760px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1100px){.four{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "EsepDos Документы", "description": "Счёт на оплату, акт Р-1, накладная З-2 и доверенность в PDF за минуту через Telegram-бот. По месячному тарифу выпишем ЭСФ и ЭАВР в ИС ЭСФ.", "serviceType": "Выписка счетов, актов, накладных, ЭСФ и ЭАВР", "areaServed": {"@type": "Country", "name": "Казахстан"}, "provider": {"@type": "ProfessionalService", "name": "EsepDos", "url": "https://esepdos.kz/", "telephone": "+77052747373"}, "offers": [{"@type": "Offer", "name": "Один документ", "price": "1000", "priceCurrency": "KZT"}, {"@type": "Offer", "name": "Комплект: счёт и акт или накладная", "price": "1500", "priceCurrency": "KZT"}, {"@type": "Offer", "name": "Пакет 10 комплектов на 6 месяцев", "price": "9900", "priceCurrency": "KZT"}]}</script>
 <style>.dd-h{font-size:12px;font-weight:700;color:#1f9e90;text-transform:uppercase;letter-spacing:.04em;padding:10px 2px 2px}@media (min-width:960px){.dd-h{padding:8px 14px 2px}}</style>
+<style>.docs{display:grid;gap:0;padding:6px 16px}.doc{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid #e3e7ea}.doc:first-child{border-top:0}.doc b{font-size:16px}.doc span{font-size:14px;color:#5b6470}@media (min-width:760px){.docs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.doc:nth-child(2){border-top:0}}</style>
+<style>.cab{background:#fff;border:1px solid #e3e7ea;border-radius:16px;padding:14px;font-size:14px}.cab-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}.cab-h b{font-size:16px}.cab-h span{color:#5b6470;font-size:13px}.cab-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}.cab-sum div{background:#f3f6f7;border-radius:10px;padding:8px}.cab-sum span{display:block;color:#5b6470;font-size:12px}.cab-sum b{font-size:15px}.ok{color:#1f9e90}.bad{color:#c0563b}.cab-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #e3e7ea}.cab-row div{display:flex;flex-direction:column;gap:2px;min-width:0}.cab-row span{color:#5b6470;font-size:13px}.cab-row i{font-style:normal;font-weight:700;font-size:12px;padding:4px 8px;border-radius:8px;background:#f3f6f7;white-space:nowrap}.cab-btns{display:flex;gap:8px;margin-top:8px}.cab-btns span{flex:1;text-align:center;background:#eef6f5;color:#1f6f66;font-weight:600;border-radius:10px;padding:9px 6px}.cab-note{color:#5b6470;font-size:12px;margin:8px 0 0}</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -260,6 +262,7 @@
   <section>
     <p style="margin:0 0 6px;font-weight:600;color:#1f9e90">EsepDos Документы</p>
     <h1 class="ph">Счёт, АВР и накладная в PDF за минуту</h1>
+    <p style="margin:6px 0 10px;font-weight:600">Для ИП и небольших фирм без бухгалтера: нужен счёт, акт или накладная, и всё готово за минуту.</p>
     <p class="lead">Напишите боту в Telegram, кому и за что, и получите готовые документы. По месячному тарифу мы ещё и выпишем ЭСФ и ЭАВР в ИС ЭСФ.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
       <a class="btn btn-gold" style="width:auto;flex:1;min-width:220px;margin:0" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BE%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA%D0%B5%20EsepDos%20%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B%20%28%D1%81%D1%87%D0%B5%D1%82%D0%B0%2C%20%D0%90%D0%92%D0%A0%2C%20%D0%BD%D0%B0%D0%BA%D0%BB%D0%B0%D0%B4%D0%BD%D1%8B%D0%B5%29." target="_blank" rel="noopener">Узнать о запуске</a>
@@ -290,11 +293,12 @@
 
   <section>
     <h2>Какие документы</h2>
-    <div class="four">
-      <div class="card"><h3>Счёт на оплату</h3><p class="muted">С вашими реквизитами и номером по порядку</p></div>
-      <div class="card"><h3>Акт выполненных работ</h3><p class="muted">По утверждённой форме Р-1</p></div>
-      <div class="card"><h3>Накладная</h3><p class="muted">По утверждённой форме З-2</p></div>
-      <div class="card"><h3>Доверенность</h3><p class="muted">На получение товара</p></div>
+    <div class="card docs">
+      <div class="doc"><b>📄 Счёт на оплату</b><span>С вашими реквизитами и номером по порядку</span></div>
+      <div class="doc"><b>📄 Акт выполненных работ</b><span>По утверждённой форме Р-1</span></div>
+      <div class="doc"><b>📄 Накладная</b><span>По утверждённой форме З-2</span></div>
+      <div class="doc"><b>📄 Доверенность</b><span>На получение товара</span></div>
+      <div class="doc"><b>📄 Акт сверки</b><span>На месячном тарифе, из реестра счетов и оплат</span></div>
     </div>
   </section>
 
@@ -306,7 +310,7 @@
       <table class="tt"><tr><td>Один документ</td><td>1 000 ₸</td></tr><tr><td>Комплект: счёт + акт или накладная</td><td>1 500 ₸</td></tr><tr><td>Пакет: 10 комплектов, использовать за 6 месяцев</td><td>9 900 ₸</td></tr><tr><td>Доверенность на получение товара. В пакете и на месячном тарифе идёт за 1 комплект</td><td>2 000 ₸</td></tr></table>
     </div>
     <h3 style="margin:18px 0 4px">Каждый месяц, с ЭСФ и ЭАВР в ИС ЭСФ</h3>
-    <p class="muted" style="margin:0 0 10px">По договору. Акт сверки из реестра без ограничений.</p>
+    <p class="muted" style="margin:0 0 10px">По договору. Во все месячные тарифы входят личный кабинет с реестром документов и оплат и акт сверки без ограничений.</p>
     <div class="three">
       <div class="card"><h3>Старт</h3><p class="price">15 000 ₸<span> / мес</span></p><ul class="facts"><li>До 5 комплектов</li><li>Сверх: 2 500 ₸ за комплект</li></ul></div>
       <div class="card" style="border:2px solid #1f9e90"><h3>Стандарт</h3><p class="price">25 000 ₸<span> / мес</span></p><ul class="facts"><li>До 15 комплектов</li><li>Сверка оплат по выписке, которую вы присылаете</li><li>Сверх: 1 500 ₸ за комплект</li></ul></div>
@@ -314,8 +318,32 @@
     </div>
     <div class="two" style="margin-top:14px">
       <div class="card"><h3>Отчёт 910</h3><p class="muted">Для ИП на упрощёнке, к месячному тарифу: 15 000 ₸ за отчёт или +4 000 ₸ в месяц.</p></div>
-      <div class="card"><h3>Что не входит</h3><ul class="facts minus"><li>Другие налоговые отчёты</li><li>Бухгалтерский учёт</li><li>Зарплата</li><li>Кабинет налогоплательщика</li><li>Входящие ЭСФ от поставщиков</li></ul></div>
+      <div class="card"><h3>Это не полная бухгалтерия</h3><p class="muted">Мы делаем первичные документы: счета, акты, накладные, доверенности, а на месячном тарифе ещё акт сверки, ЭСФ и ЭАВР. Учёт, зарплата и налоговые отчёты (кроме 910 по тарифу) сюда не входят. Если понадобится больше, другие тарифы обсуждаются индивидуально.</p></div>
     </div>
+  </section>
+
+  <section>
+    <h2>Чем мы удобнее</h2>
+    <div class="card"><ul class="facts">
+      <li><b>Одно сообщение или голос вместо формы:</b> «счёт и акт для Альфы, 240 000», бот сам найдёт покупателя</li>
+      <li><b>Счёт, акт Р-1, накладная З-2 и доверенность</b> в одном боте, по утверждённым формам</li>
+      <li><b>Бот проверяет БИН и номер счёта</b> и спрашивает «Верно?» перед каждым PDF</li>
+      <li><b>На месячном тарифе ЭСФ и ЭАВР выписывает бухгалтер за вас</b> и следит, чтобы покупатель их подтвердил</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Ваш реестр остаётся у вас</h2>
+    <div class="cab">
+      <div class="cab-h"><b>Личный кабинет</b><span>ИП «Пример» · ноябрь 2026</span></div>
+      <div class="cab-sum"><div><span>Выставлено</span><b>1 240 000 ₸</b></div><div><span>Оплачено</span><b class="ok">920 000 ₸</b></div><div><span>Долг</span><b class="bad">320 000 ₸</b></div></div>
+      <div class="cab-row"><div><b>ТОО «Альфа»</b><span>Счёт и акт №15 · 240 000 ₸ · ЭСФ подтверждён</span></div><i class="ok">Оплачен</i></div>
+      <div class="cab-row"><div><b>ИП «Бета»</b><span>Счёт и накладная №16 · 320 000 ₸ · 12 дней</span></div><i class="bad">Не оплачен</i></div>
+      <div class="cab-row"><div><b>ТОО «Гамма»</b><span>Счёт и акт №17 · 680 000 ₸ · ЭАВР подтверждён</span></div><i class="ok">Оплачен</i></div>
+      <div class="cab-btns"><span>📄 Акт сверки</span><span>⬇️ Скачать Excel</span></div>
+      <p class="cab-note">Пример, данные вымышленные.</p>
+    </div>
+    <div class="card" style="margin-top:12px"><p style="margin:0">На месячном тарифе у вас личный кабинет: все счета, акты, накладные и оплаты по каждому покупателю в одном списке, видно, кто оплатил, а кто нет. Скачайте его в Excel в любой момент. Появится свой бухгалтер, передадите ему реестр, и он начнёт не с нуля.</p></div>
   </section>
 
   <section>
