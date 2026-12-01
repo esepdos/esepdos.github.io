@@ -41,6 +41,7 @@
 - Для малого бизнеса: https://esepdos.kz/malyj-biznes.html
 - Для среднего бизнеса (ТОО): https://esepdos.kz/srednij-biznes.html
 - Личные финансы: https://esepdos.kz/lichnye-finansy.html
+- EsepDos Документы (счёт, АВР Р-1, накладная З-2, доверенность в PDF через Telegram-бот; ЭСФ и ЭАВР по месячному тарифу; бот готовится к запуску): https://esepdos.kz/dokumenty.html
 - Все демо приложения: https://esepdos.kz/demo-vse.html
 - Вход для клиентов (приложение): https://app.esepdos.kz/
 - Демо учебного центра: https://esepdos.kz/demo-center.html
