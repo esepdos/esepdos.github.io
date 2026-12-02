@@ -325,7 +325,7 @@ html[data-theme=dark] .cm-opts button.on{background:var(--tealbg)!important;bord
 .lgsw button{border:2px solid transparent;background:transparent;border-radius:12px;padding:4px;cursor:pointer;display:flex;align-items:center;gap:5px;color:#fff;font:inherit}
 .lgsw button img{width:30px;height:30px;display:block}
 .lgsw button[aria-pressed=true]{border-color:#2ed3b5}
-main{padding-top:96px!important}
+main{padding-top:44px!important}
 .palsw .th{border-left:1px solid #d6dbe1;border-radius:0 999px 999px 0;font-size:15px;padding:6px 10px}
 @media (max-width:420px){.palsw button{padding:8px 7px;font-size:12px;gap:4px}.palsw button i{width:10px;height:10px}}
 </style>
@@ -660,7 +660,6 @@ main{padding-top:96px!important}
 <button data-p="n"><i style="background:#0f2440;box-shadow:inset -5px 0 0 #2ed3b5"></i>Синий</button>
 <button class="th" aria-label="Тёмная или светлая тема" title="Тёмная или светлая тема">☾</button>
 </div>
-<div class="lgsw" hidden>Лого ночью:<button data-l="1"><img src="/preview/logo-siniy-noch1.svg" alt="">1</button><button data-l="2"><img src="/preview/logo-siniy-noch2.svg" alt="">2</button><button data-l="3"><img src="/preview/logo-siniy-noch3.svg" alt="">3</button></div>
 <script>
 (function(){
 var D=document.documentElement;
@@ -669,23 +668,20 @@ var LL={a:'/preview/logo-seychas.svg',b:'/preview/logo-biryuza.svg',n:'/preview/
 var head=document.querySelector('.brand img'), foot=document.querySelector('.fmark');
 var bs=[].slice.call(document.querySelectorAll('.palsw button[data-p]'));
 var th=document.querySelector('.palsw .th');
-var lgw=document.querySelector('.lgsw'),lbs=[].slice.call(lgw.querySelectorAll('button')),lg='1';
 var p='b',t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
-try{lg=localStorage.getItem('lg')||lg;p=localStorage.getItem('pal')||p;t=localStorage.getItem('theme')||t}catch(e){}
+try{p=localStorage.getItem('pal')||p;t=localStorage.getItem('theme')||t}catch(e){}
 if(!L[p])p='b';
 function draw(){
  D.setAttribute('data-pal',p);D.setAttribute('data-theme',t);
- LL.n='/preview/logo-siniy-noch'+lg+'.svg';
+ LL.n='/preview/logo-siniy-noch1.svg';
  if(head)head.src=(t==='dark'?LL:L)[p];
- lgw.hidden=(p!=='n');
- lbs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===lg)});
+
  if(foot)foot.src=LL[p];
  bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-p')===p)});
  th.textContent=t==='dark'?'☀':'☾';
- try{localStorage.setItem('lg',lg);localStorage.setItem('pal',p);localStorage.setItem('theme',t)}catch(e){}
+ try{localStorage.setItem('pal',p);localStorage.setItem('theme',t)}catch(e){}
 }
 bs.forEach(function(b){b.onclick=function(){p=b.getAttribute('data-p');draw()}});
-lbs.forEach(function(b){b.onclick=function(){lg=b.getAttribute('data-l');draw()}});
 th.onclick=function(){t=t==='dark'?'light':'dark';draw()};
 draw();
 })();
