@@ -17,3 +17,5 @@ ol.steps li::before{background:#1f9e90}
 /* слово логотипа: Esep синее, Dos бирюзовое */
 .brand .w2{color:#1f9e90}
 .fbrand .w2{color:#4fd6c1}
+/* Нижний блок с кнопками: на компьютере кнопки по тексту, рядом, по центру */
+@media (min-width:960px){.cta-end .btn{display:inline-block;width:auto;min-width:260px;padding:14px 30px;margin:6px}}
