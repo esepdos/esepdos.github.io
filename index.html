@@ -262,10 +262,33 @@
 }
 @media (min-width:1600px){.wrap{max-width:1360px}}
 </style>
+<style>
+/* Первый экран: входы по типу клиента и цена (тест) */
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 16px}
+.routes a{display:block;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:#fff;transition:border-color .15s,box-shadow .15s}
+.routes a:hover{border-color:var(--teal);box-shadow:0 6px 16px rgba(18,22,28,.08)}
+.routes b{display:block;font-size:15px;line-height:1.25;margin-bottom:4px}
+.routes span{display:block;font-size:13px;line-height:1.35;color:var(--hint)}
+.price1{font-size:16px;margin:14px 0 6px;color:var(--ink)}
+.price1 b{white-space:nowrap}
+@media (max-width:700px){.routes{grid-template-columns:1fr;gap:8px}.routes a{padding:11px 14px}}
+@media (min-width:960px){main.wrap>section.hero{padding:40px 0 48px!important}.hero .lead{margin-bottom:14px}}
+.routes{grid-template-columns:repeat(2,1fr)}
+.routes a{position:relative;padding-right:34px}
+.routes a::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:700;color:var(--teal);transition:right .15s}
+.routes a:hover::after{right:10px}
+.routes a:focus-visible,.hero .btn:focus-visible,.hero .lnk:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media (min-width:960px){.hero .lead{font-size:17px!important;max-width:520px}}
+@media (max-width:700px){.routes{grid-template-columns:1fr}.routes span{display:none}.routes b{margin:0}}
+@media (max-width:959px){.fab{transition:opacity .2s,transform .15s}.fab.hid{opacity:0;pointer-events:none}}
+
+</style>
+<script src="/cvet.js"></script>
+<link rel="stylesheet" href="/cvet.css">
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="/"><img class="mark" src="logo.svg" width="36" height="36" alt="EsepDos"><div><b>EsepDos</b></div></a>
+  <a class="brand" href="/"><img class="mark" src="logo.svg" width="36" height="36" alt="EsepDos"><div><b class="wm"><span class="w1">Esep</span><span class="w2">Dos</span></b></div></a>
   <style>@media (max-width:959px){.dd-pol .dd-m{display:none!important}.dd-pol .dd-t{display:block}}</style>
   <nav class="nav m2" id="nav" aria-label="Разделы">
     <div class="dd"><a class="dd-t" href="/finansist.html" data-m2 aria-haspopup="true" aria-expanded="false">Услуги<svg class="ch" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="dd-m">
@@ -346,16 +369,20 @@
 
 <main class="wrap">
   <section class="hero"><div class="hero-txt">
-    <div style="color:var(--teal);font-weight:700;font-size:16px;margin-bottom:8px">Учёт, понятный собственнику, а не только бухгалтеру</div>
+    <div class="tag" style="color:var(--teal);font-weight:700;font-size:16px;margin-bottom:8px">Учёт, понятный собственнику, а не только бухгалтеру</div>
     <h1>Финансист покажет, сколько зарабатывает ваш бизнес и хватит ли денег на зарплату</h1>
-    <p class="who">Для владельцев малого и среднего бизнеса по всему Казахстану: от салона с одной точкой до сети магазинов или ТОО с 1С.</p>
-    <p class="lead">Ваш финансист EsepDos каждую неделю сверяет цифры из банков и ваших программ учёта, а раз в месяц показывает и объясняет: сколько заработала каждая точка, куда ушли деньги и что будет в следующем месяце. Нанимать своего финансиста не нужно.</p>
+    <p class="who">Для бизнеса по всему Казахстану: салонов и клиник, магазинов, сетей и ТОО с 1С.</p>
+    <nav class="routes" aria-label="Для кого">
+      <a href="/malyj-biznes.html"><b>Салон, клиника, магазин или сеть на Altegio</b><span>готовая связка: выручка и мастера подтягиваются сами, прибыль по каждой точке</span></a>
+      <a href="/srednij-biznes.html"><b>Сеть или ТОО с 1С</b><span>прибыль по точкам, отчёт о прибыли, движение денег и прогноз</span></a>
+    </nav>
+    <p class="lead">Живой финансист каждую неделю сверяет банки и ваши программы учёта, а раз в месяц объясняет, сколько заработала каждая точка и куда ушли деньги. Нанимать своего не нужно.</p>
     <div class="hero-btns"><a class="btn btn-gold" href="#calc">Рассчитать стоимость</a>
     <a class="btn btn-ghost" href="/demo-vse.html">Посмотреть демо</a></div>
-    <p class="safe"><a class="lnk" href="/tseny.html">Первый шаг: финансовая диагностика за неделю, 50 000 ₸ ›</a></p>
+    <p class="price1">Первый шаг: финансовая диагностика за неделю, <b>50 000 ₸</b>. <a class="lnk" href="/tseny.html">Сколько стоит месяц ›</a></p>
     <p class="safe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px;color:var(--teal)"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Данные хранятся в Казахстане. Кто и что видит, решаете вы</p>
   </div>
-  <div class="hero-pic"><div class="phone"><img src="demo-phone.jpg" width="451" height="974" alt="Приложение EsepDos: сводка за день"></div></div></section>
+  <div class="hero-pic"><div class="phone"><img src="/demo-phone-siniy.jpg" width="451" height="974" alt="Приложение EsepDos: сводка за день"></div></div></section>
 
   <section id="pains">
     <h2>Знакомо?</h2>
@@ -371,9 +398,9 @@
 
   <section id="dlya-kogo">
     <h2>Для кого</h2>
-    <div class="forwho demos"><a class="demo" href="/malyj-biznes.html"><div class="ic sv"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/><path d="M3 9a3 3 0 0 0 6 0a3 3 0 0 0 6 0a3 3 0 0 0 6 0"/></svg></div><div><b>Малый бизнес</b><span>Салоны, студии, клиники, учебные центры, магазины</span></div><div class="arr">›</div></a>
-    <a class="demo" href="/srednij-biznes.html"><div class="ic sv"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/><path d="M10 21v-3h4v3"/></svg></div><div><b>Средний бизнес</b><span>ТОО с 1С: платёжный календарь, долги, ОПиУ и ДДС</span></div><div class="arr">›</div></a>
-    <a class="demo" href="/lichnye-finansy.html"><div class="ic sv"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 17s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8a1.6 1.6 0 0 1 3 .8C15 15.2 12 17 12 17z"/></svg></div><div><b>Личные финансы</b><span>Семейный бюджет, кредиты, накопления</span></div><div class="arr">›</div></a></div>
+    <div class="forwho demos"><a class="demo" href="/malyj-biznes.html"><div class="ic sv"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/><path d="M3 9a3 3 0 0 0 6 0a3 3 0 0 0 6 0a3 3 0 0 0 6 0"/></svg></div><div><b>Малый бизнес</b><span>Салоны, студии, клиники, учебные центры, магазины. Готовая связка с Altegio</span></div><div class="arr">›</div></a>
+    <a class="demo" href="/srednij-biznes.html"><div class="ic sv"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/><path d="M10 21v-3h4v3"/></svg></div><div><b>Средний бизнес</b><span>ТОО с 1С: платёжный календарь, долги, отчёт о прибыли и движение денег</span></div><div class="arr">›</div></a>
+    <a class="demo" href="/lichnye-finansy.html"><div class="ic sv"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 17s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8a1.6 1.6 0 0 1 3 .8C15 15.2 12 17 12 17z"/></svg></div><div><b>Личные финансы собственника</b><span>Сколько вы берёте из бизнеса и куда это уходит</span></div><div class="arr">›</div></a></div>
   </section>
 
   <section>
@@ -544,7 +571,7 @@
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <div class="fbrand"><img class="mark" src="logo.svg" alt="" width="32" height="32"><b>EsepDos</b></div>
+        <div class="fbrand"><img class="mark" src="/logo-noch.svg" alt="" width="32" height="32"><b class="wm"><span class="w1">Esep</span><span class="w2">Dos</span></b></div>
         <div>EsepDos (ЕсепДос): финансовый директор на аутсорсе для малого и среднего бизнеса и для семей. Ваш финансист считает прибыль по точкам, платёжный календарь и прогноз денег, всё в одном приложении.</div>
       </div>
       <div>
@@ -647,5 +674,6 @@
 })();
 </script>
 <script src="/calc.js" defer></script>
+<script>(function(){var f=document.querySelector('.fab'),h=document.querySelector('.hero');if(!f||!h||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){f.classList.toggle('hid',e[0].isIntersecting&&matchMedia('(max-width:959px)').matches)},{threshold:.25}).observe(h)})();</script>
 </body>
 </html>

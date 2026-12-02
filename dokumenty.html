@@ -252,10 +252,13 @@
 }
 @media (min-width:1600px){.wrap{max-width:1360px}}
 </style>
+<style>@media (min-width:960px){.razovo{display:grid;grid-template-columns:1fr 1.25fr;column-gap:44px;align-items:start}.razovo>h3,.razovo>p{grid-column:1}.razovo>table{grid-column:2;grid-row:1 / span 2;margin:0}}</style>
+<script src="/cvet.js"></script>
+<link rel="stylesheet" href="/cvet.css">
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="/"><img class="mark" src="logo.svg" width="36" height="36" alt="EsepDos"><div><b>EsepDos</b><small>Документы</small></div></a>
+  <a class="brand" href="/"><img class="mark" src="logo.svg" width="36" height="36" alt="EsepDos"><div><b class="wm"><span class="w1">Esep</span><span class="w2">Dos</span></b><small>Документы</small></div></a>
   <style>@media (max-width:959px){.dd-pol .dd-m{display:none!important}.dd-pol .dd-t{display:block}}</style>
   <nav class="nav m2" id="nav" aria-label="Разделы">
     <div class="dd"><a class="dd-t cur" href="/finansist.html" data-m2 aria-haspopup="true" aria-expanded="false">Услуги<svg class="ch" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="dd-m">
@@ -379,7 +382,7 @@
 
   <section id="tarify">
     <h2>Тарифы</h2>
-    <div class="card" style="margin-bottom:14px">
+    <div class="card razovo" style="margin-bottom:14px">
       <h3>Разово</h3>
       <p class="muted" style="margin-top:-4px">Документы в PDF, без ЭСФ и ЭАВР. Первый комплект бесплатно.</p>
       <table class="tt"><tr><td>Один документ</td><td>1 000 ₸</td></tr><tr><td>Комплект: счёт + акт или накладная</td><td>1 500 ₸</td></tr><tr><td>Пакет: 10 комплектов, использовать за 6 месяцев</td><td>9 900 ₸</td></tr><tr><td>Доверенность на получение товара. В пакете и на месячном тарифе идёт за 1 комплект</td><td>2 000 ₸</td></tr></table>
@@ -483,7 +486,7 @@
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <div class="fbrand"><img class="mark" src="logo.svg" alt="" width="32" height="32"><b>EsepDos</b></div>
+        <div class="fbrand"><img class="mark" src="/logo-noch.svg" alt="" width="32" height="32"><b class="wm"><span class="w1">Esep</span><span class="w2">Dos</span></b></div>
         <div>EsepDos (ЕсепДос): финансовый директор на аутсорсе для малого и среднего бизнеса и для семей. Ваш финансист считает прибыль по точкам, платёжный календарь и прогноз денег, всё в одном приложении.</div>
       </div>
       <div>

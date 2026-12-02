@@ -1,0 +1,74 @@
+/* Цвета EsepDos: синий (решение Арайлым 03.12.2026). Один файл для всех страниц сайта. */
+:root{--teal:#1e3a5f;--teal2:#2b4f7d;--tealbg:#e8f4f2;--ink:#0f2440;--gold:#1f9e90;--accent:#1f9e90}
+h1,h2{color:#0f2440}
+.btn-gold{background:#1f9e90;color:#fff;box-shadow:0 6px 18px rgba(31,158,144,.3)}
+.btn-gold:hover{background:#17877b}
+.sale{color:#fff}
+.final{background:linear-gradient(135deg,#0f2440,#1e3a5f)}
+.final .btn-gold{background:#2ed3b5;color:#0f2440}
+.founder .ava{background:linear-gradient(135deg,#1e3a5f,#0f2440)}
+.svc-c b span,.svc-c i,.dd-h,.ok{color:#1f9e90}
+.res,.name-note{color:#1e3a5f}
+footer#contacts{background:#0f2440;color:#b7c3d3}
+ol.steps li::before{background:#1f9e90}
+.hwa{background:#1f9e90}
+.hwa:hover{background:#17877b}
+.review{border-left-color:#1f9e90}
+/* слово логотипа: Esep синее, Dos бирюзовое */
+.brand .w2{color:#1f9e90}
+.fbrand .w2{color:#4fd6c1}
+/* Нижний блок с кнопками: на компьютере кнопки по тексту, рядом, по центру */
+@media (min-width:960px){.cta-end .btn{display:inline-block;width:auto;min-width:260px;padding:14px 30px;margin:6px}}
+/* Кнопка день/ночь в шапке */
+.thbtn{width:38px;height:38px;flex:0 0 38px;border:1.5px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin:0 4px}
+.thbtn:hover{border-color:var(--teal)}
+.thbtn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.thbtn svg{width:19px;height:19px}
+.thbtn .sun,html[data-theme=dark] .thbtn .moon{display:none}
+html[data-theme=dark] .thbtn .sun{display:block}
+.thw{display:inline-flex;align-items:center;gap:6px}
+/* Ночная тема (синяя) */
+html[data-theme=dark]{color-scheme:dark;--bg:#0b1422;--bg2:#0f1c31;--card:#13203a;--line:#22324d;--ink:#e6ecf4;--hint:#9fb0c6;--teal:#4fd6c1;--teal2:#2bb3a3;--tealbg:#102a3d;--gold:#1f9e90}
+html[data-theme=dark] body{background:var(--bg)!important;color:var(--ink)}
+html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3{color:#fff}
+html[data-theme=dark] header{background:rgba(11,20,34,.92)!important;box-shadow:0 1px 0 var(--line)!important}
+html[data-theme=dark] .nav a{background:transparent!important}
+@media (max-width:959px){html[data-theme=dark] .nav,html[data-theme=dark] .dd-m{background:var(--card)!important}}
+html[data-theme=dark] .cm-sum,html[data-theme=dark] .dd-m,html[data-theme=dark] .cm-box,html[data-theme=dark] .cm-opts button,
+html[data-theme=dark] .card,html[data-theme=dark] .get,html[data-theme=dark] .demo,html[data-theme=dark] .svc-c,html[data-theme=dark] .review,html[data-theme=dark] .routes a{background:var(--card)!important;border-color:var(--line)!important}
+html[data-theme=dark] main.wrap>section{background:var(--band,var(--bg2));box-shadow:0 0 0 100vmax var(--band,var(--bg2));clip-path:inset(0 -100vmax)}
+html[data-theme=dark] main.wrap>section.hero{--band:var(--bg2)}
+html[data-theme=dark] .lead,html[data-theme=dark] .who,html[data-theme=dark] .inc,html[data-theme=dark] details .b,
+html[data-theme=dark] .shot figcaption,html[data-theme=dark] .nav a{color:#c5ced9}
+html[data-theme=dark] .res,html[data-theme=dark] .name-note{color:#bfeae3}
+html[data-theme=dark] .cm-x{background:#22303e;color:#fff}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:var(--bg)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html[data-theme=dark] .ld-calc{background:var(--tealbg)}
+html[data-theme=dark] .cm-res .gift{background:#33290c;border-color:#8a6d16}
+html[data-theme=dark] .burger i{background:var(--ink)}
+html[data-theme=dark] .htel{color:var(--ink)}
+html[data-theme=dark] .cta-wa a{color:#3ddc84}
+html[data-theme=dark] footer{background:#071020!important;border-top:1px solid var(--line)}
+html[data-theme=dark] .phone,html[data-theme=dark] .shot img{border-color:#2a3644}
+html[data-theme=dark] .cm-opts button.on{background:var(--tealbg)!important;border-color:var(--teal)!important}
+html[data-theme=dark] .btn-gold{background:#2ed3b5;color:#0f2440;box-shadow:0 6px 22px rgba(46,211,181,.35)}
+html[data-theme=dark] .btn-gold:hover{background:#4fe0c6}
+html[data-theme=dark] .btn-ghost{color:var(--teal);border-color:var(--teal);background:transparent}
+html[data-theme=dark] .brand .w1{color:#fff}
+html[data-theme=dark] .brand .w2{color:#4fd6c1}
+html[data-theme=dark] .lnk{color:var(--teal)}
+/* Ночь: карточки, поля и подсказки на страницах Полезное, калькуляторов и документов */
+html[data-theme=dark] .item,html[data-theme=dark] .soon,html[data-theme=dark] .lg,html[data-theme=dark] .fbk,html[data-theme=dark] .rtab,html[data-theme=dark] .chip,
+html[data-theme=dark] .toc a,html[data-theme=dark] .in,html[data-theme=dark] .seg button,html[data-theme=dark] .it,html[data-theme=dark] .offer,html[data-theme=dark] .offer select,
+html[data-theme=dark] .sel,html[data-theme=dark] .fbt span,html[data-theme=dark] .cm-box,html[data-theme=dark] .cm-opts button{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)}
+html[data-theme=dark] main:not(.wrap){background:var(--card);border-color:var(--line)}
+html[data-theme=dark]{--warnbg:#33290c;--warn:#f3d27a;--red:#ff9c87}
+html[data-theme=dark] p,html[data-theme=dark] li,html[data-theme=dark] .it p,html[data-theme=dark] .note,html[data-theme=dark] details .b,html[data-theme=dark] .inc{color:#c5ced9}
+html[data-theme=dark] b,html[data-theme=dark] strong,html[data-theme=dark] .item b{color:inherit}
+html[data-theme=dark] .seg button.on,html[data-theme=dark] .tag.ok,html[data-theme=dark] .hl{background:var(--tealbg)!important;border-color:var(--teal)!important;color:#bfeae3}
+html[data-theme=dark] .offer.best{background:var(--tealbg)!important;border-color:var(--teal)!important}
+html[data-theme=dark] .tag.good{background:#123826;color:#86e0a8}
+html[data-theme=dark] .tag.bad,html[data-theme=dark] .alert.bad,html[data-theme=dark] .hl.warn{background:#3a1d18!important;color:#ffbfae}
+html[data-theme=dark] .tag.pr,html[data-theme=dark] .cm-res .gift{background:#33290c;color:#f3d27a}
+html[data-theme=dark] .cm-x{background:#22303e;color:#fff}
+html[data-theme=dark] [style*="#fff6d6"]{background:#33290c!important;color:#f3d27a!important;border-color:#8a6d16!important}
