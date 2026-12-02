@@ -212,6 +212,8 @@
   .nav a.cur{color:var(--teal)}
   .more-links{margin-top:6px}
   .cta-end{text-align:center}
+  .cta-wa{margin:12px 0 0;font-size:15px;color:var(--muted,#6b7280)}
+  .cta-wa a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#128c4a;text-decoration:underline;text-underline-offset:3px}
   .cta-end p{margin:0 0 10px}
   @media (min-width:960px){h1.ph{font-size:38px}.cta-end .btn{display:inline-block;min-width:260px;margin:6px}}
   .dd-m{display:flex;flex-direction:column;padding-left:14px}
@@ -409,7 +411,7 @@
     <p><b>Хотите так же для своего бизнеса?</b></p>
     <a class="btn btn-gold" href="#calc">Рассчитать стоимость</a>
     <button class="btn btn-ghost" type="button" id="ldOpen" aria-controls="zayavka" aria-expanded="false">Оставить заявку</button>
-    <a class="btn btn-wa" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener">Написать в WhatsApp</a>
+    <p class="cta-wa">или <a href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" data-wa><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M8.7 7.3c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.2 1.6 2.1 2.1.2.1.4.1.5 0l.6-.7c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.3s0 .9-.4 1.4c-.4.5-1.2.9-1.9.8-1.5-.2-3.6-1-5.2-2.9-1-1.2-1.6-2.6-1.6-3.4 0-.9.5-1.6.9-2.1z"/></svg>напишите нам в WhatsApp</a></p>
     <div id="zayavka" class="lead" hidden>
     <h3 class="ld-h">Оставить заявку</h3>
     <p class="muted" style="margin:0 0 4px">Свяжемся в рабочее время удобным для вас способом.</p>
@@ -459,6 +461,14 @@
 
 
 <footer id="contacts">
+  <style>
+  .fgrid .fbrand+div{max-width:420px}
+  .legal{align-items:baseline}.legal .lg-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-left:auto}.legal .lg-links a{color:#8a939d}.legal .lg-links a:hover{color:#fff}
+  @media (max-width:599px){.fgrid{grid-template-columns:1fr 1fr;gap:22px 16px}.fgrid>div:first-child,.fgrid>div:nth-child(4){grid-column:1/-1}}
+  @media (min-width:600px) and (max-width:959px){.fgrid{grid-template-columns:1fr 1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+  @media (min-width:960px){.fgrid{grid-template-columns:1.6fr 1fr 1fr 1.2fr}}
+  @media (max-width:959px){.legal .lg-links{margin-left:0;width:100%}footer{padding-bottom:84px}}
+  </style>
   <div class="wrap">
     <div class="fgrid">
       <div>
@@ -466,27 +476,24 @@
         <div>EsepDos (ЕсепДос): финансовый директор на аутсорсе для малого и среднего бизнеса и для семей. Ваш финансист считает прибыль по точкам, платёжный календарь и прогноз денег, всё в одном приложении.</div>
       </div>
       <div>
-        <h4>Разделы</h4>
+        <h4>Услуги</h4>
         <ul>
           <li><a href="/malyj-biznes.html">Малый бизнес</a></li>
           <li><a href="/srednij-biznes.html">Средний бизнес</a></li>
           <li><a href="/lichnye-finansy.html">Личные финансы</a></li>
-          <li><a href="/#how">Как работает</a></li>
-          <li><a href="/demo-vse.html">Демо</a></li>
-          <li><a href="/tseny.html">Цены</a></li>
-          <li><a href="/poleznoe.html">Полезное</a></li>
           <li><a href="/dokumenty.html">EsepDos Документы</a></li>
-          <li><a href="/o-nas.html">О нас</a></li>
-          <li><a href="/#faq">Вопросы и ответы</a></li>
-          <li><a href="https://app.esepdos.kz/">Войти в приложение</a></li>
+          <li><a href="/tseny.html">Цены</a></li>
+          <li><a href="/demo-vse.html">Демо</a></li>
         </ul>
       </div>
       <div>
-        <h4>Правовая информация</h4>
+        <h4>О нас</h4>
         <ul>
-          <li><a href="/privacy.html">Политика конфиденциальности</a></li>
-          <li><a href="/terms.html">Пользовательское соглашение</a></li>
-          <li><a href="/o-nas.html#privacy">Конфиденциальность и NDA</a></li>
+          <li><a href="/#how">Как работает</a></li>
+          <li><a href="/o-nas.html">О нас</a></li>
+          <li><a href="/poleznoe.html">Полезное</a></li>
+          <li><a href="/#faq">Вопросы и ответы</a></li>
+          <li><a href="https://app.esepdos.kz/">Войти в приложение</a></li>
         </ul>
       </div>
       <div>
@@ -504,6 +511,7 @@
     <div class="legal">
       <span>© 2026 EsepDos</span>
       <span>ИП Ахметова Арайлым Дарханқызы, г. Алматы</span>
+      <span class="lg-links"><a href="/privacy.html">Политика конфиденциальности</a><a href="/terms.html">Пользовательское соглашение</a><a href="/o-nas.html#privacy">Конфиденциальность и NDA</a></span>
     </div>
   </div>
 </footer>
