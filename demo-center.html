@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>«Демо-центр» (учёт учебного центра): EsepDos</title>
+<link rel="canonical" href="https://esepdos.kz/demo-center.html">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="icon" type="image/png" href="favicon.png">
 <meta name="description" content="Пример учёта учебного центра: ученики и абонементы, посещаемость, зарплата учителей или доли партнёров, аренда и прибыль.">
@@ -16,7 +17,7 @@
   .top .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .back{font-size:14px;color:var(--teal);text-decoration:none;font-weight:600}
   .badge{font-size:11px;font-weight:700;color:var(--amber);background:var(--amberbg);padding:3px 8px;border-radius:999px}
-  .ttl{font-size:19px;font-weight:700;margin-top:6px}
+  .ttl{font-size:19px;font-weight:700;margin:6px 0 0}
   .seg{display:flex;background:#e9ecef;border-radius:12px;padding:3px;margin-top:8px}
   .seg button{flex:1;border:0;background:none;font:inherit;font-size:13px;padding:7px 4px;border-radius:9px;cursor:pointer;color:var(--hint)}
   .seg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
@@ -106,13 +107,13 @@
 </style>
 <!-- Яндекс Метрика: счётчик посещений сайта (только esepdos.kz, без Вебвизора) -->
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114790636,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a,button");if(!a)return;var h=a.getAttribute("href")||"";var g=h.indexOf("wa.me")>=0?"whatsapp":h.indexOf("tel:")===0?"phone":h==="#calc"?"calc":h.indexOf("app.esepdos.kz")>=0?"login":h.indexOf("demo")>=0?"demo":"";if(g)ym(114790636,"reachGoal",g);},true);</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114790636" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<noscript><div><img src="https://mc.yandex.ru/watch/114790636" width="1" height="1" style="position:absolute;left:-9999px" alt=""></div></noscript>
 </head>
 <body>
 <div class="app">
   <div class="top">
     <div class="row"><a class="back" href="./">‹ О сервисе и цены</a><span class="badge">ДЕМО · данные вымышленные</span></div>
-    <div class="ttl" id="ttl">Учебный центр «Bilim»</div>
+    <h1 class="ttl" id="ttl">Учебный центр «Bilim»</h1>
     <div class="seg" id="mode"><button data-mode="teach" class="on">Собственник и учителя</button><button data-mode="part">Двое партнёров</button></div>
     <div class="role" id="roles"></div>
   </div>
