@@ -183,6 +183,13 @@
   .fin-op:focus-within { background: var(--field); border-radius: 10px; }
   .fin-keys { font-size: 12px; margin: 2px 0 6px; }
   .fin-tr { cursor: pointer; }
+  .fin-cards { display: none; }
+  .fin-cc { cursor: pointer; }
+  .fin-ccn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+  .fin-ccn > div { background: var(--field); border-radius: 10px; padding: 8px; }
+  .fin-ccn b { display: block; font-size: 20px; }
+  .fin-ccn span { display: block; font-size: 12px; color: var(--hint); }
+  @media (max-width: 700px) { .fin-cards { display: block !important; } .fin-wtab { display: none !important; } }
   .fin-tr:hover td { background: var(--field); }
   .fin-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; margin-bottom: 6px; }
   .fin-tile { cursor: pointer; border: 1px solid transparent; transition: border-color .15s; }
@@ -442,18 +449,18 @@
   }
   const PRICE = `<div class="demo-price">
     <h3>Первый шаг: финансовая диагностика за неделю</h3>
-    <p style="margin:0 0 6px">Разбираю ваши выписки или 1С и показываю, где теряются деньги и сколько реально зарабатывает каждая точка. <b>50 000 тг</b>, засчитываются во внедрение, если продолжаем.</p>
+    <p style="margin:0 0 6px">Разбираю ваши выписки или 1С и показываю, где теряются деньги и сколько реально зарабатывает каждая точка. <b>50 000 ₸</b>, засчитываются во внедрение, если продолжаем.</p>
     <h3>Внедрение (разово)</h3>
     <p style="margin:0 0 6px">Подключаем к боту и приложению, настраиваем статьи расходов, разбираем выписки или берём данные из вашей 1С, вносим кредиты и обязательные платежи, показываем, как всем пользоваться.</p>
     <div style="background:rgba(244,197,66,.18);border:1.5px solid #f4c542;border-radius:12px;padding:10px 12px;font-weight:700;font-size:15px;margin:10px 0;color:inherit">🎁 До 31 декабря: первый месяц сопровождения в подарок</div>
-    <p style="margin:0 0 6px"><b>Стоимость рассчитываем под ваш бизнес</b> и называем до начала работы. <a href="/tseny.html#calc" target="_top">Рассчитать стоимость ›</a></p>
+    <p style="margin:0 0 6px"><b>От 50 000 ₸.</b> Точную сумму называем до начала работы.</p>
     <h3>Сопровождение в месяц</h3>
     <p style="margin:0 0 6px">Каждую неделю ваш финансист разбирает выписки и чеки, задаёт вопросы по непонятным платежам и обновляет приложение, а раз в месяц присылает отчёт: сколько пришло, куда ушли деньги, сколько осталось.</p>
     <p style="margin:0 0 6px"><b>Зачем регулярно.</b> Мы все люди: через 1-2 недели легко забыть отправить чек боту или совсем забросить учёт. Каждую неделю финансист сверяет выписки, находит пропущенное, задаёт вопросы и держит вас на контроле. Так учёт не бросается, а привычка закрепляется. Для бизнеса ОПиУ и ДДС в Excel каждый месяц входят в стоимость. Бухгалтерия и сдача налоговых отчётов в стоимость не входят, их можно добавить отдельно.</p>
-    <p style="margin:0 0 6px"><b>Стоимость зависит</b> от числа точек, сотрудников и операций. <a href="/tseny.html#calc" target="_top">Рассчитать стоимость ›</a></p>
+    <p style="margin:0 0 6px"><b>Бизнес: от 40 000 ₸ в месяц.</b> Личные финансы: 20 000 ₸ в месяц. Точная сумма зависит от числа точек, сотрудников и операций, её показывает калькулятор на сайте. <a href="/tseny.html#calc" target="_top">Рассчитать стоимость ›</a></p>
     <p style="margin:6px 0 0">Созвоны: личные финансы и малый бизнес 1 раз в месяц до 1 часа, средний бизнес 2 раза в месяц до 1 часа. Дополнительные встречи и выезд в офис по договорённости. Оборот до 1 млн? Есть облегчённый тариф «Старт», стоимость рассчитаем на сайте. Доработки приложения под ваш бизнес обсуждаются отдельно.</p>
     <h3>Дополнительно</h3>
-    <table><tr><td>Бухгалтерия: налоговая отчётность и её сдача</td><td>по договоренности</td></tr><tr><td>Обучение вашей команды вести отчёты самостоятельно</td><td>по договоренности</td></tr><tr><td>Финансовая модель (прибыль, точка безубыточности, план на год)</td><td>по договоренности</td></tr></table>
+    <table><tr><td>Бухгалтерия: налоговая отчётность и её сдача</td><td>по договорённости</td></tr><tr><td>Обучение вашей команды вести отчёты самостоятельно</td><td>по договорённости</td></tr><tr><td>Финансовая модель (прибыль, точка безубыточности, план на год)</td><td>по договорённости</td></tr></table>
     <p style="margin:10px 0 0">Позже доступ можно дать и вашему бухгалтеру, финансисту, управляющему или другим сотрудникам: каждый видит только своё. Обсуждается лично.</p></div>`;
 
   // Куда ведёт кнопка «Хочу такое же приложение» и фото для блока «Учёт ведёт живой финансист»
@@ -3933,15 +3940,26 @@ function finStartHtml() {
     const old = d.opDays == null || d.opDays > 7, rep = (d.checksMonth || {}).send ? '<span style="color:var(--ok)">отправлен ✓</span>' : 'до 10.' + pm.mm;
     return `<tr class="fin-tr" onclick="${open}">${name}<td>${esc(d.fin || 'Арайлым')}</td>${red(d.opsNew, true)}${red(d.wait + d.err, true)}${red(d.qOpen)}${red(d.tasks.length)}${red(d.chatNew, true)}
       <td style="${old ? 'color:var(--bad)' : ''}">${d.opDays == null ? 'нет' : esc(d.lastOp.slice(0, 5))}</td><td style="${/не сходится/.test(d.recon || '') ? 'color:var(--bad)' : ''}">${esc(d.recon || 'нет')}</td><td>${rep}</td><td style="text-align:left"><span class="fb ${s[1]}">${esc(s[0])}</span></td></tr>`; }).join('');
+  // v43 телефон (уже 700px): карточка на клиента, только то, что требует внимания (просьба Арайлым 02.12.2026)
+  const cards = cl.map(c => { const d = D(c), s = finStatus(d), open = `FIN.view='panel';FIN.cur='${esc(c.code)}';FIN.tab='over';finDraw()`;
+    const head = `<div class="row" style="align-items:center;gap:8px"><b style="font-size:17px">${esc(c.name)}</b><span class="fb ${s[1]}">${esc(s[0])}</span></div>`;
+    if (!d || d.error || d.mode === 'invoices') return `<div class="card fin-cc" onclick="${open}">${head}<div class="muted" style="margin-top:4px">${esc(d && d.fin || 'Арайлым')} · ${!d ? 'загружаю…' : d.error ? esc(d.error) : 'только счета на оплату'}</div></div>`;
+    const old = d.opDays == null || d.opDays > 7, bad = /не сходится/.test(d.recon || ''), sent = (d.checksMonth || {}).send;
+    const m = [['Без статьи', d.opsNew, 1], ['Чеки', d.wait + d.err, 1], ['Сообщения', d.chatNew, 1], ['Вопросы', d.qOpen, 0], ['Задачи', d.tasks.length, 0]].filter(x => x[1]);
+    return `<div class="card fin-cc" onclick="${open}">${head}
+      <div class="muted" style="margin-top:2px;font-size:13px">${esc(d.fin || 'Арайлым')} · выписка <span style="${old ? 'color:var(--bad)' : ''}">${d.opDays == null ? 'нет' : 'по ' + esc(d.lastOp.slice(0, 5))}</span>${bad ? ' · <span style="color:var(--bad)">остатки не сходятся</span>' : ''}</div>
+      ${m.length ? `<div class="fin-ccn">${m.map(x => `<div><b style="${x[2] ? 'color:var(--bad)' : ''}">${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div>` : '<div style="margin-top:8px;color:var(--ok)">Всё разнесено ✓</div>'}
+      <div class="muted" style="margin-top:8px;font-size:13px">Отчёт за ${pm.name}: ${sent ? '<span style="color:var(--ok)">отправлен ✓</span>' : 'до 10.' + pm.mm}</div></div>`; }).join('');
   const eavr = cl.filter(c => D(c) && D(c).noEavr);
   const adm = ME.user.admin ? `<div class="chips" style="margin-top:6px">
       <button class="chip" onclick="finLeave();openLeads()">📞 Заявки с сайта${LEAD_NEW ? ' <b style="color:var(--bad)">' + LEAD_NEW + '</b>' : ''}</button>
-      <button class="chip" onclick="finLeave();openFeedback()">Предложения и заявки с сайта${FB_UNREAD ? ' <b style="color:var(--bad)">' + FB_UNREAD + '</b>' : ''}</button>
+      <button class="chip" onclick="finLeave();openFeedback()">📬 Предложения с сайта${FB_UNREAD ? ' <b style="color:var(--bad)">' + FB_UNREAD + '</b>' : ''}</button>
       <button class="chip" onclick="finLeave();openUsers()">Пользователи и доступы</button><button class="chip" onclick="finLeave();openUsers()">+ Новый клиент</button>
       ${eavr.map(c => `<button class="chip" onclick="FIN.view='panel';FIN.cur='${esc(c.code)}';finDraw()">Счета без акта (ЭАВР), «${esc(c.name)}»: ${D(c).noEavr}</button>`).join('')}</div>
       <div class="muted" style="font-size:12px;margin-top:2px">Эта строка видна только вам.</div>` : '';
-  return `<h1 style="margin:4px 0 10px">Клиенты <span class="muted" style="font-size:14px;font-weight:400">нажмите на строку, чтобы открыть клиента</span></h1>
-    <div class="card fin-piv"><table><tr><th style="text-align:left">Клиент</th><th>Финансист</th><th>Без статьи</th><th>Чеки</th><th>Вопросы</th><th>Задачи</th><th>Сообщения</th><th>Выписка по</th><th>Остатки</th><th>Отчёт за ${pm.name}</th><th style="text-align:left">Статус</th></tr>${rows}</table></div>${adm}`;
+  return `<h1 style="margin:4px 0 10px">Клиенты <span class="muted" style="font-size:14px;font-weight:400">нажмите, чтобы открыть клиента</span></h1>
+    <div class="fin-cards">${cards}</div>
+    <div class="card fin-piv fin-wtab"><table><tr><th style="text-align:left">Клиент</th><th>Финансист</th><th>Без статьи</th><th>Чеки</th><th>Вопросы</th><th>Задачи</th><th>Сообщения</th><th>Выписка по</th><th>Остатки</th><th>Отчёт за ${pm.name}</th><th style="text-align:left">Статус</th></tr>${rows}</table></div>${adm}`;
 }
 function finPanelHtml() {
   const cl = ME.clients || [], D = c => FIN.data[c.code], acc = cl.filter(c => { const d = D(c); return d && !d.error && d.mode !== 'invoices'; });
