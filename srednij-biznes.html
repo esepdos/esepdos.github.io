@@ -367,72 +367,11 @@
     a.target = '_blank'; a.rel = 'noopener';
   });
 
-  // Калькулятор стоимости в отдельном окне: вопросы по одному, в конце расчёт и кнопки в Telegram и WhatsApp
-  (function () {
-    const M = document.getElementById('calcModal'), B = document.getElementById('cmBody'), BAR = document.getElementById('cmBar'), ST = document.getElementById('cmStep'), BACK = document.getElementById('cmBack');
-    const Q = {
-      who: ['Для кого учёт?', [['biz', 'Бизнес'], ['self', 'Личные финансы']]],
-      sphere: ['Чем занимаетесь?', [['services', 'Услуги: салон, студия, клиника'], ['edu', 'Обучение: центр, курсы'], ['trade', 'Торговля: магазин, Kaspi'], ['opt', 'Опт, дистрибуция, производство']]],
-      turn: ['Оборот в месяц?', [['0', 'до 1 млн'], ['1', '1-5 млн'], ['2', '5-20 млн'], ['3', 'больше 20 млн']]],
-      points: ['Сколько точек или направлений?', [['1', '1'], ['2', '2-3'], ['3', '4 и больше']]],
-      soft: ['Где сейчас ведёте учёт?', [['none', 'Нигде или в тетради'], ['excel', 'Excel'], ['altegio', 'Altegio, YCLIENTS или похожая программа'], ['1c', '1С']]],
-      src: ['Как вы о нас узнали?', [['old', 'Уже работали с нами'], ['friend', 'Посоветовали знакомые'], ['insta', 'Instagram'], ['google', 'Google, 2ГИС или другой поиск']]],
-      selfkind: ['Что для вас важнее всего?', [['where', 'Понять, куда уходят деньги'], ['debt', 'Кредиты и долги'], ['save', 'Начать копить']]],
-    };
-    const ORDER = { biz: ['who', 'sphere', 'turn', 'points', 'soft', 'src'], self: ['who', 'selfkind', 'src'] };
-    let A = {}, i = 0;
-    const seq = () => ORDER[A.who || 'biz'];
-    const lab = k => Q[k][1].find(o => o[0] === A[k])[1].toLowerCase();
-    const n = v => v.toLocaleString('ru-RU').replace(/,/g, ' ');
-    const range = r => r[0] === r[1] ? n(r[0]) + ' тг' : 'от ' + n(r[0]) + ' до ' + n(r[1]) + ' тг';
-    function price() {
-      if (A.who === 'self') return { tier: 'Личные финансы', setup: [40000, 60000], month: [20000, 20000], diag: false, text: 'Личные финансы, главное: ' + lab('selfkind') };
-      let lvl = +A.turn === 0 ? (+A.points === 1 ? 0 : 1) : Math.max(+A.turn, +A.points);
-      if (A.sphere === 'opt' || A.soft === '1c') lvl = Math.max(lvl, 2);
-      if (A.sphere === 'opt' && +A.turn === 3) lvl = 3;
-      const T = { 0: ['Тариф «Старт»', [50000, 50000], [40000, 40000]], 1: ['Малый бизнес', [100000, 150000], [100000, 150000]], 2: ['Бизнес с несколькими точками', [150000, 250000], [150000, 250000]], 3: ['Средний бизнес', [300000, 500000], [300000, 400000]] }[lvl];
-      return { tier: T[0], setup: T[1], month: T[2], diag: lvl > 0, start: lvl === 0, text: 'Бизнес: ' + lab('sphere') + ', оборот ' + lab('turn') + ', точек ' + lab('points') + ', учёт: ' + lab('soft') };
-    }
-    function show() {
-      const s = seq();
-      BACK.hidden = i === 0;
-      if (i < s.length) {
-        const k = s[i], q = Q[k];
-        ST.textContent = 'Вопрос ' + (i + 1) + ' из ' + s.length;
-        BAR.style.width = ((i + 1) / s.length * 100) + '%';
-        B.innerHTML = '<p class="cm-q">' + q[0] + '</p><div class="cm-opts">' + q[1].map(o => '<button data-v="' + o[0] + '">' + o[1] + '</button>').join('') + '</div>';
-        B.querySelectorAll('button').forEach(b => b.onclick = () => { A[k] = b.dataset.v; if (k === 'who') A = { who: A.who }; i++; show(); });
-        return;
-      }
-      const r = price();
-      ST.textContent = 'Ваш расчёт';
-      BAR.style.width = '100%';
-      const SRCMSG = { old: 'Мы с вами работали раньше. ', friend: 'Мне вас посоветовали знакомые. ', insta: 'Увидел(а) вас в Instagram. ', google: 'Нашёл(ла) вас в поиске. ' };
-      const msg = 'Здравствуйте! ' + (SRCMSG[A.src] || '') + 'Хочу узнать стоимость учёта. ' + r.text + '.';
-      B.innerHTML = '<div class="cm-res"><div class="muted">Ваш вариант</div><div class="big">' + r.tier + '</div>' +
-        (r.diag ? '<div class="row"><span>Первый шаг: диагностика за неделю</span><b>50 000 тг</b></div>' : '') +
-        '<p style="margin:8px 0 10px">Стоимость внедрения и сопровождения назовём после короткой переписки: нужно понять ваши цифры и состояние учёта. Напишите, ответим в рабочее время.</p>' +
-        '<div class="gift">🎁 До 31 декабря первый месяц сопровождения в подарок</div>' +
-        (r.diag ? '<p class="muted" style="margin:0 0 6px;font-size:13px">Диагностика засчитывается во внедрение, если продолжаем.</p>' : '') +
-        
-        '<p class="muted" style="margin:0;font-size:13px">Цену называем до начала работы, без вашего согласия она не меняется.</p>' +
-        '<a class="btn btn-gold" style="margin-top:14px" target="_blank" rel="noopener" href="' + CONTACT + '?text=' + encodeURIComponent(msg) + '">Узнать стоимость в Telegram</a>' +
-        '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + WA + '?text=' + encodeURIComponent(msg) + '">Написать в WhatsApp</a>' +
-        '<button class="btn btn-ghost" id="cmAgain" style="margin-top:8px">Пересчитать</button></div>';
-      document.getElementById('cmAgain').onclick = () => { A = {}; i = 0; show(); };
-    }
-    BACK.onclick = () => { if (i > 0) { i--; show(); } };
-    function open(e) { if (e) e.preventDefault(); A = {}; i = 0; show(); M.hidden = false; document.body.style.overflow = 'hidden'; }
-    function close() { M.hidden = true; document.body.style.overflow = ''; }
-    document.getElementById('cmClose').onclick = close;
-    M.onclick = e => { if (e.target === M) close(); };
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !M.hidden) close(); });
-    document.querySelectorAll('a[href="#calc"]').forEach(a => a.onclick = open);
-    if (location.hash === '#calc') open();
-  })();
+  // Калькулятор стоимости: общий файл /calc.js
 </script>
 
 <a class="fab" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="Написать в WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 <script>document.querySelectorAll(".dd-t[data-menu]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var d=a.parentElement;var o=d.classList.toggle("open");a.setAttribute("aria-expanded",o)})});document.addEventListener("click",function(e){document.querySelectorAll(".dd.open").forEach(function(d){if(!d.contains(e.target))d.classList.remove("open")})});</script>
+<script src="/calc.js" defer></script>
 </body>
 </html>
