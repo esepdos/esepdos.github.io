@@ -1,0 +1,19 @@
+/* Цвета EsepDos: синий (решение Арайлым 03.12.2026). Один файл для всех страниц сайта. */
+:root{--teal:#1e3a5f;--teal2:#2b4f7d;--tealbg:#e8f4f2;--ink:#0f2440;--gold:#1f9e90;--accent:#1f9e90}
+h1,h2{color:#0f2440}
+.btn-gold{background:#1f9e90;color:#fff;box-shadow:0 6px 18px rgba(31,158,144,.3)}
+.btn-gold:hover{background:#17877b}
+.sale{color:#fff}
+.final{background:linear-gradient(135deg,#0f2440,#1e3a5f)}
+.final .btn-gold{background:#2ed3b5;color:#0f2440}
+.founder .ava{background:linear-gradient(135deg,#1e3a5f,#0f2440)}
+.svc-c b span,.svc-c i,.dd-h,.ok{color:#1f9e90}
+.res,.name-note{color:#1e3a5f}
+footer{background:#0f2440;color:#b7c3d3}
+ol.steps li::before{background:#1f9e90}
+.hwa{background:#1f9e90}
+.hwa:hover{background:#17877b}
+.review{border-left-color:#1f9e90}
+/* слово логотипа: Esep синее, Dos бирюзовое */
+.brand .w2{color:#1f9e90}
+.fbrand .w2{color:#4fd6c1}
