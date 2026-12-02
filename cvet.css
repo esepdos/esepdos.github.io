@@ -47,7 +47,7 @@ html[data-theme=dark] .ld-calc{background:var(--tealbg)}
 html[data-theme=dark] .cm-res .gift{background:#33290c;border-color:#8a6d16}
 html[data-theme=dark] .burger i{background:var(--ink)}
 html[data-theme=dark] .htel{color:var(--ink)}
-html[data-theme=dark] .cta-wa a{color:#3ddc84}
+
 html[data-theme=dark] footer{background:#071020!important;border-top:1px solid var(--line)}
 html[data-theme=dark] .phone,html[data-theme=dark] .shot img{border-color:#2a3644}
 html[data-theme=dark] .cm-opts button.on{background:var(--tealbg)!important;border-color:var(--teal)!important}
@@ -72,3 +72,11 @@ html[data-theme=dark] .tag.bad,html[data-theme=dark] .alert.bad,html[data-theme=
 html[data-theme=dark] .tag.pr,html[data-theme=dark] .cm-res .gift{background:#33290c;color:#f3d27a}
 html[data-theme=dark] .cm-x{background:#22303e;color:#fff}
 html[data-theme=dark] [style*="#fff6d6"]{background:#33290c!important;color:#f3d27a!important;border-color:#8a6d16!important}
+/* WhatsApp в фирменном бирюзовом; абзац первого экрана ровно по левому краю */
+.fab{background:#1f9e90!important;box-shadow:0 8px 22px rgba(31,158,144,.35)!important}
+.fab:hover{background:#17877b!important}
+.cta-wa a{color:#1f9e90!important}
+.cta-wa svg{color:#1f9e90;fill:#1f9e90}
+html[data-theme=dark] .cta-wa a{color:var(--teal)!important}
+html[data-theme=dark] .cta-wa svg{color:var(--teal);fill:var(--teal)}
+.hero .lead{margin-left:0!important}
