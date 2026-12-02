@@ -85,10 +85,10 @@
       <label>Что вы знаете</label>
       <div class="seg" id="mode"><button class="on" data-v="net">Сумма на руки</button><button data-v="gross">Начислено (до налогов)</button></div>
       <label for="sum" id="sumLabel">Сколько сотрудник должен получить на руки</label>
-      <div class="in"><input id="sum" inputmode="numeric" value="300 000"><span>тг</span></div>
+      <div class="in"><input id="sum" inputmode="numeric" value="300 000"><span>₸</span></div>
       <label>Налоговый режим работодателя</label>
       <div class="seg" id="reg"><button class="on" data-v="our">ОУР</button><button data-v="snr">Упрощёнка (СНР)</button></div>
-      <label class="chk"><input type="checkbox" id="ded" checked> Применять базовый вычет 30 МРП (129 750 тг): только по заявлению сотрудника и только на одном месте работы</label>
+      <label class="chk"><input type="checkbox" id="ded" checked> Применять базовый вычет 30 МРП (129 750 ₸): только по заявлению сотрудника и только на одном месте работы</label>
       <label class="chk"><input type="checkbox" id="noopvr"> Без ОПВР: сотрудник родился до 1 января 1975 года, пенсионер или инвалид I-II группы</label>
     </div>
 
@@ -124,7 +124,7 @@
       <tr><td>ООСМС (медстрахование, работодатель)</td><td>3%</td><td>начислено, не больше 40 МЗП</td></tr>
       <tr><td>Социальный налог</td><td>6% (на упрощёнке не платится)</td><td>начислено минус ОПВ и ВОСМС, СО больше не вычитаются</td></tr>
     </table>
-    <p class="muted">МРП 2026: 4 325 тг, МЗП 2026: 85 000 тг (Закон РК «О республиканском бюджете на 2026-2028 годы»). Ставка 15% считается по годовому доходу нарастающим итогом; калькулятор показывает её помесячно, примерно. Расчёт ориентировочный и не учитывает льготы отдельных категорий, больничные, отпускные и вычеты кроме базового.</p>
+    <p class="muted">МРП 2026: 4 325 ₸, МЗП 2026: 85 000 ₸ (Закон РК «О республиканском бюджете на 2026-2028 годы»). Ставка 15% считается по годовому доходу нарастающим итогом; калькулятор показывает её помесячно, примерно. Расчёт ориентировочный и не учитывает льготы отдельных категорий, больничные, отпускные и вычеты кроме базового.</p>
   </div>
 </main>
 <footer>© 2026 EsepDos · <a href="/">esepdos.kz</a> · <a href="/privacy.html">Политика конфиденциальности</a></footer>
@@ -133,7 +133,7 @@
   const MZP = 85000, MRP = 4325, DED = 30 * MRP, THR = 8500 * MRP / 12;
   const $ = id => document.getElementById(id);
   const r = v => Math.round(v);
-  const fmt = v => r(v).toLocaleString('ru-RU').replace(/,/g, ' ') + ' тг';
+  const fmt = v => r(v).toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₸';
   let mode = 'net', reg = 'our';
 
   function fromGross(g) {

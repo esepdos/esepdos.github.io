@@ -88,9 +88,9 @@
       <div class="card">
         <h2>Деньги и продажи</h2>
         <label for="cash">Деньги на счетах и в кассе сейчас</label>
-        <div class="in"><input id="cash" inputmode="numeric" value="1 500 000"><span>тг</span></div>
+        <div class="in"><input id="cash" inputmode="numeric" value="1 500 000"><span>₸</span></div>
         <label for="rev">Продажи в месяц <small>(отгрузки и оказанные услуги)</small></label>
-        <div class="in"><input id="rev" inputmode="numeric" value="15 000 000"><span>тг</span></div>
+        <div class="in"><input id="rev" inputmode="numeric" value="15 000 000"><span>₸</span></div>
         <label for="grow">Рост продаж каждый месяц <small>(0, если продажи ровные)</small></label>
         <div class="in"><input id="grow" inputmode="decimal" value="10"><span>%</span></div>
         <label for="share">Какая часть продаж с отсрочкой оплаты</label>
@@ -108,11 +108,11 @@
       <div class="card" style="margin-top:14px">
         <h2>Обязательные платежи в месяц</h2>
         <label for="sal">Зарплата с налогами <small>(платим 5 и 20 числа)</small></label>
-        <div class="in"><input id="sal" inputmode="numeric" value="1 600 000"><span>тг</span></div>
+        <div class="in"><input id="sal" inputmode="numeric" value="1 600 000"><span>₸</span></div>
         <label for="fix">Аренда, логистика и прочие расходы <small>(10 числа)</small></label>
-        <div class="in"><input id="fix" inputmode="numeric" value="900 000"><span>тг</span></div>
+        <div class="in"><input id="fix" inputmode="numeric" value="900 000"><span>₸</span></div>
         <label for="loan">Платёж по кредиту или лизингу <small>(15 числа)</small></label>
-        <div class="in"><input id="loan" inputmode="numeric" value="300 000"><span>тг</span></div>
+        <div class="in"><input id="loan" inputmode="numeric" value="300 000"><span>₸</span></div>
         <label for="tax">Налоги в % от продаж <small>(НДС к уплате, КПН и другие, 25 числа следующего месяца)</small></label>
         <div class="in"><input id="tax" inputmode="decimal" value="4"><span>%</span></div>
       </div>
@@ -155,7 +155,7 @@
   const $ = id => document.getElementById(id);
   const num = id => { const v = parseFloat(String($(id).value).replace(/\s/g, '').replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
   const sp = s => s.replace(/[\s,  ]/g, ' ');
-  const fmt = v => (v < 0 ? '−' : '') + sp(Math.round(Math.abs(v)).toLocaleString('ru-RU')) + ' тг';
+  const fmt = v => (v < 0 ? '−' : '') + sp(Math.round(Math.abs(v)).toLocaleString('ru-RU')) + ' ₸';
   const short = v => { const a = Math.abs(v); return (v < 0 ? '−' : '') + (a >= 1e6 ? (a / 1e6).toFixed(1).replace('.', ',') + ' млн' : Math.round(a / 1e3) + ' тыс'); };
   const MON = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
   const GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
