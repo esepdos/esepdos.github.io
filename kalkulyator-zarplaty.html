@@ -7,8 +7,8 @@
 <meta name="description" content="Сколько сотрудник получит на руки и сколько он стоит работодателю в 2026 году: ОПВ, ВОСМС, ИПН, ОПВР, СО, ООСМС, социальный налог. ОУР и упрощёнка.">
 <link rel="canonical" href="https://esepdos.kz/kalkulyator-zarplaty.html">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="Калькулятор зарплаты 2026">
 <meta property="og:description" content="На руки и затраты работодателя">
 <meta property="og:image" content="https://esepdos.kz/og-esepdos-sq2.png">
@@ -68,10 +68,11 @@
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114790636,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a,button");if(!a)return;var h=a.getAttribute("href")||"";var g=h.indexOf("wa.me")>=0?"whatsapp":h.indexOf("tel:")===0?"phone":h==="#calc"?"calc":h.indexOf("app.esepdos.kz")>=0?"login":h.indexOf("demo")>=0?"demo":"";if(g)ym(114790636,"reachGoal",g);},true);</script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114790636" width="1" height="1" style="position:absolute;left:-9999px" alt=""></div></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://esepdos.kz/"}, {"@type": "ListItem", "position": 2, "name": "Полезное", "item": "https://esepdos.kz/poleznoe.html"}, {"@type": "ListItem", "position": 3, "name": "Калькуляторы", "item": "https://esepdos.kz/kalkulyatory.html"}, {"@type": "ListItem", "position": 4, "name": "Калькулятор зарплаты", "item": "https://esepdos.kz/kalkulyator-zarplaty.html"}]}</script>
+<style>.sel{width:100%;padding:10px 12px;border:1px solid var(--line,#e4e7eb);border-radius:12px;font:inherit;font-size:15px;background:#fff;margin-bottom:6px}#reg button{font-size:14px}</style>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="/"><img src="logo.svg" width="34" height="34" alt="EsepDos"><div><b>EsepDos</b><small>Полезное</small></div></a>
+  <a class="brand" href="/"><img src="/logo.svg" width="34" height="34" alt="EsepDos"><div><b>EsepDos</b><small>Полезное</small></div></a>
   <a class="hbtn" href="/kalkulyatory.html">Все калькуляторы</a>
 </div></header>
 
@@ -87,9 +88,22 @@
       <label for="sum" id="sumLabel">Сколько сотрудник должен получить на руки</label>
       <div class="in"><input id="sum" inputmode="numeric" value="300 000"><span>₸</span></div>
       <label>Налоговый режим работодателя</label>
-      <div class="seg" id="reg"><button class="on" data-v="our">ОУР</button><button data-v="snr">Упрощёнка (СНР)</button></div>
+      <div class="seg" id="reg"><button class="on" data-v="our">ТОО на ОУР</button><button data-v="ip">ИП на ОУР</button><button data-v="snr">Упрощёнка</button></div>
       <label class="chk"><input type="checkbox" id="ded" checked> Применять базовый вычет 30 МРП (129 750 ₸): только по заявлению сотрудника и только на одном месте работы</label>
-      <label class="chk"><input type="checkbox" id="noopvr"> Без ОПВР: сотрудник родился до 1 января 1975 года, пенсионер или инвалид I-II группы</label>
+      <label for="cat">Кто сотрудник</label>
+      <select id="cat" class="sel">
+        <option value="obych">Обычный сотрудник</option>
+        <option value="pens">Получает пенсию по возрасту</option>
+        <option value="inv12b">Инвалидность I или II группы, бессрочно</option>
+        <option value="inv12">Инвалидность I или II группы, не бессрочно</option>
+        <option value="inv3">Инвалидность III группы</option>
+        <option value="stud">Студент очной формы</option>
+        <option value="alka">Многодетная мать: «Алтын алқа», «Күміс алқа», «Мать-героиня»</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="b1975"> Родился до 1 января 1975 года (за него нет ОПВР)</label>
+      <label class="chk"><input type="checkbox" id="kid"> Растит ребёнка с инвалидностью или ветеран: вычет по ИПН 882 МРП в год, по заявлению</label>
+      <label class="chk"><input type="checkbox" id="hire"> Месяц приёма или увольнения (соцналог без минимума 14 МРП)</label>
+      <p class="muted" id="catNote" style="font-size:13px;margin:8px 0 0"></p>
     </div>
 
     <div class="card res" aria-live="polite">
@@ -124,6 +138,7 @@
       <tr><td>ООСМС (медстрахование, работодатель)</td><td>3%</td><td>начислено, не больше 40 МЗП</td></tr>
       <tr><td>Социальный налог</td><td>6% (на упрощёнке не платится)</td><td>начислено минус ОПВ и ВОСМС, СО больше не вычитаются</td></tr>
     </table>
+    <p class="muted">ВОСМС 2% калькулятор удерживает со всех категорий: прямого освобождения работника в Законе об ОСМС нет, за льготников государство платит отдельно. Если ваш бухгалтер не удерживает ВОСМС с пенсионеров или студентов, сумма на руки будет больше на 2%. Нерезидентов калькулятор не считает. Соцналог на ОУР: ТОО 6%, не меньше чем с 14 МРП (НК ст. 556 п. 3; минимум не применяется в месяц приёма и в месяц увольнения работника, а если доход за месяц не начислен, соцналога нет), ИП 1 МРП за работника (НК ст. 557).</p>
     <p class="muted">МРП 2026: 4 325 ₸, МЗП 2026: 85 000 ₸ (Закон РК «О республиканском бюджете на 2026-2028 годы»). Ставка 15% считается по годовому доходу нарастающим итогом; калькулятор показывает её помесячно, примерно. Расчёт ориентировочный и не учитывает льготы отдельных категорий, больничные, отпускные и вычеты кроме базового.</p>
   </div>
 </main>
@@ -131,22 +146,35 @@
 
 <script>
   const MZP = 85000, MRP = 4325, DED = 30 * MRP, THR = 8500 * MRP / 12;
+  const CAT = {
+    obych:{t:''},
+    pens:{opv:0,opvr:0,so:0,oosms:0,t:'Пенсионер: нет ОПВ (Соц. кодекс ст. 248), ОПВР (ст. 251), СО (ст. 243) и ООСМС (Закон об ОСМС ст. 26-27).'},
+    inv12b:{opv:0,opvr:0,oosms:0,sd:5000,t:'Бессрочная инвалидность I-II группы: нет ОПВ (можно платить по заявлению), ОПВР, ООСМС; вычет по ИПН 5 000 МРП в год (НК ст. 404).'},
+    inv12:{oosms:0,sd:5000,t:'Инвалидность I-II группы не бессрочно: нет ООСМС; вычет по ИПН 5 000 МРП в год (НК ст. 404).'},
+    inv3:{oosms:0,sd:882,t:'Инвалидность III группы: нет ООСМС; вычет по ИПН 882 МРП в год (НК ст. 404).'},
+    stud:{oosms:0,t:'Студент очной формы: нет ООСМС (Закон об ОСМС ст. 26).'},
+    alka:{oosms:0,t:'Многодетная мать с наградой: нет ООСМС (Закон об ОСМС ст. 26).'}
+  };
   const $ = id => document.getElementById(id);
   const r = v => Math.round(v);
   const fmt = v => r(v).toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₸';
   let mode = 'net', reg = 'our';
 
   function fromGross(g) {
-    const ded = $('ded').checked, noopvr = $('noopvr').checked;
-    const opv = r(0.10 * Math.min(g, 50 * MZP));
+    const c = CAT[$('cat').value] || {}, ded = $('ded').checked;
+    const k = (f, v) => (f in c ? 0 : v);
+    const opv = k('opv', r(0.10 * Math.min(g, 50 * MZP)));
     const vosms = r(0.02 * Math.min(g, 20 * MZP));
-    const base = Math.max(0, g - opv - vosms - (ded ? DED : 0));
+    const sd = ((c.sd || 0) + ($('kid').checked ? 882 : 0)) * MRP / 12;
+    const base = Math.max(0, g - opv - vosms - (ded ? DED : 0) - sd);
     const ipn = r(0.10 * Math.min(base, THR) + 0.15 * Math.max(0, base - THR));
     const net = g - opv - vosms - ipn;
-    const opvr = noopvr ? 0 : r(0.035 * Math.min(g, 50 * MZP));
-    const so = g > 0 ? r(0.05 * Math.min(Math.max(g - opv, MZP), 7 * MZP)) : 0;
-    const oosms = r(0.03 * Math.min(g, 40 * MZP));
-    const sn = reg === 'snr' ? 0 : r(0.06 * Math.max(0, g - opv - vosms));
+    const opvr = ($('b1975').checked || 'opvr' in c) ? 0 : r(0.035 * Math.min(g, 50 * MZP));
+    const so = ('so' in c || g <= 0) ? 0 : r(0.05 * Math.min(Math.max(g - opv, MZP), 7 * MZP));
+    const oosms = k('oosms', r(0.03 * Math.min(g, 40 * MZP)));
+    let sn = 0;
+    if (reg === 'our') { let b = Math.max(0, g - opv - vosms); if (b > 0 && b < 14 * MRP && !$('hire').checked) b = 14 * MRP; sn = r(0.06 * b); }
+    else if (reg === 'ip') sn = g > 0 ? MRP : 0;
     return { g, opv, vosms, ipn, net, opvr, so, oosms, sn, total: g + opvr + so + oosms + sn };
   }
   function fromNet(target) {
@@ -160,21 +188,22 @@
     $('net').textContent = fmt(x.net);
     $('cost').textContent = 'Работодателю сотрудник обходится в ' + fmt(x.total) + ' в месяц';
     $('o-gross').textContent = fmt(x.g);
-    $('o-opv').textContent = '−' + fmt(x.opv);
+    $('o-opv').textContent = x.opv || !x.g ? '−' + fmt(x.opv) : 'нет';
     $('o-vosms').textContent = '−' + fmt(x.vosms);
     $('o-ipn').textContent = '−' + fmt(x.ipn);
     $('o-net').textContent = fmt(x.net);
-    $('o-opvr').textContent = fmt(x.opvr);
-    $('o-so').textContent = fmt(x.so);
-    $('o-oosms').textContent = fmt(x.oosms);
-    $('o-sn').textContent = reg === 'snr' ? 'нет на упрощёнке' : fmt(x.sn);
+    $('o-opvr').textContent = x.opvr || !x.g ? fmt(x.opvr) : 'нет';
+    $('o-so').textContent = x.so || !x.g ? fmt(x.so) : 'нет';
+    $('o-oosms').textContent = x.oosms || !x.g ? fmt(x.oosms) : 'нет';
+    $('o-sn').textContent = reg === 'snr' ? 'нет на упрощёнке' : fmt(x.sn) + (reg === 'ip' ? ' (1 МРП)' : '');
+    $('catNote').textContent = (CAT[$('cat').value] || {}).t || '';
     $('o-total').textContent = fmt(x.total);
   }
   function seg(id, cb) { $(id).querySelectorAll('button').forEach(b => b.onclick = () => { $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset.v); calc(); }); }
   seg('mode', v => { mode = v; $('sumLabel').textContent = v === 'gross' ? 'Зарплата, начислено за месяц' : 'Сколько сотрудник должен получить на руки'; });
   seg('reg', v => { reg = v; });
   $('sum').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, ''); e.target.value = d ? Number(d).toLocaleString('ru-RU').replace(/,/g, ' ') : ''; calc(); });
-  $('ded').onchange = calc; $('noopvr').onchange = calc;
+  ['ded','b1975','kid','hire','cat'].forEach(id => $(id).onchange = calc);
   calc();
 </script>
 
