@@ -117,7 +117,8 @@
   .vyvod{background:var(--tealbg);border-radius:12px;padding:10px 12px;margin-top:10px!important;color:#0f4f48!important}
   .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .acts a,.acts button{font:inherit;font-size:14px;font-weight:600;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}
-  .acts .wa{border-color:#bfe9cf;color:#167a3f}
+  .acts .sh{display:inline-flex;align-items:center;gap:7px;border-color:var(--teal);color:var(--tealdk)}
+  .acts .full{border-color:var(--teal);color:var(--tealdk)}
   .src{display:inline-block;margin-top:10px;margin-right:12px;font-size:13px;font-weight:600;color:var(--teal);text-decoration:none}
   .chkd{font-size:12px;color:var(--hint);margin-top:8px!important}
   .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;padding:9px 14px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
@@ -147,7 +148,7 @@
 
   <h1>Налоги 2027: что изменится именно для вас</h1>
   <p class="lead own">Ответьте на три вопроса, и страница посчитает, сколько ваш бизнес заплатит в 2027 году по сравнению с 2026, и что сделать до 31 декабря.</p>
-  <p class="lead acc">Режим для бухгалтера: те же расчёты, но с формулами, статьями и текстом норм, которые можно скопировать или отправить клиенту.</p>
+  <p class="lead acc">Режим для бухгалтера: те же расчёты, но с формулами, статьями и текстом норм, которые можно скопировать или переслать.</p>
 
   <!-- 1. Кто вы -->
   <div class="card" id="who">
@@ -197,7 +198,7 @@
 
   <!-- 3. Вопросы -->
   <h2>Частые вопросы с расчётом</h2>
-  <p class="sub">Цифры в расчётах можно менять. Ответ можно отправить клиенту или скопировать норму со ссылкой на закон.</p>
+  <p class="sub">Цифры в расчётах можно менять. Расчётом можно поделиться, а в режиме бухгалтера скопировать норму со ссылкой на закон.</p>
 
   <article class="qa" id="q-cost">
     <div class="top"><span class="tag ok">Принято</span></div>
@@ -211,7 +212,7 @@
     </div>
     <p class="vyvod own" id="c1v"></p>
     <div class="acts">
-      <a class="wa" id="c1wa" target="_blank" rel="noopener">Отправить клиенту в WhatsApp</a>
+      <a class="full" href="/kalkulyator-zarplaty.html">Полный расчёт в калькуляторе зарплаты ›</a>
       <button class="acc" data-copy="cost">Скопировать нормы со ссылками</button>
     </div>
     <a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z6958" target="_blank" rel="noopener">Налоговый кодекс, ст. 403 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z9450" target="_blank" rel="noopener">ст. 556 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z9471" target="_blank" rel="noopener">ст. 557 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2300000224#z3208" target="_blank" rel="noopener">Социальный кодекс, ст. 249 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2300000224#z3232" target="_blank" rel="noopener">ст. 251 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2300000224#z3113" target="_blank" rel="noopener">ст. 244 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/Z1500000405#z27" target="_blank" rel="noopener">Закон об ОСМС, ст. 27 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/Z1500000405#z28" target="_blank" rel="noopener">ст. 28 ›</a>
@@ -230,7 +231,7 @@
     </div>
     <p class="verdict" id="c2v"></p>
     <div class="acts">
-      <a class="wa" id="c2wa" target="_blank" rel="noopener">Отправить клиенту в WhatsApp</a>
+      <button class="sh" data-share="ep"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Поделиться расчётом</button>
       <button class="acc" data-copy="ep">Скопировать норму со ссылкой</button>
     </div>
     <a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z12988" target="_blank" rel="noopener">Налоговый кодекс, ст. 820-823 ›</a>
@@ -250,7 +251,7 @@
     </div>
     <p class="verdict" id="c3v"></p>
     <div class="acts">
-      <a class="wa" id="c3wa" target="_blank" rel="noopener">Отправить клиенту в WhatsApp</a>
+      <button class="sh" data-share="sn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Поделиться расчётом</button>
       <button class="acc" data-copy="sn">Скопировать норму со ссылкой</button>
     </div>
     <a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z9450" target="_blank" rel="noopener">Налоговый кодекс, ст. 556 п. 3 ›</a>
@@ -464,7 +465,6 @@
       $('c1v').innerHTML = '<b>Вывод для владельца:</b> сверху оклада закладывайте около '+(g?Math.round(e/g*1000)/10:0).toString().replace('.',',')+'% на налоги и взносы работодателя.';
     }
     var t = 'Расчёт на 2027 год ('+NAMES[r]+'): оклад '+fmt(g)+(net!==null?', на руки '+fmt(net):'')+', сверху платит работодатель '+fmt(e)+', всего расходы '+fmt(g+e)+' в месяц. Подробнее: '+location.href.split('#')[0]+'#q-cost';
-    $('c1wa').href = 'https://wa.me/?text='+encodeURIComponent(t);
   }
 
   // Вопрос 2: ЕП
@@ -476,7 +476,7 @@
     $('c2f').textContent = 'Обычный порядок: ОПВ 10% + ВОСМС 2% + ИПН ('+fmt(ipn(g,2027))+') + ОПВР 4,5% + СО 5% × (оклад − ОПВ) + ООСМС 3%. ЕП: 25,8% × оклад. Точка равенства около 201 000 ₸.';
     $('c2v').textContent = d>=0 ? 'При окладе '+fmt(g)+' единый платёж выгоднее.' : 'При окладе '+fmt(g)+' обычный порядок выгоднее.';
     var t='Сравнение на 2027 год, упрощёнка, оклад '+fmt(g)+': обычный порядок '+fmt(a)+' в месяц, единый платёж '+fmt(b)+'. '+$('c2v').textContent+' Поменять порядок в середине года нельзя. Подробнее: '+location.href.split('#')[0]+'#q-ep';
-    $('c2wa').href='https://wa.me/?text='+encodeURIComponent(t);
+    SHARE.ep=t;
   }
 
   // Вопрос 3: минимальный соцналог
@@ -491,15 +491,24 @@
     else v='База выше 14 МРП, минимум не применяется.';
     $('c3v').textContent = v;
     var t='Соцналог 2027, оклад '+fmt(g)+': платить '+fmt(pay)+' в месяц. '+v+' Подробнее: '+location.href.split('#')[0]+'#q-sn';
-    $('c3wa').href='https://wa.me/?text='+encodeURIComponent(t);
+    SHARE.sn=t;
   }
 
+  var SHARE = {};
   var COPY = {
     cost:'Налоговый кодекс РК, ст. 403 (базовый вычет 30 МРП), ст. 556 и 557 (соцналог 6%, минимум 14 МРП), ст. 558 (СО не вычитается): https://adilet.zan.kz/rus/docs/K2500000214\nСоциальный кодекс РК (ОПВ 10%, ОПВР 4,5% с 2027, СО 5%): https://adilet.zan.kz/rus/docs/K2300000224\nЗакон об ОСМС (ВОСМС 2%, ООСМС 3%): https://adilet.zan.kz/rus/docs/Z1500000405',
     ep:'Налоговый кодекс РК, ст. 820-823: единый платёж 24,8% (2026), 25,8% (2027), 26,3% (2028); заменяет ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС; для упрощённой декларации и КХ; порядок не меняется в течение года. https://adilet.zan.kz/rus/docs/K2500000214',
     sn:'Налоговый кодекс РК, ст. 556 п. 3: «В случае если объект налогообложения … составляет за календарный месяц сумму от одного теңге до 14-кратного месячного расчетного показателя, действующего на первое число этого календарного месяца, то объект налогообложения определяется исходя из 14-кратного месячного расчетного показателя». Не применяется в месяц приёма и увольнения. https://adilet.zan.kz/rus/docs/K2500000214'
   };
   function toast(t){ var el=$('toast'); el.textContent=t; el.classList.add('on'); setTimeout(function(){el.classList.remove('on');},1800); }
+  document.querySelectorAll('[data-share]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = SHARE[b.getAttribute('data-share')] || '';
+      if (navigator.share && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) { navigator.share({text:t}).catch(function(){}); return; }
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){toast('Расчёт скопирован, вставьте его в сообщение');},function(){toast('Не удалось скопировать');});
+      else toast('Не удалось скопировать');
+    });
+  });
   document.querySelectorAll('[data-copy]').forEach(function(b){
     b.addEventListener('click', function(){
       var t = COPY[b.getAttribute('data-copy')];
