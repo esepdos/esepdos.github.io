@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТЕСТ: варианты страницы «Налоги 2027» | EsepDos</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Все варианты оформления налоговых страниц для сравнения.">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Налоги простым языком">
+<meta property="og:description" content="Коротко, с выводом для владельца и ссылкой на закон">
+<meta property="og:image" content="https://esepdos.kz/og-esepdos-sq2.png">
+<style>
+  :root{--teal:#1f9e90;--tealbg:#e8f6f4;--tealdk:#13675e;--ink:#12161c;--hint:#5b6470;--line:#e4e7eb;--bg:#f6f7f9}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .top{position:sticky;top:0;z-index:30;background:rgba(246,247,249,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 6px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+  .brand img{width:30px;height:30px}
+  .brand b{font-size:16px}
+  .test{font-size:12px;color:#6b4a12;background:#fff7dc;border:1px solid #f1d58a;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+  .tabs button{flex:0 0 auto;font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:11px;cursor:pointer;white-space:nowrap}
+  .tabs button.on{border-color:var(--teal);background:var(--tealbg);color:var(--tealdk)}
+  .about{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--hint);padding:12px 0}
+  .about b{color:var(--ink)}
+  .about a{color:var(--tealdk);font-weight:700;text-decoration:none;white-space:nowrap}
+  .frame{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:30px}
+  iframe{display:block;width:100%;height:80vh;border:0}
+  .head{min-width:0}.test{overflow:hidden;text-overflow:ellipsis;min-width:0}
+  @media (max-width:560px){.test .long{display:none}.frame{margin:0 -16px 30px;border-radius:0;border-left:0;border-right:0}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <div class="head">
+      <a class="brand" href="/"><img src="/favicon-192.png" alt=""><b>EsepDos</b></a>
+      <span class="test">Тест<span class="long">: варианты для обсуждения, не на сайте</span></span>
+    </div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="about"><span id="desc"></span><a id="open" href="#" target="_blank" rel="noopener">Открыть отдельно ›</a></div>
+  <div class="frame"><iframe id="fr" title="Вариант страницы"></iframe></div>
+</div>
+<script>
+(function(){
+  var V = [
+    {id:'v2', name:'Макет 2: под ваш бизнес', url:'/preview/nalogi-2027-v2.html', d:'Выбираете, кто вы, режим, НДС и сотрудников: показываются только ваши изменения. Есть режим бухгалтера.'},
+    {id:'v1', name:'Налоги в 2027 году', url:'/preview/nalogi-2027.html', d:'Одна длинная страница: вопросы и ответы с таблицами и выводами.'},
+    {id:'spisok', name:'Список', url:'/preview/varianty/spisok.html', d:'«Налоги простым языком»: короткие ответы на частые вопросы списком.'},
+    {id:'zapis', name:'Страница записи', url:'/preview/varianty/zapis.html', d:'Одна тема на своей странице, пример: минимальный соцналог 3 942 ₸.'},
+    {id:'obzor', name:'Обзор 2027', url:'/preview/varianty/obzor.html', d:'Что меняется с 1 января 2027: принято, обсуждается и что сделать до Нового года.'},
+    {id:'kartochki', name:'Карточки', url:'/preview/varianty/kartochki.html', d:'«Налоги простым языком» в виде карточек.'},
+    {id:'po-datam', name:'По датам', url:'/preview/varianty/po-datam.html', d:'«Налоги простым языком», сгруппированные по датам.'}
+  ];
+  var $ = function(i){return document.getElementById(i);};
+  var fr = $('fr'), tabs = $('tabs');
+  V.forEach(function(v, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = (i+1)+'. '+v.name; b.dataset.id = v.id;
+    b.onclick = function(){ show(v.id, true); };
+    tabs.appendChild(b);
+  });
+  function show(id, push){
+    var v = V.filter(function(x){return x.id===id;})[0] || V[0];
+    [].forEach.call(tabs.children, function(b){
+      var on = b.dataset.id===v.id; b.classList.toggle('on', on);
+      if (on && push) b.scrollIntoView({block:'nearest', inline:'nearest'});
+    });
+    $('desc').innerHTML = '<b>'+v.name+'.</b> '+v.d;
+    $('open').href = v.url;
+    fr.style.height = '80vh';
+    fr.src = v.url;
+    if (push) history.replaceState(null, '', '#'+v.id);
+  }
+  // высота по содержимому (страницы с того же сайта)
+  setInterval(function(){
+    try {
+      var d = fr.contentDocument; if (!d || !d.documentElement) return;
+      var b = d.body, cs = d.defaultView.getComputedStyle(b);
+      var h = Math.ceil(b.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom));
+      if (h > 200 && Math.abs(h - fr.offsetHeight) > 4) fr.style.height = h + 'px';
+    } catch(e) {}
+  }, 500);
+  // ссылки внутри вариантов на другие варианты открываем вкладкой
+  fr.addEventListener('load', function(){
+    try {
+      fr.contentDocument.addEventListener('click', function(e){
+        var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+        var p = a.pathname, m = V.filter(function(x){return x.url===p;})[0];
+        if (m && !a.hash) { e.preventDefault(); show(m.id, true); window.scrollTo(0,0); }
+      });
+    } catch(e) {}
+  });
+  window.addEventListener('hashchange', function(){ show(location.hash.slice(1), false); });
+  show(location.hash.slice(1), false);
+})();
+</script>
+</body>
+</html>
