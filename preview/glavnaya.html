@@ -215,9 +215,11 @@
   .cta-wa{margin:12px 0 0;font-size:15px;color:var(--muted,#6b7280)}
   .cta-wa a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#128c4a;text-decoration:underline;text-underline-offset:3px}
   .fgrid .fbrand+div{max-width:420px}
-  @media (max-width:599px){.fgrid{grid-template-columns:1fr 1fr;gap:22px 16px}.fgrid>div:first-child,.fgrid>div:nth-child(4),.fgrid>div:nth-child(5){grid-column:1/-1}}
-  @media (min-width:600px) and (max-width:959px){.fgrid>div:first-child{grid-column:1/-1}}
-  @media (min-width:960px){.fgrid{grid-template-columns:1.6fr 1fr 1fr 1.2fr 1.2fr!important}}
+  .legal{align-items:baseline}.legal .lg-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-left:auto}.legal .lg-links a{color:#8a939d}.legal .lg-links a:hover{color:#fff}
+  @media (max-width:959px){.legal .lg-links{margin-left:0;width:100%}footer{padding-bottom:84px}}
+  @media (max-width:599px){.fgrid{grid-template-columns:1fr 1fr;gap:22px 16px}.fgrid>div:first-child,.fgrid>div:nth-child(4){grid-column:1/-1}}
+  @media (min-width:600px) and (max-width:959px){.fgrid{grid-template-columns:1fr 1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+  @media (min-width:960px){.fgrid{grid-template-columns:1.6fr 1fr 1fr 1.2fr!important}}
   .cta-end p{margin:0 0 10px}
   @media (min-width:960px){h1.ph{font-size:38px}.cta-end .btn{display:inline-block;min-width:260px;margin:6px}}
   .dd-m{display:flex;flex-direction:column;padding-left:14px}
@@ -493,14 +495,6 @@
         </ul>
       </div>
       <div>
-        <h4>Правовая информация</h4>
-        <ul>
-          <li><a href="/privacy.html">Политика конфиденциальности</a></li>
-          <li><a href="/terms.html">Пользовательское соглашение</a></li>
-          <li><a href="/o-nas.html#privacy">Конфиденциальность и NDA</a></li>
-        </ul>
-      </div>
-      <div>
         <h4>Контакты</h4>
         <ul>
           <li><a href="tel:+77052747373">+7 705 274 73 73</a></li>
@@ -515,6 +509,7 @@
     <div class="legal">
       <span>© 2026 EsepDos</span>
       <span>ИП Ахметова Арайлым Дарханқызы, г. Алматы</span>
+      <span class="lg-links"><a href="/privacy.html">Политика конфиденциальности</a><a href="/terms.html">Пользовательское соглашение</a><a href="/o-nas.html#privacy">Конфиденциальность и NDA</a></span>
     </div>
   </div>
 </footer>
