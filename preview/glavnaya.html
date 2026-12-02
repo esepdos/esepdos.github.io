@@ -328,6 +328,27 @@ html[data-theme=dark] .cm-opts button.on{background:var(--tealbg)!important;bord
 main{padding-top:44px!important}
 .palsw .th{border-left:1px solid #d6dbe1;border-radius:0 999px 999px 0;font-size:15px;padding:6px 10px}
 @media (max-width:420px){.palsw button{padding:8px 7px;font-size:12px;gap:4px}.palsw button i{width:10px;height:10px}}
+
+/* Ночная тема: варианты светлее (тест) */
+html[data-theme=dark][data-dk=dim]{--bg:#22272e;--card:#2d333b;--line:#444c56;--bg2:#262c34;--ink:#e1e6ec;--hint:#a8b3bf}
+html[data-theme=dark][data-dk=dim] header{background:rgba(34,39,46,.92)!important}
+html[data-theme=dark][data-dk=dim] footer{background:#1c2128!important}
+html[data-theme=dark][data-dk=dim][data-pal=n]{--bg:#1b2433;--card:#243046;--line:#34425a;--bg2:#1f2a3c}
+html[data-theme=dark][data-dk=dim][data-pal=n] header{background:rgba(27,36,51,.92)!important}
+html[data-theme=dark][data-dk=dim][data-pal=n] footer{background:#151d2a!important}
+html[data-theme=dark][data-dk=dusk]{--bg:#2f3742;--card:#3a4350;--line:#4c5664;--bg2:#343c48;--ink:#f1f4f7;--hint:#bcc5cf;--tealbg:#1d4a45}
+html[data-theme=dark][data-dk=dusk] header{background:rgba(47,55,66,.92)!important}
+html[data-theme=dark][data-dk=dusk] footer{background:#262d36!important}
+html[data-theme=dark][data-dk=dusk][data-pal=n]{--bg:#2a3850;--card:#34445f;--line:#46577a;--bg2:#2f3e58;--tealbg:#1c4250}
+html[data-theme=dark][data-dk=dusk][data-pal=n] header{background:rgba(42,56,80,.92)!important}
+html[data-theme=dark][data-dk=dusk][data-pal=n] footer{background:#22304a!important}
+html[data-theme=dark][data-dk=dusk] .lead,html[data-theme=dark][data-dk=dusk] .who,html[data-theme=dark][data-dk=dusk] .inc,html[data-theme=dark][data-dk=dusk] details .b,html[data-theme=dark][data-dk=dusk] .nav a{color:#d6dde5}
+.dksw{position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:114px;display:none;gap:3px;background:#fff;border:1px solid #d6dbe1;border-radius:999px;padding:4px;box-shadow:0 8px 24px rgba(18,22,28,.18);font:600 13px/1 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html[data-theme=dark] .dksw{display:flex}
+.dksw button{border:0;background:transparent;border-radius:999px;padding:8px 11px;cursor:pointer;font:inherit;color:#3a424c;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dksw button i{width:12px;height:12px;border-radius:50%;display:block;border:1px solid #c9d0d8}
+.dksw button[aria-pressed=true]{background:#12161c;color:#fff}
+@media (max-width:420px){.dksw button{padding:8px 7px;font-size:12px;gap:4px}}
 </style>
 </head>
 <body>
@@ -660,6 +681,11 @@ main{padding-top:44px!important}
 <button data-p="n"><i style="background:#0f2440;box-shadow:inset -5px 0 0 #2ed3b5"></i>Синий</button>
 <button class="th" aria-label="Тёмная или светлая тема" title="Тёмная или светлая тема">☾</button>
 </div>
+<div class="dksw" role="group" aria-label="Ночная тема">
+<button data-d="dark"><i style="background:#0d131a"></i>Тёмная</button>
+<button data-d="dim"><i style="background:#2d333b"></i>Приглушённая</button>
+<button data-d="dusk"><i style="background:#3a4350"></i>Сумеречная</button>
+</div>
 <script>
 (function(){
 var D=document.documentElement;
@@ -668,21 +694,24 @@ var LL={a:'/preview/logo-seychas.svg',b:'/preview/logo-biryuza.svg',n:'/preview/
 var head=document.querySelector('.brand img'), foot=document.querySelector('.fmark');
 var bs=[].slice.call(document.querySelectorAll('.palsw button[data-p]'));
 var th=document.querySelector('.palsw .th');
+var ds=[].slice.call(document.querySelectorAll('.dksw button')),dk='dark';
 var p='b',t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
-try{p=localStorage.getItem('pal')||p;t=localStorage.getItem('theme')||t}catch(e){}
+try{p=localStorage.getItem('pal')||p;t=localStorage.getItem('theme')||t;dk=localStorage.getItem('dk')||dk}catch(e){}
 if(!L[p])p='b';
 function draw(){
- D.setAttribute('data-pal',p);D.setAttribute('data-theme',t);
+ D.setAttribute('data-pal',p);D.setAttribute('data-theme',t);D.setAttribute('data-dk',dk);
+ ds.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-d')===dk)});
  LL.n='/preview/logo-siniy-noch1.svg';
  if(head)head.src=(t==='dark'?LL:L)[p];
 
  if(foot)foot.src=LL[p];
  bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-p')===p)});
  th.textContent=t==='dark'?'☀':'☾';
- try{localStorage.setItem('pal',p);localStorage.setItem('theme',t)}catch(e){}
+ try{localStorage.setItem('pal',p);localStorage.setItem('theme',t);localStorage.setItem('dk',dk)}catch(e){}
 }
 bs.forEach(function(b){b.onclick=function(){p=b.getAttribute('data-p');draw()}});
 th.onclick=function(){t=t==='dark'?'light':'dark';draw()};
+ds.forEach(function(b){b.onclick=function(){dk=b.getAttribute('data-d');draw()}});
 draw();
 })();
 </script>
