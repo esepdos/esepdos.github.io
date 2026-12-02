@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТЕСТ: синий. Калькулятор зарплаты 2026: на руки и затраты | EsepDos</title>
+<meta name="description" content="Сколько сотрудник получит на руки и сколько он стоит работодателю в 2026 году: ОПВ, ВОСМС, ИПН, ОПВР, СО, ООСМС, социальный налог. ОУР и упрощёнка.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Калькулятор зарплаты 2026">
+<meta property="og:description" content="На руки и затраты работодателя">
+<meta property="og:image" content="https://esepdos.kz/og-esepdos-sq2.png">
+<style>
+  :root{--teal:#1f9e90;--tealbg:#e8f6f4;--gold:#f4c542;--ink:#12161c;--hint:#5b6470;--line:#e4e7eb;--bg:#f6f7f9}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:0 18px}
+  header{position:sticky;top:0;z-index:30;background:rgba(246,247,249,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+  .brand img{width:34px;height:34px}
+  .brand b{display:block;font-size:17px;line-height:1.1}.brand small{display:block;font-size:12px;color:var(--hint)}
+  .hbtn{font-size:14px;font-weight:600;color:var(--teal);text-decoration:none;padding:8px 12px;border-radius:10px;background:var(--tealbg)}
+  h1{font-size:28px;line-height:1.2;margin:24px 0 8px}
+  .lead{color:#2b323b;margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  .grid>*{min-width:0}
+  .in span{white-space:nowrap}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+  .card h2{font-size:18px;margin:0 0 12px}
+  label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+  .in{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+  .in:focus-within{border-color:var(--teal)}
+  .in input{flex:1;border:0;outline:0;font:inherit;font-size:17px;padding:11px 12px;background:transparent;min-width:0}
+  .in span{padding:0 12px;color:var(--hint);font-size:14px}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{flex:1;min-width:120px;font:inherit;font-size:14px;font-weight:600;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+  .seg button.on{border-color:var(--teal);background:var(--tealbg);color:#13675e}
+  .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:400;margin:10px 0 0;cursor:pointer}
+  .chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--teal)}
+  .res{position:sticky;top:72px}
+  .big{font-size:30px;font-weight:800;line-height:1.1;margin:2px 0 4px}
+  .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+  .row:first-of-type{border-top:0}
+  .row b{white-space:nowrap}
+  .row.tot{font-weight:700;border-top:2px solid var(--ink)}
+  .muted{color:var(--hint);font-size:13px}
+  h3{font-size:15px;margin:16px 0 4px}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:16px;padding:14px;border-radius:14px;margin-top:10px}
+  .btn-wa{background:#25d366;color:#fff}
+  .btn-ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+  table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+  td,th{overflow-wrap:anywhere}
+  td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--hint);font-weight:600}
+  footer{padding:24px 0 34px;font-size:13px;color:var(--hint);text-align:center}
+  footer a{color:var(--teal)}
+  @media (min-width:820px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}h1{font-size:34px}}
+
+
+  .fab{position:fixed;right:16px;bottom:16px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(18,22,28,.28);text-decoration:none;transition:transform .15s}
+  .fab:hover{transform:scale(1.06)}
+  @media (min-width:960px){.fab{right:28px;bottom:28px;width:62px;height:62px}}
+</style>
+<!-- Яндекс Метрика: счётчик посещений сайта (только esepdos.kz, без Вебвизора) -->
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114790636,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a,button");if(!a)return;var h=a.getAttribute("href")||"";var g=h.indexOf("wa.me")>=0?"whatsapp":h.indexOf("tel:")===0?"phone":h==="#calc"?"calc":h.indexOf("app.esepdos.kz")>=0?"login":h.indexOf("demo")>=0?"demo":"";if(g)ym(114790636,"reachGoal",g);},true);</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114790636" width="1" height="1" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://esepdos.kz/"}, {"@type": "ListItem", "position": 2, "name": "Полезное", "item": "https://esepdos.kz/poleznoe.html"}, {"@type": "ListItem", "position": 3, "name": "Калькуляторы", "item": "https://esepdos.kz/kalkulyatory.html"}, {"@type": "ListItem", "position": 4, "name": "Калькулятор зарплаты", "item": "https://esepdos.kz/kalkulyator-zarplaty.html"}]}</script>
+<style>.sel{width:100%;padding:10px 12px;border:1px solid var(--line,#e4e7eb);border-radius:12px;font:inherit;font-size:15px;background:#fff;margin-bottom:6px}#reg button{font-size:14px}</style>
+<link rel="stylesheet" href="/preview/cvet.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/"><img src="/preview/logo-siniy.svg" width="34" height="34" alt="EsepDos"><div><b class="wm"><span class="w1">Esep</span><span class="w2">Dos</span></b><small>Полезное</small></div></a>
+  <a class="hbtn" href="/kalkulyatory.html">Все калькуляторы</a>
+</div></header>
+
+<main class="wrap">
+  <h1>Калькулятор зарплаты 2026</h1>
+  <p class="lead">Сколько сотрудник получит на руки и сколько он на самом деле стоит работодателю. По ставкам 2026 года и новому Налоговому кодексу Республики Казахстан.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Данные</h2>
+      <label>Что вы знаете</label>
+      <div class="seg" id="mode"><button class="on" data-v="net">Сумма на руки</button><button data-v="gross">Начислено (до налогов)</button></div>
+      <label for="sum" id="sumLabel">Сколько сотрудник должен получить на руки</label>
+      <div class="in"><input id="sum" inputmode="numeric" value="300 000"><span>₸</span></div>
+      <label>Налоговый режим работодателя</label>
+      <div class="seg" id="reg"><button class="on" data-v="our">ТОО на ОУР</button><button data-v="ip">ИП на ОУР</button><button data-v="snr">Упрощёнка</button></div>
+      <label class="chk"><input type="checkbox" id="ded" checked> Применять базовый вычет 30 МРП (129 750 ₸): только по заявлению сотрудника и только на одном месте работы</label>
+      <label for="cat">Кто сотрудник</label>
+      <select id="cat" class="sel">
+        <option value="obych">Обычный сотрудник</option>
+        <option value="pens">Получает пенсию по возрасту</option>
+        <option value="inv12b">Инвалидность I или II группы, бессрочно</option>
+        <option value="inv12">Инвалидность I или II группы, не бессрочно</option>
+        <option value="inv3">Инвалидность III группы</option>
+        <option value="stud">Студент очной формы</option>
+        <option value="alka">Многодетная мать: «Алтын алқа», «Күміс алқа», «Мать-героиня»</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="b1975"> Родился до 1 января 1975 года (за него нет ОПВР)</label>
+      <label class="chk"><input type="checkbox" id="kid"> Растит ребёнка с инвалидностью или ветеран: вычет по ИПН 882 МРП в год, по заявлению</label>
+      <label class="chk"><input type="checkbox" id="hire"> Месяц приёма или увольнения (соцналог без минимума 14 МРП)</label>
+      <p class="muted" id="catNote" style="font-size:13px;margin:8px 0 0"></p>
+    </div>
+
+    <div class="card res" aria-live="polite">
+      <div class="muted">На руки сотруднику</div>
+      <div class="big" id="net">0</div>
+      <div class="muted" id="cost"></div>
+      <h3>Удерживается из зарплаты</h3>
+      <div class="row"><span>Начислено</span><b id="o-gross"></b></div>
+      <div class="row"><span>ОПВ, 10%</span><b id="o-opv"></b></div>
+      <div class="row"><span>ВОСМС, 2%</span><b id="o-vosms"></b></div>
+      <div class="row"><span>ИПН</span><b id="o-ipn"></b></div>
+      <div class="row tot"><span>На руки</span><b id="o-net"></b></div>
+      <h3>Платит работодатель сверху</h3>
+      <div class="row"><span>ОПВР, 3,5%</span><b id="o-opvr"></b></div>
+      <div class="row"><span>СО, 5%</span><b id="o-so"></b></div>
+      <div class="row"><span>ООСМС, 3%</span><b id="o-oosms"></b></div>
+      <div class="row"><span>Социальный налог</span><b id="o-sn"></b></div>
+      <div class="row tot"><span>Всего стоит работодателю</span><b id="o-total"></b></div>
+      <a class="btn btn-ghost" href="/kalkulyator-pribyli.html">Калькулятор прибыли</a>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h2>Ставки 2026, по которым считает калькулятор</h2>
+    <table>
+      <tr><th>Что</th><th>Ставка</th><th>С какой суммы</th></tr>
+      <tr><td>ОПВ (пенсионные, работник)</td><td>10%</td><td>начислено, не больше 50 МЗП (4 250 000)</td></tr>
+      <tr><td>ВОСМС (медстрахование, работник)</td><td>2%</td><td>начислено, не больше 20 МЗП (1 700 000)</td></tr>
+      <tr><td>ИПН</td><td>10%, 15% с годового дохода сверх 8 500 МРП</td><td>начислено минус ОПВ, ВОСМС и вычет 30 МРП</td></tr>
+      <tr><td>ОПВР (пенсионные, работодатель)</td><td>3,5%</td><td>начислено, не меньше МЗП и не больше 50 МЗП</td></tr>
+      <tr><td>СО (соцотчисления)</td><td>5%</td><td>начислено минус ОПВ, от 1 до 7 МЗП</td></tr>
+      <tr><td>ООСМС (медстрахование, работодатель)</td><td>3%</td><td>начислено, не больше 40 МЗП</td></tr>
+      <tr><td>Социальный налог</td><td>6% (на упрощёнке не платится)</td><td>начислено минус ОПВ и ВОСМС, СО больше не вычитаются</td></tr>
+    </table>
+    <p class="muted">ВОСМС 2% калькулятор удерживает со всех категорий: прямого освобождения работника в Законе об ОСМС нет, за льготников государство платит отдельно. Если ваш бухгалтер не удерживает ВОСМС с пенсионеров или студентов, сумма на руки будет больше на 2%. Нерезидентов калькулятор не считает. Соцналог на ОУР: ТОО 6%, не меньше чем с 14 МРП (НК ст. 556 п. 3; минимум не применяется в месяц приёма и в месяц увольнения работника, а если доход за месяц не начислен, соцналога нет), ИП 1 МРП за работника (НК ст. 557).</p>
+    <p class="muted">МРП 2026: 4 325 ₸, МЗП 2026: 85 000 ₸ (Закон РК «О республиканском бюджете на 2026-2028 годы»). Ставка 15% считается по годовому доходу нарастающим итогом; калькулятор показывает её помесячно, примерно. Расчёт ориентировочный и не учитывает льготы отдельных категорий, больничные, отпускные и вычеты кроме базового.</p>
+  </div>
+</main>
+<footer>© 2026 EsepDos · <a href="/">esepdos.kz</a> · <a href="/privacy.html">Политика конфиденциальности</a></footer>
+
+<script>
+  const MZP = 85000, MRP = 4325, DED = 30 * MRP, THR = 8500 * MRP / 12;
+  const CAT = {
+    obych:{t:''},
+    pens:{opv:0,opvr:0,so:0,oosms:0,t:'Пенсионер: нет ОПВ (Соц. кодекс ст. 248), ОПВР (ст. 251), СО (ст. 243) и ООСМС (Закон об ОСМС ст. 26-27).'},
+    inv12b:{opv:0,opvr:0,oosms:0,sd:5000,t:'Бессрочная инвалидность I-II группы: нет ОПВ (можно платить по заявлению), ОПВР, ООСМС; вычет по ИПН 5 000 МРП в год (НК ст. 404).'},
+    inv12:{oosms:0,sd:5000,t:'Инвалидность I-II группы не бессрочно: нет ООСМС; вычет по ИПН 5 000 МРП в год (НК ст. 404).'},
+    inv3:{oosms:0,sd:882,t:'Инвалидность III группы: нет ООСМС; вычет по ИПН 882 МРП в год (НК ст. 404).'},
+    stud:{oosms:0,t:'Студент очной формы: нет ООСМС (Закон об ОСМС ст. 26).'},
+    alka:{oosms:0,t:'Многодетная мать с наградой: нет ООСМС (Закон об ОСМС ст. 26).'}
+  };
+  const $ = id => document.getElementById(id);
+  const r = v => Math.round(v);
+  const fmt = v => r(v).toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₸';
+  let mode = 'net', reg = 'our';
+
+  function fromGross(g) {
+    const c = CAT[$('cat').value] || {}, ded = $('ded').checked;
+    const k = (f, v) => (f in c ? 0 : v);
+    const opv = k('opv', r(0.10 * Math.min(g, 50 * MZP)));
+    const vosms = r(0.02 * Math.min(g, 20 * MZP));
+    const sd = ((c.sd || 0) + ($('kid').checked ? 882 : 0)) * MRP / 12;
+    const base = Math.max(0, g - opv - vosms - (ded ? DED : 0) - sd);
+    const ipn = r(0.10 * Math.min(base, THR) + 0.15 * Math.max(0, base - THR));
+    const net = g - opv - vosms - ipn;
+    const opvr = ($('b1975').checked || 'opvr' in c) ? 0 : (g > 0 ? r(0.035 * Math.min(Math.max(g, MZP), 50 * MZP)) : 0);
+    const so = ('so' in c || g <= 0) ? 0 : r(0.05 * Math.min(Math.max(g - opv, MZP), 7 * MZP));
+    const oosms = k('oosms', r(0.03 * Math.min(g, 40 * MZP)));
+    let sn = 0;
+    if (reg === 'our') { let b = Math.max(0, g - opv - vosms); if (b > 0 && b < 14 * MRP && !$('hire').checked) b = 14 * MRP; sn = r(0.06 * b); }
+    else if (reg === 'ip') sn = g > 0 ? MRP : 0;
+    return { g, opv, vosms, ipn, net, opvr, so, oosms, sn, total: g + opvr + so + oosms + sn };
+  }
+  function fromNet(target) {
+    let lo = target, hi = target * 2 + 200000;
+    for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (fromGross(mid).net < target) lo = mid; else hi = mid; }
+    return fromGross(Math.round(hi));
+  }
+  function calc() {
+    const v = parseFloat(String($('sum').value).replace(/\s/g, '')) || 0;
+    const x = mode === 'gross' ? fromGross(v) : fromNet(v);
+    $('net').textContent = fmt(x.net);
+    $('cost').textContent = 'Работодателю сотрудник обходится в ' + fmt(x.total) + ' в месяц';
+    $('o-gross').textContent = fmt(x.g);
+    $('o-opv').textContent = x.opv || !x.g ? '−' + fmt(x.opv) : 'нет';
+    $('o-vosms').textContent = '−' + fmt(x.vosms);
+    $('o-ipn').textContent = '−' + fmt(x.ipn);
+    $('o-net').textContent = fmt(x.net);
+    $('o-opvr').textContent = x.opvr || !x.g ? fmt(x.opvr) : 'нет';
+    $('o-so').textContent = x.so || !x.g ? fmt(x.so) : 'нет';
+    $('o-oosms').textContent = x.oosms || !x.g ? fmt(x.oosms) : 'нет';
+    $('o-sn').textContent = reg === 'snr' ? 'нет на упрощёнке' : fmt(x.sn) + (reg === 'ip' ? ' (1 МРП)' : '');
+    $('catNote').textContent = (CAT[$('cat').value] || {}).t || '';
+    $('o-total').textContent = fmt(x.total);
+  }
+  function seg(id, cb) { $(id).querySelectorAll('button').forEach(b => b.onclick = () => { $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset.v); calc(); }); }
+  seg('mode', v => { mode = v; $('sumLabel').textContent = v === 'gross' ? 'Зарплата, начислено за месяц' : 'Сколько сотрудник должен получить на руки'; });
+  seg('reg', v => { reg = v; });
+  $('sum').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, ''); e.target.value = d ? Number(d).toLocaleString('ru-RU').replace(/,/g, ' ') : ''; calc(); });
+  ['ded','b1975','kid','hire','cat'].forEach(id => $(id).onchange = calc);
+  calc();
+</script>
+
+<a class="fab" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="Написать в WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+</body>
+</html>
