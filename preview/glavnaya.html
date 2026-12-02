@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ТЕСТ: Финансовый директор на аутсорсе в Алматы и по Казахстану | EsepDos</title>
+<title>ТЕСТ: цвет. Финансовый директор на аутсорсе в Алматы и по Казахстану | EsepDos</title>
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="icon" type="image/svg+xml" href="/logo.svg">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -251,17 +251,44 @@
   .wrap{max-width:1280px;padding:0 40px}
   header{background:rgba(255,255,255,.95);box-shadow:0 1px 0 var(--line),0 6px 18px rgba(18,22,28,.05)}
   header .wrap{max-width:1440px}
-  main.wrap>section{position:relative;padding:64px 0;box-shadow:0 0 0 100vmax var(--band,#fff);clip-path:inset(0 -100vmax);background:var(--band,#fff)}
-  main.wrap>section:nth-of-type(2),main.wrap>section#case,main.wrap>section#faq{--band:var(--bg)}
+  main.wrap>section{position:relative;padding:64px 0;background:var(--band,#fff);box-shadow:0 0 0 100vmax var(--band,#fff);clip-path:inset(0 -100vmax)}
+  main.wrap>section:nth-of-type(even){--band:var(--bg)}
   main.wrap>section:nth-of-type(4),main.wrap>section.cta-end{--band:var(--tealbg)}
-  main.wrap>section.hero{--band:linear-gradient(180deg,#fff,#f3faf9);padding:72px 0 64px;grid-template-columns:1.1fr .9fr;gap:64px}
-  main.wrap>section.hero{background:#fff;box-shadow:0 0 0 100vmax #fff}
+  main.wrap>section.hero{--band:#fff;padding:72px 0 64px;grid-template-columns:1.1fr .9fr;gap:64px}
   h1{font-size:46px}
   .phone{width:340px;border-radius:44px}
   section>p,section>.muted{max-width:760px}
   .card,.get,.demo,.svc-c{background:#fff}
 }
 @media (min-width:1600px){.wrap{max-width:1360px}}
+</style>
+
+<style id="pal">
+html[data-pal=b]{--teal:#0f7a6c;--teal2:#14897a;--tealbg:#e5f2ef}
+html[data-pal=b] .final{background:linear-gradient(135deg,#0b5f55,#0f7a6c)}
+html[data-pal=b] .founder .ava{background:linear-gradient(135deg,#1fa894,#0b5f55)}
+html[data-pal=b] .svc-c b span{color:#0f7a6c}
+html[data-pal=b] .res,html[data-pal=b] .name-note{color:#0b4a42}
+
+html[data-pal=n]{--teal:#1e3a5f;--teal2:#2b4f7d;--tealbg:#e8f4f2;--ink:#0f2440;--gold:#1f9e90}
+html[data-pal=n] h1,html[data-pal=n] h2{color:#0f2440}
+html[data-pal=n] .btn-gold{background:#1f9e90;color:#fff;box-shadow:0 6px 18px rgba(31,158,144,.3)}
+html[data-pal=n] .btn-gold:hover{background:#17877b}
+html[data-pal=n] .sale{color:#fff}
+html[data-pal=n] .final{background:linear-gradient(135deg,#0f2440,#1e3a5f)}
+html[data-pal=n] .final .btn-gold{background:#2ed3b5;color:#0f2440}
+html[data-pal=n] .founder .ava{background:linear-gradient(135deg,#1e3a5f,#0f2440)}
+html[data-pal=n] .svc-c b span{color:#1f9e90}
+html[data-pal=n] .res,html[data-pal=n] .name-note{color:#1e3a5f}
+html[data-pal=n] footer{background:#0f2440;color:#b7c3d3}
+html[data-pal=n] ol.steps li::before{background:#1f9e90}
+
+.palsw{position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:66px;display:flex;gap:4px;background:#fff;border:1px solid #d6dbe1;border-radius:999px;padding:4px;box-shadow:0 8px 24px rgba(18,22,28,.18);font:600 13px/1 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.palsw button{border:0;background:transparent;border-radius:999px;padding:8px 12px;cursor:pointer;font:inherit;color:#3a424c;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.palsw button i{width:12px;height:12px;border-radius:50%;display:block}
+.palsw button[aria-pressed=true]{background:#12161c;color:#fff}
+main{padding-top:44px!important}
+@media (max-width:420px){.palsw button{padding:8px 9px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -587,5 +614,22 @@
 })();
 </script>
 <script src="/calc.js" defer></script>
+
+<div class="palsw" role="group" aria-label="Цвет">
+<button data-p="a"><i style="background:#1f9e90"></i>Сейчас</button>
+<button data-p="b"><i style="background:#0b5f55"></i>Бирюзовый</button>
+<button data-p="n"><i style="background:#0f2440;box-shadow:inset -5px 0 0 #2ed3b5"></i>Синий</button>
+</div>
+<script>
+(function(){
+var L={a:'/logo.svg',b:'/preview/logo-biryuza.svg',n:'/preview/logo-siniy.svg'};
+var imgs=[].slice.call(document.querySelectorAll('img[src="/logo.svg"]'));
+var bs=[].slice.call(document.querySelectorAll('.palsw button'));
+function set(p){document.documentElement.setAttribute('data-pal',p);imgs.forEach(function(i){i.src=L[p]});bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-p')===p)});try{localStorage.setItem('pal',p)}catch(e){}}
+bs.forEach(function(b){b.onclick=function(){set(b.getAttribute('data-p'))}});
+var p='b';try{p=localStorage.getItem('pal')||'b'}catch(e){}
+set(L[p]?p:'b');
+})();
+</script>
 </body>
 </html>
