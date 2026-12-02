@@ -333,6 +333,18 @@ main{padding-top:44px!important}
 .palsw .th{border-left:1px solid #d6dbe1;border-radius:0 999px 999px 0;font-size:15px;padding:6px 10px}
 @media (max-width:420px){.palsw button{padding:8px 7px;font-size:12px;gap:4px}.palsw button i{width:10px;height:10px}}
 
+/* Первый экран: входы по типу клиента и цена (тест) */
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 16px}
+.routes a{display:block;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:#fff;transition:border-color .15s,box-shadow .15s}
+.routes a:hover{border-color:var(--teal);box-shadow:0 6px 16px rgba(18,22,28,.08)}
+.routes b{display:block;font-size:15px;line-height:1.25;margin-bottom:4px}
+.routes span{display:block;font-size:13px;line-height:1.35;color:var(--hint)}
+.price1{font-size:16px;margin:14px 0 6px;color:var(--ink)}
+.price1 b{white-space:nowrap}
+html[data-theme=dark] .routes a{background:var(--card)!important;border-color:var(--line)}
+@media (max-width:700px){.routes{grid-template-columns:1fr;gap:8px}.routes a{padding:11px 14px}}
+@media (min-width:960px){main.wrap>section.hero{padding:40px 0 48px!important}.hero .lead{margin-bottom:14px}}
+
 /* Ночная тема: варианты (тест) */
 html[data-theme=dark][data-dk=navy]{--bg:#111d33;--bg2:#152340;--card:#1a2a47;--line:#2a3d5e;--ink:#eaf0f8;--hint:#a9b8cc;--tealbg:#123a48}
 html[data-theme=dark][data-dk=navy] header{background:rgba(17,29,51,.92)!important}
@@ -372,11 +384,16 @@ html[data-theme=dark] .dksw{display:flex}
   <section class="hero"><div class="hero-txt">
     <div style="color:var(--teal);font-weight:700;font-size:16px;margin-bottom:8px">Учёт, понятный собственнику, а не только бухгалтеру</div>
     <h1>Финансист покажет, сколько зарабатывает ваш бизнес и хватит ли денег на зарплату</h1>
-    <p class="who">Для владельцев малого и среднего бизнеса по всему Казахстану: от салона с одной точкой до сети магазинов или ТОО с 1С.</p>
-    <p class="lead">Ваш финансист EsepDos каждую неделю сверяет цифры из банков и ваших программ учёта, а раз в месяц показывает и объясняет: сколько заработала каждая точка, куда ушли деньги и что будет в следующем месяце. Нанимать своего финансиста не нужно.</p>
+    <p class="who">Для бизнеса по всему Казахстану: салонов и клиник, магазинов и сетей, ТОО с 1С. И для семей.</p>
+    <nav class="routes" aria-label="Кому">
+      <a href="/malyj-biznes.html"><b>Салон, клиника или магазин</b><span>готовая связка с Altegio: выручка и мастера подтягиваются сами</span></a>
+      <a href="/srednij-biznes.html"><b>Сеть или ТОО с 1С</b><span>прибыль по точкам, ОПиУ, ДДС и прогноз денег</span></a>
+      <a href="/lichnye-finansy.html"><b>Личные финансы</b><span>бюджет семьи, кредиты и накопления</span></a>
+    </nav>
+    <p class="lead">Живой финансист каждую неделю сверяет банки и ваши программы учёта, а раз в месяц объясняет, сколько заработала каждая точка и куда ушли деньги. Нанимать своего не нужно.</p>
     <div class="hero-btns"><a class="btn btn-gold" href="#calc">Рассчитать стоимость</a>
     <a class="btn btn-ghost" href="/demo-vse.html">Посмотреть демо</a></div>
-    <p class="safe"><a class="lnk" href="/tseny.html">Первый шаг: финансовая диагностика за неделю, 50 000 ₸ ›</a></p>
+    <p class="price1">Первый шаг: финансовая диагностика за неделю, <b>50 000 ₸</b>. <a class="lnk" href="/tseny.html">Все цены ›</a></p>
     <p class="safe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px;color:var(--teal)"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Данные хранятся в Казахстане. Кто и что видит, решаете вы</p>
   </div>
   <div class="hero-pic"><div class="phone"><img src="/demo-phone.jpg" width="451" height="974" alt="Приложение EsepDos: сводка за день"></div></div></section>
