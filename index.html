@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Финансовый директор на аутсорсе в Алматы и по Казахстану | EsepDos</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -409,6 +410,39 @@
     <a class="btn btn-wa" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener">Написать в WhatsApp</a>
   </div></section>
 
+  <style>.lead .card{max-width:560px;margin:0 auto}.lead h2{margin:0 0 6px}#ldForm{display:flex;flex-direction:column;gap:6px;margin-top:10px}.ld-l{font-size:14px;font-weight:600;margin-top:8px}#ldForm input:not([type=radio]):not([type=checkbox]),#ldForm select,#ldForm textarea{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%;box-sizing:border-box}#ldForm textarea{resize:vertical}.ld-r{display:flex;gap:8px;flex-wrap:wrap}.ld-r label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:15px}.ld-c{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--hint);margin-top:8px}.ld-c input{margin-top:3px}.ld-calc{background:#eef8f6;border-radius:10px;padding:8px 12px;font-size:14px;margin-top:6px}#ldForm .btn{margin-top:10px}.ld-msg{font-size:14px;min-height:18px}.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}</style>
+  <section id="zayavka" class="lead"><div class="card">
+    <h2>Оставить заявку</h2>
+    <p class="muted">Свяжемся в рабочее время, удобным для вас способом. Можно и сразу написать в WhatsApp.</p>
+    <form id="ldForm" novalidate>
+      <label class="ld-l" for="ld-name">Как к вам обращаться</label>
+      <input id="ld-name" name="name" maxlength="60" autocomplete="name" required>
+      <label class="ld-l" for="ld-contact">Телефон или Telegram</label>
+      <input id="ld-contact" name="contact" maxlength="60" autocomplete="tel" inputmode="tel" placeholder="+7 7__ ___ __ __" required>
+      <div class="ld-l">Как удобнее связаться</div>
+      <div class="ld-r">
+        <label><input type="radio" name="contact_way" value="whatsapp" checked><span>WhatsApp</span></label>
+        <label><input type="radio" name="contact_way" value="call"><span>Звонок</span></label>
+        <label><input type="radio" name="contact_way" value="telegram"><span>Telegram</span></label>
+      </div>
+      <label class="ld-l" for="ld-biz">Что нужно</label>
+      <select id="ld-biz" name="business">
+        <option value="small">Финансист для малого бизнеса</option>
+        <option value="mid">Финансист для среднего бизнеса (ТОО, 1С)</option>
+        <option value="personal">Личные и семейные финансы</option>
+        <option value="docs">EsepDos Документы</option>
+        <option value="other">Другое, напишу ниже</option>
+      </select>
+      <label class="ld-l" for="ld-note">Комментарий (необязательно)</label>
+      <textarea id="ld-note" name="note" rows="2" maxlength="500" placeholder="Например: салон, 2 точки, хочу понять прибыль"></textarea>
+      <div class="ld-calc" id="ldCalc" hidden></div>
+      <label class="ld-c"><input type="checkbox" name="consent" value="1" required><span>Согласен(на) на обработку данных для ответа на заявку по <a href="/privacy.html" target="_blank">политике конфиденциальности</a></span></label>
+      <input name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-gold" type="submit">Отправить заявку</button>
+      <div class="ld-msg" id="ldMsg" role="status"></div>
+    </form>
+  </div></section>
+
 </main>
 <div class="cm" id="calcModal" hidden>
   <div class="cm-box">
@@ -546,8 +580,10 @@
         '<p class="muted" style="margin:0;font-size:13px">Цену называем до начала работы, без вашего согласия она не меняется.</p>' +
         '<a class="btn btn-gold" style="margin-top:14px" target="_blank" rel="noopener" href="' + CONTACT + '?text=' + encodeURIComponent(msg) + '">Узнать стоимость в Telegram</a>' +
         '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + WA + '?text=' + encodeURIComponent(msg) + '">Написать в WhatsApp</a>' +
+        '<button class="btn btn-ghost" id="cmLead" style="margin-top:8px">Оставить заявку, перезвоним</button>' +
         '<button class="btn btn-ghost" id="cmAgain" style="margin-top:8px">Пересчитать</button></div>';
       document.getElementById('cmAgain').onclick = () => { A = {}; i = 0; show(); };
+      document.getElementById('cmLead').onclick = () => { const cf = { 'Вариант': r.tier, 'Расчёт': r.text }; Object.keys(A).forEach(k => { const q = Q[k]; if (!q) return; const o = q[1].find(x => String(x[0]) === String(A[k])); cf[String(q[0]).replace(/<[^>]+>/g, '').slice(0, 80)] = o ? String(o[1]).replace(/<[^>]+>/g, '') : String(A[k]); }); window.__calc = cf; close(); const z = document.getElementById('zayavka'); if (z) { z.scrollIntoView({ behavior: 'smooth' }); const n = z.querySelector('input[name=name]'); if (n) setTimeout(() => n.focus(), 500); const c = document.getElementById('ldCalc'); if (c) { c.hidden = false; c.textContent = 'К заявке приложим ваш расчёт: ' + r.tier; } } };
     }
     BACK.onclick = () => { if (i > 0) { i--; show(); } };
     function open(e) { if (e) e.preventDefault(); A = {}; i = 0; show(); M.hidden = false; document.body.style.overflow = 'hidden'; }
@@ -562,5 +598,26 @@
 
 <a class="fab" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="Написать в WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 <script>document.querySelectorAll(".dd-t[data-menu]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var d=a.parentElement;var o=d.classList.toggle("open");a.setAttribute("aria-expanded",o)})});document.addEventListener("click",function(e){document.querySelectorAll(".dd.open").forEach(function(d){if(!d.contains(e.target))d.classList.remove("open")})});</script>
+<script>
+(function () {
+  const f = document.getElementById('ldForm'); if (!f) return;
+  const msg = document.getElementById('ldMsg');
+  const err = s => { msg.style.color = '#c0563b'; msg.textContent = s; };
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f).entries());
+    d.consent = !!d.consent; d.page = location.pathname; if (window.__calc) d.calc = window.__calc;
+    if ((d.name || '').trim().length < 2) return err('Напишите, как к вам обращаться');
+    if ((d.contact || '').replace(/\D/g, '').length < 5 && !/^@?[A-Za-z0-9_]{4,}$/.test((d.contact || '').trim())) return err('Укажите телефон или ник в Telegram');
+    if (!d.consent) return err('Отметьте согласие на обработку данных');
+    const b = f.querySelector('button[type=submit]'); const bt = b.textContent; b.disabled = true; b.textContent = 'Отправляю…'; msg.textContent = '';
+    let ok = false;
+    let em = ''; try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); const j = await r.json().catch(() => ({})); ok = !!j.ok; if (!ok && r.status !== 500 && j.error) em = j.error; } catch (x) { ok = false; }
+    b.disabled = false; b.textContent = bt;
+    if (ok) { f.reset(); window.__calc = null; document.getElementById('ldCalc').hidden = true; msg.style.color = '#1f9e90'; msg.textContent = 'Спасибо! Заявка получена, свяжемся в рабочее время.'; if (window.ym) try { ym(114790636, 'reachGoal', 'lead'); } catch (x) {} }
+    else err(em || 'Не отправилось. Попробуйте ещё раз или напишите в WhatsApp: +7 705 274 73 73');
+  });
+})();
+</script>
 </body>
 </html>
