@@ -282,6 +282,10 @@ html[data-pal=n] .svc-c b span,html[data-pal=n] .svc-c i,html[data-pal=n] .dd-h{
 html[data-pal=n] .res,html[data-pal=n] .name-note{color:#1e3a5f}
 html[data-pal=n] footer{background:#0f2440;color:#b7c3d3}
 html[data-pal=n] ol.steps li::before{background:#1f9e90}
+html[data-pal=n] .hwa{background:#1f9e90}
+html[data-pal=n] .hwa:hover{background:#17877b}
+html[data-theme=dark][data-pal=n] .btn-gold{background:#2ed3b5;color:#0f2440;box-shadow:0 6px 22px rgba(46,211,181,.35)}
+html[data-theme=dark][data-pal=n] .btn-gold:hover{background:#4fe0c6}
 
 /* Тёмная тема */
 html[data-theme=dark]{color-scheme:dark;--bg:#0d131a;--card:#161f29;--line:#26323f;--ink:#e6ebf1;--hint:#9aa6b3;--teal:#3cc7b2;--teal2:#2bb3a3;--tealbg:#11302d}
@@ -696,6 +700,7 @@ function draw(){
  ds.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-d')===dk)});
  LL.n='/preview/logo-siniy-noch-obvodka.svg';
  if(head)head.src=(t==='dark'?LL:L)[p];
+ var fi=document.querySelector('link[rel=icon][type="image/svg+xml"]'); if(fi)fi.href=p==='n'?'/preview/favicon-siniy.svg':'/logo.svg';
 
  if(foot)foot.src=LL[p];
  bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-p')===p)});

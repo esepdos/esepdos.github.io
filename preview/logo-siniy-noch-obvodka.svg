@@ -2,7 +2,7 @@
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a5f"/><stop offset="1" stop-color="#0f2440"/></linearGradient></defs>
 <rect width="512" height="512" rx="110" fill="url(#g)"/>
 <g fill="#fff" transform="translate(112 150)"><rect width="64" height="250" rx="22"/><rect width="190" height="62" rx="31"/><rect y="96" width="160" height="58" rx="29"/><rect y="188" width="196" height="62" rx="31"/></g>
-<rect x="7" y="7" width="498" height="498" rx="103" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="14"/>
+<rect x="4.5" y="4.5" width="503" height="503" rx="105.5" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="9"/>
 <path d="M318 112h96a32 32 0 0 1 32 32v52a32 32 0 0 1-32 32h-40l-40 40v-40h-16a32 32 0 0 1-32-32v-52a32 32 0 0 1 32-32z" fill="#2ed3b5"/>
 <path d="M340 172l20 20 38-42" fill="none" stroke="#0f2440" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
