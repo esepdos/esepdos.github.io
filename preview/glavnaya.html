@@ -700,7 +700,7 @@ function draw(){
  ds.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-d')===dk)});
  LL.n='/preview/logo-siniy-noch-obvodka.svg';
  if(head)head.src=(t==='dark'?LL:L)[p];
- var ph=document.querySelector('.hero-pic .phone img'); if(ph)ph.src=t==='dark'?'/demo-phone.jpg':'/preview/demo-phone-svetlyj.jpg';
+ var ph=document.querySelector('.hero-pic .phone img'); if(ph)ph.src=t==='dark'?'/demo-phone.jpg':(p==='n'?'/preview/demo-phone-siniy.jpg':'/preview/demo-phone-svetlyj.jpg');
  var fi=document.querySelector('link[rel=icon][type="image/svg+xml"]'); if(fi)fi.href=p==='n'?'/preview/favicon-siniy.svg':'/logo.svg';
 
  if(foot)foot.src=LL[p];
