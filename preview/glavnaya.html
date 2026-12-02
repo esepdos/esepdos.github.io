@@ -714,7 +714,7 @@ html[data-lg=teal] .brand .wm,html[data-lg=split] .brand .w2{color:#1f9e90}
 html[data-theme=dark][data-lg=teal] .brand .wm,html[data-theme=dark][data-lg=split] .brand .w2{color:#4fd6c1}
 html[data-lg=teal] .fbrand .wm,html[data-lg=split] .fbrand .w2{color:#4fd6c1}
 </style>
-<script>(function(){var l='ink';try{l=localStorage.getItem('lg')||l}catch(e){}
+<script>(function(){var l='split';try{l=localStorage.getItem('lg')||l}catch(e){}
 var bs=[].slice.call(document.querySelectorAll('.lgsw button'));
 function set(v){l=v;document.documentElement.setAttribute('data-lg',v);bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===v)});try{localStorage.setItem('lg',v)}catch(e){}}
 bs.forEach(function(b){b.onclick=function(){set(b.getAttribute('data-l'))}});set(l)})();</script>
