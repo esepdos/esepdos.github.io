@@ -139,7 +139,7 @@ h1{font-size:21px;margin:4px 0 2px}
     rows.push(['Итого в месяц', month]);
     let impl = start ? 50000 : month;
     const ir = [[start ? 'Внедрение: тариф «Старт»' : 'Внедрение: цена одного месяца', impl]];
-    if (+S.state) { impl += +S.state; ir.push([S.state === '30000' ? 'Учёт с расхождениями' : 'Учёт в беспорядке', +S.state]); }
+    if (+S.state) { impl += +S.state; ir.push([S.state === '30000' ? 'Цифры сходятся не полностью' : 'Учёт почти не ведётся', +S.state]); }
     if (+S.rest > 2) { const x = (S.rest - 2) * 20000; impl += x; ir.push(['Учёт за ' + S.rest + ' мес. (2 входят)', x]); }
     ir.push(['Итого внедрение, один раз', impl]);
     return {kind: start ? 'start' : 'biz', month, impl, rows, irows: ir, note: S.turn === '1' && !start ? '«Старт» только при обороте до 1 млн, одной точке и до 5 сотрудников, поэтому цена как при обороте 1-5 млн.' : ''};
