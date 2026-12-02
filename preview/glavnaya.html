@@ -344,6 +344,15 @@ main{padding-top:44px!important}
 html[data-theme=dark] .routes a{background:var(--card)!important;border-color:var(--line)}
 @media (max-width:700px){.routes{grid-template-columns:1fr;gap:8px}.routes a{padding:11px 14px}}
 @media (min-width:960px){main.wrap>section.hero{padding:40px 0 48px!important}.hero .lead{margin-bottom:14px}}
+.routes{grid-template-columns:repeat(2,1fr)}
+.routes a{position:relative;padding-right:34px}
+.routes a::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:700;color:var(--teal);transition:right .15s}
+.routes a:hover::after{right:10px}
+.routes a:focus-visible,.hero .btn:focus-visible,.hero .lnk:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+html:not([data-theme=dark]):not([data-pal=n]) .hero .tag,html:not([data-theme=dark]):not([data-pal=n]) .lnk{color:#17806f!important}
+@media (min-width:960px){.hero .lead{font-size:17px!important;max-width:520px}}
+@media (max-width:700px){.routes{grid-template-columns:1fr}.routes span{display:none}.routes b{margin:0}}
+@media (max-width:959px){.fab{transition:opacity .2s,transform .15s}.fab.hid{opacity:0;pointer-events:none}}
 
 /* Ночная тема: варианты (тест) */
 html[data-theme=dark][data-dk=navy]{--bg:#111d33;--bg2:#152340;--card:#1a2a47;--line:#2a3d5e;--ink:#eaf0f8;--hint:#a9b8cc;--tealbg:#123a48}
@@ -382,18 +391,17 @@ html[data-theme=dark] .dksw{display:flex}
 
 <main class="wrap">
   <section class="hero"><div class="hero-txt">
-    <div style="color:var(--teal);font-weight:700;font-size:16px;margin-bottom:8px">Учёт, понятный собственнику, а не только бухгалтеру</div>
+    <div class="tag" style="color:var(--teal);font-weight:700;font-size:16px;margin-bottom:8px">Учёт, понятный собственнику, а не только бухгалтеру</div>
     <h1>Финансист покажет, сколько зарабатывает ваш бизнес и хватит ли денег на зарплату</h1>
-    <p class="who">Для бизнеса по всему Казахстану: салонов и клиник, магазинов и сетей, ТОО с 1С. И для семей.</p>
-    <nav class="routes" aria-label="Кому">
-      <a href="/malyj-biznes.html"><b>Салон, клиника или магазин</b><span>готовая связка с Altegio: выручка и мастера подтягиваются сами</span></a>
-      <a href="/srednij-biznes.html"><b>Сеть или ТОО с 1С</b><span>прибыль по точкам, ОПиУ, ДДС и прогноз денег</span></a>
-      <a href="/lichnye-finansy.html"><b>Личные финансы</b><span>бюджет семьи, кредиты и накопления</span></a>
+    <p class="who">Для бизнеса по всему Казахстану: салонов и клиник, магазинов, сетей и ТОО с 1С.</p>
+    <nav class="routes" aria-label="Для кого">
+      <a href="/malyj-biznes.html"><b>Салон, клиника, магазин или сеть на Altegio</b><span>готовая связка: выручка и мастера подтягиваются сами, прибыль по каждой точке</span></a>
+      <a href="/srednij-biznes.html"><b>Сеть или ТОО с 1С</b><span>прибыль по точкам, отчёт о прибыли, движение денег и прогноз</span></a>
     </nav>
     <p class="lead">Живой финансист каждую неделю сверяет банки и ваши программы учёта, а раз в месяц объясняет, сколько заработала каждая точка и куда ушли деньги. Нанимать своего не нужно.</p>
     <div class="hero-btns"><a class="btn btn-gold" href="#calc">Рассчитать стоимость</a>
     <a class="btn btn-ghost" href="/demo-vse.html">Посмотреть демо</a></div>
-    <p class="price1">Первый шаг: финансовая диагностика за неделю, <b>50 000 ₸</b>. <a class="lnk" href="/tseny.html">Все цены ›</a></p>
+    <p class="price1">Первый шаг: финансовая диагностика за неделю, <b>50 000 ₸</b>. <a class="lnk" href="/tseny.html">Сколько стоит месяц ›</a></p>
     <p class="safe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px;color:var(--teal)"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Данные хранятся в Казахстане. Кто и что видит, решаете вы</p>
   </div>
   <div class="hero-pic"><div class="phone"><img src="/demo-phone.jpg" width="451" height="974" alt="Приложение EsepDos: сводка за день"></div></div></section>
@@ -731,5 +739,6 @@ ds.forEach(function(b){b.onclick=function(){dk=b.getAttribute('data-d');draw()}}
 draw();
 })();
 </script>
+<script>(function(){var f=document.querySelector('.fab'),h=document.querySelector('.hero');if(!f||!h||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){f.classList.toggle('hid',e[0].isIntersecting&&matchMedia('(max-width:959px)').matches)},{threshold:.25}).observe(h)})();</script>
 </body>
 </html>
