@@ -14,7 +14,7 @@
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45;-webkit-font-smoothing:antialiased}
   .app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:84px}
-  .top{position:sticky;top:0;z-index:5;background:rgba(238,242,247,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 16px}
+  .top{position:sticky;top:0;z-index:5;background:var(--topbg,rgba(238,242,247,.95));backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 16px}
   .top .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .back{font-size:14px;color:var(--teal);text-decoration:none;font-weight:600}
   .badge{font-size:11px;font-weight:700;color:var(--amber);background:var(--amberbg);padding:3px 8px;border-radius:999px}
@@ -27,29 +27,29 @@
   .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
   .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
   .tile .l{font-size:12px;color:var(--hint)} .tile .v{font-size:20px;font-weight:700;margin-top:2px} .tile .n{font-size:12px;color:var(--hint);margin-top:2px}
-  .tile.hl{background:var(--tealbg);border-color:transparent} .tile.hl .v{color:#11665c}
+  .tile.hl{background:var(--tealbg);border-color:transparent} .tile.hl .v{color:var(--c-ok,#11665c)}
   .tile.bad{background:var(--redbg);border-color:transparent} .tile.bad .v{color:var(--red)}
   h3{font-size:16px;margin:4px 0 10px}
   .muted{color:var(--hint);font-size:13px}
   .line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
   .line:first-of-type{border-top:0} .line b{white-space:nowrap}
   .line.tot{font-weight:700;border-top:2px solid var(--ink)}
-  .neg{color:var(--red)} .pos{color:#11665c} .warn{color:var(--amber)}
-  .chip{flex:none;font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-family:inherit}
+  .neg{color:var(--red)} .pos{color:var(--c-ok,#11665c)} .warn{color:var(--amber)}
+  .chip{flex:none;font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-family:inherit}
   .chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
   .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
   .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
-  .p-ok{background:var(--tealbg);color:#11665c} .p-warn{background:var(--amberbg);color:var(--amber)} .p-no{background:var(--redbg);color:var(--red)} .p-wait{background:#eef2f7;color:#475569}
+  .p-ok{background:var(--tealbg);color:var(--c-ok,#11665c)} .p-warn{background:var(--amberbg);color:var(--amber)} .p-no{background:var(--redbg);color:var(--red)} .p-wait{background:var(--soft,#eef2f7);color:var(--c-txt2,#475569)}
   .day{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 4px;font-weight:700;font-size:14px}
   .op{display:flex;justify-content:space-between;gap:8px;padding:6px 0 6px 10px;border-left:3px solid var(--line);font-size:14px;margin-left:2px}
   .op.in{border-left-color:var(--teal)} .op.out{border-left-color:#c9ced6} .op.tax{border-left-color:var(--amber)}
   .op .who small{display:block;color:var(--hint);font-size:12px}
-  .alert{background:var(--redbg);border-radius:14px;padding:12px;margin-bottom:12px;color:#7a1d1d;font-size:14px}
-  .alert.mid{background:var(--amberbg);color:#6b4a12}
-  .alert.ok{background:var(--tealbg);color:#1d4a45}
+  .alert{background:var(--redbg);border-radius:14px;padding:12px;margin-bottom:12px;color:var(--c-bad,#7a1d1d);font-size:14px}
+  .alert.mid{background:var(--amberbg);color:var(--c-mid,#6b4a12)}
+  .alert.ok{background:var(--tealbg);color:var(--c-note,#1d4a45)}
   .alert b{display:block;font-size:15px;margin-bottom:4px}
   .btn{display:block;width:100%;text-align:center;font:inherit;font-weight:700;font-size:14px;padding:11px;border-radius:12px;border:0;cursor:pointer;margin-top:8px;text-decoration:none}
-  .btn-teal{background:var(--teal);color:#fff} .btn-ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+  .btn-teal{background:var(--teal);color:#fff} .btn-ghost{background:var(--card);color:var(--teal);border:1.5px solid var(--teal)}
   .done{display:block;font-size:13px;margin-top:6px}
   .row2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
   .row2:first-child{border-top:0}
@@ -65,8 +65,8 @@
   .plan{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
   .plan.main{border-color:var(--teal);background:var(--tealbg)}
   .plan b{font-size:15px}
-  .plan ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:#2b323b}
-  .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+  .plan ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--c-txt,#2b323b)}
+  .nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
   .nav .in{max-width:480px;margin:0 auto;display:flex}
   .nav button{flex:1;border:0;background:none;font-family:inherit;font-size:11px;color:var(--hint);padding:4px 0;cursor:pointer}
   .nav button span{display:block;font-size:20px;line-height:1.2}
@@ -75,19 +75,19 @@
   .sheet{position:fixed;inset:0;background:rgba(18,22,28,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
   .sheet.open{display:flex}
   .sheet .box{background:var(--bg);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px}
-  .close{float:right;border:0;background:#fff;border-radius:999px;width:32px;height:32px;font-size:18px;cursor:pointer}
-  .note{background:var(--tealbg);color:#1d4a45;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+  .close{float:right;border:0;background:var(--card);border-radius:999px;width:32px;height:32px;font-size:18px;cursor:pointer}
+  .note{background:var(--tealbg);color:var(--c-note,#1d4a45);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
   .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;padding:10px 14px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:30;max-width:90%}
   .toast.on{opacity:1}
   .intro{margin:12px 16px 0}
-  .intro .wow{background:#fff;border:2px solid var(--teal);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.4;margin-bottom:10px}
+  .intro .wow{background:var(--card);border:2px solid var(--teal);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.4;margin-bottom:10px}
   .intro .wow b{display:block;font-size:13px;color:var(--teal);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
   .intro .ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;font-size:13px;line-height:1.35}
   .intro .ba div{border-radius:12px;padding:9px 10px}
-  .intro .ba div:first-child{background:#f1f3f5;color:#4d5f78}
-  .intro .ba div:last-child{background:var(--tealbg);color:#1d4a45}
+  .intro .ba div:first-child{background:var(--soft,#f1f3f5);color:var(--c-h,#4d5f78)}
+  .intro .ba div:last-child{background:var(--tealbg);color:var(--c-note,#1d4a45)}
   .intro .ba b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
-  .intro .tour{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:14px}
+  .intro .tour{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:14px}
   .intro .tour .th{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:4px}
   .intro .tour .th button{border:0;background:none;color:var(--hint);font:inherit;font-size:12px;cursor:pointer}
   .intro .tour li{list-style:none;padding:4px 0 4px 26px;position:relative}
@@ -95,12 +95,19 @@
   .intro .tour li.done{color:var(--hint);text-decoration:line-through}
   .intro .tour li.done::before{background:var(--teal);border-color:var(--teal)}
   .intro .tour ul{margin:0;padding:0}
-  .intro .finq{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.35}
+  .intro .finq{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.35}
   .intro .finq .av{width:38px;height:38px;border-radius:50%;flex:none;background:linear-gradient(135deg,#2fd1b2,#0f8a7d);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
   .intro .finq small{display:block;color:var(--hint);font-size:12px}
-  .intro .finq button{flex:none;border:1.5px solid var(--teal);background:#fff;color:var(--teal);font:inherit;font-weight:700;font-size:13px;border-radius:10px;padding:7px 10px;cursor:pointer}
+  .intro .finq button{flex:none;border:1.5px solid var(--teal);background:var(--card);color:var(--teal);font:inherit;font-weight:700;font-size:13px;border-radius:10px;padding:7px 10px;cursor:pointer}
   .intro .hide{display:block;margin:6px auto 0;border:0;background:none;color:var(--hint);font:inherit;font-size:12px;cursor:pointer}
 
+
+  /* Ночь (серая, как на сайте): только по кнопке, демо открывается светлым (03.12.2026) */
+  html[data-theme=dark]{color-scheme:dark;--ink:#ececec;--hint:#a8a8a8;--line:#353535;--bg:#181818;--card:#262626;--tealbg:#16302c;--redbg:#3a1d18;--amberbg:#33290c;--amber:#f3d27a;--red:#ff8a7a;
+    --soft:#2f2f2f;--c-ok:#4fd6c1;--c-note:#bfeae3;--c-bad:#ffbfae;--c-mid:#f3d27a;--c-txt:#cfcfcf;--c-txt2:#cfcfcf;--c-h:#a8a8a8;--c-me:#1f3326;--topbg:rgba(24,24,24,.94);--wh6:rgba(255,255,255,.08)}
+  html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3{color:#fff}
+  html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:var(--bg)!important;color:var(--ink)}
+  .thb{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;line-height:1;cursor:pointer;padding:0;margin-left:6px}
 </style>
 <!-- Яндекс Метрика: счётчик посещений сайта (только esepdos.kz, без Вебвизора) -->
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114790636,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a,button");if(!a)return;var h=a.getAttribute("href")||"";var g=h.indexOf("wa.me")>=0?"whatsapp":h.indexOf("tel:")===0?"phone":h==="#calc"?"calc":h.indexOf("app.esepdos.kz")>=0?"login":h.indexOf("demo")>=0?"demo":"";if(g)ym(114790636,"reachGoal",g);},true);</script>
@@ -110,7 +117,7 @@
 <body>
 <div class="app">
   <div class="top">
-    <div class="row"><a class="back" href="./">‹ О сервисе и цены</a><span class="badge">ДЕМО · данные вымышленные</span></div>
+    <div class="row"><a class="back" href="./">‹ О сервисе и цены</a><span style="display:flex;align-items:center"><span class="badge">ДЕМО · данные вымышленные</span><button class="thb" id="thb" aria-label="День или ночь">🌙</button></span></div>
     <h1 class="ttl">ТОО «Демо-Опт» · оптовая торговля</h1>
     <div class="src">🔄 Данные из вашей 1С и банков: финансист берёт их сам или вы присылаете выгрузку · обновлено сегодня</div>
     <div class="role" id="roles"></div>
@@ -255,13 +262,13 @@
     const neg = worst.bal < 0;
     return `<div class="alert ${neg ? '' : 'mid'}"><b>⚠️ Через ${inDays} ${inDays % 10 === 1 && inDays !== 11 ? 'день' : inDays % 10 >= 2 && inDays % 10 <= 4 && (inDays < 12 || inDays > 14) ? 'дня' : 'дней'} (${dn(worst.d)}) ${neg ? 'не хватит ' + mln(-worst.bal) : 'останется всего ' + mln(worst.bal) + ', ниже неснижаемого'}</b>
       Предоплату импорта 22 млн по контракту не перенести. Финансист посчитал варианты, от самого дешёвого:
-      <div style="background:#fff;border-radius:12px;padding:4px 10px;margin:10px 0;color:var(--ink)">
+      <div style="background:var(--card);border-radius:12px;padding:4px 10px;margin:10px 0;color:var(--ink)">
         ${OPTS.map(o => `<div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)${o.k === 'local' ? ';border-top:0' : ''}">
           <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px${o.k === 'od' ? ';color:var(--hint)' : ''}">${o.t}</div><div class="muted" style="font-size:12px">${o.why}</div>
             <div style="font-size:13px;margin-top:2px"><span class="pos">+${mln(o.gives)}</span> · стоит <span style="font-weight:700">${money(o.cost)}</span></div></div>
           <button class="chip ${FIX[o.k] ? 'on' : ''}" data-opt="${o.k}" style="flex:none">${FIX[o.k] ? '✓ в плане' : 'Добавить'}</button></div>`).join('')}
       </div>
-      <div style="background:rgba(255,255,255,.6);border-radius:12px;padding:10px;font-size:14px;color:var(--ink)"><b style="display:block;font-size:14px;margin-bottom:2px">💡 Рекомендую</b>Перенос оплаты поставщику (бесплатно) и распродажу неликвида (около 600 тыс.). Этого хватает с запасом, кредит не нужен. Если «Поставщик-Алматы» откажет: скидка «Юг-Дистрибуции», это дешевле кредита.</div>
+      <div style="background:var(--wh6,rgba(255,255,255,.6));border-radius:12px;padding:10px;font-size:14px;color:var(--ink)"><b style="display:block;font-size:14px;margin-bottom:2px">💡 Рекомендую</b>Перенос оплаты поставщику (бесплатно) и распродажу неликвида (около 600 тыс.). Этого хватает с запасом, кредит не нужен. Если «Поставщик-Алматы» откажет: скидка «Юг-Дистрибуции», это дешевле кредита.</div>
       ${extra ? `<div style="margin-top:6px">${extra}</div>` : ''}
       <button class="btn btn-teal" id="planOk">Принять план финансиста</button></div>`;
   }
@@ -371,7 +378,7 @@
     if (rep === 'cf') {
       const CF = [['Остаток на 1 ноября', 17.4, 'b'], ['Операционная деятельность', null, 'g'], ['Поступления от покупателей', 71.2], ['Прочие поступления', 0.3], ['Оплата поставщикам', -54.8], ['Зарплата', -9.6], ['Налоги и взносы', -4.9], ['Аренда', -1.8], ['Логистика', -1.6], ['Прочие расходы', -0.9],
         ['Итого по операционной', -2.1, 'b'], ['Инвестиционная деятельность', null, 'g'], ['Покупка оборудования', 0], ['Финансовая деятельность', null, 'g'], ['Кредит Halyk: тело и проценты', -2.2], ['Итого по финансовой', -2.2, 'b'], ['Остаток на 30 ноября', 13.1, 't']];
-      body = `<div class="card"><h3>ДДС: движение денег, ноябрь, млн ₸</h3><table class="tbl">${CF.map(([n, v, k]) => k === 'g' ? `<tr><td colspan="2" style="font-weight:700;background:#f3f5f7">${n}</td></tr>` : `<tr class="${k || ''}"><td>${n}</td><td class="${v > 0 && !k ? 'pos' : ''}">${v === 0 ? '0' : (v > 0 && !k ? '+' : '') + f1(v)}</td></tr>`).join('')}</table>
+      body = `<div class="card"><h3>ДДС: движение денег, ноябрь, млн ₸</h3><table class="tbl">${CF.map(([n, v, k]) => k === 'g' ? `<tr><td colspan="2" style="font-weight:700;background:var(--soft,#f3f5f7)">${n}</td></tr>` : `<tr class="${k || ''}"><td>${n}</td><td class="${v > 0 && !k ? 'pos' : ''}">${v === 0 ? '0' : (v > 0 && !k ? '+' : '') + f1(v)}</td></tr>`).join('')}</table>
         <div class="muted" style="margin-top:8px">Прибыль в ноябре есть (2,6 млн), а денег стало меньше на 4,3 млн: покупатели должны больше, чем в октябре. Деньги «заморожены» в дебиторке.</div></div>`;
     }
     if (rep === 'pf') {
@@ -428,6 +435,13 @@
   document.getElementById('introHide').onclick = () => { intro.hidden = true; sessionStorage.setItem(KEY + '_hide', '1'); };
   paint();
 })();
+</script>
+<script>
+// день и ночь: по умолчанию светлый, выбор держится до закрытия вкладки
+(function () { const r = document.documentElement, b = document.getElementById('thb');
+  const set = d => { if (d) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme'); b.textContent = d ? '☀️' : '🌙'; };
+  let d = false; try { d = sessionStorage.getItem('demoTheme') === 'dark'; } catch (e) {} set(d);
+  b.onclick = () => { d = !d; set(d); try { sessionStorage.setItem('demoTheme', d ? 'dark' : 'light'); } catch (e) {} }; })();
 </script>
 </body>
 </html>
