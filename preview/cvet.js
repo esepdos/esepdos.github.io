@@ -11,7 +11,7 @@
   function draw(btn){
     D.setAttribute('data-theme',t);
     var lg=document.querySelector('.brand img');
-    if(lg){if(!lg.dataset.day)lg.dataset.day=lg.getAttribute('src');lg.setAttribute('src',t==='dark'?night(lg.dataset.day):lg.dataset.day)}
+    if(lg){if(!lg.dataset.day)lg.dataset.day=lg.getAttribute('src');lg.setAttribute('src',t==='dark'?(lg.dataset.night||night(lg.dataset.day)):lg.dataset.day)}
     var ph=document.querySelector('.hero-pic .phone img'); if(ph)ph.setAttribute('src',phone(ph.getAttribute('src')));
     if(btn){btn.setAttribute('aria-label',t==='dark'?'Включить светлую тему':'Включить тёмную тему');btn.title=btn.getAttribute('aria-label')}
     try{localStorage.setItem('theme',t)}catch(e){}
