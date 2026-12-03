@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<meta name="theme-color" content="#0b1422">
+<meta name="theme-color" content="#181818">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="EsepDos">
@@ -16,11 +16,11 @@
 <style>
   /* Свой вид «Финансы с Арайлым»: темная тема по умолчанию, светлая ниже (html.light) */
   :root {
-    --bg: #13203a;          /* карточки (синий бренд, 03.12.2026) */
-    --bg2: #0b1422;         /* фон страницы */
-    --field: #0f1c31;       /* поля ввода */
-    --text: #e6ecf4;
-    --hint: #9fb0c6;
+    --bg: #262626;          /* карточки (серая ночь как на сайте, 03.12.2026) */
+    --bg2: #181818;         /* фон страницы */
+    --field: #1e1e1e;       /* поля ввода */
+    --text: #ececec;
+    --hint: #a8a8a8;
     --accent: #4fd6c1;      /* бирюзовый: ссылки, выделенный текст */
     --accent-text: #0f2440; /* текст на кнопках */
     --btn: #2ed3b5;         /* кнопки */
@@ -29,7 +29,7 @@
     --ok: #3ccf7f;
     --warn: #f0a92e;
     --bad: #ff6b6b;
-    --line: #22324d;
+    --line: #353535;
     --radius: 18px;
     --top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
   }
@@ -37,6 +37,37 @@
   html, body { margin: 0; background: var(--bg2); color: var(--text);
     font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
   main { padding: calc(var(--top) + 12px) 12px 96px; max-width: 640px; margin: 0 auto; }
+  /* v47 плитки итогов, «Деньги за месяц», кнопка «+» */
+  .cab-h { display: flex; gap: 10px; align-items: center; min-width: 0; }
+  .cab-h .av { width: 40px; height: 40px; border-radius: 12px; background: var(--btn); color: var(--accent-text); font-weight: 700; font-size: 19px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .cab-h b { display: block; font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cab-h .muted { font-size: 12px; }
+  .rep-it { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .rep-it .ic { font-size: 22px; width: 42px; height: 42px; border-radius: 12px; background: var(--field); display: flex; align-items: center; justify-content: center; flex: none; }
+  .rep-it b { display: block; } .rep-it .muted { font-size: 13px; } .rep-it .chip { flex: none; }
+  .kpi-h { display: flex; justify-content: space-between; align-items: baseline; margin: 2px 2px 8px; }
+  .kpi-h b { font-size: 15px; }
+  .kpi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 12px; }
+  .kpi .t { background: var(--bg); border-radius: 16px; padding: 14px; cursor: pointer; border: 1px solid transparent; transition: border-color .15s; }
+  .kpi .t:hover { border-color: var(--accent); }
+  .kpi .l, .kpi .s { font-size: 12px; color: var(--hint); }
+  .kpi .v { font-size: 22px; font-weight: 700; margin: 4px 0 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kpi .up { color: var(--ok); } .kpi .dn { color: var(--bad); }
+  .flow { cursor: pointer; }
+  .flow .fv { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .fbar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin: 10px 0 6px; gap: 2px; }
+  .fbar i { display: block; height: 100%; min-width: 2px; }
+  .fab-ov { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); z-index: 120; display: flex; align-items: flex-end; justify-content: center; }
+  .fab-sh { background: var(--bg); width: 100%; max-width: 520px; border-radius: 18px 18px 0 0; padding: 16px 14px calc(18px + env(safe-area-inset-bottom)); }
+  .fab-it { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; background: var(--field); border: 0; border-radius: 14px; padding: 12px; margin-top: 8px; color: var(--text); font: inherit; cursor: pointer; }
+  .fab-it .ic { font-size: 22px; width: 36px; text-align: center; flex: none; }
+  .fab-it b { display: block; } .fab-it .muted { font-size: 13px; }
+  @media (min-width: 1000px) {
+    body.wide-home main, body.wide-home #finBack { max-width: 1180px; padding-left: 24px; padding-right: 24px; }
+    .kpi { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .home-cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    .home-cols > div > h2:first-child { margin-top: 0; }
+  }
   .hero .big { color: #0f2440; }
   .gold { color: var(--gold); }
   .stock .big { color: var(--gold); }
@@ -98,6 +129,10 @@
   nav button { flex: 1; border: 0; background: none; color: var(--hint); padding: 9px 0 10px; font: inherit; font-size: 12px; }
   nav button svg { display: block; margin: 0 auto 2px; width: 24px; height: 24px; }
   nav button.on { color: var(--accent); }
+  nav button { position: relative; }
+  nav .nb { position: absolute; top: 4px; left: 50%; margin-left: 6px; background: var(--bad); color: #fff; font-size: 10px; line-height: 16px; min-width: 16px; border-radius: 8px; padding: 0 4px; }
+  nav button.navfab { flex: 0 0 68px; padding: 0; }
+  nav button.navfab span { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin: -16px auto 0; border-radius: 16px; background: var(--btn); color: var(--accent-text); font-size: 30px; line-height: 1; box-shadow: 0 6px 16px rgba(0, 0, 0, .25); }
   .center { text-align: center; padding: 40px 10px; color: var(--hint); }
   .spin { width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: s 0.8s linear infinite; margin: 0 auto 10px; }
   @keyframes s { to { transform: rotate(360deg); } }
@@ -109,7 +144,7 @@
   .notes { background: color-mix(in srgb, var(--warn) 12%, transparent); border-radius: 10px; padding: 10px; font-size: 13px; margin-top: 8px; }
   .period { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
   .period select { background: var(--bg); font-size: 14px; padding: 8px; }
-  .toast { background: #22324d; }
+  .toast { background: #353535; }
   .rep td { padding: 6px 3px; }
   .rep td:first-child { width: 46%; }
   .rep tr.g td { font-weight: 700; border-top: 2px solid var(--line); }
@@ -128,7 +163,7 @@
   .alert:first-child { border-top: 0; }
   .kv b, .alert b { white-space: nowrap; }
   .hero .kv { border-color: color-mix(in srgb, var(--accent-text) 25%, transparent); }
-  .refresh { position: fixed; top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px) + 6px); left: 50%; transform: translateX(-50%); background: #22324d; color: #e6ecf4; font-size: 12px; padding: 4px 12px; border-radius: 10px; z-index: 9; opacity: .92; pointer-events: none; }
+  .refresh { position: fixed; top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px) + 6px); left: 50%; transform: translateX(-50%); background: #353535; color: #ececec; font-size: 12px; padding: 4px 12px; border-radius: 10px; z-index: 9; opacity: .92; pointer-events: none; }
   .photos .muted.wait { padding: 10px 0; }
   .tg { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .arr { display: inline-block; width: 13px; color: var(--hint); font-size: 11px; }
@@ -165,6 +200,8 @@
   }
   html.light body { -webkit-font-smoothing: auto; }
   html.light .card { box-shadow: 0 1px 3px rgba(15, 36, 64, .08); border: 1px solid #dbe3ec; }
+  html.light .kpi .t { box-shadow: 0 1px 3px rgba(15, 36, 64, .08); border-color: #dbe3ec; }
+  html.light .kpi .t:hover { border-color: var(--accent); }
   html.light input[type="checkbox"] { accent-color: var(--accent); }
   html.light .hero { border: 0; color: #fff; background: linear-gradient(135deg, #1e3a5f 0%, #0f2440 100%); }
   html.light .hero .big { color: #fff; }
@@ -261,10 +298,12 @@
 <nav id="nav" hidden>
   <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4v4h6V4zM4 20h6v-3H4z"/></svg>Сводка</button>
   <button data-tab="docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Документы</button>
+  <button data-tab="reports" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Отчёты</button>
   <button data-tab="an" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg>Аналитика</button>
   <button data-tab="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h11.2L21 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="18" cy="19.5" r="1.5"/></svg>Закупка</button>
+  <button data-tab="ask" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4M12 16h.01"/></svg>Вопросы<span class="nb" id="askNb" hidden></span></button>
   <button data-tab="personal" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4v4M16 14h2"/></svg>Личное</button>
-  <button data-tab="reports" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Отчёты</button>
+  <button data-tab="me" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Кабинет</button>
 </nav>
 <script>window.DEMO={"kind": "shop", "rep": {"months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12", "2027-01", "2027-02", "2027-03", "2027-04", "2027-05", "2027-06", "2027-07", "2027-08", "2027-09", "2027-10", "2027-11", "2027-12"], "lines": [{"sec": "ОПиУ", "grp": "Выручка", "name": "Продажи в магазине (касса)", "order": 1, "fact": [2560000, 2780128, 2993389, 2720019, 3130126, 3017979, 2820374, 3851647, 3701455, 3112365, 3166182, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [2560000, 2624000, 3040000, 2880000, 3040000, 2880000, 2944000, 4000000, 3520000, 3040000, 3360000, 4480000, 2816000, 2886400, 3344000, 3168000, 3344000, 3168000, 3238400, 4400000, 3872000, 3344000, 3696000, 4928000]}, {"sec": "ОПиУ", "grp": "Выручка", "name": "Продажи Kaspi Магазин", "order": 2, "fact": [1337270, 1252425, 1469777, 1517648, 1549102, 1355247, 1466142, 2119763, 1739845, 1433465, 1723885, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [1280000, 1312000, 1520000, 1440000, 1520000, 1440000, 1472000, 2000000, 1760000, 1520000, 1680000, 2240000, 1619200, 1659680, 1922800, 1821600, 1922800, 1821600, 1862080, 2530000, 2226400, 1922800, 2125200, 2833600]}, {"sec": "ОПиУ", "grp": "Выручка", "name": "Оптовые продажи", "order": 3, "fact": [300921, 328331, 402557, 354130, 359039, 370987, 385405, 478646, 424032, 399782, 429608, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [320000, 328000, 380000, 360000, 380000, 360000, 368000, 500000, 440000, 380000, 420000, 560000, 352000, 360800, 418000, 396000, 418000, 396000, 404800, 550000, 484000, 418000, 462000, 616000]}, {"sec": "ОПиУ", "grp": "Выручка", "name": "Возвраты покупателей", "order": 4, "fact": [-47679, -49313, -52200, -50171, -57694, -52783, -49863, -71786, -67150, -54039, -57057, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [-46080, -47232, -54720, -51840, -54720, -51840, -52992, -72000, -63360, -54720, -60480, -80640, -53222, -54553, -63202, -59875, -63202, -59875, -61206, -83160, -73181, -63202, -69854, -93139]}, {"sec": "ОПиУ", "grp": "Переменные", "name": "Себестоимость проданных товаров", "order": 5, "fact": [2167847, 2061757, 2545470, 2549132, 2496463, 2274868, 2537333, 3498549, 2813765, 2450210, 2955306, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [2139238, 2192719, 2540346, 2406643, 2540346, 2406643, 2460124, 3342560, 2941453, 2540346, 2807750, 3743667, 2461668, 2523210, 2923231, 2769377, 2923231, 2769377, 2830919, 3846357, 3384794, 2923231, 3230940, 4307920]}, {"sec": "ОПиУ", "grp": "Переменные", "name": "Комиссия Kaspi Магазин", "order": 6, "fact": [133404, 149447, 174452, 151003, 161960, 167077, 164709, 206973, 193220, 177185, 182319, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [140800, 144320, 167200, 158400, 167200, 158400, 161920, 220000, 193600, 167200, 184800, 246400, 178112, 182565, 211508, 200376, 211508, 200376, 204829, 278300, 244904, 211508, 233772, 311696]}, {"sec": "ОПиУ", "grp": "Переменные", "name": "Эквайринг (Kaspi QR, карты)", "order": 7, "fact": [17988, 17666, 19007, 19210, 21409, 18803, 18514, 27458, 24485, 19324, 21569, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [17024, 17450, 20216, 19152, 20216, 19152, 19578, 26600, 23408, 20216, 22344, 29792, 18726, 19195, 22238, 21067, 22238, 21067, 21535, 29260, 25749, 22238, 24578, 32771]}, {"sec": "ОПиУ", "grp": "Переменные", "name": "Доставка покупателям", "order": 8, "fact": [25013, 24875, 31505, 30029, 28961, 27922, 31065, 40650, 33110, 30371, 35603, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [25600, 26240, 30400, 28800, 30400, 28800, 29440, 40000, 35200, 30400, 33600, 44800, 32384, 33194, 38456, 36432, 38456, 36432, 37242, 50600, 44528, 38456, 42504, 56672]}, {"sec": "ОПиУ", "grp": "Переменные", "name": "Упаковка", "order": 9, "fact": [16027, 17828, 19764, 17404, 19620, 19602, 18561, 24326, 23375, 20428, 20631, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [16456, 16867, 19541, 18513, 19541, 18513, 18924, 25712, 22627, 19541, 21598, 28797, 18936, 19409, 22486, 21303, 22486, 21303, 21776, 29587, 26037, 22486, 24853, 33138]}, {"sec": "ОПиУ", "grp": "Постоянные", "name": "ЗП продавцов: оклад", "order": 10, "fact": [400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000]}, {"sec": "ОПиУ", "grp": "Постоянные", "name": "ЗП продавцов: % от продаж", "order": 11, "fact": [48600, 51160, 64281, 58199, 57156, 57890, 62333, 78388, 66637, 62862, 70204, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [51200, 52480, 60800, 57600, 60800, 57600, 58880, 80000, 70400, 60800, 67200, 89600, 56320, 57728, 66880, 63360, 66880, 63360, 64768, 88000, 77440, 66880, 73920, 98560]}, {"sec": "ОПиУ", "grp": "Постоянные", "name": "SMM-специалист", "order": 12, "fact": [80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000]}, {"sec": "ОПиУ", "grp": "Постоянные", "name": "Реклама: бюджет", "order": 13, "fact": [155619, 142304, 146364, 158633, 151412, 141004, 150906, 158763, 146835, 142053, 155212, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [150000, 150000, 150000, 150000, 150000, 150000, 150000, 150000, 150000, 150000, 150000, 150000, 150000, 150000, 150000, 150000, 150000, 150000, 150000, 150000, 150000, 150000, 150000, 150000]}, {"sec": "ОПиУ", "grp": "Постоянные", "name": "Аренда магазина (с коммунальными)", "order": 14, "fact": [600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000]}, {"sec": "ОПиУ", "grp": "Постоянные", "name": "Аренда склада", "order": 15, "fact": [120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000]}, {"sec": "ОПиУ", "grp": "Постоянные", "name": "ПО, касса и учёт", "order": 16, "fact": [15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000]}, {"sec": "ОПиУ", "grp": "Постоянные", "name": "Списание и недостача", "order": 17, "fact": [15683, 17594, 20242, 17544, 19104, 19588, 19064, 24169, 22809, 20673, 21102, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [16456, 16867, 19541, 18513, 19541, 18513, 18924, 25712, 22627, 19541, 21598, 28797, 18936, 19409, 22486, 21303, 22486, 21303, 21776, 29587, 26037, 22486, 24853, 33138]}, {"sec": "ОПиУ", "grp": "Постоянные", "name": "Проценты по кредиту на товар", "order": 18, "fact": [38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000, 38000]}, {"sec": "ОПиУ", "grp": "Постоянные", "name": "Соцплатежи ИП за себя", "order": 19, "fact": [27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300]}, {"sec": "ОПиУ", "grp": "Постоянные", "name": "Прочие расходы", "order": 20, "fact": [29499, 31779, 30043, 28210, 30418, 31682, 29148, 28537, 31229, 31146, 28476, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000]}, {"sec": "ОПиУ", "grp": "Постоянные", "name": "Непрофильные расходы", "order": 21, "fact": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"sec": "ОПиУ", "grp": "Амортизация и налог", "name": "Амортизация (витрины, стеллажи)", "order": 22, "fact": [25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000]}, {"sec": "ОПиУ", "grp": "Амортизация и налог", "name": "Налог по упрощённой декларации", "order": 23, "fact": [125849, 133292, 141645, 132593, 153173, 143481, 134304, 189070, 179673, 147204, 152282, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [123418, 126503, 146558, 138845, 146558, 138845, 141930, 192840, 169699, 146558, 161986, 215981, 142019, 145570, 168648, 159772, 168648, 159772, 163322, 221905, 195277, 168648, 186400, 248534]}, {"sec": "Собственница", "grp": "ЗП", "name": "ЗП собственника (оклад)", "order": 102, "fact": [300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000]}, {"sec": "ДДС", "grp": "Остаток на начало", "name": "Остаток денег на начало месяца", "order": 6, "fact": [1150000, 1060000, 840000, 960000, 1020000, 1110000, 1080000, 1030000, 960000, 1240000, 1310000, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Поступления", "name": "Магазин: Kaspi QR и карты", "order": 10, "fact": [1792000, 1946090, 2095372, 1904013, 2191088, 2112585, 1974262, 2696153, 2591018, 2178656, 2216327, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Поступления", "name": "Магазин: наличные сданы в банк", "order": 11, "fact": [720321, 784725, 845817, 765835, 881344, 852611, 796249, 1083708, 1043286, 879670, 892798, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Поступления", "name": "Kaspi Магазин", "order": 12, "fact": [1337270, 1252425, 1469777, 1517648, 1549102, 1355247, 1466142, 2119763, 1739845, 1433465, 1723885, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Поступления", "name": "Оптовые покупатели (перевод на счет)", "order": 13, "fact": [300921, 328331, 402557, 354130, 359039, 370987, 385405, 478646, 424032, 399782, 429608, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Выплаты", "name": "Оплата поставщику: ТОО «Детская мода опт»", "order": 30, "fact": [921436, 925467, 1080414, 1037278, 1088105, 1014436, 1162128, 1442963, 1250684, 1186637, 1205059, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Выплаты", "name": "Оплата поставщику: ИП Карагандинский трикотаж", "order": 31, "fact": [643083, 567717, 702141, 757104, 726639, 617472, 792050, 1046873, 798839, 734043, 856124, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Выплаты", "name": "Оплата поставщику: закуп в Китае (карго)", "order": 32, "fact": [489783, 487266, 634762, 600591, 564497, 551262, 694479, 804879, 645139, 669063, 718900, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Выплаты", "name": "ЗП продавцов", "order": 40, "fact": [448600, 451160, 464281, 458199, 457156, 457890, 462333, 478388, 466637, 462862, 470204, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Выплаты", "name": "Аренда магазина (с коммунальными)", "order": 41, "fact": [600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, 600000, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Выплаты", "name": "Аренда склада", "order": 42, "fact": [120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, 120000, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Выплаты", "name": "Реклама: бюджет", "order": 43, "fact": [155619, 142304, 146364, 158633, 151412, 141004, 150906, 158763, 146835, 142053, 155212, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Выплаты", "name": "SMM-специалист", "order": 44, "fact": [80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, 80000, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Выплаты", "name": "Комиссия Kaspi Магазин", "order": 45, "fact": [133404, 149447, 174452, 151003, 161960, 167077, 164709, 206973, 193220, 177185, 182319, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Выплаты", "name": "Эквайринг (Kaspi QR, карты)", "order": 46, "fact": [17988, 17666, 19007, 19210, 21409, 18803, 18514, 27458, 24485, 19324, 21569, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Выплаты", "name": "Доставка покупателям", "order": 47, "fact": [25013, 24875, 31505, 30029, 28961, 27922, 31065, 40650, 33110, 30371, 35603, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Выплаты", "name": "Упаковка", "order": 48, "fact": [16027, 17828, 19764, 17404, 19620, 19602, 18561, 24326, 23375, 20428, 20631, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Выплаты", "name": "ПО, касса и учёт", "order": 49, "fact": [15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Выплаты", "name": "Кредит на товар: платеж", "order": 50, "fact": [115000, 115000, 115000, 115000, 115000, 115000, 115000, 115000, 115000, 115000, 115000, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Выплаты", "name": "Рассрочка Kaspi: витрины", "order": 51, "fact": [0, 0, 0, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Выплаты", "name": "Соцплатежи ИП за себя", "order": 52, "fact": [27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, 27300, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Выплаты", "name": "Прочие расходы", "order": 53, "fact": [29499, 31779, 30043, 28210, 30418, 31682, 29148, 28537, 31229, 31146, 28476, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Выплаты", "name": "Налог по упрощённой декларации", "order": 59, "fact": [0, 520000, 0, 0, 0, 0, 0, 830033, 0, 0, 0, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Финансы", "name": "Переводы собственнице на карту", "order": 65, "fact": [402760, 238762, 433490, 216665, 633096, 666980, 140865, 351127, 897328, 341161, 401221, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "ДДС", "grp": "Остаток на конец", "name": "Остаток денег на конец месяца", "order": 70, "fact": [1060000, 840000, 960000, 1020000, 1110000, 1080000, 1030000, 960000, 1240000, 1310000, 1470000, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "Сотрудники", "grp": "Айгерим", "name": "Услуги", "order": 201, "fact": [1408000, 1529070, 1646364, 1496010, 1721569, 1659888, 1551206, 2118406, 2035800, 1711801, 1741400, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "Сотрудники", "grp": "Айгерим", "name": "Выплачено", "order": 202, "fact": [246730, 248138, 255355, 252009, 251436, 251840, 254283, 263113, 256650, 254574, 258612, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "Сотрудники", "grp": "Дана", "name": "Услуги", "order": 211, "fact": [1152000, 1251058, 1347025, 1224009, 1408557, 1358091, 1269168, 1733241, 1665655, 1400564, 1424782, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, {"sec": "Сотрудники", "grp": "Дана", "name": "Выплачено", "order": 212, "fact": [201870, 203022, 208926, 206190, 205720, 206050, 208050, 215275, 209987, 208288, 211592, null, null, null, null, null, null, null, null, null, null, null, null, null], "plan": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}], "factTo": "2026-11", "today": "2026-12", "staff": [{"name": "Собственник", "role": "Собственник", "pct": 0, "salary": 300000, "target": 0, "centerPct": 0, "from": "2000-01", "off": "вс", "note": ""}, {"name": "Айгерим", "role": "Продавец", "pct": 2, "salary": 200000, "target": 0, "centerPct": 0, "from": "2000-01", "off": "пн", "note": ""}, {"name": "Дана", "role": "Продавец", "pct": 2, "salary": 200000, "target": 0, "centerPct": 0, "from": "2000-01", "off": "вт", "note": ""}], "tabel": [], "loans": [{"name": "Кредит на товар к сезону", "sum": 2760000, "pay": 115000, "first": "2026-02", "count": 24, "note": "22% годовых"}, {"name": "Витрины и стеллажи", "sum": 600000, "pay": 50000, "first": "2026-04", "count": 12, "note": "Рассрочка Kaspi"}], "years": {"revenue": {"2025": [3209600, 3289840, 3811400, 3610800, 3811400, 3610800, 3691040, 5015000, 4413200, 3811400, 4212600, 5616800], "2026": [4198191, 4360884, 4865723, 4591797, 5038267, 4744213, 4671921, 6450056, 5865332, 4945612, 5319675, null]}, "visits": {"2025": [378, 387, 448, 425, 448, 425, 434, 590, 519, 448, 496, 661], "2026": [466, 485, 541, 510, 560, 527, 519, 717, 652, 550, 591, null]}}}, "persBiz": {"rows": [{"m": "2026-01", "sec": "Пришло", "grp": "От бизнеса", "item": "Переводы со счёта бизнеса", "sum": 402760}, {"m": "2026-01", "sec": "Пришло", "grp": "От бизнеса", "item": "Оплата клиентов на личную карту", "sum": 116253}, {"m": "2026-01", "sec": "Пришло", "grp": "Пособия", "item": "Пособие на детей", "sum": 42000}, {"m": "2026-01", "sec": "Пришло", "grp": "Прочие поступления", "item": "Переводы от семьи", "sum": 26423}, {"m": "2026-01", "sec": "Пришло", "grp": "Прочие поступления", "item": "Кэшбэк банка", "sum": 5281}, {"m": "2026-01", "sec": "Траты", "grp": "Продукты", "item": "Продукты (магазины)", "sum": -131424}, {"m": "2026-01", "sec": "Траты", "grp": "Импульсивные", "item": "Кафе, кофе, доставка еды", "sum": -33919}, {"m": "2026-01", "sec": "Траты", "grp": "Импульсивные", "item": "Маркетплейсы", "sum": -86904}, {"m": "2026-01", "sec": "Траты", "grp": "Импульсивные", "item": "Красота и одежда", "sum": -30741}, {"m": "2026-01", "sec": "Траты", "grp": "Импульсивные", "item": "Такси", "sum": -13914}, {"m": "2026-01", "sec": "Траты", "grp": "Импульсивные", "item": "Сладкое и выпечка", "sum": -14172}, {"m": "2026-01", "sec": "Траты", "grp": "Импульсивные", "item": "Развлечения и подписки", "sum": -10384}, {"m": "2026-01", "sec": "Траты", "grp": "Обязательные", "item": "Коммунальные и связь", "sum": -30207}, {"m": "2026-01", "sec": "Траты", "grp": "Обязательные", "item": "Кредиты и рассрочки", "sum": -37400}, {"m": "2026-01", "sec": "Траты", "grp": "Обязательные", "item": "Ипотека", "sum": -168000}, {"m": "2026-01", "sec": "Траты", "grp": "Обязательные", "item": "Потребительский кредит", "sum": -53000}, {"m": "2026-01", "sec": "Траты", "grp": "Обязательные", "item": "Транспорт и авто", "sum": -36807}, {"m": "2026-01", "sec": "Траты", "grp": "Обязательные", "item": "Медицина и аптеки", "sum": -5613}, {"m": "2026-01", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 1: на карту", "sum": -16966}, {"m": "2026-01", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 2: на карту", "sum": -7629}, {"m": "2026-01", "sec": "Траты", "grp": "Дети", "item": "Дети: общее (садик, школа, вещи)", "sum": -13051}, {"m": "2026-01", "sec": "Траты", "grp": "Семья", "item": "Помощь семье: мама", "sum": -45000}, {"m": "2026-01", "sec": "Траты", "grp": "Не определено", "item": "Переводы людям (не определено)", "sum": -26449}, {"m": "2026-01", "sec": "Траты", "grp": "Не определено", "item": "Прочие покупки (не определено)", "sum": -18075}, {"m": "2026-01", "sec": "Траты", "grp": "Продукты", "item": "Кэшбэк: продукты", "sum": 2243}, {"m": "2026-01", "sec": "Траты", "grp": "Импульсивные", "item": "Кэшбэк: импульсивные", "sum": 1142}, {"m": "2026-01", "sec": "Не траты", "grp": "Наличные", "item": "Снятие наличных", "sum": -39596}, {"m": "2026-01", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Реклама бизнеса", "sum": -43536}, {"m": "2026-01", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Материалы и товар для бизнеса", "sum": -13832}, {"m": "2026-01", "sec": "Накопления", "grp": "Депозит", "item": "Депозит: пополнение минус снятие", "sum": -110000}, {"m": "2026-02", "sec": "Пришло", "grp": "От бизнеса", "item": "Переводы со счёта бизнеса", "sum": 238762}, {"m": "2026-02", "sec": "Пришло", "grp": "От бизнеса", "item": "Оплата клиентов на личную карту", "sum": 73431}, {"m": "2026-02", "sec": "Пришло", "grp": "Пособия", "item": "Пособие на детей", "sum": 42000}, {"m": "2026-02", "sec": "Пришло", "grp": "Прочие поступления", "item": "Кэшбэк банка", "sum": 5491}, {"m": "2026-02", "sec": "Траты", "grp": "Продукты", "item": "Продукты (магазины)", "sum": -112710}, {"m": "2026-02", "sec": "Траты", "grp": "Импульсивные", "item": "Кафе, кофе, доставка еды", "sum": -54171}, {"m": "2026-02", "sec": "Траты", "grp": "Импульсивные", "item": "Маркетплейсы", "sum": -66668}, {"m": "2026-02", "sec": "Траты", "grp": "Импульсивные", "item": "Красота и одежда", "sum": -21523}, {"m": "2026-02", "sec": "Траты", "grp": "Импульсивные", "item": "Такси", "sum": -20556}, {"m": "2026-02", "sec": "Траты", "grp": "Импульсивные", "item": "Сладкое и выпечка", "sum": -9688}, {"m": "2026-02", "sec": "Траты", "grp": "Импульсивные", "item": "Развлечения и подписки", "sum": -11452}, {"m": "2026-02", "sec": "Траты", "grp": "Обязательные", "item": "Коммунальные и связь", "sum": -35934}, {"m": "2026-02", "sec": "Траты", "grp": "Обязательные", "item": "Кредиты и рассрочки", "sum": -37400}, {"m": "2026-02", "sec": "Траты", "grp": "Обязательные", "item": "Ипотека", "sum": -168000}, {"m": "2026-02", "sec": "Траты", "grp": "Обязательные", "item": "Потребительский кредит", "sum": -53000}, {"m": "2026-02", "sec": "Траты", "grp": "Обязательные", "item": "Транспорт и авто", "sum": -23048}, {"m": "2026-02", "sec": "Траты", "grp": "Обязательные", "item": "Медицина и аптеки", "sum": -15538}, {"m": "2026-02", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 1: на карту", "sum": -16567}, {"m": "2026-02", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 2: на карту", "sum": -5256}, {"m": "2026-02", "sec": "Траты", "grp": "Дети", "item": "Дети: общее (садик, школа, вещи)", "sum": -24457}, {"m": "2026-02", "sec": "Траты", "grp": "Семья", "item": "Подарки", "sum": -28570}, {"m": "2026-02", "sec": "Траты", "grp": "Не определено", "item": "Переводы людям (не определено)", "sum": -22100}, {"m": "2026-02", "sec": "Траты", "grp": "Не определено", "item": "Прочие покупки (не определено)", "sum": -31377}, {"m": "2026-02", "sec": "Траты", "grp": "Продукты", "item": "Кэшбэк: продукты", "sum": 1693}, {"m": "2026-02", "sec": "Траты", "grp": "Импульсивные", "item": "Кэшбэк: импульсивные", "sum": 1327}, {"m": "2026-02", "sec": "Не траты", "grp": "Долги и обмен", "item": "Дала в долг", "sum": -50000}, {"m": "2026-02", "sec": "Не траты", "grp": "Наличные", "item": "Снятие наличных", "sum": -47522}, {"m": "2026-02", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Реклама бизнеса", "sum": -27404}, {"m": "2026-02", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Материалы и товар для бизнеса", "sum": -31646}, {"m": "2026-02", "sec": "Накопления", "grp": "Депозит", "item": "Депозит: пополнение минус снятие", "sum": -110000}, {"m": "2026-03", "sec": "Пришло", "grp": "От бизнеса", "item": "Переводы со счёта бизнеса", "sum": 433490}, {"m": "2026-03", "sec": "Пришло", "grp": "От бизнеса", "item": "Оплата клиентов на личную карту", "sum": 79305}, {"m": "2026-03", "sec": "Пришло", "grp": "Пособия", "item": "Пособие на детей", "sum": 42000}, {"m": "2026-03", "sec": "Пришло", "grp": "Прочие поступления", "item": "Кэшбэк банка", "sum": 3464}, {"m": "2026-03", "sec": "Траты", "grp": "Продукты", "item": "Продукты (магазины)", "sum": -128516}, {"m": "2026-03", "sec": "Траты", "grp": "Импульсивные", "item": "Кафе, кофе, доставка еды", "sum": -55976}, {"m": "2026-03", "sec": "Траты", "grp": "Импульсивные", "item": "Маркетплейсы", "sum": -33635}, {"m": "2026-03", "sec": "Траты", "grp": "Импульсивные", "item": "Красота и одежда", "sum": -49505}, {"m": "2026-03", "sec": "Траты", "grp": "Импульсивные", "item": "Такси", "sum": -16912}, {"m": "2026-03", "sec": "Траты", "grp": "Импульсивные", "item": "Сладкое и выпечка", "sum": -8166}, {"m": "2026-03", "sec": "Траты", "grp": "Импульсивные", "item": "Развлечения и подписки", "sum": -14886}, {"m": "2026-03", "sec": "Траты", "grp": "Обязательные", "item": "Коммунальные и связь", "sum": -26006}, {"m": "2026-03", "sec": "Траты", "grp": "Обязательные", "item": "Кредиты и рассрочки", "sum": -37400}, {"m": "2026-03", "sec": "Траты", "grp": "Обязательные", "item": "Ипотека", "sum": -168000}, {"m": "2026-03", "sec": "Траты", "grp": "Обязательные", "item": "Потребительский кредит", "sum": -53000}, {"m": "2026-03", "sec": "Траты", "grp": "Обязательные", "item": "Транспорт и авто", "sum": -27242}, {"m": "2026-03", "sec": "Траты", "grp": "Обязательные", "item": "Медицина и аптеки", "sum": -21991}, {"m": "2026-03", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 1: на карту", "sum": -10373}, {"m": "2026-03", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 2: на карту", "sum": -7949}, {"m": "2026-03", "sec": "Траты", "grp": "Дети", "item": "Дети: общее (садик, школа, вещи)", "sum": -23543}, {"m": "2026-03", "sec": "Траты", "grp": "Семья", "item": "Помощь семье: мама", "sum": -45000}, {"m": "2026-03", "sec": "Траты", "grp": "Не определено", "item": "Переводы людям (не определено)", "sum": -49132}, {"m": "2026-03", "sec": "Траты", "grp": "Не определено", "item": "Прочие покупки (не определено)", "sum": -21251}, {"m": "2026-03", "sec": "Траты", "grp": "Продукты", "item": "Кэшбэк: продукты", "sum": 1611}, {"m": "2026-03", "sec": "Траты", "grp": "Импульсивные", "item": "Кэшбэк: импульсивные", "sum": 1677}, {"m": "2026-03", "sec": "Не траты", "grp": "Долги и обмен", "item": "Мне перевели, я дала наличными", "sum": 40000}, {"m": "2026-03", "sec": "Не траты", "grp": "Наличные", "item": "Снятие наличных", "sum": -27177}, {"m": "2026-03", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Реклама бизнеса", "sum": -35194}, {"m": "2026-03", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Материалы и товар для бизнеса", "sum": -38971}, {"m": "2026-03", "sec": "Накопления", "grp": "Депозит", "item": "Депозит: пополнение минус снятие", "sum": -110000}, {"m": "2026-04", "sec": "Пришло", "grp": "От бизнеса", "item": "Переводы со счёта бизнеса", "sum": 216665}, {"m": "2026-04", "sec": "Пришло", "grp": "От бизнеса", "item": "Оплата клиентов на личную карту", "sum": 120613}, {"m": "2026-04", "sec": "Пришло", "grp": "Пособия", "item": "Пособие на детей", "sum": 42000}, {"m": "2026-04", "sec": "Пришло", "grp": "Прочие поступления", "item": "Переводы от семьи", "sum": 29022}, {"m": "2026-04", "sec": "Пришло", "grp": "Прочие поступления", "item": "Кэшбэк банка", "sum": 3776}, {"m": "2026-04", "sec": "Траты", "grp": "Продукты", "item": "Продукты (магазины)", "sum": -143157}, {"m": "2026-04", "sec": "Траты", "grp": "Импульсивные", "item": "Кафе, кофе, доставка еды", "sum": -35259}, {"m": "2026-04", "sec": "Траты", "grp": "Импульсивные", "item": "Маркетплейсы", "sum": -62384}, {"m": "2026-04", "sec": "Траты", "grp": "Импульсивные", "item": "Красота и одежда", "sum": -51512}, {"m": "2026-04", "sec": "Траты", "grp": "Импульсивные", "item": "Такси", "sum": -11209}, {"m": "2026-04", "sec": "Траты", "grp": "Импульсивные", "item": "Сладкое и выпечка", "sum": -13042}, {"m": "2026-04", "sec": "Траты", "grp": "Импульсивные", "item": "Развлечения и подписки", "sum": -12934}, {"m": "2026-04", "sec": "Траты", "grp": "Обязательные", "item": "Коммунальные и связь", "sum": -22838}, {"m": "2026-04", "sec": "Траты", "grp": "Обязательные", "item": "Кредиты и рассрочки", "sum": -37400}, {"m": "2026-04", "sec": "Траты", "grp": "Обязательные", "item": "Ипотека", "sum": -168000}, {"m": "2026-04", "sec": "Траты", "grp": "Обязательные", "item": "Потребительский кредит", "sum": -53000}, {"m": "2026-04", "sec": "Траты", "grp": "Обязательные", "item": "Транспорт и авто", "sum": -39920}, {"m": "2026-04", "sec": "Траты", "grp": "Обязательные", "item": "Медицина и аптеки", "sum": -10403}, {"m": "2026-04", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 1: на карту", "sum": -12368}, {"m": "2026-04", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 2: на карту", "sum": -9629}, {"m": "2026-04", "sec": "Траты", "grp": "Дети", "item": "Дети: общее (садик, школа, вещи)", "sum": -12373}, {"m": "2026-04", "sec": "Траты", "grp": "Крупное", "item": "Техника для дома", "sum": -185000}, {"m": "2026-04", "sec": "Траты", "grp": "Не определено", "item": "Переводы людям (не определено)", "sum": -46516}, {"m": "2026-04", "sec": "Траты", "grp": "Не определено", "item": "Прочие покупки (не определено)", "sum": -10558}, {"m": "2026-04", "sec": "Траты", "grp": "Продукты", "item": "Кэшбэк: продукты", "sum": 2182}, {"m": "2026-04", "sec": "Траты", "grp": "Импульсивные", "item": "Кэшбэк: импульсивные", "sum": 1402}, {"m": "2026-04", "sec": "Не траты", "grp": "Долги и обмен", "item": "Вернули долг", "sum": 50000}, {"m": "2026-04", "sec": "Не траты", "grp": "Наличные", "item": "Снятие наличных", "sum": -24494}, {"m": "2026-04", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Реклама бизнеса", "sum": -49319}, {"m": "2026-04", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Материалы и товар для бизнеса", "sum": -19269}, {"m": "2026-04", "sec": "Накопления", "grp": "Депозит", "item": "Депозит: пополнение минус снятие", "sum": -110000}, {"m": "2026-05", "sec": "Пришло", "grp": "От бизнеса", "item": "Переводы со счёта бизнеса", "sum": 633096}, {"m": "2026-05", "sec": "Пришло", "grp": "От бизнеса", "item": "Оплата клиентов на личную карту", "sum": 104094}, {"m": "2026-05", "sec": "Пришло", "grp": "Пособия", "item": "Пособие на детей", "sum": 42000}, {"m": "2026-05", "sec": "Пришло", "grp": "Прочие поступления", "item": "Кэшбэк банка", "sum": 5723}, {"m": "2026-05", "sec": "Траты", "grp": "Продукты", "item": "Продукты (магазины)", "sum": -123578}, {"m": "2026-05", "sec": "Траты", "grp": "Импульсивные", "item": "Кафе, кофе, доставка еды", "sum": -38792}, {"m": "2026-05", "sec": "Траты", "grp": "Импульсивные", "item": "Маркетплейсы", "sum": -88008}, {"m": "2026-05", "sec": "Траты", "grp": "Импульсивные", "item": "Красота и одежда", "sum": -23013}, {"m": "2026-05", "sec": "Траты", "grp": "Импульсивные", "item": "Такси", "sum": -16323}, {"m": "2026-05", "sec": "Траты", "grp": "Импульсивные", "item": "Сладкое и выпечка", "sum": -13307}, {"m": "2026-05", "sec": "Траты", "grp": "Импульсивные", "item": "Развлечения и подписки", "sum": -10003}, {"m": "2026-05", "sec": "Траты", "grp": "Обязательные", "item": "Коммунальные и связь", "sum": -33582}, {"m": "2026-05", "sec": "Траты", "grp": "Обязательные", "item": "Кредиты и рассрочки", "sum": -37400}, {"m": "2026-05", "sec": "Траты", "grp": "Обязательные", "item": "Ипотека", "sum": -168000}, {"m": "2026-05", "sec": "Траты", "grp": "Обязательные", "item": "Потребительский кредит", "sum": -53000}, {"m": "2026-05", "sec": "Траты", "grp": "Обязательные", "item": "Транспорт и авто", "sum": -32459}, {"m": "2026-05", "sec": "Траты", "grp": "Обязательные", "item": "Медицина и аптеки", "sum": -6936}, {"m": "2026-05", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 1: на карту", "sum": -18048}, {"m": "2026-05", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 2: на карту", "sum": -6503}, {"m": "2026-05", "sec": "Траты", "grp": "Дети", "item": "Дети: общее (садик, школа, вещи)", "sum": -16165}, {"m": "2026-05", "sec": "Траты", "grp": "Семья", "item": "Помощь семье: мама", "sum": -45000}, {"m": "2026-05", "sec": "Траты", "grp": "Семья", "item": "Подарки", "sum": -41166}, {"m": "2026-05", "sec": "Траты", "grp": "Не определено", "item": "Переводы людям (не определено)", "sum": -20158}, {"m": "2026-05", "sec": "Траты", "grp": "Не определено", "item": "Прочие покупки (не определено)", "sum": -23440}, {"m": "2026-05", "sec": "Траты", "grp": "Продукты", "item": "Кэшбэк: продукты", "sum": 2117}, {"m": "2026-05", "sec": "Траты", "grp": "Импульсивные", "item": "Кэшбэк: импульсивные", "sum": 1122}, {"m": "2026-05", "sec": "Не траты", "grp": "Долги и обмен", "item": "Перевела, мне дали наличными", "sum": -25000}, {"m": "2026-05", "sec": "Не траты", "grp": "Наличные", "item": "Снятие наличных", "sum": -45530}, {"m": "2026-05", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Реклама бизнеса", "sum": -37889}, {"m": "2026-05", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Материалы и товар для бизнеса", "sum": -17021}, {"m": "2026-05", "sec": "Накопления", "grp": "Депозит", "item": "Депозит: пополнение минус снятие", "sum": -110000}, {"m": "2026-06", "sec": "Пришло", "grp": "От бизнеса", "item": "Переводы со счёта бизнеса", "sum": 666980}, {"m": "2026-06", "sec": "Пришло", "grp": "От бизнеса", "item": "Оплата клиентов на личную карту", "sum": 67043}, {"m": "2026-06", "sec": "Пришло", "grp": "Пособия", "item": "Пособие на детей", "sum": 42000}, {"m": "2026-06", "sec": "Пришло", "grp": "Прочие поступления", "item": "Кэшбэк банка", "sum": 4909}, {"m": "2026-06", "sec": "Траты", "grp": "Продукты", "item": "Продукты (магазины)", "sum": -113983}, {"m": "2026-06", "sec": "Траты", "grp": "Импульсивные", "item": "Кафе, кофе, доставка еды", "sum": -58599}, {"m": "2026-06", "sec": "Траты", "grp": "Импульсивные", "item": "Маркетплейсы", "sum": -52656}, {"m": "2026-06", "sec": "Траты", "grp": "Импульсивные", "item": "Красота и одежда", "sum": -28350}, {"m": "2026-06", "sec": "Траты", "grp": "Импульсивные", "item": "Такси", "sum": -20708}, {"m": "2026-06", "sec": "Траты", "grp": "Импульсивные", "item": "Сладкое и выпечка", "sum": -8363}, {"m": "2026-06", "sec": "Траты", "grp": "Импульсивные", "item": "Развлечения и подписки", "sum": -12710}, {"m": "2026-06", "sec": "Траты", "grp": "Обязательные", "item": "Коммунальные и связь", "sum": -33982}, {"m": "2026-06", "sec": "Траты", "grp": "Обязательные", "item": "Кредиты и рассрочки", "sum": -37400}, {"m": "2026-06", "sec": "Траты", "grp": "Обязательные", "item": "Ипотека", "sum": -168000}, {"m": "2026-06", "sec": "Траты", "grp": "Обязательные", "item": "Потребительский кредит", "sum": -53000}, {"m": "2026-06", "sec": "Траты", "grp": "Обязательные", "item": "Транспорт и авто", "sum": -21704}, {"m": "2026-06", "sec": "Траты", "grp": "Обязательные", "item": "Медицина и аптеки", "sum": -19417}, {"m": "2026-06", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 1: на карту", "sum": -14589}, {"m": "2026-06", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 2: на карту", "sum": -5629}, {"m": "2026-06", "sec": "Траты", "grp": "Дети", "item": "Дети: общее (садик, школа, вещи)", "sum": -26358}, {"m": "2026-06", "sec": "Траты", "grp": "Не определено", "item": "Переводы людям (не определено)", "sum": -29567}, {"m": "2026-06", "sec": "Траты", "grp": "Не определено", "item": "Прочие покупки (не определено)", "sum": -30813}, {"m": "2026-06", "sec": "Траты", "grp": "Продукты", "item": "Кэшбэк: продукты", "sum": 1563}, {"m": "2026-06", "sec": "Траты", "grp": "Импульсивные", "item": "Кэшбэк: импульсивные", "sum": 1470}, {"m": "2026-06", "sec": "Не траты", "grp": "Долги и обмен", "item": "Перевела, мне вернули на другую карту", "sum": -60000}, {"m": "2026-06", "sec": "Не траты", "grp": "Наличные", "item": "Снятие наличных", "sum": -42792}, {"m": "2026-06", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Реклама бизнеса", "sum": -26710}, {"m": "2026-06", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Материалы и товар для бизнеса", "sum": -37302}, {"m": "2026-06", "sec": "Накопления", "grp": "Депозит", "item": "Депозит: пополнение минус снятие", "sum": -110000}, {"m": "2026-07", "sec": "Пришло", "grp": "От бизнеса", "item": "Переводы со счёта бизнеса", "sum": 140865}, {"m": "2026-07", "sec": "Пришло", "grp": "От бизнеса", "item": "Оплата клиентов на личную карту", "sum": 93110}, {"m": "2026-07", "sec": "Пришло", "grp": "Пособия", "item": "Пособие на детей", "sum": 42000}, {"m": "2026-07", "sec": "Пришло", "grp": "Прочие поступления", "item": "Переводы от семьи", "sum": 32838}, {"m": "2026-07", "sec": "Пришло", "grp": "Прочие поступления", "item": "Кэшбэк банка", "sum": 3172}, {"m": "2026-07", "sec": "Траты", "grp": "Продукты", "item": "Продукты (магазины)", "sum": -136034}, {"m": "2026-07", "sec": "Траты", "grp": "Импульсивные", "item": "Кафе, кофе, доставка еды", "sum": -49961}, {"m": "2026-07", "sec": "Траты", "grp": "Импульсивные", "item": "Маркетплейсы", "sum": -36142}, {"m": "2026-07", "sec": "Траты", "grp": "Импульсивные", "item": "Красота и одежда", "sum": -55474}, {"m": "2026-07", "sec": "Траты", "grp": "Импульсивные", "item": "Такси", "sum": -14464}, {"m": "2026-07", "sec": "Траты", "grp": "Импульсивные", "item": "Сладкое и выпечка", "sum": -9372}, {"m": "2026-07", "sec": "Траты", "grp": "Импульсивные", "item": "Развлечения и подписки", "sum": -14943}, {"m": "2026-07", "sec": "Траты", "grp": "Обязательные", "item": "Коммунальные и связь", "sum": -23135}, {"m": "2026-07", "sec": "Траты", "grp": "Обязательные", "item": "Кредиты и рассрочки", "sum": -37400}, {"m": "2026-07", "sec": "Траты", "grp": "Обязательные", "item": "Ипотека", "sum": -168000}, {"m": "2026-07", "sec": "Траты", "grp": "Обязательные", "item": "Потребительский кредит", "sum": -53000}, {"m": "2026-07", "sec": "Траты", "grp": "Обязательные", "item": "Транспорт и авто", "sum": -31937}, {"m": "2026-07", "sec": "Траты", "grp": "Обязательные", "item": "Медицина и аптеки", "sum": -19668}, {"m": "2026-07", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 1: на карту", "sum": -9800}, {"m": "2026-07", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 2: на карту", "sum": -8980}, {"m": "2026-07", "sec": "Траты", "grp": "Дети", "item": "Дети: общее (садик, школа, вещи)", "sum": -19939}, {"m": "2026-07", "sec": "Траты", "grp": "Семья", "item": "Помощь семье: мама", "sum": -45000}, {"m": "2026-07", "sec": "Траты", "grp": "Крупное", "item": "Поездки и путешествия", "sum": -420000}, {"m": "2026-07", "sec": "Траты", "grp": "Не определено", "item": "Переводы людям (не определено)", "sum": -53500}, {"m": "2026-07", "sec": "Траты", "grp": "Не определено", "item": "Прочие покупки (не определено)", "sum": -16031}, {"m": "2026-07", "sec": "Траты", "grp": "Продукты", "item": "Кэшбэк: продукты", "sum": 1770}, {"m": "2026-07", "sec": "Траты", "grp": "Импульсивные", "item": "Кэшбэк: импульсивные", "sum": 1660}, {"m": "2026-07", "sec": "Не траты", "grp": "Долги и обмен", "item": "Дала в долг", "sum": -50000}, {"m": "2026-07", "sec": "Не траты", "grp": "Долги и обмен", "item": "Перевела, мне вернули на другую карту", "sum": 60000}, {"m": "2026-07", "sec": "Не траты", "grp": "Наличные", "item": "Снятие наличных", "sum": -22462}, {"m": "2026-07", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Реклама бизнеса", "sum": -41020}, {"m": "2026-07", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Материалы и товар для бизнеса", "sum": -34324}, {"m": "2026-07", "sec": "Накопления", "grp": "Депозит", "item": "Депозит: пополнение минус снятие", "sum": 300000}, {"m": "2026-08", "sec": "Пришло", "grp": "От бизнеса", "item": "Переводы со счёта бизнеса", "sum": 351127}, {"m": "2026-08", "sec": "Пришло", "grp": "От бизнеса", "item": "Оплата клиентов на личную карту", "sum": 123444}, {"m": "2026-08", "sec": "Пришло", "grp": "Пособия", "item": "Пособие на детей", "sum": 42000}, {"m": "2026-08", "sec": "Пришло", "grp": "Прочие поступления", "item": "Кэшбэк банка", "sum": 4433}, {"m": "2026-08", "sec": "Траты", "grp": "Продукты", "item": "Продукты (магазины)", "sum": -139947}, {"m": "2026-08", "sec": "Траты", "grp": "Импульсивные", "item": "Кафе, кофе, доставка еды", "sum": -32381}, {"m": "2026-08", "sec": "Траты", "grp": "Импульсивные", "item": "Маркетплейсы", "sum": -75749}, {"m": "2026-08", "sec": "Траты", "grp": "Импульсивные", "item": "Красота и одежда", "sum": -43147}, {"m": "2026-08", "sec": "Траты", "grp": "Импульсивные", "item": "Такси", "sum": -11688}, {"m": "2026-08", "sec": "Траты", "grp": "Импульсивные", "item": "Сладкое и выпечка", "sum": -14056}, {"m": "2026-08", "sec": "Траты", "grp": "Импульсивные", "item": "Развлечения и подписки", "sum": -11660}, {"m": "2026-08", "sec": "Траты", "grp": "Обязательные", "item": "Коммунальные и связь", "sum": -25530}, {"m": "2026-08", "sec": "Траты", "grp": "Обязательные", "item": "Кредиты и рассрочки", "sum": -37400}, {"m": "2026-08", "sec": "Траты", "grp": "Обязательные", "item": "Ипотека", "sum": -168000}, {"m": "2026-08", "sec": "Траты", "grp": "Обязательные", "item": "Потребительский кредит", "sum": -53000}, {"m": "2026-08", "sec": "Траты", "grp": "Обязательные", "item": "Транспорт и авто", "sum": -40055}, {"m": "2026-08", "sec": "Траты", "grp": "Обязательные", "item": "Медицина и аптеки", "sum": -7122}, {"m": "2026-08", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 1: на карту", "sum": -14493}, {"m": "2026-08", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 2: на карту", "sum": -8990}, {"m": "2026-08", "sec": "Траты", "grp": "Дети", "item": "Дети: общее (садик, школа, вещи)", "sum": -57001}, {"m": "2026-08", "sec": "Траты", "grp": "Семья", "item": "Подарки", "sum": -37383}, {"m": "2026-08", "sec": "Траты", "grp": "Не определено", "item": "Переводы людям (не определено)", "sum": -37924}, {"m": "2026-08", "sec": "Траты", "grp": "Не определено", "item": "Прочие покупки (не определено)", "sum": -12467}, {"m": "2026-08", "sec": "Траты", "grp": "Продукты", "item": "Кэшбэк: продукты", "sum": 2271}, {"m": "2026-08", "sec": "Траты", "grp": "Импульсивные", "item": "Кэшбэк: импульсивные", "sum": 1263}, {"m": "2026-08", "sec": "Не траты", "grp": "Наличные", "item": "Снятие наличных", "sum": -30439}, {"m": "2026-08", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Реклама бизнеса", "sum": -48512}, {"m": "2026-08", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Материалы и товар для бизнеса", "sum": -14810}, {"m": "2026-08", "sec": "Накопления", "grp": "Депозит", "item": "Депозит: пополнение минус снятие", "sum": -110000}, {"m": "2026-09", "sec": "Пришло", "grp": "От бизнеса", "item": "Переводы со счёта бизнеса", "sum": 897328}, {"m": "2026-09", "sec": "Пришло", "grp": "От бизнеса", "item": "Оплата клиентов на личную карту", "sum": 89561}, {"m": "2026-09", "sec": "Пришло", "grp": "Пособия", "item": "Пособие на детей", "sum": 42000}, {"m": "2026-09", "sec": "Пришло", "grp": "Прочие поступления", "item": "Кэшбэк банка", "sum": 5846}, {"m": "2026-09", "sec": "Траты", "grp": "Продукты", "item": "Продукты (магазины)", "sum": -116887}, {"m": "2026-09", "sec": "Траты", "grp": "Импульсивные", "item": "Кафе, кофе, доставка еды", "sum": -45548}, {"m": "2026-09", "sec": "Траты", "grp": "Импульсивные", "item": "Маркетплейсы", "sum": -82057}, {"m": "2026-09", "sec": "Траты", "grp": "Импульсивные", "item": "Красота и одежда", "sum": -19200}, {"m": "2026-09", "sec": "Траты", "grp": "Импульсивные", "item": "Такси", "sum": -18647}, {"m": "2026-09", "sec": "Траты", "grp": "Импульсивные", "item": "Сладкое и выпечка", "sum": -11840}, {"m": "2026-09", "sec": "Траты", "grp": "Импульсивные", "item": "Развлечения и подписки", "sum": -10273}, {"m": "2026-09", "sec": "Траты", "grp": "Обязательные", "item": "Коммунальные и связь", "sum": -35760}, {"m": "2026-09", "sec": "Траты", "grp": "Обязательные", "item": "Кредиты и рассрочки", "sum": -37400}, {"m": "2026-09", "sec": "Траты", "grp": "Обязательные", "item": "Ипотека", "sum": -168000}, {"m": "2026-09", "sec": "Траты", "grp": "Обязательные", "item": "Потребительский кредит", "sum": -53000}, {"m": "2026-09", "sec": "Траты", "grp": "Обязательные", "item": "Транспорт и авто", "sum": -27730}, {"m": "2026-09", "sec": "Траты", "grp": "Обязательные", "item": "Медицина и аптеки", "sum": -10104}, {"m": "2026-09", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 1: на карту", "sum": -18073}, {"m": "2026-09", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 2: на карту", "sum": -5636}, {"m": "2026-09", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 1: обучение", "sum": -32000}, {"m": "2026-09", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 2: обучение", "sum": -12500}, {"m": "2026-09", "sec": "Траты", "grp": "Дети", "item": "Дети: общее (садик, школа, вещи)", "sum": -20019}, {"m": "2026-09", "sec": "Траты", "grp": "Семья", "item": "Помощь семье: мама", "sum": -45000}, {"m": "2026-09", "sec": "Траты", "grp": "Не определено", "item": "Переводы людям (не определено)", "sum": -18004}, {"m": "2026-09", "sec": "Траты", "grp": "Не определено", "item": "Прочие покупки (не определено)", "sum": -28167}, {"m": "2026-09", "sec": "Траты", "grp": "Продукты", "item": "Кэшбэк: продукты", "sum": 1934}, {"m": "2026-09", "sec": "Траты", "grp": "Импульсивные", "item": "Кэшбэк: импульсивные", "sum": 1175}, {"m": "2026-09", "sec": "Не траты", "grp": "Долги и обмен", "item": "Вернули долг", "sum": 50000}, {"m": "2026-09", "sec": "Не траты", "grp": "Наличные", "item": "Снятие наличных", "sum": -48714}, {"m": "2026-09", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Реклама бизнеса", "sum": -32271}, {"m": "2026-09", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Материалы и товар для бизнеса", "sum": -22817}, {"m": "2026-09", "sec": "Накопления", "grp": "Депозит", "item": "Депозит: пополнение минус снятие", "sum": -110000}, {"m": "2026-10", "sec": "Пришло", "grp": "От бизнеса", "item": "Переводы со счёта бизнеса", "sum": 341161}, {"m": "2026-10", "sec": "Пришло", "grp": "От бизнеса", "item": "Оплата клиентов на личную карту", "sum": 67958}, {"m": "2026-10", "sec": "Пришло", "grp": "Пособия", "item": "Пособие на детей", "sum": 42000}, {"m": "2026-10", "sec": "Пришло", "grp": "Прочие поступления", "item": "Переводы от семьи", "sum": 33124}, {"m": "2026-10", "sec": "Пришло", "grp": "Прочие поступления", "item": "Кэшбэк банка", "sum": 4220}, {"m": "2026-10", "sec": "Траты", "grp": "Продукты", "item": "Продукты (магазины)", "sum": -118917}, {"m": "2026-10", "sec": "Траты", "grp": "Импульсивные", "item": "Кафе, кофе, доставка еды", "sum": -59736}, {"m": "2026-10", "sec": "Траты", "grp": "Импульсивные", "item": "Маркетплейсы", "sum": -40824}, {"m": "2026-10", "sec": "Траты", "grp": "Импульсивные", "item": "Красота и одежда", "sum": -37697}, {"m": "2026-10", "sec": "Траты", "grp": "Импульсивные", "item": "Такси", "sum": -19630}, {"m": "2026-10", "sec": "Траты", "grp": "Импульсивные", "item": "Сладкое и выпечка", "sum": -7727}, {"m": "2026-10", "sec": "Траты", "grp": "Импульсивные", "item": "Развлечения и подписки", "sum": -13913}, {"m": "2026-10", "sec": "Траты", "grp": "Обязательные", "item": "Коммунальные и связь", "sum": -30728}, {"m": "2026-10", "sec": "Траты", "grp": "Обязательные", "item": "Кредиты и рассрочки", "sum": -37400}, {"m": "2026-10", "sec": "Траты", "grp": "Обязательные", "item": "Ипотека", "sum": -168000}, {"m": "2026-10", "sec": "Траты", "grp": "Обязательные", "item": "Потребительский кредит", "sum": -53000}, {"m": "2026-10", "sec": "Траты", "grp": "Обязательные", "item": "Транспорт и авто", "sum": -22788}, {"m": "2026-10", "sec": "Траты", "grp": "Обязательные", "item": "Медицина и аптеки", "sum": -21882}, {"m": "2026-10", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 1: на карту", "sum": -12457}, {"m": "2026-10", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 2: на карту", "sum": -6490}, {"m": "2026-10", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 1: обучение", "sum": -32000}, {"m": "2026-10", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 2: обучение", "sum": -12500}, {"m": "2026-10", "sec": "Траты", "grp": "Дети", "item": "Дети: общее (садик, школа, вещи)", "sum": -26337}, {"m": "2026-10", "sec": "Траты", "grp": "Не определено", "item": "Переводы людям (не определено)", "sum": -38714}, {"m": "2026-10", "sec": "Траты", "grp": "Не определено", "item": "Прочие покупки (не определено)", "sum": -27686}, {"m": "2026-10", "sec": "Траты", "grp": "Продукты", "item": "Кэшбэк: продукты", "sum": 1520}, {"m": "2026-10", "sec": "Траты", "grp": "Импульсивные", "item": "Кэшбэк: импульсивные", "sum": 1595}, {"m": "2026-10", "sec": "Не траты", "grp": "Долги и обмен", "item": "Мне перевели, я дала наличными", "sum": 40000}, {"m": "2026-10", "sec": "Не траты", "grp": "Наличные", "item": "Снятие наличных", "sum": -36027}, {"m": "2026-10", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Реклама бизнеса", "sum": -28965}, {"m": "2026-10", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Материалы и товар для бизнеса", "sum": -40268}, {"m": "2026-10", "sec": "Накопления", "grp": "Депозит", "item": "Депозит: пополнение минус снятие", "sum": -110000}, {"m": "2026-11", "sec": "Пришло", "grp": "От бизнеса", "item": "Переводы со счёта бизнеса", "sum": 401221}, {"m": "2026-11", "sec": "Пришло", "grp": "От бизнеса", "item": "Оплата клиентов на личную карту", "sum": 107408}, {"m": "2026-11", "sec": "Пришло", "grp": "Пособия", "item": "Пособие на детей", "sum": 42000}, {"m": "2026-11", "sec": "Пришло", "grp": "Прочие поступления", "item": "Кэшбэк банка", "sum": 3226}, {"m": "2026-11", "sec": "Траты", "grp": "Продукты", "item": "Продукты (магазины)", "sum": -141454}, {"m": "2026-11", "sec": "Траты", "grp": "Импульсивные", "item": "Кафе, кофе, доставка еды", "sum": -42912}, {"m": "2026-11", "sec": "Траты", "grp": "Импульсивные", "item": "Маркетплейсы", "sum": -45142}, {"m": "2026-11", "sec": "Траты", "grp": "Импульсивные", "item": "Красота и одежда", "sum": -56878}, {"m": "2026-11", "sec": "Траты", "grp": "Импульсивные", "item": "Такси", "sum": -12418}, {"m": "2026-11", "sec": "Траты", "grp": "Импульсивные", "item": "Сладкое и выпечка", "sum": -11003}, {"m": "2026-11", "sec": "Траты", "grp": "Импульсивные", "item": "Развлечения и подписки", "sum": -14363}, {"m": "2026-11", "sec": "Траты", "grp": "Обязательные", "item": "Коммунальные и связь", "sum": -21795}, {"m": "2026-11", "sec": "Траты", "grp": "Обязательные", "item": "Кредиты и рассрочки", "sum": -37400}, {"m": "2026-11", "sec": "Траты", "grp": "Обязательные", "item": "Ипотека", "sum": -168000}, {"m": "2026-11", "sec": "Траты", "grp": "Обязательные", "item": "Потребительский кредит", "sum": -53000}, {"m": "2026-11", "sec": "Траты", "grp": "Обязательные", "item": "Транспорт и авто", "sum": -36386}, {"m": "2026-11", "sec": "Траты", "grp": "Обязательные", "item": "Медицина и аптеки", "sum": -15865}, {"m": "2026-11", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 1: на карту", "sum": -10325}, {"m": "2026-11", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 2: на карту", "sum": -9624}, {"m": "2026-11", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 1: обучение", "sum": -32000}, {"m": "2026-11", "sec": "Траты", "grp": "Дети", "item": "Ребёнок 2: обучение", "sum": -12500}, {"m": "2026-11", "sec": "Траты", "grp": "Дети", "item": "Дети: общее (садик, школа, вещи)", "sum": -16090}, {"m": "2026-11", "sec": "Траты", "grp": "Семья", "item": "Помощь семье: мама", "sum": -45000}, {"m": "2026-11", "sec": "Траты", "grp": "Семья", "item": "Подарки", "sum": -21927}, {"m": "2026-11", "sec": "Траты", "grp": "Не определено", "item": "Переводы людям (не определено)", "sum": -53296}, {"m": "2026-11", "sec": "Траты", "grp": "Не определено", "item": "Прочие покупки (не определено)", "sum": -12110}, {"m": "2026-11", "sec": "Траты", "grp": "Продукты", "item": "Кэшбэк: продукты", "sum": 1964}, {"m": "2026-11", "sec": "Траты", "grp": "Импульсивные", "item": "Кэшбэк: импульсивные", "sum": 1575}, {"m": "2026-11", "sec": "Не траты", "grp": "Наличные", "item": "Снятие наличных", "sum": -21022}, {"m": "2026-11", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Реклама бизнеса", "sum": -46057}, {"m": "2026-11", "sec": "Не траты", "grp": "На бизнес с личной карты", "item": "Материалы и товар для бизнеса", "sum": -27764}, {"m": "2026-11", "sec": "Накопления", "grp": "Депозит", "item": "Депозит: пополнение минус снятие", "sum": -110000}], "ref": [{"kind": "Кредит", "name": "Ипотека (Отбасы банк)", "month": 168000, "from": "2022-09", "count": 180, "left": 17900000, "note": "7% годовых, 2-комнатная квартира"}, {"kind": "Кредит", "name": "Потребительский кредит", "month": 53000, "from": "2025-08", "count": 36, "left": 866000, "note": "24% годовых"}, {"kind": "Кредит", "name": "Kaspi: телевизор", "month": 21500, "from": "2026-05", "count": 12, "left": 0, "note": "Рассрочка 0%"}, {"kind": "Кредит", "name": "Kaspi: холодильник", "month": 15900, "from": "2026-01", "count": 24, "left": 0, "note": "Рассрочка 0%"}, {"kind": "Обучение", "name": "Ребёнок 1: робототехника", "month": 32000, "from": "2026-09", "count": 9, "left": 0, "note": ""}, {"kind": "Обучение", "name": "Ребёнок 2: английский", "month": 12500, "from": "2026-09", "count": 12, "left": 0, "note": ""}, {"kind": "Лимит", "name": "Продукты", "month": 140000, "from": "", "count": 0, "left": 0, "note": ""}, {"kind": "Лимит", "name": "Импульсивные", "month": 150000, "from": "", "count": 0, "left": 0, "note": "Маркетплейсы, кафе, красота и одежда, такси, подписки"}, {"kind": "Лимит", "name": "Дети", "month": 120000, "from": "", "count": 0, "left": 0, "note": ""}, {"kind": "Лимит", "name": "Семья", "month": 80000, "from": "", "count": 0, "left": 0, "note": ""}, {"kind": "Лимит", "name": "Обязательные", "month": 400000, "from": "", "count": 0, "left": 0, "note": ""}, {"kind": "Лимит", "name": "Не определено", "month": 40000, "from": "", "count": 0, "left": 0, "note": ""}, {"kind": "Вывод", "name": "Доход стабильный, системы пока нет", "note": "Денег хватает на всё обязательное, но в конце месяца остается мало: уходит на импульсивные покупки и мелкие переводы.", "month": 0, "from": "", "count": 0, "left": 0}, {"kind": "Вывод", "name": "Главная утечка: импульсивные", "note": "Около 180 000 в месяц при лимите 150 000. Больше всего маркетплейсы.", "month": 0, "from": "", "count": 0, "left": 0}, {"kind": "Вывод", "name": "Самый дорогой долг: потребительский кредит 24%", "note": "Его гасить досрочно первым. Ипотека 7% и рассрочки 0% по графику.", "month": 0, "from": "", "count": 0, "left": 0}, {"kind": "Бюджет", "name": "Обязательные", "month": 520000, "note": "ипотека, кредиты по графику, коммунальные, транспорт, дети", "from": "", "count": 0, "left": 0}, {"kind": "Бюджет", "name": "Жизнь", "month": 380000, "note": "продукты, импульсивные по лимиту, семья, подарки", "from": "", "count": 0, "left": 0}, {"kind": "Бюджет", "name": "Досрочно на кредит 24%", "month": 60000, "note": "", "from": "", "count": 0, "left": 0}, {"kind": "Бюджет", "name": "Подушка и накопления", "month": 120000, "note": "автоплатеж в день зарплаты", "from": "", "count": 0, "left": 0}, {"kind": "Подушка", "name": "Подушка", "month": 120000, "from": "2026-01", "count": 0, "left": 1500000, "note": "Отдельный депозит, не карта. Тратить только на потерю дохода, болезнь, срочный ремонт."}, {"kind": "Цель", "name": "Отпуск летом", "month": 50000, "from": "2027-06", "count": 150000, "left": 600000, "note": ""}, {"kind": "Цель", "name": "Учеба детей", "month": 30000, "from": "2028-09", "count": 90000, "left": 1000000, "note": ""}, {"kind": "План", "name": "Ответить на вопросы бухгалтера в «Личном»", "note": "Сейчас", "month": 0, "from": "", "count": 0, "left": 0}, {"kind": "План", "name": "Отключить ненужные подписки", "note": "Сейчас", "month": 0, "from": "", "count": 0, "left": 0}, {"kind": "План", "name": "Автоплатеж 120 000 на депозит «Подушка» в день зарплаты", "note": "Сейчас", "month": 0, "from": "", "count": 0, "left": 0}, {"kind": "План", "name": "Доплачивать 60 000 в месяц на потребительский кредит", "note": "3 месяца", "month": 0, "from": "", "count": 0, "left": 0}, {"kind": "План", "name": "Импульсивные в пределах 150 000", "note": "3 месяца", "month": 0, "from": "", "count": 0, "left": 0}, {"kind": "План", "name": "Подушка 1 000 000", "note": "6 месяцев", "month": 0, "from": "", "count": 0, "left": 0}, {"kind": "План", "name": "Закрыть потребительский кредит", "note": "12 месяцев", "month": 0, "from": "", "count": 0, "left": 0}, {"kind": "План", "name": "Подушка 1 500 000 (3 месяца обязательных)", "note": "12 месяцев", "month": 0, "from": "", "count": 0, "left": 0}, {"kind": "Риск", "name": "Подушки нет", "note": "Любая поломка или болезнь снова закроется кредитом.", "month": 0, "from": "", "count": 0, "left": 0}, {"kind": "Риск", "name": "Рассрочки копятся", "note": "Две рассрочки Kaspi уже 37 400 в месяц. Новые не брать, пока не закрыт кредит 24%.", "month": 0, "from": "", "count": 0, "left": 0}, {"kind": "Шаг", "name": "Добить подушку до 3 месяцев обязательных трат", "note": "", "month": 0, "from": "", "count": 0, "left": 0}, {"kind": "Шаг", "name": "Освободившиеся 53 000 + 60 000 направить на цели", "note": "отпуск, учеба детей", "month": 0, "from": "", "count": 0, "left": 0}, {"kind": "Шаг", "name": "Часть в депозит или гособлигации, часть в долларах", "note": "крупные покупки только из накоплений, не в кредит", "month": 0, "from": "", "count": 0, "left": 0}], "todo": [{"id": "pq01", "date": "20.11.2026", "m": "2026-11", "bank": "Вопрос", "sum": 0, "who": "Подписки в App Store 4 990 каждый месяц: нужны или можно отключить?", "cat": "", "answer": "", "comment": "", "by": ""}, {"id": "pq02", "date": "19.11.2026", "m": "2026-11", "bank": "Вопрос", "sum": -90000, "who": "Перевод Бекзат Н. 90 000 (15.10): это долг или подарок?", "cat": "", "answer": "", "comment": "Долг, вернёт в декабре", "by": "Собственник"}, {"id": "pd01", "date": "18.11.2026", "m": "2026-11", "bank": "Kaspi Gold", "sum": -45000, "who": "Перевод Ерлан С.", "cat": "Переводы людям (не определено)", "answer": "", "comment": "", "by": ""}, {"id": "pd02", "date": "12.11.2026", "m": "2026-11", "bank": "Kaspi Gold", "sum": 60000, "who": "Пополнение Динара К.", "cat": "Переводы от других людей", "answer": "", "comment": "", "by": ""}, {"id": "pd03", "date": "09.11.2026", "m": "2026-11", "bank": "Freedom", "sum": -23900, "who": "Покупка ИП Жумабаева", "cat": "Прочие покупки (не определено)", "answer": "", "comment": "", "by": ""}, {"id": "pd04", "date": "05.11.2026", "m": "2026-11", "bank": "Halyk", "sum": -27500, "who": "Покупка ИП Сатпаева", "cat": "Прочие покупки (не определено)", "answer": "Подарки", "comment": "день рождения подруги", "by": "Собственник"}]}};</script>
 <script>window.FIN_FROM = 'Алии';   // «Вопросы от …»: финансист в демо (в приложении «Арайлым»)
@@ -589,6 +628,8 @@
   function homeLayout(app) {
     const h = [...app.querySelectorAll('h1')].find(x => /^Что сегодня/.test(x.textContent.trim()));
     if (!h || app.querySelector('.demo-cols') || !document.getElementById('tdMain')) return;
+    // с v47 приложение само раскладывает «Что сегодня» (плитки и две колонки): добавляем только карточку финансиста справа
+    if (app.querySelector('.home-cols')) { if (!app.querySelector('.demo-fin')) { const q = document.getElementById('tdQ'); if (q) q.before(finCard()); } return; }
     const $ = id => document.getElementById(id);
     const h2 = t => [...app.querySelectorAll('h2')].find(x => x.textContent.trim().startsWith(t));
     const L = document.createElement('div'), Rt = document.createElement('div'), cols = document.createElement('div');
@@ -644,7 +685,7 @@
     if (app && window.MutationObserver) new MutationObserver(run).observe(app, { childList: true });
     setInterval(run, 400);
     if (MODE === 'self') {
-      const go = setInterval(() => { const t = document.querySelector('nav [data-tab="personal"]'); if (t && !t.hidden) { t.click(); clearInterval(go); } }, 150);
+      const iv = setInterval(() => { const t = document.querySelector('nav [data-tab="personal"]'); if (t && typeof ME !== 'undefined' && ME && !$nav.hidden) { window.go('personal'); clearInterval(iv); } }, 150);
     }
   });
 })();
@@ -795,7 +836,7 @@ function showNoAccess(j) {
 
 // «Документы / Закупка» одной кнопкой внизу (у кого есть «Аналитика»)
 function docBuyChips(on) {
-  return ME.user.personal ? `<div class="chips seg">${[['docs', 'Документы'], ['buy', 'Закупка']].map(([k, t]) => `<button class="chip ${k === on ? 'on' : ''}" data-dbuy="${k}">${t}</button>`).join('')}</div>` : '';
+  return true ? `<div class="chips seg">${[['docs', 'Документы'], ['buy', 'Закупка']].map(([k, t]) => `<button class="chip ${k === on ? 'on' : ''}" data-dbuy="${k}">${t}</button>`).join('')}</div>` : '';
 }
 $app.addEventListener('click', e => {
   const b = e.target.closest('[data-dbuy]'); if (b && b.dataset.dbuy !== TAB) go(b.dataset.dbuy);
@@ -803,10 +844,14 @@ $app.addEventListener('click', e => {
 });
 
 // ====== Навигация ======
-$nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.tab); });
+$nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.id === 'navFab') { fabOpen(); return; } if (b && b.dataset.tab) go(b.dataset.tab); });
 function go(tab) {
-  TAB = tab; CUR = null;
-  const navTab = tab === 'upload' || tab === 'manual' || (tab === 'buy' && $nav.querySelector('[data-tab="buy"]').hidden) ? 'docs' : tab;
+  TAB = tab; CUR = null; BACKTO = null; document.body.classList.remove('wide-home');
+  const docsOff = $nav.querySelector('[data-tab="docs"]').hidden;
+  const navTab = (tab === 'upload' || tab === 'manual' || tab === 'buy' || tab === 'docs') && docsOff ? (BACKTO || 'home')
+    : tab === 'upload' || tab === 'manual' || (tab === 'buy' && $nav.querySelector('[data-tab="buy"]').hidden) ? 'docs'
+    : tab === 'personal' && $nav.querySelector('[data-tab="personal"]').hidden ? 'me'
+    : tab === 'an' && $nav.querySelector('[data-tab="an"]').hidden ? 'reports' : tab;
   [...$nav.children].forEach(b => b.classList.toggle('on', b.dataset.tab === navTab));
   if (tg) tg.BackButton.hide();
   if (tab === 'home') renderHome();
@@ -817,8 +862,16 @@ function go(tab) {
   if (tab === 'buy') renderBuy();
   if (tab === 'personal') renderPersonal();
   if (tab === 'an') renderAn();
+  if (tab === 'ask') renderAsk();
+  if (tab === 'me') renderMe();
+  finBackBar();
   window.scrollTo(0, 0);
 }
+// «Провалиться» со «Сводки» в другой экран: вверху «‹ Назад» (и кнопка «Назад» Telegram) возвращают обратно
+let BACKTO = null;
+function goFrom(tab) { const b = TAB; go(tab); BACKTO = b; finBackBar(); if (tg) tg.BackButton.show();
+  if (!$nav.querySelector('[data-tab="' + tab + '"]:not([hidden])')) [...$nav.children].forEach(x => x.classList.toggle('on', x.dataset.tab === b)); }
+function goBack() { const b = BACKTO || 'home'; BACKTO = null; go(b); }
 
 // ====== Отчёты: ОПиУ, план-факт, ЗП собственницы, ДДС, рассрочки ======
 let REP = null, PFROM = '', PTO = '';
@@ -844,12 +897,67 @@ async function renderReports() {
 }
 function drawRepView() {
   if (!REP.months.length) { $app.innerHTML = '<div class="card muted">Отчётов пока нет. Их добавляет финансист после обновления модели.</div>'; return; }
-  if (!REPVIEW) REPVIEW = ME.user.admin ? 'fin' : 'main';
-  if (REPVIEW === 'main') drawMain();
+  if (!REPVIEW) REPVIEW = ME.user.admin ? 'fin' : 'list';
+  if (REPVIEW === 'list') drawRepList();
+  else if (REPVIEW === 'main') drawMain();
   else if (REPVIEW === 'staff') drawStaff();
   else if (REPVIEW === 'days') renderDays();
   else if (REPVIEW === 'years') drawYears();
-  else drawReports();
+  else { drawReports(); if (REPGO) { const k = REPGO; REPGO = null; const h = $app.querySelector(`[data-blk="${k}"]`); if (h) setTimeout(() => h.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); } }
+}
+// Список отчётов (как в ПланФакте): что за отчёт одной строкой, открыть или скачать в Excel
+let REPGO = null;
+const REP_LIST = [
+  ['main', '📌', 'Главное за месяц', 'Коротко: выручка, прибыль, деньги и что сделать', ''],
+  ['opiu', '📈', 'Прибыли и убытки (ОПиУ)', 'Сколько заработали: выручка, расходы и прибыль по месяцам', 'pl'],
+  ['dds', '💸', 'Движение денег (ДДС)', 'Откуда пришли и куда ушли деньги по месяцам', 'dds'],
+  ['alerts', '🎯', 'План и факт', 'Где вышли за план и на сколько', 'plan'],
+  ['staff', '👥', 'Сотрудники', 'Выручка и зарплата каждого сотрудника', ''],
+  ['days', '📅', 'По дням', 'Выручка и визиты по дням и неделям', ''],
+  ['years', '📊', 'По годам', 'Этот год рядом с прошлым', ''],
+  ['an', '💡', 'Аналитика', 'Выводы финансиста: безубыточность, рост расходов, запас денег', ''],
+  ['docs', '🧾', 'Документы', 'Чеки, накладные и счета: что загружено и что ждёт проверки', '']];
+function drawRepList() {
+  $app.innerHTML = `<h1>Отчёты · ${esc(ME.client.name)}</h1>
+    <div class="muted" style="margin:-6px 2px 12px">Факт есть по ${esc(mLabel(REP.factTo))}. Нажмите на отчёт, чтобы открыть, или скачайте его в Excel.</div>
+    ${REP_LIST.map(([k, ic, t, d, x]) => `<div class="card rep-it" data-rl="${k}"><span class="ic">${ic}</span><div style="flex:1;min-width:0"><b>${t}</b><div class="muted">${d}</div></div>${x ? `<button class="chip" data-rx="${x}" title="Скачать в Excel">📥 Excel</button>` : ''}<span class="muted" style="font-size:20px">›</span></div>`).join('')}`;
+  $app.querySelectorAll('[data-rl]').forEach(c => c.onclick = e => {
+    const x = e.target.closest('[data-rx]'); if (x) { repExcel(x.dataset.rx); return; }
+    const k = c.dataset.rl;
+    if (k === 'an') { ANV = 'biz'; goFrom('an'); return; }
+    if (k === 'docs') { DOCFILTER = 'Все'; goFrom('docs'); return; }
+    if (k === 'opiu' || k === 'dds' || k === 'alerts') { REPVIEW = 'fin'; REPGO = k; BLK.delete(k); }
+    else REPVIEW = k;
+    renderReports(); window.scrollTo(0, 0);
+  });
+  if (ME.user.approver) dataEntry();
+}
+// Excel отчёта: строки собираются здесь из тех же цифр, что на экране; сервер только делает файл
+function repRows(kind) {
+  const R = REP, fm = R.months.filter(m => m <= R.factTo), fi = fm.map(m => R.months.indexOf(m));
+  const ord = (a, b) => (a.order || 0) - (b.order || 0);
+  if (kind === 'plan') {
+    const i = R.months.indexOf(R.factTo);
+    const rows = [['План и факт за ' + mLabel(R.factTo)], [], ['Группа', 'Статья', 'План', 'Факт', 'Отклонение', 'Отклонение, %']];
+    R.lines.filter(l => l.sec === 'ОПиУ').sort(ord).forEach(l => {
+      const f = l.fact[i], pl = l.plan ? l.plan[i] : null; if (f === null && !pl) return;
+      rows.push([l.grp, l.name, pl || 0, f || 0, (f || 0) - (pl || 0), pl ? Math.round(((f || 0) / pl - 1) * 100) : '']);
+    });
+    return rows;
+  }
+  const sec = kind === 'pl' ? 'ОПиУ' : 'ДДС';
+  const rows = [[(kind === 'pl' ? 'Прибыли и убытки (ОПиУ)' : 'Движение денег (ДДС)') + ', факт по ' + mLabel(R.factTo)], [], ['Группа', 'Статья'].concat(fm.map(mLabel)).concat(kind === 'pl' ? ['Итого'] : [])];
+  R.lines.filter(l => l.sec === sec).sort(ord).forEach(l => {
+    const v = fi.map(i => l.fact[i] === null || l.fact[i] === undefined ? '' : l.fact[i]); if (v.every(x => x === '' || x === 0)) return;
+    rows.push([l.grp, l.name].concat(v).concat(kind === 'pl' ? [v.reduce((a, x) => a + (+x || 0), 0)] : []));
+  });
+  return rows;
+}
+async function repExcel(kind) {
+  const t = { pl: 'Прибыли и убытки', dds: 'Движение денег', plan: 'План и факт' }[kind];
+  toast('Готовлю Excel…');
+  try { b64save(await api('repExport', { title: t, rows: repRows(kind) }), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); toast(IN_TG ? 'Если файл не скачался, откройте app.esepdos.kz в браузере' : 'Файл скачан'); }
+  catch (e) { toast('Не получилось: ' + e.message); }
 }
 
 function sumRange(arr, idx) { let s = 0, any = false; idx.forEach(i => { if (arr[i] !== null && arr[i] !== undefined) { s += arr[i]; any = true; } }); return any ? s : null; }
@@ -1227,7 +1335,7 @@ async function fillWeek() {
 // ---------- Переключатель разделов отчётов ----------
 let REPVIEW = null;   // первый раз: Арайлым «Финансы», остальные «Главное»
 function viewChips() {
-  return `<div class="chips seg">${[['main', 'Главное'], ['fin', 'Финансы'], ['staff', 'Сотрудники'], ['days', 'По дням'], ['years', 'По годам']]
+  return `<div class="chips" style="margin-bottom:6px"><button class="chip" data-v="list">‹ Все отчёты</button></div><div class="chips seg">${[['main', 'Главное'], ['fin', 'Финансы'], ['staff', 'Сотрудники'], ['days', 'По дням'], ['years', 'По годам']]
     .map(([k, t]) => `<button class="chip ${k === REPVIEW ? 'on' : ''}" data-v="${k}">${t}</button>`).join('')}</div>`;
 }
 function bindViews() { $app.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { REPVIEW = b.dataset.v; renderReports(); window.scrollTo(0, 0); }); }
@@ -2106,9 +2214,146 @@ function wageCard() {
   put(cget(key));
   api('daily', data).then(d => { cput(key, d); put(d); }).catch(() => {});
 }
+// Плитки итогов закрытого месяца вверху «Что сегодня» (как в демо): выручка, прибыль, деньги, документы на проверке
+function homeKpiHtml(R, s) {
+  const wait = s ? (s.counts['На проверке'] || 0) : 0;
+  const docT = `<div class="t" data-k="docs"><div class="l">Ждут вашей проверки</div><div class="v">${wait} ${plural(wait, 'документ', 'документа', 'документов')}</div><div class="s">${s ? 'на ' + tg0(s.pending || 0) : ''}</div></div>`;
+  let B = null; try { B = R && bizItems(R); } catch (e) {}
+  if (!B) return '';
+  const dl = R.lines.filter(l => l.sec === 'ДДС'), endL = dl.find(l => l.grp === 'Остаток на конец'), begL = dl.find(l => l.grp === 'Остаток на начало');
+  const cash = endL ? endL.fact[B.i] || 0 : 0, dc = cash - (begL ? begL.fact[B.i] || 0 : 0);
+  const toOwner = Math.abs(dl.filter(l => l.grp === 'Финансы' && /собственни/i.test(l.name)).reduce((a, l) => a + (l.fact[B.i] || 0), 0));
+  const sg = v => v === null || v === undefined ? 'к прошлому месяцу' : `<span class="${v >= 0 ? 'up' : 'dn'}">${v > 0 ? '+' : ''}${v}%</span> к прошлому месяцу`;
+  const ml = MONTHS[Number(B.m.slice(5)) - 1].toLowerCase() + ' ' + B.m.slice(0, 4);
+  return `<div class="kpi-h"><b>Итоги: ${esc(ml)}</b></div><div class="kpi">
+    <div class="t" data-k="reports"><div class="l">Выручка</div><div class="v">${tg0(B.F.rev)}</div><div class="s">${sg(B.rc)}</div></div>
+    <div class="t" data-k="reports"><div class="l">Чистая прибыль</div><div class="v">${tg0(B.F.net)}</div><div class="s">рентабельность ${B.mg}%</div></div>
+    ${cash || !toOwner ? `<div class="t" data-k="an"><div class="l">Деньги на счёте</div><div class="v">${tg0(cash)}</div><div class="s"><span class="${dc >= 0 ? 'up' : 'dn'}">${dc >= 0 ? '+' : '−'}${tg0(Math.abs(dc))}</span> за месяц</div></div>`
+      : `<div class="t" data-k="an"><div class="l">Переведено собственнику</div><div class="v">${tg0(toOwner)}</div><div class="s">за месяц, остаток на счёте 0</div></div>`}
+    ${docT}</div>`;
+}
+// «Деньги за месяц»: пришло и ушло одной полоской; нажатие раскрывает, на что ушли деньги (как в ПланФакте)
+let FLOWOPEN = false;
+function flowHtml(R) {
+  let B = null; try { B = R && bizItems(R); } catch (e) {}
+  if (!B) return '';
+  let inn = 0; const out = [];
+  // в отчёте выплаты записаны положительными числами: направление берём по группе (в «Финансах» получение займа или взнос = пришло)
+  R.lines.filter(l => l.sec === 'ДДС' && !/^Остаток/.test(l.grp)).forEach(l => {
+    const v = Math.abs(l.fact[B.i] || 0); if (!v) return;
+    const isIn = l.grp === 'Поступления' || (l.grp === 'Финансы' && /получ|взнос|вклад|займ от/i.test(l.name));
+    if (isIn) inn += v; else out.push({ n: l.name, v });
+  });
+  const outS = out.reduce((a, x) => a + x.v, 0); if (!inn && !outS) return '';
+  out.sort((a, b) => b.v - a.v);
+  const COL = ['#2f80ed', '#f2994a', '#9b51e0', '#eb5757', '#27ae60', '#56ccf2', '#8a94a6'];
+  const rest = out.slice(6).reduce((a, x) => a + x.v, 0);
+  const rows = out.slice(0, 6).map((x, k) => ({ n: x.n, v: x.v, c: COL[k] })).concat(rest ? [{ n: 'Остальное', v: rest, c: COL[6] }] : []);
+  const pIn = Math.round(inn / (inn + outS) * 100), d = inn - outS;
+  return `<div class="card flow" id="flowGo">
+    <div class="row"><b>Деньги за ${mLabel(B.m)}</b><span class="muted" style="font-size:13px">${FLOWOPEN ? 'свернуть' : 'на что ушли'} ${FLOWOPEN ? '▾' : '›'}</span></div>
+    <div class="row" style="margin-top:8px;align-items:flex-end"><div><div class="muted" style="font-size:12px">Пришло</div><div class="fv">${tg0(inn)}</div></div><div style="text-align:right"><div class="muted" style="font-size:12px">Ушло</div><div class="fv">${tg0(outS)}</div></div></div>
+    <div class="fbar"><i style="width:${pIn}%;background:#2f80ed"></i><i style="flex:1;background:#f2c94c"></i></div>
+    <div class="muted" style="font-size:13px">${d >= 0 ? 'Пришло больше, чем ушло, на' : 'Ушло больше, чем пришло, на'} <b style="color:${d >= 0 ? 'var(--ok)' : 'var(--bad)'}">${tg0(Math.abs(d))}</b></div>
+    ${FLOWOPEN ? `<div style="margin-top:12px" class="muted">Куда ушли деньги</div><div class="fbar">${rows.map(x => `<i style="width:${(x.v / outS * 100).toFixed(1)}%;background:${x.c}"></i>`).join('')}</div>`
+      + rows.map(x => `<div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span style="display:flex;gap:8px;align-items:center;min-width:0"><span class="dot" style="background:${x.c};flex:none"></span><span>${esc(x.n)}</span></span><span style="white-space:nowrap">${tg0(x.v)} <span class="muted">${Math.round(x.v / outS * 100)}%</span></span></div>`).join('')
+      + `<button class="btn sec" id="flowAll" style="margin-top:10px">Весь отчёт о движении денег</button>` : ''}
+  </div>`;
+}
+function bindHomeTop() {
+  $app.querySelectorAll('.kpi [data-k]').forEach(t => t.onclick = () => {
+    const g = t.dataset.k;
+    if (g === 'docs') { DOCFILTER = 'На проверке'; goFrom('docs'); } else if (g === 'an') { ANV = 'biz'; goFrom('an'); } else goFrom('reports');
+  });
+  const f = document.getElementById('flowGo');
+  if (f) f.onclick = e => {
+    if (e.target.closest('#flowAll')) { REPVIEW = 'fin'; REPGO = 'dds'; BLK.delete('dds'); goFrom('reports'); return; }
+    FLOWOPEN = !FLOWOPEN; f.outerHTML = flowHtml(REP); bindHomeTop();
+  };
+}
+// Кнопка «+»: что можно добавить, по роли (собственник и сотрудник видят разное)
+// v50 «Вопросы»: всё общение с финансистом в одном месте (вопросы по операциям, задачи, переписка, личные вопросы)
+function attnEHtml(t) {
+  const open = t && t.tasks ? t.tasks.filter(x => !x.done).length : 0, qn = t && t.questions ? t.questions.filter(x => !qAnswered(x)).length : 0;
+  const it = [];
+  if (qn) it.push(['❓ Вопросы без ответа', qn, 'q']);
+  if (open) it.push(['📝 Задачи', open, 'tasks']);
+  if (!it.length) return t ? '<div class="under">Вопросов и задач нет ✓</div>' : '<div class="muted">Проверяю…</div>';
+  return it.map(([title, n, g]) => `<div class="kv doc" data-attn="${g}" style="padding:8px 0"><span>${title}</span><b>${n} ›</b></div>`).join('');
+}
+function askCount() {
+  const t = TODAY, P = ME && ME.user.personal ? (PDATA || cget(ckey('personal', {}))) : null;
+  return (t && t.questions ? t.questions.filter(x => !qAnswered(x)).length : 0) + (P ? (P.todo || []).filter(x => !isDone(x)).length : 0);
+}
+function askBadge() { const n = askCount(), e = document.getElementById('askNb'); if (e) { e.hidden = !n; e.textContent = n; } }
+// v52 «Кабинет» (справа в меню): кто вошёл, фирма, личные финансы (у кого включены), финансист, подсказка, тема, выход
+function renderMe() {
+  const nm = ME.client.name || '', who = ME.user.name || '', role = ME.user.admin ? 'Финансист' : ME.user.approver ? 'Собственник' : 'Сотрудник';
+  const row = (id, ic, t, d) => `<div class="card rep-it" id="${id}"><span class="ic">${ic}</span><div style="flex:1;min-width:0"><b>${t}</b><div class="muted">${d}</div></div><span class="muted" style="font-size:20px">›</span></div>`;
+  const help = [['Сводка', 'главное за месяц и что требует внимания. Нажмите на строку, чтобы открыть, «‹ Назад» вернёт обратно'],
+    ['+', ME.user.approver ? 'загрузить чек, расход без чека, задача сотруднику' : 'загрузить чек или расход без чека'],
+    ['Вопросы', 'вопросы финансиста, задачи и переписка в одном месте'],
+    ME.user.approver ? ['Отчёты', 'все отчёты списком, ОПиУ, ДДС и план с кнопкой Excel; там же документы'] : ['Документы', 'ваши чеки и накладные и что с ними стало'],
+    ['Кабинет', 'личное, тема день и ночь, смена фирмы']];
+  $app.innerHTML = `<h1>Кабинет</h1>
+    <div class="card rep-it" style="cursor:default"><span class="ic">👤</span><div style="flex:1;min-width:0"><b>${esc(who || role)}</b><div class="muted">${esc(who && who !== role ? role + ' · ' : '')}${esc(nm)}</div></div></div>
+    ${ME.clients.length > 1 ? `<h2>Фирма</h2><select id="meClient" style="font-weight:600">${ME.clients.map(c => `<option value="${esc(c.code)}" ${c.code === ME.client.code ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>` : ''}
+    ${ME.user.personal ? row('mePers', '👛', 'Личные финансы', 'Ваши траты, лимиты, вопросы и платежи') : ''}
+    ${ME.user.admin ? '' : row('meChat', '💬', 'Написать финансисту', 'Спросить, отправить файл или фото')}
+    ${row('meHelp', '📖', 'Как пользоваться', 'Коротко: где что находится')}
+    <div class="card" id="meHelpT" hidden>${help.map(([a, b]) => `<div style="margin:4px 0"><b>${a}</b>: ${b}</div>`).join('')}</div>
+    ${themeChips()}`;
+  const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
+  on('mePers', () => goFrom('personal'));
+  on('meChat', () => openChatOwner());
+  on('meHelp', () => { const t = document.getElementById('meHelpT'); t.hidden = !t.hidden; });
+  const sel = document.getElementById('meClient'); if (sel) sel.onchange = () => switchClient(sel.value);
+  $app.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => { setThemePref(b.dataset.theme); renderMe(); });
+  navFab(); askBadge();
+}
+function renderAsk() {
+  const A = ME.user.approver, P = ME.user.personal ? (PDATA || cget(ckey('personal', {}))) : null;
+  const pq = P ? (P.todo || []).filter(x => !isDone(x)).length : 0;
+  const draw = () => {
+    if (TAB !== 'ask') return;
+    const q = TODAY ? qHtml(TODAY) : '', tk = TODAY ? tasksHtml(TODAY, A) : '';
+    $app.innerHTML = `<h1>Вопросы</h1><div class="muted" style="margin:-6px 2px 12px">Всё общение с финансистом в одном месте: вопросы по операциям, задачи и переписка</div>
+      ${ME.user.admin ? '' : `<div class="card rep-it" id="askChat"><span class="ic">💬</span><div style="flex:1;min-width:0"><b>Написать финансисту</b><div class="muted">Спросить, отправить файл или фото</div></div><span class="muted" style="font-size:20px">›</span></div>`}
+      ${P ? `<div class="card rep-it" id="askPers"><span class="ic">👛</span><div style="flex:1;min-width:0"><b>Личные: вопросы и платежи</b><div class="muted">${pq ? pq + ' без ответа' : 'всё отвечено'}</div></div><span class="muted" style="font-size:20px">›</span></div>` : ''}
+      <div id="tdQ">${q}</div><div id="tdTasks">${tk}</div>
+      ${TODAY ? (q || tk ? '' : '<div class="card under">Вопросов и задач пока нет ✓</div>') : '<div class="card muted">Загружаю…</div>'}`;
+    const c = document.getElementById('askChat'); if (c) c.onclick = () => openChatOwner();
+    const pp = document.getElementById('askPers'); if (pp) pp.onclick = () => goFrom('personal');
+    bindQ(); bindTasks(); askBadge();
+  };
+  draw();
+  api('today', {}).then(t => { cput(ckey('today', {}), t); TODAY = t; draw(); }).catch(() => {});
+}
+// «+» стоит в нижнем меню посередине (как в ПланФакте): не закрывает кнопки на экране
+function navFab() {
+  let b = document.getElementById('navFab');
+  if (!b) { b = document.createElement('button'); b.id = 'navFab'; b.className = 'navfab'; b.setAttribute('aria-label', 'Добавить'); b.innerHTML = '<span>+</span>'; }
+  const vis = [...$nav.children].filter(x => x !== b && !x.hidden);
+  if (vis.length) vis[Math.ceil(vis.length / 2)] ? vis[Math.ceil(vis.length / 2)].before(b) : $nav.appendChild(b);
+}
+function fabOpen() {
+  const A = ME.user.approver, it = [
+    ['📷', 'Чек или накладная', 'Сфотографируйте, бот сам распознает сумму и статью', () => goFrom('upload')],
+    ['✍️', 'Расход без чека', 'Сумма, за что и откуда платили', () => goFrom('manual')]];
+  if (A) it.push(['✅', 'Задача сотруднику', 'Получатель увидит её в «Сводке», бот пришлёт сообщение', () => { goFrom('ask'); setTimeout(() => { const e = document.getElementById('tkText'); if (e) { e.scrollIntoView({ behavior: 'smooth', block: 'center' }); e.focus(); } }, 400); }]);
+  if (!ME.user.admin) it.push(['💬', 'Вопрос финансисту', 'Переписка с вашим финансистом', () => openChatOwner()]);
+  const ov = document.createElement('div'); ov.className = 'fab-ov';
+  ov.innerHTML = `<div class="fab-sh"><div class="row"><b style="font-size:17px">Добавить</b><button class="chip" data-x>Закрыть</button></div>${it.map((x, k) => `<button class="fab-it" data-i="${k}"><span class="ic">${x[0]}</span><span><b>${x[1]}</b><span class="muted">${x[2]}</span></span></button>`).join('')}</div>`;
+  document.body.appendChild(ov);
+  ov.onclick = e => { if (e.target === ov || e.target.closest('[data-x]')) ov.remove(); };
+  ov.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { ov.remove(); it[Number(b.dataset.i)][3](); });
+}
 // «Главное за месяц» на «Что сегодня»: сначала то, что запомнено, свежие отчёты следом
 function mainCard() {
-  const put = () => { const el = document.getElementById('tdMain'); if (!el || TAB !== 'home') return; try { el.innerHTML = mainCardHtml(REP); } catch (e) { el.innerHTML = ''; } const pe = document.getElementById('tdPay'); if (pe) { try { pe.innerHTML = payCardHtml(REP); } catch (e) { pe.innerHTML = ''; } } const c = document.getElementById('mainGo'); if (c) c.onclick = () => { ANV = 'biz'; go('an'); }; };
+  const put = () => { const el = document.getElementById('tdMain'); if (!el || TAB !== 'home') return; try { el.innerHTML = mainCardHtml(REP); } catch (e) { el.innerHTML = ''; }
+    const ke = document.getElementById('tdKpi'); if (ke) { try { ke.innerHTML = homeKpiHtml(REP, LASTSUM); } catch (e) { ke.innerHTML = ''; } }
+    const fe = document.getElementById('tdFlow'); if (fe) { try { fe.innerHTML = flowHtml(REP); } catch (e) { fe.innerHTML = ''; } }
+    bindHomeTop(); const pe = document.getElementById('tdPay'); if (pe) { try { pe.innerHTML = payCardHtml(REP); } catch (e) { pe.innerHTML = ''; } } const c = document.getElementById('mainGo'); if (c) c.onclick = () => { ANV = 'biz'; goFrom('an'); }; };
   if (!REP) { const old = cget(ckey('reports', {})); if (old) setRep(old); }
   put();
   if (Date.now() - MAINAT < 600000) return;   // свежие отчёты не чаще раза в 10 минут
@@ -2149,31 +2394,34 @@ function drawHome(s) {
   const head = `
     ${ME.clients.length > 1 ? `<select id="client" style="margin-bottom:10px;font-weight:600">${ME.clients.map(c => `<option value="${esc(c.code)}" ${c.code === ME.client.code ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>` : ''}
     <h1>Что сегодня</h1>
-    <div class="muted" style="margin:-6px 2px 10px">${esc(ME.client.name)} · ${now.getDate()} ${MONTHS_GEN[now.getMonth()]}, ${WDS_FULL[now.getDay()]}</div>`;
+    <div class="muted" style="margin:-6px 2px 10px">${now.getDate()} ${MONTHS_GEN[now.getMonth()]}, ${WDS_FULL[now.getDay()]}</div>`;
+  document.body.classList.toggle('wide-home', !!A); finBackBar();
   if (A) {
     $app.innerHTML = head + `
-      <div id="tdQ">${TODAY ? qHtml(TODAY) : ''}</div>
-      <div id="tdMain">${REP ? mainCardHtml(REP) : ''}</div>
-      <div id="tdPay">${REP ? payCardHtml(REP) : ''}</div>
-      <div id="tdWage"></div>
-      <div class="card" id="tdAlt"><div class="row"><span class="muted">Сегодня (касса)</span><b>…</b></div></div>
-      <h2>Требует внимания</h2>
+      <div id="tdKpi">${REP ? homeKpiHtml(REP, s) : ''}</div>
+      <div class="home-cols"><div>
+      <h2 style="margin-top:0">Требует внимания</h2>
       <div class="card" id="tdAttn">${attnHtml(s, TODAY)}</div>
-      <div id="tdTasks">${TODAY ? tasksHtml(TODAY, true) : ''}</div>
+      <div id="tdMain">${REP ? mainCardHtml(REP) : ''}</div>
+      <div id="tdFlow">${REP ? flowHtml(REP) : ''}</div>
+      <div id="tdPay">${REP ? payCardHtml(REP) : ''}</div>
+      </div><div>
+      <div class="card" id="tdAlt"><div class="row"><span class="muted">Сегодня (касса)</span><b>…</b></div></div>
       <h2>Касса</h2>
       <div class="card" id="tdCash"><div class="muted">Считаю…</div></div>
+      <div id="tdWage"></div>
+      </div></div>
       ${(() => { const o = BLK.has('hdocs+');   // по умолчанию свёрнуто
         return `<h2 class="tg blk" data-blk="hdocs+"><span>${arrow(o)}Документы за месяц</span>${o ? '' : `<span class="bsum">${money(s.approved)}</span>`}</h2>${o ? docsHtml : ''}`; })()}`;
     mainCard();
     wageCard();
   } else {
     $app.innerHTML = head + `
-      <div id="tdQ">${TODAY ? qHtml(TODAY) : ''}</div>
       <div class="grid2">
         <button class="btn" data-up style="padding:16px 8px">📷 Загрузить чек</button>
         <button class="btn sec" data-man style="padding:16px 8px">✍️ Расход без чека</button>
       </div>
-      <div id="tdTasks">${tasksHtml(TODAY, false)}</div>
+      <div class="card" id="tdAttn" style="margin-top:12px">${attnEHtml(TODAY)}</div>
       <h2>Касса за сегодня</h2>
       <div class="card" id="tdCash"><div class="muted">Считаю…</div></div>
       <h2>Заказы Kaspi на завтра: собрать</h2>
@@ -2187,8 +2435,9 @@ function drawHome(s) {
       </div>
       ${withOvr(s.recent).map(docRow).join('') || '<div class="card muted">Документов пока нет</div>'}`;
   }
-  $app.insertAdjacentHTML('beforeend', themeChips());
+  if (ME.user.admin) $app.insertAdjacentHTML('beforeend', themeChips()); navFab(); askBadge();   // v52 тема у клиента в «Кабинете»
   $app.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => { setThemePref(b.dataset.theme); renderHome(); });
+  bindHomeTop();
   const sel = document.getElementById('client');
   if (sel) sel.onchange = () => switchClient(sel.value);
   $app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { MONTH = shiftMonth(MONTH, Number(b.dataset.m)); renderHome(); });
@@ -2372,12 +2621,11 @@ function uncHtml(list) {
 function bindAttn() {
   $app.querySelectorAll('[data-attn]').forEach(c => c.onclick = () => {
     const g = c.dataset.attn;
-    if (g === 'wait') { DOCFILTER = 'На проверке'; go('docs'); }
-    else if (g === 'err') { DOCFILTER = 'Ошибка распознавания'; go('docs'); }
-    else if (g === 'buy') go('buy');
-    else if (g === 'personal') go('personal');
-    else if (g === 'q') { const el = document.getElementById('tdQ'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
-    else if (g === 'tasks') { const el = document.getElementById('tdTasks'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
+    if (g === 'wait') { DOCFILTER = 'На проверке'; goFrom('docs'); }
+    else if (g === 'err') { DOCFILTER = 'Ошибка распознавания'; goFrom('docs'); }
+    else if (g === 'buy') goFrom('buy');
+    else if (g === 'personal') goFrom('personal');
+    else if (g === 'q' || g === 'tasks') goFrom('ask');
     else if (g === 'unc') { UNC_OPEN = !UNC_OPEN; const el = document.getElementById('tdAttn'); if (el && TODAY) { el.innerHTML = attnHtml(LASTSUM, TODAY); bindAttn(); } }
   });
 }
@@ -2437,8 +2685,8 @@ async function fillToday(s) {
   LASTSUM = s;
   const key = ckey('today', {});
   const put = t => {
-    if (!t || TAB !== 'home' || CUR) return;
-    TODAY = t;
+    if (!t || (TAB !== 'home' && TAB !== 'ask') || CUR) return;
+    TODAY = t; askBadge();
     const qq = document.getElementById('tdQ');
     if (qq && !qq.contains(document.activeElement)) { qq.innerHTML = qHtml(t); bindQ(); }
     const now = new Date(), m = monthNow();
@@ -2467,6 +2715,7 @@ async function fillToday(s) {
     } else {
       const tk = document.getElementById('tdTasks');
       if (tk) { tk.innerHTML = tasksHtml(t, false); bindTasks(); }
+      const ae = document.getElementById('tdAttn'); if (ae && TAB === 'home') { ae.innerHTML = attnEHtml(t); bindAttn(); }
       const u = document.getElementById('tdUnc');
       if (u) u.innerHTML = t.errUnconfirmed ? `<div class="muted">Altegio: ${esc(t.errUnconfirmed)}</div>`
         : t.unconfirmed.length ? `<div class="muted" style="margin-bottom:4px">${t.unconfirmed.length} ${plural(t.unconfirmed.length, 'заказ', 'заказа', 'заказов')} не собраны. Соберите и отметьте в Kaspi.</div>${uncHtml(t.unconfirmed)}`
@@ -2794,11 +3043,14 @@ function applyMe(me) {
   localStorage.setItem('client', CLIENT);
   document.title = ME.client.name;
   if (changed) { REP = null; DAYDATA = null; BUYDATA = null; }
+  // v50 меню из 5 мест: «Закупка» внутри «Документов», «Аналитика» и «Личные финансы» в списке «Отчётов», вопросы и задачи в «Вопросах»
   $nav.querySelector('[data-tab="reports"]').hidden = !ME.user.approver;
-  $nav.querySelector('[data-tab="personal"]').hidden = !ME.user.personal;
-  // собственнице и Арайлым: «Закупка» внутри «Документов», вместо нее кнопка «Аналитика»
-  $nav.querySelector('[data-tab="an"]').hidden = !ME.user.personal;
-  $nav.querySelector('[data-tab="buy"]').hidden = !!ME.user.personal;
+  $nav.querySelector('[data-tab="docs"]').hidden = !!ME.user.approver;
+  $nav.querySelector('[data-tab="personal"]').hidden = true;   // v52 личное внутри «Кабинета»
+  $nav.querySelector('[data-tab="me"]').hidden = false;
+  $nav.querySelector('[data-tab="an"]').hidden = true;
+  $nav.querySelector('[data-tab="buy"]').hidden = true;
+  $nav.querySelector('[data-tab="ask"]').hidden = false;
   $nav.hidden = false;
 }
 // «Кто я» и Сводка одним обращением к Google; прошлые данные показываем сразу
@@ -2854,7 +3106,7 @@ function applyTheme() {
   const light = q ? q === 'light' : p === 'tg' ? (IN_TG ? tg.colorScheme === 'light' : !(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) : p === 'light';
   document.documentElement.classList.toggle('light', light);
   document.querySelectorAll('.thm').forEach(b => { b.outerHTML = thmBtn(); });   // значок день / ночь
-  const bg = light ? '#eef2f7' : '#0b1422', bar = light ? '#ffffff' : '#13203a';
+  const bg = light ? '#eef2f7' : '#181818', bar = light ? '#ffffff' : '#262626';
   if (tg) {
     try { tg.setHeaderColor(bg); tg.setBackgroundColor(bg); } catch (e) {}
     try { if (tg.setBottomBarColor) tg.setBottomBarColor(bar); } catch (e) {}
@@ -2865,7 +3117,7 @@ function applyTheme() {
 async function start() {
   if (tg) {
     tg.ready(); tg.expand();
-    tg.BackButton.onClick(() => go(TAB === 'upload' || TAB === 'manual' ? 'docs' : TAB));
+    tg.BackButton.onClick(() => BACKTO ? goBack() : go(TAB === 'upload' || TAB === 'manual' ? 'docs' : TAB));
     applyTheme();
     try { tg.onEvent('themeChanged', applyTheme); } catch (e) {}
     // На телефоне: на весь экран, как в видео (Telegram 8.0 и новее). Свайп вниз не закрывает приложение.
@@ -3296,11 +3548,14 @@ function thmToggle() {
   const p = themePref(); document.querySelectorAll('[data-theme]').forEach(b => b.classList.toggle('on', b.dataset.theme === p));
 }
 // Полоска вверху экранов (не на рабочем месте): слева «‹ Рабочее место» для продавца, справа день / ночь
+// v49 шапка кабинета (как «Моя компания» в ПланФакте): значок с буквой, название фирмы и кто вошёл; справа день / ночь
 function finBackBar() {
-  if (document.getElementById('finBack') || !ME || !ME.user) return;
-  const b = document.createElement('div'); b.id = 'finBack';
-  b.innerHTML = (ME.user.admin && !VIEW_AS ? '<button class="chip" onclick="finOpen()">‹ Рабочее место</button>' : '<span></span>') + thmBtn();
-  $app.parentNode.insertBefore(b, $app);
+  if (!ME || !ME.user) return;
+  let b = document.getElementById('finBack');
+  if (!b) { b = document.createElement('div'); b.id = 'finBack'; $app.parentNode.insertBefore(b, $app); }
+  const nm = (ME.client && ME.client.name) || '', who = ME.user.name || (ME.user.admin ? 'Финансист' : ME.user.approver ? 'Собственник' : 'Сотрудник');
+  const head = nm ? `<div class="cab-h"><span class="av">${esc(nm.replace(/^(ТОО|ИП|АО)\s+/i, '').replace(/[«»"]/g, '').trim().charAt(0).toUpperCase() || '•')}</span><div style="min-width:0"><b>${esc(nm)}</b><div class="muted">${esc(who)}</div></div></div>` : '';
+  b.innerHTML = `<div style="display:flex;align-items:center;gap:10px;min-width:0">${BACKTO ? '<button class="chip" onclick="goBack()">‹ Назад</button>' : ME.user.admin && !VIEW_AS ? '<button class="chip" onclick="finOpen()">‹ Рабочее место</button>' : ''}${head}</div>` + thmBtn();
 }
 function finEntry() {
   const old = document.getElementById('finSw'); if (old) old.remove();
@@ -3993,7 +4248,7 @@ function chatEntry() {
   if (false) { const c = document.getElementById('chatEntry'); if (c) c.insertAdjacentHTML('afterend', `<div class="card" id="botTip" style="display:flex;gap:8px;align-items:flex-start;font-size:14px"><span style="flex:1">${esc(BOT_TIP)}</span><button class="chip" onclick="event.stopPropagation();localStorage.setItem('esepdosBotTip','1');document.getElementById('botTip').remove()">Понятно</button></div>`); }
   apiFor(CLIENT, 'chatList', { peek: true }).then(r => { const n = r.messages.filter(m => m.side !== r.me && !m.read).length; const el = document.getElementById('chatEntryN'); if (el && n) el.innerHTML = `<b style="color:var(--bad)">Новых: ${n}</b>`; }).catch(() => {});
 }
-function openChatOwner() { TAB = 'chat'; CHAT.mode = 'own'; CHAT.data = null; CHAT.thread = ''; drawChatOwner(); chatLoad(CLIENT, drawChatOwner); window.scrollTo(0, 0); }
+function openChatOwner() { document.body.classList.remove('wide-home'); TAB = 'chat'; CHAT.mode = 'own'; CHAT.data = null; CHAT.thread = ''; drawChatOwner(); chatLoad(CLIENT, drawChatOwner); window.scrollTo(0, 0); }
 function drawChatOwner() {
   if (TAB !== 'chat') return;
   $app.innerHTML = `<div class="chips" style="margin-bottom:10px"><button class="chip" onclick="go('home')">‹ Назад</button></div><div class="card"><h2 style="margin-top:0">Переписка с финансистом</h2>${chatHtml(CLIENT)}</div>`;
