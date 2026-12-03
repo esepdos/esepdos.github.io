@@ -128,10 +128,10 @@
   </div>
   <div class="promo">✨ Это пример. Под ваш бизнес сделаем свою версию: ваши статьи, отчёты и нужные именно вам функции.</div>
   <div class="intro" id="intro">
-    <div class="wow"><b>🔎 Находка этого месяца</b>Не оплатили 5 учеников на 168 000 ₸, ещё 16 абонементов заканчиваются. Бот напомнит родителям в одно нажатие.</div>
+    <div class="wow"><b>🔎 Находка этого месяца</b>Не оплатили 5 учеников на 168 000 тг, ещё 16 абонементов заканчиваются. Бот напомнит родителям в одно нажатие.</div>
     <div class="ba"><div><b>Было</b>тетрадь, Excel, выписки в WhatsApp, прибыль «на глаз»</div><div><b>Стало</b>всё в одном приложении, прибыль и прогноз денег, финансист проверяет</div></div>
     <div class="tour"><div class="th"><span>Что посмотреть за 1 минуту</span><span id="tourN">0 из 3</span></div><ul><li data-i="0">Нажмите на занятие и отметьте, кто пришёл</li><li data-i="1">Откройте ученика: календарь посещений</li><li data-i="2">Включите «Двое партнёров» и вкладку «Партнёры»</li></ul></div>
-    <div class="finq"><div class="av">А</div><div style="flex:1"><small>Вопрос от вашего финансиста Алии</small>Оплата 32 000 ₸ от 25.11 без имени: чей это абонемент?</div><button id="finAns">Ответить</button></div>
+    <div class="finq"><div class="av">А</div><div style="flex:1"><small>Вопрос от вашего финансиста Алии</small>Оплата 32 000 тг от 25.11 без имени: чей это абонемент?</div><button id="finAns">Ответить</button></div>
     <button class="hide" id="introHide">Скрыть подсказки</button>
   </div>
   <main id="view"></main>
@@ -149,7 +149,7 @@
 // Демо учёта учебного центра: всё считается в браузере, данные вымышленные, ничего не сохраняется.
 (function () {
   const fmt = n => Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ');
-  const tg = n => fmt(n) + ' ₸';
+  const tg = n => fmt(n) + ' тг';
   let seed = 5;
   const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   const pick = a => a[Math.floor(rnd() * a.length)];

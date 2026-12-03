@@ -341,7 +341,7 @@
   <section>
     <h1 class="ph">Счёт, АВР и накладная в PDF за минуту</h1>
     <p style="margin:6px 0 10px;font-weight:600">Для ИП и небольших фирм без бухгалтера: нужен счёт, акт или накладная, и всё готово за минуту.</p>
-    <p class="lead">Напишите боту в Telegram, кому и за что, и получите готовые документы. По месячному тарифу мы ещё и выпишем ЭСФ и ЭАВР в ИС ЭСФ.</p>
+    <p class="lead">Напишите боту в Telegram, кому и за что, и получите готовые документы. По тарифу «По факту» или месячному мы ещё и выпишем ЭСФ и ЭАВР в ИС ЭСФ.</p>
     <div class="dbtns" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
       <a class="btn btn-gold" style="width:auto;flex:1;min-width:220px;margin:0" href="https://t.me/EsepDos_docs_bot" target="_blank" rel="noopener">Открыть бота</a>
       <a class="btn btn-ghost" style="width:auto;flex:1;min-width:220px;margin:0" href="#tarify">Тарифы</a>
@@ -354,11 +354,11 @@
     <div class="two">
       <div class="card" style="background:#e9eef2">
         <div class="chat">
-          <div class="msg me">Счёт и акт для ТОО Альфа, БИН 123456789012, перевозка Алматы-Астана, 240 000</div>
-          <div class="msg bot"><b>Счёт №15</b><br>Покупатель: ТОО Альфа<br>Перевозка Алматы-Астана, 1 x 240 000<br>Итого: 240 000 ₸ без НДС<br>Проверьте, всё верно?<div class="kb"><span>✅ Да, сделать</span><span>✏️ Исправить</span></div></div>
+          <div class="msg me">счёт и акт тоо альфа бин 090440012340 алматы абая 1 уборка офиса за ноябрь 240&#160;000</div>
+          <div class="msg bot"><b>Счёт №15</b><br>Покупатель: ТОО Альфа<br>Адрес: г. Алматы, ул. Абая, 1<br>Уборка офиса за ноябрь, 1 x 240 000<br>Итого: 240 000 тг без НДС<br>Проверьте, всё верно?<div class="kb"><span>✅ Да, сделать</span><span>✏️ Исправить</span></div></div>
           <div class="msg bot">Готово, комплект №15:<div class="file">📄 Счёт №15.pdf</div><div class="file">📄 Акт Р-1 №15.pdf</div>Осталось комплектов: 9.</div>
         </div>
-        <p class="muted" style="font-size:13px;margin:10px 0 0">Пример, данные вымышленные.</p>
+        <p class="muted" style="font-size:13px;margin:10px 0 0">Пишите как удобно, можно без запятых, голосом или фото реквизитов покупателя. Пример, данные вымышленные.</p>
       </div>
       <div class="card"><ul class="facts">
         <li><b>Один раз пришлите свои реквизиты:</b> текстом, фото или PDF старого счёта</li>
@@ -383,19 +383,26 @@
   <section id="tarify">
     <h2>Тарифы</h2>
     <div class="card razovo" style="margin-bottom:14px">
-      <h3>Разово</h3>
-      <p class="muted" style="margin-top:-4px">Документы в PDF, без ЭСФ и ЭАВР. Первый комплект бесплатно.</p>
-      <table class="tt"><tr><td>Один документ</td><td>1 000 ₸</td></tr><tr><td>Комплект: счёт + акт или накладная</td><td>1 500 ₸</td></tr><tr><td>Пакет: 10 комплектов, использовать за 6 месяцев</td><td>9 900 ₸</td></tr><tr><td>Доверенность на получение товара. В пакете и на месячном тарифе идёт за 1 комплект</td><td>2 000 ₸</td></tr></table>
+      <h3>«Разовый»</h3>
+      <p class="muted" style="margin-top:-4px">Документы в PDF, без ЭСФ и ЭАВР. Первый комплект в PDF бесплатно, чтобы попробовать бота.</p>
+      <table class="tt"><tr><td>Один документ</td><td>1 000 тг</td></tr><tr><td>Комплект: счёт + акт или накладная</td><td>1 500 тг</td></tr><tr><td>Пакет: 10 комплектов, использовать за 6 месяцев</td><td>9 900 тг</td></tr><tr><td>Доверенность на получение товара. В пакете и на месячном тарифе идёт за 1 комплект</td><td>2 000 тг</td></tr></table>
+    </div>
+    <div class="card" style="margin-bottom:14px;border:2px solid #1f9e90">
+      <h3>По факту, с ЭСФ и ЭАВР, без абонплаты</h3>
+      <p class="muted" style="margin-top:-4px">Выписываем ЭАВР и ЭСФ за вас. Платите только за комплекты.</p>
+      <table class="tt"><tr><td>Первый платёж, один раз: 3 комплекта по 3 000 тг, подключение к ИС ЭСФ входит</td><td>9 000 тг</td></tr><tr><td>Дальше за каждый комплект (счёт + ЭАВР и ЭСФ), только когда он нужен. Комплекты не сгорают</td><td>3 500 тг</td></tr></table>
+      <ul class="facts" style="margin-top:10px"><li>Вопросы бухгалтеру по своим документам, через бота</li><li>Подключитесь в течение 5 дней после бесплатного комплекта, и по этому счёту выпишем ЭАВР и ЭСФ бесплатно</li><li>ЭСФ нужно выписать не позднее 15 календарных дней после работ или отгрузки. Мы следим за этим сроком, вы его не пропустите</li></ul>
+      <a class="btn btn-ghost" style="text-align:center;margin-top:6px" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D1%8C%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%9F%D0%BE%20%D1%84%D0%B0%D0%BA%D1%82%D1%83%C2%BB%20EsepDos%20%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B." target="_blank" rel="noopener">Подключить «По факту»</a>
     </div>
     <h3 style="margin:18px 0 4px">Каждый месяц, с ЭСФ и ЭАВР в ИС ЭСФ</h3>
-    <p class="muted" style="margin:0 0 10px">По договору. Во все месячные тарифы входят личный кабинет с реестром документов и оплат и акт сверки без ограничений.</p>
+    <p class="muted" style="margin:0 0 10px">Во все месячные тарифы входят личный кабинет с реестром документов и оплат и акт сверки без ограничений.</p>
     <div class="three">
-      <div class="card" style="display:flex;flex-direction:column"><h3>Старт</h3><p class="price">15 000 ₸<span> / мес</span></p><ul class="facts"><li>До 5 комплектов</li><li>Сверх: 2 500 ₸ за комплект</li></ul><a class="btn btn-ghost" style="margin-top:auto;text-align:center" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D1%8C%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%A1%D1%82%D0%B0%D1%80%D1%82%C2%BB%20EsepDos%20%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B." target="_blank" rel="noopener">Выбрать тариф</a></div>
-      <div class="card" style="border:2px solid #1f9e90;display:flex;flex-direction:column"><h3>Стандарт</h3><p class="price">25 000 ₸<span> / мес</span></p><ul class="facts"><li>До 15 комплектов</li><li>Сверка оплат по выписке, которую вы присылаете</li><li>Сверх: 1 500 ₸ за комплект</li></ul><a class="btn btn-gold" style="margin-top:auto;text-align:center" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D1%8C%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%C2%BB%20EsepDos%20%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B." target="_blank" rel="noopener">Выбрать тариф</a></div>
-      <div class="card" style="display:flex;flex-direction:column"><h3>Бизнес</h3><p class="price">35 000 ₸<span> / мес</span></p><ul class="facts"><li>До 30 комплектов</li><li>Сверх: 1 000 ₸ за комплект</li></ul><a class="btn btn-ghost" style="margin-top:auto;text-align:center" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D1%8C%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%91%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%C2%BB%20EsepDos%20%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B." target="_blank" rel="noopener">Выбрать тариф</a></div>
+      <div class="card" style="display:flex;flex-direction:column"><h3>Старт</h3><p class="price">15 000 тг<span> / мес</span></p><ul class="facts"><li><b>5 комплектов, 3 000 тг за комплект</b></li><li>Сверх: 2 500 тг за комплект</li><li>Вопросы бухгалтеру через бота, ответ за 1-2 рабочих дня</li></ul><a class="btn btn-ghost" style="margin-top:auto;text-align:center" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D1%8C%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%A1%D1%82%D0%B0%D1%80%D1%82%C2%BB%20EsepDos%20%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B." target="_blank" rel="noopener">Выбрать тариф</a></div>
+      <div class="card" style="border:2px solid #1f9e90;display:flex;flex-direction:column"><h3>Стандарт</h3><p class="price">30 000 тг<span> / мес</span></p><ul class="facts"><li><b>15 комплектов, 2 000 тг за комплект</b></li><li>Сверх: 1 500 тг за комплект</li><li>WhatsApp бухгалтеру: исправит документ за вас, ответ в тот же рабочий день</li></ul><a class="btn btn-gold" style="margin-top:auto;text-align:center" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D1%8C%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%C2%BB%20EsepDos%20%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B." target="_blank" rel="noopener">Выбрать тариф</a></div>
+      <div class="card" style="display:flex;flex-direction:column"><h3>Бизнес</h3><p class="price">45 000 тг<span> / мес</span></p><ul class="facts"><li><b>30 комплектов, 1 500 тг за комплект</b></li><li>Сверх: 1 000 тг за комплект</li><li>Оплаты по выписке сверяет бухгалтер</li><li>Всё как в Стандарте, плюс нестандартные случаи: возвраты, корректировки, предоплаты</li></ul><a class="btn btn-ghost" style="margin-top:auto;text-align:center" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D1%8C%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%91%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%C2%BB%20EsepDos%20%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B." target="_blank" rel="noopener">Выбрать тариф</a></div>
     </div>
     <div class="two" style="margin-top:14px">
-      <div class="card"><h3>Отчёт 910</h3><p class="muted">Для ИП на упрощёнке, к месячному тарифу: 15 000 ₸ за отчёт или +4 000 ₸ в месяц.</p></div>
+      <div class="card"><h3>Отчёт 910</h3><p class="muted">Для ИП на упрощёнке, к месячному тарифу: 15 000 тг за отчёт или +4 000 тг в месяц.</p></div>
       <div class="card"><h3>Это не полная бухгалтерия</h3><p class="muted">Мы делаем первичные документы: счета, акты, накладные, доверенности, а на месячном тарифе ещё акт сверки, ЭСФ и ЭАВР. Учёт, зарплата и налоговые отчёты (кроме 910 по тарифу) сюда не входят. Если понадобится больше, другие тарифы обсуждаются индивидуально.</p></div>
     </div>
   </section>
@@ -406,7 +413,7 @@
       <li><b>Одно сообщение или голос вместо формы:</b> «счёт и акт для Альфы, 240 000», бот сам найдёт покупателя</li>
       <li><b>Счёт, акт Р-1, накладная З-2 и доверенность</b> в одном боте, по утверждённым формам</li>
       <li><b>Бот проверяет БИН и номер счёта</b> и спрашивает «Верно?» перед каждым PDF</li>
-      <li><b>На месячном тарифе ЭСФ и ЭАВР выписывает бухгалтер за вас</b> и следит, чтобы покупатель их подтвердил</li>
+      <li><b>На тарифах «По факту» и месячных ЭСФ и ЭАВР выписывает бухгалтер за вас</b> и следит, чтобы покупатель их подтвердил</li>
     </ul></div>
   </section>
 
@@ -416,10 +423,10 @@
     <p style="margin:16px 0 8px;font-weight:600">В тариф входит личный кабинет. Вот как он выглядит:</p>
     <div class="cab">
       <div class="cab-h"><b>Личный кабинет</b><span>ИП «Пример» · ноябрь 2026</span></div>
-      <div class="cab-sum"><div><span>Выставлено</span><b>1 240 000 ₸</b></div><div><span>Оплачено</span><b class="ok">920 000 ₸</b></div><div><span>Долг</span><b class="bad">320 000 ₸</b></div></div>
-      <div class="cab-row"><div><b>ТОО «Альфа»</b><span>Счёт и акт №15 · 240 000 ₸ · ЭСФ подтверждён</span></div><i class="ok">Оплачен</i></div>
-      <div class="cab-row"><div><b>ИП «Бета»</b><span>Счёт и накладная №16 · 320 000 ₸ · 12 дней</span></div><i class="bad">Не оплачен</i></div>
-      <div class="cab-row"><div><b>ТОО «Гамма»</b><span>Счёт и акт №17 · 680 000 ₸ · ЭАВР подтверждён</span></div><i class="ok">Оплачен</i></div>
+      <div class="cab-sum"><div><span>Выставлено</span><b>1 240 000 тг</b></div><div><span>Оплачено</span><b class="ok">920 000 тг</b></div><div><span>Долг</span><b class="bad">320 000 тг</b></div></div>
+      <div class="cab-row"><div><b>ТОО «Альфа»</b><span>Счёт и акт №15 · 240 000 тг · ЭСФ подтверждён</span></div><i class="ok">Оплачен</i></div>
+      <div class="cab-row"><div><b>ИП «Бета»</b><span>Счёт и накладная №16 · 320 000 тг · 12 дней</span></div><i class="bad">Не оплачен</i></div>
+      <div class="cab-row"><div><b>ТОО «Гамма»</b><span>Счёт и акт №17 · 680 000 тг · ЭАВР подтверждён</span></div><i class="ok">Оплачен</i></div>
       <div class="cab-btns"><span>📄 Акт сверки</span><span>⬇️ Скачать Excel</span></div>
       <p class="cab-note">Пример, данные вымышленные.</p>
     </div>
@@ -429,7 +436,7 @@
     <h2>За ботом работает бухгалтер</h2>
     <div class="card"><ul class="facts">
       <li>Каждую ЭАВР и ЭСФ проверяет человек, а не только программа</li>
-      <li>Счёт приходит сразу, ЭАВР выписываем в тот же или на следующий день после счёта</li>
+      <li>Счёт приходит сразу. ЭАВР и ЭСФ выписываем в рабочие дни: если счёт запрошен после 17:00, ЭАВР будет на следующий рабочий день</li>
       <li>Каждое утро проверяем в ИС ЭСФ, какие ЭАВР подтвердил покупатель, и по ним готовим ЭСФ</li>
     </ul></div>
   </section>
@@ -437,10 +444,9 @@
   <section>
     <h2>Как оплатить</h2>
     <div class="card"><ol class="facts" style="padding-left:20px">
-      <li>Выберите разовый пакет или месячный тариф</li>
-      <li>Напишите в боте «пополнить» или нам в WhatsApp</li>
-      <li>Пришлём реквизиты: Kaspi или счёт на ИП</li>
-      <li>После оплаты пополним остаток или включим тариф</li>
+      <li>Нажмите в боте «Тарифы» и выберите тариф или пакет: бот покажет сумму</li>
+      <li>Пришлём ссылку на оплату Kaspi или счёт на ИП</li>
+      <li>После оплаты включим тариф</li>
     </ol>
     <p class="muted" style="font-size:14px;margin:8px 0 0">Оплата не через Telegram: по правилам Telegram бот не принимает оплату за такие услуги.</p></div>
   </section>

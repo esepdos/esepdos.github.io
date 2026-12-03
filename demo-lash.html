@@ -123,10 +123,10 @@
   </div>
   <div class="promo">✨ Это пример. Под ваш бизнес сделаем свою версию: ваши статьи, отчёты и нужные именно вам функции.</div>
   <div class="intro" id="intro">
-    <div class="wow"><b>🔎 Находка этого месяца</b>Не пришли 6 клиенток: −72 000 ₸ за ноябрь. Ещё 4 клиенткам пора на коррекцию: напомните и верните выручку.</div>
+    <div class="wow"><b>🔎 Находка этого месяца</b>Не пришли 6 клиенток: −72 000 тг за ноябрь. Ещё 4 клиенткам пора на коррекцию: напомните и верните выручку.</div>
     <div class="ba"><div><b>Было</b>тетрадь, Excel, выписки в WhatsApp, прибыль «на глаз»</div><div><b>Стало</b>всё в одном приложении, прибыль и прогноз денег, финансист проверяет</div></div>
     <div class="tour"><div class="th"><span>Что посмотреть за 1 минуту</span><span id="tourN">0 из 3</span></div><ul><li data-i="0">Переключите «Мастер Асель»: что видит мастер</li><li data-i="1">Нажмите «+» и запишите клиентку</li><li data-i="2">Откройте «Деньги»: сколько осталось вам</li></ul></div>
-    <div class="finq"><div class="av">А</div><div style="flex:1"><small>Вопрос от вашего финансиста Алии</small>Перевод 15 000 ₸ от 20.11: это материалы или оплата клиентки?</div><button id="finAns">Ответить</button></div>
+    <div class="finq"><div class="av">А</div><div style="flex:1"><small>Вопрос от вашего финансиста Алии</small>Перевод 15 000 тг от 20.11: это материалы или оплата клиентки?</div><button id="finAns">Ответить</button></div>
     <button class="hide" id="introHide">Скрыть подсказки</button>
   </div>
   <main id="view"></main>
@@ -145,7 +145,7 @@
 // Демо журнала записей студии: всё считается в браузере, данные вымышленные, ничего не сохраняется.
 (function () {
   const fmt = n => Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ');
-  const tg = n => fmt(n) + ' ₸';
+  const tg = n => fmt(n) + ' тг';
   let seed = 11;
   const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   const pick = a => a[Math.floor(rnd() * a.length)];
@@ -244,9 +244,9 @@
       <div class="card">${list.map(apRow).join('') || '<div class="muted">Записей нет. Нажмите «+», чтобы записать клиента.</div>'}</div>
       <div class="card"><h3>💬 Мастер может записывать и через бота</h3>
         <div class="bot me">Записала Алию К. на завтра 15:00, 2D</div>
-        <div class="bot it">✅ Записал: Алия К., суббота 28.11, 15:00, 2D, 12 000 ₸, мастер Асель. Алия была у вас 3 раза, последний раз 24 октября.</div>
+        <div class="bot it">✅ Записал: Алия К., суббота 28.11, 15:00, 2D, 12 000 тг, мастер Асель. Алия была у вас 3 раза, последний раз 24 октября.</div>
         <div class="bot me">Алия пришла, оплатила каспи</div>
-        <div class="bot it">✅ Оплата 12 000 ₸ (Kaspi). Асель: 4 800 ₸ (40%). Списал материалы: ресницы, клей, патчи.</div>
+        <div class="bot it">✅ Оплата 12 000 тг (Kaspi). Асель: 4 800 тг (40%). Списал материалы: ресницы, клей, патчи.</div>
       </div>`;
     document.getElementById('prev').onclick = () => { dayOff--; today(); };
     document.getElementById('next').onclick = () => { dayOff++; today(); };
@@ -358,7 +358,7 @@
       </div>
       <div class="card"><h3>Что подсказывает финансист</h3>
         <div class="line"><span>💡 Коррекции ${Math.round(done.filter(a => a.s === 'Коррекция').length / done.length * 100)}% визитов. Напоминание «пора на коррекцию» через 3 недели вернёт часть клиенток, которые пропадают.</span></div>
-        <div class="line"><span>💡 Не пришли ${noshow.length} клиенток, это ${tg(noshow.reduce((t, a) => t + a.price, 0))} потерянной выручки. Можно брать предоплату 2 000 ₸.</span></div>
+        <div class="line"><span>💡 Не пришли ${noshow.length} клиенток, это ${tg(noshow.reduce((t, a) => t + a.price, 0))} потерянной выручки. Можно брать предоплату 2 000 тг.</span></div>
         <div class="line"><span>💡 Реклама: ${CL.filter(c => c.src === 'Реклама').length} клиенток пришли по рекламе, остальные по Instagram и рекомендациям.</span></div>
       </div>
       <a class="btn btn-teal" href="./#calc">Рассчитать стоимость для моего бизнеса</a>`;

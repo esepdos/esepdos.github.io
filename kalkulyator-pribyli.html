@@ -78,9 +78,9 @@
       <div class="card">
         <h2>Доходы</h2>
         <label for="rev">Выручка в месяц</label>
-        <div class="in"><input id="rev" inputmode="numeric" value="2 500 000"><span>₸</span></div>
+        <div class="in"><input id="rev" inputmode="numeric" value="2 500 000"><span>тг</span></div>
         <label for="check">Средний чек <small>(для расчёта клиентов)</small></label>
-        <div class="in"><input id="check" inputmode="numeric" value="12 000"><span>₸</span></div>
+        <div class="in"><input id="check" inputmode="numeric" value="12 000"><span>тг</span></div>
         <label for="days">Рабочих дней в месяц</label>
         <div class="in"><input id="days" inputmode="numeric" value="26"><span>дн.</span></div>
       </div>
@@ -98,15 +98,15 @@
       <div class="card" style="margin-top:14px">
         <h2>Постоянные расходы в месяц</h2>
         <label for="rent">Аренда</label>
-        <div class="in"><input id="rent" inputmode="numeric" value="400 000"><span>₸</span></div>
+        <div class="in"><input id="rent" inputmode="numeric" value="400 000"><span>тг</span></div>
         <label for="fix">Оклады с налогами <small>(администратор, бухгалтер и т. п.)</small></label>
-        <div class="in"><input id="fix" inputmode="numeric" value="250 000"><span>₸</span></div>
+        <div class="in"><input id="fix" inputmode="numeric" value="250 000"><span>тг</span></div>
         <label for="util">Коммунальные, связь, программы</label>
-        <div class="in"><input id="util" inputmode="numeric" value="60 000"><span>₸</span></div>
+        <div class="in"><input id="util" inputmode="numeric" value="60 000"><span>тг</span></div>
         <label for="ads">Реклама</label>
-        <div class="in"><input id="ads" inputmode="numeric" value="100 000"><span>₸</span></div>
+        <div class="in"><input id="ads" inputmode="numeric" value="100 000"><span>тг</span></div>
         <label for="oth">Прочие постоянные <small>(кредит, рассрочка, ремонт)</small></label>
-        <div class="in"><input id="oth" inputmode="numeric" value="50 000"><span>₸</span></div>
+        <div class="in"><input id="oth" inputmode="numeric" value="50 000"><span>тг</span></div>
       </div>
     </div>
 
@@ -139,7 +139,7 @@
 <script>
   const $ = id => document.getElementById(id);
   const num = id => { const v = parseFloat(String($(id).value).replace(/\s/g, '').replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
-  const fmt = v => Math.round(v).toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₸';
+  const fmt = v => Math.round(v).toLocaleString('ru-RU').replace(/,/g, ' ') + ' тг';
   function fmtInput(e) {
     const el = e.target; if (el.inputMode !== 'numeric') return;
     const d = el.value.replace(/\D/g, ''); el.value = d ? Number(d).toLocaleString('ru-RU').replace(/,/g, ' ') : '';

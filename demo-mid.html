@@ -124,10 +124,10 @@
   </div>
   <div class="promo">✨ Это пример. Под ваш бизнес сделаем свою версию: ваши статьи, отчёты и нужные именно вам функции.</div>
   <div class="intro" id="intro">
-    <div class="wow"><b>🔎 Находка этого месяца</b>Через 14 дней (11 декабря) не хватит 5,7 млн ₸ на предоплату импорта. Финансист посчитал 4 способа закрыть разрыв с ценой каждого и рекомендует план без кредита.</div>
+    <div class="wow"><b>🔎 Находка этого месяца</b>Через 14 дней (11 декабря) не хватит 5,7 млн тг на предоплату импорта. Финансист посчитал 4 способа закрыть разрыв с ценой каждого и рекомендует план без кредита.</div>
     <div class="ba"><div><b>Было</b>тетрадь, Excel, выписки в WhatsApp, прибыль «на глаз»</div><div><b>Стало</b>всё в одном приложении, прибыль и прогноз денег, финансист проверяет</div></div>
     <div class="tour"><div class="th"><span>Что посмотреть за 1 минуту</span><span id="tourN">0 из 3</span></div><ul><li data-i="0">Примите план финансиста в красной плашке</li><li data-i="1">Откройте «Долги» и «Мы должны»</li><li data-i="2">Откройте «Отчёты» и «ДДС»</li></ul></div>
-    <div class="finq"><div class="av">А</div><div style="flex:1"><small>Вопрос от вашего финансиста Алии</small>Платёж 1,3 млн ₸ ТК «Жол» на 08.12: логистика за ноябрь или аванс за декабрь?</div><button id="finAns">Ответить</button></div>
+    <div class="finq"><div class="av">А</div><div style="flex:1"><small>Вопрос от вашего финансиста Алии</small>Платёж 1,3 млн тг ТК «Жол» на 08.12: логистика за ноябрь или аванс за декабрь?</div><button id="finAns">Ответить</button></div>
     <button class="hide" id="introHide">Скрыть подсказки</button>
   </div>
   <main id="view"></main>
@@ -146,7 +146,7 @@
 // Демо учёта среднего бизнеса: всё считается в браузере, данные вымышленные, ничего не сохраняется.
 (function () {
   const fmt = n => Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ');
-  const tg = n => fmt(n) + ' ₸';
+  const tg = n => fmt(n) + ' тг';
   const mln = n => (n / 1e6).toFixed(1).replace('.', ',').replace('-', '−') + ' млн';
   const f1 = n => n.toFixed(1).replace('.', ',').replace('-', '−');
   const MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
@@ -252,7 +252,7 @@
     const inDays = Math.round((worst.d - TODAY) / 864e5);
     const chosen = OPTS.filter(o => FIX[o.k]);
     const cost = chosen.reduce((a, o) => a + o.cost, 0);
-    const money = v => v ? (v >= 1e6 ? mln(v) : '≈ ' + Math.round(v / 1000) + ' тыс.') : '0 ₸';
+    const money = v => v ? (v >= 1e6 ? mln(v) : '≈ ' + Math.round(v / 1000) + ' тыс.') : '0 тг';
     const extra = FIX.mega ? '<span class="done">✓ «Мега Строй» напомнили о долге 3,2 млн, обещают оплатить 10.12</span>' : '';
     if (worst.bal >= MINCASH) {
       return `<div class="alert ok"><b>✅ Денег хватает на все платежи до ${ds(days[days.length - 1].d)}</b>Минимальный остаток ${mln(worst.bal)} (${dn(worst.d)}).
@@ -372,18 +372,18 @@
     const chips = ROLE === 'com' ? [['margin', 'Маржа'], ['pf', 'План-факт']] : [['pl', 'ОПиУ'], ['cf', 'ДДС'], ['pf', 'План-факт'], ['margin', 'Маржа']];
     if (!chips.some(c => c[0] === rep)) rep = chips[0][0];
     let body = '';
-    if (rep === 'pl') body = `<div class="card"><h3>ОПиУ: прибыли и убытки, ноябрь, млн ₸</h3><table class="tbl"><tr><th>Статья</th><th>ноябрь</th><th>октябрь</th></tr>
+    if (rep === 'pl') body = `<div class="card"><h3>ОПиУ: прибыли и убытки, ноябрь, млн тг</h3><table class="tbl"><tr><th>Статья</th><th>ноябрь</th><th>октябрь</th></tr>
         ${PL.map(([n, f, o, p, k]) => `<tr class="${k || ''}"><td>${n}</td><td class="${k && f > 0 ? 'pos' : ''}">${f1(f)}</td><td class="muted">${f1(o)}</td></tr>`).join('')}</table>
         <div class="muted" style="margin-top:8px">Рентабельность по чистой прибыли 3,7% (октябрь 4,4%).</div></div>`;
     if (rep === 'cf') {
       const CF = [['Остаток на 1 ноября', 17.4, 'b'], ['Операционная деятельность', null, 'g'], ['Поступления от покупателей', 71.2], ['Прочие поступления', 0.3], ['Оплата поставщикам', -54.8], ['Зарплата', -9.6], ['Налоги и взносы', -4.9], ['Аренда', -1.8], ['Логистика', -1.6], ['Прочие расходы', -0.9],
         ['Итого по операционной', -2.1, 'b'], ['Инвестиционная деятельность', null, 'g'], ['Покупка оборудования', 0], ['Финансовая деятельность', null, 'g'], ['Кредит Halyk: тело и проценты', -2.2], ['Итого по финансовой', -2.2, 'b'], ['Остаток на 30 ноября', 13.1, 't']];
-      body = `<div class="card"><h3>ДДС: движение денег, ноябрь, млн ₸</h3><table class="tbl">${CF.map(([n, v, k]) => k === 'g' ? `<tr><td colspan="2" style="font-weight:700;background:var(--soft,#f3f5f7)">${n}</td></tr>` : `<tr class="${k || ''}"><td>${n}</td><td class="${v > 0 && !k ? 'pos' : ''}">${v === 0 ? '0' : (v > 0 && !k ? '+' : '') + f1(v)}</td></tr>`).join('')}</table>
+      body = `<div class="card"><h3>ДДС: движение денег, ноябрь, млн тг</h3><table class="tbl">${CF.map(([n, v, k]) => k === 'g' ? `<tr><td colspan="2" style="font-weight:700;background:var(--soft,#f3f5f7)">${n}</td></tr>` : `<tr class="${k || ''}"><td>${n}</td><td class="${v > 0 && !k ? 'pos' : ''}">${v === 0 ? '0' : (v > 0 && !k ? '+' : '') + f1(v)}</td></tr>`).join('')}</table>
         <div class="muted" style="margin-top:8px">Прибыль в ноябре есть (2,6 млн), а денег стало меньше на 4,3 млн: покупатели должны больше, чем в октябре. Деньги «заморожены» в дебиторке.</div></div>`;
     }
     if (rep === 'pf') {
       const rows = PL.filter(r => r[0] !== 'КПН 20% (оценка)');
-      body = `<div class="card"><h3>План-факт, ноябрь, млн ₸</h3><table class="tbl"><tr><th>Статья</th><th>план</th><th>факт</th><th>откл.</th></tr>
+      body = `<div class="card"><h3>План-факт, ноябрь, млн тг</h3><table class="tbl"><tr><th>Статья</th><th>план</th><th>факт</th><th>откл.</th></tr>
         ${rows.map(([n, f, o, p, k]) => { const dv = f - p; return `<tr class="${k || ''}"><td>${n}</td><td class="muted">${f1(p)}</td><td>${f1(f)}</td><td class="${Math.abs(dv) < 0.05 ? '' : dv > 0 ? 'pos' : 'neg'}">${Math.abs(dv) < 0.05 ? '0' : (dv > 0 ? '+' : '') + f1(dv)}</td></tr>`; }).join('')}</table>
         <div class="muted" style="margin-top:8px">Главные отклонения: выручка −3,6 млн (Ержан выполнил план на 88%) и логистика на 0,3 млн выше бюджета.</div></div>`;
     }
