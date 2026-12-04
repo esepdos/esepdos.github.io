@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТЕСТ: макет. Налоги простым языком: все записи | EsepDos</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Налоги и взносы для малого бизнеса в Казахстане простым языком: МЗП, взносы ИП, НДС, упрощёнка, пени. Что меняется в 2027 году.">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Налоги простым языком">
+<meta property="og:description" content="Коротко, с выводом для владельца и ссылкой на закон">
+<meta property="og:image" content="https://esepdos.kz/og-esepdos-sq2.png">
+<style>
+  :root{--teal:#1f9e90;--tealbg:#e8f6f4;--ink:#12161c;--hint:#5b6470;--line:#e4e7eb;--bg:#f6f7f9;--warn:#b7791f;--warnbg:#fdf4e3;--red:#c0563b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px}
+  header{position:sticky;top:0;z-index:30;background:rgba(246,247,249,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+  .brand img{width:34px;height:34px}
+  .brand b{display:block;font-size:17px;line-height:1.1}.brand small{display:block;font-size:12px;color:var(--hint)}
+  .hbtn{font-size:14px;font-weight:600;color:var(--teal);text-decoration:none;padding:8px 12px;border-radius:10px;background:var(--tealbg)}
+  h1{font-size:28px;line-height:1.2;margin:24px 0 8px}
+  h2{font-size:20px;line-height:1.25;margin:30px 0 10px}
+  .lead{color:#2b323b;margin:0 0 16px;max-width:760px}
+  .search{position:sticky;top:58px;z-index:20;background:var(--bg);padding:8px 0 10px}
+  .search .in{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding-left:12px}
+  .search .in:focus-within{border-color:var(--teal)}
+  .search input{flex:1;border:0;outline:0;font:inherit;font-size:17px;padding:12px;background:transparent;min-width:0}
+  .cats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+  .cats button{font:inherit;font-size:14px;font-weight:600;color:var(--teal);padding:6px 11px;border-radius:10px;border:1.5px solid var(--tealbg);background:#fff;cursor:pointer}
+  .cats button.on{background:var(--tealbg);border-color:var(--teal);color:#13675e}
+  .items{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  .it{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+  .it .top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+  .it h3{font-size:17px;line-height:1.3;margin:0 0 8px}
+  .it p{margin:0;font-size:15px;color:#2b323b}
+  .it p+p{margin-top:8px}
+  .vyvod{background:var(--tealbg);border-radius:12px;padding:10px 12px;margin-top:10px!important;color:#0f4f48!important}
+  details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+  summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--teal)}
+  details[open] summary{margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed;margin-top:6px}
+  td,th{padding:6px 5px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;overflow-wrap:anywhere}
+  td:first-child,th:first-child{text-align:left}
+  th{color:var(--hint);font-weight:600}
+  tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+  .wide td,.wide th{text-align:left}
+  .src{display:inline-block;margin-top:10px;margin-right:12px;font-size:13px;font-weight:600;color:var(--teal);text-decoration:none}
+  .src:hover{text-decoration:underline}
+  .chkd{font-size:12px;color:var(--hint);margin-top:6px!important}
+  .tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .tag.ok{background:var(--tealbg);color:#13675e}
+  .tag.pr{background:var(--warnbg);color:var(--warn)}
+  .tag.cat{background:#eef0f3;color:var(--hint)}
+  .soon{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  .soon li{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--hint)}
+  .empty{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;font-size:15px}
+  .empty a{color:var(--teal);font-weight:600}
+  .sig{margin:28px 0 10px;font-size:14px;color:#667}
+  .sig a{color:#0f8a7d;font-weight:600;text-decoration:none}
+  .disc{font-size:13px;color:var(--hint);margin:18px 0 0}
+  footer{padding:24px 0 34px;font-size:13px;color:var(--hint);text-align:center}
+  footer a{color:var(--teal)}
+  .fab{position:fixed;right:16px;bottom:16px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(18,22,28,.28);text-decoration:none;transition:transform .15s}
+  .fab:hover{transform:scale(1.06)}
+  @media (min-width:820px){h1{font-size:34px}}
+  @media (min-width:960px){.fab{right:28px;bottom:28px;width:62px;height:62px}}
+  .crumbs{font-size:13px;color:var(--hint);margin:14px 0 0}
+  .crumbs a{color:var(--hint)}
+  .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+  .box h2{margin:0 0 8px;font-size:18px}
+  .box p{margin:0;font-size:15px;color:#2b323b}.box p+p{margin-top:8px}
+  .box ul{margin:6px 0 0;padding-left:20px;font-size:15px;color:#2b323b}
+  .hist{list-style:none;padding:0!important;margin:0}
+  .hist li{position:relative;padding:0 0 12px 22px;border-left:2px solid var(--line);margin-left:6px}
+  .hist li:last-child{padding-bottom:0;border-left-color:transparent}
+  .hist li::before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--teal)}
+  .hist li.old::before{background:#d8dde3}
+  .hist time{display:block;font-size:13px;font-weight:700;color:var(--teal)}
+  .rel a{display:block;padding:8px 0;border-top:1px solid var(--line);color:var(--teal);font-weight:600;text-decoration:none;font-size:15px}
+  .rel a:first-of-type{border-top:0}
+
+  .mk{background:#fff7dc;border:1px solid #f1d58a;border-radius:12px;padding:8px 12px;margin:14px 0 0;font-size:13px;color:#6b4a12}
+  .mk a{color:#6b4a12;font-weight:700;margin-right:10px;white-space:nowrap}
+  .mk a.on{text-decoration:none;background:#f1d58a;border-radius:6px;padding:1px 6px}
+  .dates{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--hint);margin:0 0 14px}
+  .dates b{color:var(--ink);font-weight:600}
+  .news{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:0 0 16px}
+  .news h2{font-size:15px;margin:0 0 6px;color:var(--hint);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+  .news ul{list-style:none;margin:0;padding:0}
+  .news li{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
+  .news li:first-child{border-top:0}
+  .news time{flex:0 0 74px;font-size:13px;font-weight:700;color:var(--teal);padding-top:1px}
+  .news a{color:var(--ink);text-decoration:none}
+  .news a:hover{color:var(--teal);text-decoration:underline}
+  .news .ev{font-size:12px;color:var(--hint)}
+  .chkd b{font-weight:600;color:#2b323b}
+  .more{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:#fff;background:var(--teal);padding:7px 12px;border-radius:10px;text-decoration:none}
+</style>
+<style>
+  .lead{font-size:16px;color:var(--hint);margin:6px 0 4px}
+  .fil{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+  .fil::-webkit-scrollbar{display:none}
+  .fil button{flex:0 0 auto;font:inherit;font-size:14px;font-weight:600;color:var(--teal);padding:6px 11px;border-radius:10px;border:1.5px solid var(--tealbg);background:#fff;cursor:pointer;white-space:nowrap}
+  .fil button.on{background:var(--tealbg);border-color:var(--teal);color:#13675e}
+  .fil button.y27{color:#6b4a12;border-color:#f3e2bd}
+  .fil button.y27.on{background:#fdf4e3;border-color:var(--warn);color:#6b4a12}
+  h2.sec{font-size:19px;margin:22px 0 10px}
+  .news{list-style:none;padding:0;margin:0;background:#fff;border:1px solid var(--line);border-radius:16px}
+  .news li{padding:11px 14px;border-bottom:1px solid var(--line);font-size:15px}
+  .news li:last-child{border-bottom:0}
+  .news time{display:block;font-size:12px;font-weight:700;color:var(--teal)}
+  .news a{color:var(--ink);font-weight:700;text-decoration:none}
+  .news span{color:#2b323b}
+  .cards{display:grid;gap:10px}
+  .card{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:inherit;transition:border-color .15s}
+  .card:hover{border-color:var(--teal)}
+  .card .tp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+  .card h3{margin:0 0 4px;font-size:17px;line-height:1.3}
+  .card p{margin:0;font-size:15px;color:#2b323b}
+  .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--hint)}
+  .card .ft b{color:var(--teal);font-size:14px}
+  .calc{display:block;background:var(--tealbg);border-radius:16px;padding:14px 16px;text-decoration:none;color:#0f4f48;margin-top:10px}
+  .calc b{display:block;font-size:16px;color:#13675e}
+  .none{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;font-size:15px}
+</style>
+</head>
+<body>
+<!--vbar--><style>.vbar{background:#fff7dc;border-bottom:1px solid #f1d58a;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;line-height:1.3}.vbar .vin{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:thin}.vbar b{color:#6b4a12;white-space:nowrap;margin-right:4px}.vbar a{flex:0 0 auto;white-space:nowrap;text-decoration:none;color:#12161c;font-weight:600;background:#fff;border:1.5px solid #e4e7eb;border-radius:10px;padding:5px 10px}.vbar a.on{border-color:#1f9e90;background:#e8f6f4;color:#13675e}</style><nav class="vbar" aria-label="Варианты страницы"><div class="vin"><b>Тест: варианты</b><a href="/preview/varianty/nalogi-2027-v2.html">1. Макет 2: под ваш бизнес</a><a href="/preview/varianty/nalogi-2027.html">2. Налоги в 2027 году</a><a href="/preview/varianty/zapis.html">3. Страница записи</a><a href="/preview/varianty/obzor.html">4. Обзор 2027</a><a href="/preview/varianty/nalogi-list.html" class="on" aria-current="page">5. Один лист</a></div></nav><script>(function(){var a=document.querySelector(".vbar a.on"),c=a&&a.parentNode;if(c)c.scrollLeft=a.offsetLeft-c.clientWidth/2+a.offsetWidth/2;})();</script><!--/vbar-->
+
+
+
+
+
+<header><div class="wrap">
+  <a class="brand" href="/"><img src="/logo.svg" width="34" height="34" alt="EsepDos"><div><b>EsepDos</b><small>Полезное</small></div></a>
+  <a class="hbtn" href="/poleznoe.html">Всё полезное</a>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="/poleznoe.html">Полезное</a> › Налоги простым языком</p>
+  <h1>Налоги простым языком</h1>
+  <p class="lead">Коротко, с выводом для владельца и ссылкой на закон. Нажмите на запись, чтобы открыть расчёт и источник.</p>
+  <div class="search">
+    <div class="in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b6470" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Например: МЗП, НДС, взносы ИП, пени" autocomplete="off" aria-label="Поиск по записям" style="flex:1;border:0;outline:0;font:inherit;font-size:16px;padding:11px 10px;background:transparent"></div>
+    <div class="fil" id="fil" style="margin-top:8px">
+      <button class="on" data-f="all">Все</button><button class="y27" data-f="y27">Что меняется в 2027</button><button data-f="zp">Зарплата</button><button data-f="ip">ИП</button><button data-f="nds">НДС</button><button data-f="dolg">Проверки и долги</button><button data-f="uchet">Учёт</button>
+    </div>
+  </div>
+
+  <section id="news">
+  <h2 class="sec">Последние изменения</h2>
+  <ul class="news">
+    <li><time>03.12.2026</time><a href="/preview/varianty/zapis.html">Минимальный соцналог вырастет: 3 942 ₸ за работника</a><br><span>Переписали: правило уже действует с 2026 года, в 2027 году меняется только сумма (с 3 633 до 3 942 ₸).</span></li>
+    <li><time>03.12.2026</time><a href="/preview/varianty/zapisi/edinyj-platezh-2027.html">Единый платёж с зарплаты в 2027 году: 25,8%</a><br><span>Изменили и сверили с законом.</span></li>
+    <li><time>03.12.2026</time><a href="/preview/varianty/zapisi/porog-nds-2027.html">Порог НДС в 2027 году: 46 930 000 ₸ оборота</a><br><span>Исправили порог: 10 000 МРП (46 930 000 ₸), уточнили срок заявления, сверили со ст. 99 и 101.</span></li>
+    <li><time>03.12.2026</time><a href="/preview/varianty/zapisi/neuplata-peni.html">Что будет, если не уплатить налог вовремя</a><br><span>Изменили и сверили с законом.</span></li>
+    <li><time>03.12.2026</time><a href="/preview/varianty/zapisi/plan-schetov-2027.html">Новый план счетов с 2027 года: что поменять в 1С</a><br><span>Изменили и сверили с законом.</span></li>
+  </ul>
+  </section>
+
+  <h2 class="sec" id="allh">Все записи <span style="color:var(--hint);font-weight:600;font-size:15px" id="cnt">16</span></h2>
+  <div class="cards" id="cards">
+    <a class="card" href="/preview/varianty/zapisi/mzp-mrp-2027.html" data-c="zp" data-y="1" data-k="мзп 110 000 ₸ и мрп 4 693 ₸ с 1 января 2027 года с 1 января 2027 года минимальная зарплата (мзп) 110 000 ₸ вместо 85 000 ₸, месячный расчётный показатель (мрп) 4 693 ₸ вместо 4 325 ₸. цифры установлены законом о республиканском бюджете на 2027-2029 годы, он подписан 30 ноября 2026 года. зарплата"><div class="tp"><span class="tag ok">Принято</span><span class="tag cat">Зарплата</span></div><h3>МЗП 110 000 ₸ и МРП 4 693 ₸ с 1 января 2027 года</h3><p>С 1 января 2027 года минимальная зарплата (МЗП) 110 000 ₸ вместо 85 000 ₸, месячный расчётный показатель (МРП) 4 693 ₸ вместо 4 325 ₸. Цифры установлены законом о республиканском бюджете на 2027-2029 годы, он подписан 30 ноября 2026 года.</p><div class="ft"><span>Обновлено 05.12.2026</span><b>Подробно ›</b></div></a>
+    <a class="card" href="/preview/varianty/zapisi/stoimost-sotrudnika-2027.html" data-c="zp" data-y="1" data-k="сколько стоит сотрудник работодателю в 2027 году при окладе 300 000 ₸ в тоо на общеустановленном режиме сотрудник получит на руки 251 679 ₸, а работодателю обойдётся в 351 840 ₸ в месяц. зарплата"><div class="tp"><span class="tag ok">Принято</span><span class="tag cat">Зарплата</span></div><h3>Сколько стоит сотрудник работодателю в 2027 году</h3><p>При окладе 300 000 ₸ в ТОО на общеустановленном режиме сотрудник получит на руки 251 679 ₸, а работодателю обойдётся в 351 840 ₸ в месяц.</p><div class="ft"><span>Обновлено 05.12.2026</span><b>Подробно ›</b></div></a>
+    <a class="card" href="/preview/varianty/zapis.html" data-c="zp" data-y="1" data-k="минимальный соцналог вырастет: 3 942 ₸ за работника если база для соцналога за работника за месяц от 1 ₸ до 14 мрп, тоо на общеустановленном режиме считает соцналог с 14 мрп (мрп берётся на 1 число месяца). правило работает с 1 января 2026 года, вместе с новым налоговым кодексом. в 2027 году мрп растёт, поэтому минимум за работника увеличится с 3 633 до 3 942 ₸ в месяц (14 мрп: 60 550 → 65 702 ₸). зарплата"><div class="tp"><span class="tag ok">Действует с 2026</span><span class="tag cat">Зарплата</span></div><h3>Минимальный соцналог вырастет: 3 942 ₸ за работника</h3><p>Если база для соцналога за работника за месяц от 1 ₸ до 14 МРП, ТОО на общеустановленном режиме считает соцналог с 14 МРП (МРП берётся на 1 число месяца). Правило работает с 1 января 2026 года, вместе с новым Налоговым кодексом. В 2027 году МРП растёт, поэтому минимум за работника увеличится с 3 633 до 3 942 ₸ в месяц (14 МРП: 60 550 → 65 702 ₸).</p><div class="ft"><span>Обновлено 03.12.2026</span><b>Подробно ›</b></div></a>
+    <a class="card" href="/preview/varianty/zapisi/vychet-30-mrp.html" data-c="zp" data-y="1" data-k="базовый вычет 30 мрп в 2027 году: 140 790 ₸ в месяц это сумма, с которой не берут ипн. в 2027 году 140 790 ₸ в месяц, не больше 1 689 480 ₸ за год. сотруднику это даёт до 14 079 ₸ в месяц на руки. зарплата"><div class="tp"><span class="tag ok">Действует</span><span class="tag pr">Есть проект</span><span class="tag cat">Зарплата</span></div><h3>Базовый вычет 30 МРП в 2027 году: 140 790 ₸ в месяц</h3><p>Это сумма, с которой не берут ИПН. В 2027 году 140 790 ₸ в месяц, не больше 1 689 480 ₸ за год. Сотруднику это даёт до 14 079 ₸ в месяц на руки.</p><div class="ft"><span>Обновлено 05.12.2026</span><b>Подробно ›</b></div></a>
+    <a class="card" href="/preview/varianty/zapisi/lgoty-sotrudnikov.html" data-c="zp" data-y="0" data-k="льготы по налогам за пенсионеров, инвалидов и студентов за таких сотрудников работодатель платит меньше взносов, а у инвалидов есть большой вычет по ипн. соцналог платится за всех. зарплата"><div class="tp"><span class="tag ok">Действует</span><span class="tag cat">Зарплата</span></div><h3>Льготы по налогам за пенсионеров, инвалидов и студентов</h3><p>За таких сотрудников работодатель платит меньше взносов, а у инвалидов есть большой вычет по ИПН. Соцналог платится за всех.</p><div class="ft"><span>Обновлено 05.12.2026</span><b>Подробно ›</b></div></a>
+    <a class="card" href="/preview/varianty/zapisi/edinyj-platezh-2027.html" data-c="zp" data-y="1" data-k="единый платёж с зарплаты в 2027 году: 25,8% вместо шести налогов и взносов с зарплаты платится один процент: 24,8% в 2026 году, 25,8% в 2027 году, 26,3% в 2028 году. зарплата"><div class="tp"><span class="tag ok">Принято</span><span class="tag cat">Зарплата</span></div><h3>Единый платёж с зарплаты в 2027 году: 25,8%</h3><p>Вместо шести налогов и взносов с зарплаты платится один процент: 24,8% в 2026 году, 25,8% в 2027 году, 26,3% в 2028 году.</p><div class="ft"><span>Обновлено 05.12.2026</span><b>Подробно ›</b></div></a>
+    <a class="card" href="/preview/varianty/zapisi/vznosy-ip-2027.html" data-c="ip" data-y="1" data-k="взносы ип за себя в 2027 году: 24 200 ₸ в месяц минимум 24 200 ₸ в месяц вместо 18 700 ₸ в 2026 году, за год 290 400 ₸. взносы считаются от минимальной зарплаты, а она с 1 января 2027 года 110 000 ₸. ип"><div class="tp"><span class="tag ok">Принято</span><span class="tag cat">ИП</span></div><h3>Взносы ИП за себя в 2027 году: 24 200 ₸ в месяц</h3><p>Минимум 24 200 ₸ в месяц вместо 18 700 ₸ в 2026 году, за год 290 400 ₸. Взносы считаются от минимальной зарплаты, а она с 1 января 2027 года 110 000 ₸.</p><div class="ft"><span>Обновлено 05.12.2026</span><b>Подробно ›</b></div></a>
+    <a class="card" href="/preview/varianty/zapisi/uproshchenka-limity.html" data-c="ip" data-y="1" data-k="кто может работать на упрощённой декларации: лимиты и запреты ип и тоо-резиденты с доходом до 600 000 мрп в год: в 2027 году это 2 815 800 000 ₸ (в 2026 году 2 595 000 000 ₸). налог 4% с дохода. ип"><div class="tp"><span class="tag ok">Действует</span><span class="tag cat">ИП</span></div><h3>Кто может работать на упрощённой декларации: лимиты и запреты</h3><p>ИП и ТОО-резиденты с доходом до 600 000 МРП в год: в 2027 году это 2 815 800 000 ₸ (в 2026 году 2 595 000 000 ₸). Налог 4% с дохода.</p><div class="ft"><span>Обновлено 05.12.2026</span><b>Подробно ›</b></div></a>
+    <a class="card" href="/preview/varianty/zapisi/porog-nds-2027.html" data-c="nds" data-y="1" data-k="порог ндс в 2027 году: 46 930 000 ₸ оборота порог для постановки на ндс 10 000 мрп. в 2027 году это 46 930 000 ₸ оборота за год вместо 43 250 000 ₸ в 2026 году. порог записан в налоговом кодексе в мрп, поэтому в тенге растёт вместе с мрп. ндс"><div class="tp"><span class="tag ok">Принято</span><span class="tag cat">НДС</span></div><h3>Порог НДС в 2027 году: 46 930 000 ₸ оборота</h3><p>Порог для постановки на НДС 10 000 МРП. В 2027 году это 46 930 000 ₸ оборота за год вместо 43 250 000 ₸ в 2026 году. Порог записан в Налоговом кодексе в МРП, поэтому в тенге растёт вместе с МРП.</p><div class="ft"><span>Обновлено 05.12.2026</span><b>Подробно ›</b></div></a>
+    <a class="card" href="/preview/varianty/zapisi/nds-16-vydelit.html" data-c="nds" data-y="0" data-k="ндс 16%: как выделить его из суммы основная ставка ндс 16%. если цена уже с ндс, налог внутри неё: сумма × 16 / 116. из 116 000 ₸ ндс 16 000 ₸. ндс"><div class="tp"><span class="tag ok">Действует</span><span class="tag cat">НДС</span></div><h3>НДС 16%: как выделить его из суммы</h3><p>Основная ставка НДС 16%. Если цена уже с НДС, налог внутри неё: сумма × 16 / 116. Из 116 000 ₸ НДС 16 000 ₸.</p><div class="ft"><span>Обновлено 05.12.2026</span><b>Подробно ›</b></div></a>
+    <a class="card" href="/preview/varianty/zapisi/nds-medicina-2027.html" data-c="nds" data-y="1" data-k="ндс на лекарства и медуслуги 10% с 2027 года по облагаемым лекарствам, медизделиям и медуслугам ставка ндс 5% в 2026 году и 10% с 1 января 2027 года. ндс"><div class="tp"><span class="tag ok">Принято</span><span class="tag cat">НДС</span></div><h3>НДС на лекарства и медуслуги 10% с 2027 года</h3><p>По облагаемым лекарствам, медизделиям и медуслугам ставка НДС 5% в 2026 году и 10% с 1 января 2027 года.</p><div class="ft"><span>Обновлено 05.12.2026</span><b>Подробно ›</b></div></a>
+    <a class="card" href="/preview/varianty/zapisi/esf-priostanovka.html" data-c="dolg" data-y="1" data-k="почему могут приостановить выписку эсф чаще всего из-за неисполненного уведомления налоговой: о подтверждении сделки, места нахождения или о расхождениях камерального контроля. а ещё если плательщик ндс полгода не сдаёт отчётность. проверки и долги"><div class="tp"><span class="tag ok">Действует</span><span class="tag pr">Есть проект</span><span class="tag cat">Проверки и долги</span></div><h3>Почему могут приостановить выписку ЭСФ</h3><p>Чаще всего из-за неисполненного уведомления налоговой: о подтверждении сделки, места нахождения или о расхождениях камерального контроля. А ещё если плательщик НДС полгода не сдаёт отчётность.</p><div class="ft"><span>Обновлено 05.12.2026</span><b>Подробно ›</b></div></a>
+    <a class="card" href="/preview/varianty/zapisi/kaspi-qr-nalogovaya.html" data-c="dolg" data-y="1" data-k="видит ли налоговая оплаты через kaspi qr и терминал уже сейчас банки сообщают налоговой итоговые суммы поступлений за месяц на счета физлиц и ип на спецрежиме. по проекту поправок будут отдельно сообщать и о платежах через терминалы и qr. проверки и долги"><div class="tp"><span class="tag ok">Действует</span><span class="tag pr">Есть проект</span><span class="tag cat">Проверки и долги</span></div><h3>Видит ли налоговая оплаты через Kaspi QR и терминал</h3><p>Уже сейчас банки сообщают налоговой итоговые суммы поступлений за месяц на счета физлиц и ИП на спецрежиме. По проекту поправок будут отдельно сообщать и о платежах через терминалы и QR.</p><div class="ft"><span>Обновлено 05.12.2026</span><b>Подробно ›</b></div></a>
+    <a class="card" href="/preview/varianty/zapisi/neuplata-peni.html" data-c="dolg" data-y="1" data-k="что будет, если не уплатить налог вовремя со следующего дня начисляются пени. если долг больше порога, налоговая блокирует расходы по счетам, а при долге дольше 3 месяцев может через суд запретить руководителю выезд из страны. проверки и долги"><div class="tp"><span class="tag ok">Действует</span><span class="tag pr">Есть проект</span><span class="tag cat">Проверки и долги</span></div><h3>Что будет, если не уплатить налог вовремя</h3><p>Со следующего дня начисляются пени. Если долг больше порога, налоговая блокирует расходы по счетам, а при долге дольше 3 месяцев может через суд запретить руководителю выезд из страны.</p><div class="ft"><span>Обновлено 05.12.2026</span><b>Подробно ›</b></div></a>
+    <a class="card" href="/preview/varianty/zapisi/plan-schetov-2027.html" data-c="uchet" data-y="1" data-k="новый план счетов с 2027 года: что поменять в 1с приказ минфина от 06.08.2026 № 533 меняет типовой план счетов с 1 января 2027 года. доходы и расходы делятся на операционные, инвестиционные и финансовые. учёт"><div class="tp"><span class="tag ok">Принято</span><span class="tag cat">Учёт</span></div><h3>Новый план счетов с 2027 года: что поменять в 1С</h3><p>Приказ Минфина от 06.08.2026 № 533 меняет типовой план счетов с 1 января 2027 года. Доходы и расходы делятся на операционные, инвестиционные и финансовые.</p><div class="ft"><span>Обновлено 05.12.2026</span><b>Подробно ›</b></div></a>
+    <a class="card" href="/preview/varianty/zapisi/kpn-socsfera-2027.html" data-c="uchet" data-y="1" data-k="кпн 10% для школ, садиков и клиник с 2027 года организации социальной сферы платят кпн 5% только за 2026 год. с 1 января 2027 года ставка 10%. обычная ставка кпн 20%. учёт"><div class="tp"><span class="tag ok">Принято</span><span class="tag cat">Учёт</span></div><h3>КПН 10% для школ, садиков и клиник с 2027 года</h3><p>Организации социальной сферы платят КПН 5% только за 2026 год. С 1 января 2027 года ставка 10%. Обычная ставка КПН 20%.</p><div class="ft"><span>Обновлено 05.12.2026</span><b>Подробно ›</b></div></a>
+  </div>
+  <div class="none" id="none">Ничего не нашли. Напишите нам в WhatsApp, ответим по вашему вопросу.</div>
+
+  <h2 class="sec">Посчитать</h2>
+  <a class="calc" href="/preview/varianty/obzor.html#calc27"><b>Сколько будет стоить ваша команда в 2027 году ›</b>Сравнение 2026 и 2027 по вашему режиму и зарплатам</a>
+  <a class="calc" href="/kalkulyator-zarplaty.html"><b>Калькулятор зарплаты ›</b>На руки, взносы и налоги по одной зарплате</a>
+  <a class="calc" href="/kalkulyator-nds.html"><b>Калькулятор НДС ›</b>Выделить НДС из суммы или начислить сверху</a>
+
+  <p class="sig">EsepDos: финансист на аутсорсе для малого и среднего бизнеса. <a href="/">Подробнее ›</a></p>
+  <p class="disc">Страница для общего ознакомления, это не налоговая консультация. Каждая запись сверена с официальным текстом на дату обновления.</p>
+<script>
+(function(){
+  var q=document.getElementById("q"),f="all",cards=[].slice.call(document.querySelectorAll(".card")),btns=[].slice.call(document.querySelectorAll("#fil button"));
+  function run(){var s=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var ok=(f==="all"||(f==="y27"?c.dataset.y==="1":c.dataset.c===f))&&(!s||c.dataset.k.indexOf(s)>=0);c.style.display=ok?"":"none";if(ok)n++;});
+    document.getElementById("cnt").textContent=n;document.getElementById("none").style.display=n?"none":"block";document.getElementById("news").style.display=(s||f!=="all")?"none":"";}
+  btns.forEach(function(b){b.onclick=function(){btns.forEach(function(x){x.classList.remove("on")});b.classList.add("on");f=b.dataset.f;run();};});
+  q.oninput=run;
+  var hsh=location.hash.slice(1);if(hsh){var b=btns.filter(function(x){return x.dataset.f===hsh})[0];if(b){b.click();b.scrollIntoView({block:"nearest",inline:"center"});}}
+})();
+</script>
+</main>
+<footer>© 2026 EsepDos · <a href="/">esepdos.kz</a> · <a href="/privacy.html">Политика конфиденциальности</a></footer>
+
+<a class="fab" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="Написать в WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+
+</body>
+</html>
