@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новый план счетов с 2027 года: что поменять в 1С | EsepDos</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Приказ Минфина № 533 меняет типовой план счетов с 1 января 2027 года: что поменяется и что сделать бухгалтеру.">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Налоги простым языком">
+<meta property="og:description" content="Коротко, с выводом для владельца и ссылкой на закон">
+<meta property="og:image" content="https://esepdos.kz/og-esepdos-sq2.png">
+<style>
+  :root{--teal:#1f9e90;--tealbg:#e8f6f4;--ink:#12161c;--hint:#5b6470;--line:#e4e7eb;--bg:#f6f7f9;--warn:#b7791f;--warnbg:#fdf4e3;--red:#c0563b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px}
+  header{position:sticky;top:0;z-index:30;background:rgba(246,247,249,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+  .brand img{width:34px;height:34px}
+  .brand b{display:block;font-size:17px;line-height:1.1}.brand small{display:block;font-size:12px;color:var(--hint)}
+  .hbtn{font-size:14px;font-weight:600;color:var(--teal);text-decoration:none;padding:8px 12px;border-radius:10px;background:var(--tealbg)}
+  h1{font-size:28px;line-height:1.2;margin:24px 0 8px}
+  h2{font-size:20px;line-height:1.25;margin:30px 0 10px}
+  .lead{color:#2b323b;margin:0 0 16px;max-width:760px}
+  .search{position:sticky;top:58px;z-index:20;background:var(--bg);padding:8px 0 10px}
+  .search .in{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding-left:12px}
+  .search .in:focus-within{border-color:var(--teal)}
+  .search input{flex:1;border:0;outline:0;font:inherit;font-size:17px;padding:12px;background:transparent;min-width:0}
+  .cats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+  .cats button{font:inherit;font-size:14px;font-weight:600;color:var(--teal);padding:6px 11px;border-radius:10px;border:1.5px solid var(--tealbg);background:#fff;cursor:pointer}
+  .cats button.on{background:var(--tealbg);border-color:var(--teal);color:#13675e}
+  .items{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  .it{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+  .it .top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+  .it h3{font-size:17px;line-height:1.3;margin:0 0 8px}
+  .it p{margin:0;font-size:15px;color:#2b323b}
+  .it p+p{margin-top:8px}
+  .vyvod{background:var(--tealbg);border-radius:12px;padding:10px 12px;margin-top:10px!important;color:#0f4f48!important}
+  details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+  summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--teal)}
+  details[open] summary{margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed;margin-top:6px}
+  td,th{padding:6px 5px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;overflow-wrap:anywhere}
+  td:first-child,th:first-child{text-align:left}
+  th{color:var(--hint);font-weight:600}
+  tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+  .wide td,.wide th{text-align:left}
+  .src{display:inline-block;margin-top:10px;margin-right:12px;font-size:13px;font-weight:600;color:var(--teal);text-decoration:none}
+  .src:hover{text-decoration:underline}
+  .chkd{font-size:12px;color:var(--hint);margin-top:6px!important}
+  .tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .tag.ok{background:var(--tealbg);color:#13675e}
+  .tag.pr{background:var(--warnbg);color:var(--warn)}
+  .tag.cat{background:#eef0f3;color:var(--hint)}
+  .soon{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  .soon li{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--hint)}
+  .empty{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;font-size:15px}
+  .empty a{color:var(--teal);font-weight:600}
+  .sig{margin:28px 0 10px;font-size:14px;color:#667}
+  .sig a{color:#0f8a7d;font-weight:600;text-decoration:none}
+  .disc{font-size:13px;color:var(--hint);margin:18px 0 0}
+  footer{padding:24px 0 34px;font-size:13px;color:var(--hint);text-align:center}
+  footer a{color:var(--teal)}
+  .fab{position:fixed;right:16px;bottom:16px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(18,22,28,.28);text-decoration:none;transition:transform .15s}
+  .fab:hover{transform:scale(1.06)}
+  @media (min-width:820px){h1{font-size:34px}}
+  @media (min-width:960px){.fab{right:28px;bottom:28px;width:62px;height:62px}}
+  .crumbs{font-size:13px;color:var(--hint);margin:14px 0 0}
+  .crumbs a{color:var(--hint)}
+  .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+  .box h2{margin:0 0 8px;font-size:18px}
+  .box p{margin:0;font-size:15px;color:#2b323b}.box p+p{margin-top:8px}
+  .box ul{margin:6px 0 0;padding-left:20px;font-size:15px;color:#2b323b}
+  .hist{list-style:none;padding:0!important;margin:0}
+  .hist li{position:relative;padding:0 0 12px 22px;border-left:2px solid var(--line);margin-left:6px}
+  .hist li:last-child{padding-bottom:0;border-left-color:transparent}
+  .hist li::before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--teal)}
+  .hist li.old::before{background:#d8dde3}
+  .hist time{display:block;font-size:13px;font-weight:700;color:var(--teal)}
+  .rel a{display:block;padding:8px 0;border-top:1px solid var(--line);color:var(--teal);font-weight:600;text-decoration:none;font-size:15px}
+  .rel a:first-of-type{border-top:0}
+
+  .mk{background:#fff7dc;border:1px solid #f1d58a;border-radius:12px;padding:8px 12px;margin:14px 0 0;font-size:13px;color:#6b4a12}
+  .mk a{color:#6b4a12;font-weight:700;margin-right:10px;white-space:nowrap}
+  .mk a.on{text-decoration:none;background:#f1d58a;border-radius:6px;padding:1px 6px}
+  .dates{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--hint);margin:0 0 14px}
+  .dates b{color:var(--ink);font-weight:600}
+  .news{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:0 0 16px}
+  .news h2{font-size:15px;margin:0 0 6px;color:var(--hint);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+  .news ul{list-style:none;margin:0;padding:0}
+  .news li{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
+  .news li:first-child{border-top:0}
+  .news time{flex:0 0 74px;font-size:13px;font-weight:700;color:var(--teal);padding-top:1px}
+  .news a{color:var(--ink);text-decoration:none}
+  .news a:hover{color:var(--teal);text-decoration:underline}
+  .news .ev{font-size:12px;color:var(--hint)}
+  .chkd b{font-weight:600;color:#2b323b}
+  .more{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:#fff;background:var(--teal);padding:7px 12px;border-radius:10px;text-decoration:none}
+  .prod{background:var(--tealbg);border-color:#cfe7e3}.prod p{margin:0 0 6px}.more.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal);margin-left:6px}
+</style>
+</head>
+<body>
+
+
+
+
+
+
+<header><div class="wrap">
+  <a class="brand" href="/"><img src="/logo.svg" width="34" height="34" alt="EsepDos"><div><b>EsepDos</b><small>Налоги 2026-2027</small></div></a>
+  <a class="hbtn" href="/nalogi/">Все темы</a>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="/nalogi/">Налоги 2026-2027</a> › Учёт</p>
+  <h1>Новый план счетов с 2027 года: что поменять в 1С</h1>
+  <p class="dates"><span><span class="tag ok">Принято</span></span><span>Опубликовано <b>02.12.2026</b></span><span>Обновлено <b>05.12.2026</b></span><span>Действует с 01.01.2027</span></p>
+  <div class="box">
+    <p><b>Коротко:</b> приказ Минфина от 06.08.2026 № 533 меняет типовой план счетов с 1 января 2027 года. Доходы и расходы делятся на операционные, инвестиционные и финансовые.</p>
+    <p class="vyvod"><b>Вывод для владельца:</b> 2026 год закрываем по старому плану счетов, 2027 ведём по новому. Попросите бухгалтера обновить 1С в январе и проверить проводки за первый месяц, иначе отчётность за год не сойдётся.</p>
+  </div>
+  <div class="box">
+    <h2>Что меняется</h2>
+    <ul><li>доходы и расходы делятся на операционные, инвестиционные и финансовые;</li><li>расходы по КПН переезжают на счета 7500;</li><li>на счёте 1070 появятся цифровой тенге и электронные деньги.</li></ul>
+  </div>
+  <div class="box">
+    <h2>Кого касается</h2>
+    <p>Всех, кто ведёт бухгалтерский учёт по типовому плану счетов: ТОО и ИП, которые ведут бухучёт.</p>
+  </div>
+  <div class="box">
+    <h2>Источник</h2>
+    <a class="src" href="https://adilet.zan.kz/rus/docs/V070004771_" target="_blank" rel="noopener">Типовой план счетов, «Әділет» ›</a>
+  </div>
+  <div class="box">
+    <h2>История изменений</h2>
+    <ul class="hist">
+      <li><time>05.12.2026</time>Вынесли на отдельную страницу.</li>
+      <li class="old"><time>03.12.2026</time>Изменили и сверили с законом.</li>
+      <li class="old"><time>02.12.2026</time>Добавили на сайт.</li>
+    </ul>
+  </div>
+  <div class="box rel">
+    <h2>Ещё по теме</h2>
+    <a href="/nalogi/kpn-socsfera-2027.html">КПН 10% для школ, садиков и клиник с 2027 года ›</a>
+    <a href="/nalogi/markirovka-2027.html">Маркировка товаров в 2027 году: что и с какой даты ›</a>
+    <a href="/nalogi/nds-medicina-2027.html">НДС на лекарства и медуслуги 10% с 2027 года ›</a>
+    <a href="/nalogi/neuplata-peni.html">Что будет, если не уплатить налог вовремя ›</a>
+    <a href="/nalogi/izmeneniya-2027.html">Все изменения 2027 года ›</a>
+  </div>
+
+  <div class="box prod">
+    <p><b>Финансист EsepDos:</b> каждую неделю сверяет банки и программы учёта, раз в месяц показывает, сколько заработал бизнес и хватит ли денег, и подсказывает, как изменения в налогах скажутся на ваших расходах.</p>
+    <a class="more" href="/tseny.html">Рассчитать стоимость</a> <a class="more ghost" href="/finansist.html">Подробнее</a>
+  </div>
+
+  <p class="sig">EsepDos: финансист на аутсорсе для малого и среднего бизнеса. <a href="/">Подробнее ›</a></p>
+  <p class="disc">Страница для общего ознакомления, это не налоговая консультация. Сверено с официальным текстом на дату обновления.</p>
+</main>
+<footer>© 2026 EsepDos · <a href="/">esepdos.kz</a> · <a href="/privacy.html">Политика конфиденциальности</a></footer>
+
+<a class="fab" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="Написать в WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+
+</body>
+</html>
