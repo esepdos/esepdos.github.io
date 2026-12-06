@@ -106,8 +106,8 @@
   .gm li{margin:0 0 7px}
   .gm li a{color:var(--teal);font-weight:600;white-space:nowrap;text-decoration:none}
   [id]{scroll-margin-top:72px}
-  :target{animation:hl 2.6s ease-out;border-radius:12px}
-  @keyframes hl{0%,45%{box-shadow:0 0 0 3px rgba(18,163,143,.6);background-color:#fff8d6}100%{box-shadow:0 0 0 3px rgba(18,163,143,0)}}
+  .hl-on{animation:hl 4s ease-out;border-radius:12px}
+  @keyframes hl{0%,60%{box-shadow:0 0 0 4px #12a38f;background-color:#fff1a8}100%{box-shadow:0 0 0 4px rgba(18,163,143,0)}}
   .kal .opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
   .kal .opts button{font:inherit;font-size:14px;font-weight:600;color:var(--teal);padding:7px 12px;border-radius:10px;border:1.5px solid var(--tealbg);background:#fff;cursor:pointer}
   .kal .opts button.on{background:var(--tealbg);border-color:var(--teal);color:#13675e}
@@ -305,5 +305,6 @@ document.getElementById('kmore').addEventListener('click',function(){st.all=!st.
 render();
 })();
 </script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var el=document.getElementById(a.getAttribute("href").slice(1));if(!el)return;el.classList.remove("hl-on");void el.offsetWidth;el.classList.add("hl-on");setTimeout(function(){el.classList.remove("hl-on")},4100)});</script>
 </body>
 </html>
