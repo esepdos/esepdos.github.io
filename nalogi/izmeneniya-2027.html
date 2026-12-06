@@ -27,6 +27,8 @@
   h1{font-size:28px;line-height:1.2;margin:24px 0 8px}
   h2{font-size:22px;line-height:1.25;margin:34px 0 6px}
   h2[id]{scroll-margin-top:72px}
+  :target{animation:hl 2.6s ease-out;border-radius:12px}
+  @keyframes hl{0%,45%{box-shadow:0 0 0 3px rgba(18,163,143,.6);background-color:#fff8d6}100%{box-shadow:0 0 0 3px rgba(18,163,143,0)}}
   .lead{color:#2b323b;margin:0 0 14px;max-width:760px}
   .upd{font-size:13px;color:var(--hint);margin:0 0 14px}
   .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 10px}
