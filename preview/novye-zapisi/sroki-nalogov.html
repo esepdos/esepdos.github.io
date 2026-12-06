@@ -172,6 +172,7 @@
       <label><input type="checkbox" id="kzp" autocomplete="off"> есть работники</label>
       <label id="knds-l" hidden><input type="checkbox" id="knds" autocomplete="off"> плательщик НДС</label>
       <label id="kav-l" hidden><input type="checkbox" id="kav" autocomplete="off"> плачу авансы по КПН</label>
+      <small id="kav-h" hidden style="flex-basis:100%;width:100%;color:var(--hint);font-size:13px">Авансы платят, только если доход ТОО за позапрошлый год больше 600&nbsp;000 МРП и ТОО не новое (не год регистрации и не следующий). <a href="https://adilet.zan.kz/rus/docs/K2500000214" target="_blank" rel="noopener" style="color:var(--teal)">НК ст. 348-350</a></small>
     </div>
     <div class="next" id="knext"></div>
     <div id="klist"></div>
@@ -195,11 +196,11 @@
     <table class="wide">
       <tr><th>Что</th><th>Сдать до</th><th>Заплатить до</th></tr>
       <tr><td>Декларация по КПН (форма 100) за год</td><td>31 марта</td><td>10 апреля</td></tr>
-      <tr><td>Авансы по КПН за январь, февраль, март</td><td>считает налоговая</td><td>25 января, 25 февраля, 25 марта</td></tr>
-      <tr><td>Авансы по КПН за апрель-декабрь</td><td>расчёт до 20 апреля</td><td>каждый месяц до 25 числа</td></tr>
+      <tr><td>Авансы по КПН за январь, февраль, март<br><small>только если доход за позапрошлый год больше 600&nbsp;000 МРП и ТОО не новое (<a href="https://adilet.zan.kz/rus/docs/K2500000214" target="_blank" rel="noopener" style="color:var(--teal)">ст. 348, 349</a>)</small></td><td>считает налоговая</td><td>25 января, 25 февраля, 25 марта</td></tr>
+      <tr><td>Авансы по КПН за апрель-декабрь<br><small>в том же случае (<a href="https://adilet.zan.kz/rus/docs/K2500000214" target="_blank" rel="noopener" style="color:var(--teal)">ст. 350</a>)</small></td><td>расчёт до 20 апреля</td><td>каждый месяц до 25 числа</td></tr>
       <tr><td>Декларация по НДС (форма 300), если стоите на учёте по НДС</td><td>15 мая, 15 августа, 15 ноября, 15 февраля</td><td>25 мая, 25 августа, 25 ноября, 25 февраля</td></tr>
     </table>
-    <p style="margin-top:8px"><b>Авансы по КПН платят не все.</b> Не платят ТОО, у которых доход за позапрошлый год не больше 600&nbsp;000 МРП, и новые ТОО в год регистрации и следующий год. Поэтому у многих малых ТОО авансов нет: проверьте свой доход за позапрошлый год.</p>
+    <p style="margin-top:8px"><b>Авансы по КПН платят не все.</b> Не платят ТОО, у которых доход за позапрошлый год не больше 600&nbsp;000 МРП, и новые ТОО в год регистрации и следующий год (<a href="https://adilet.zan.kz/rus/docs/K2500000214" target="_blank" rel="noopener" style="color:var(--teal)">НК ст. 348 п. 1</a>). Поэтому у многих малых ТОО авансов нет: проверьте свой доход за позапрошлый год.</p>
   </div>
   <div class="box" id="zp">
     <h2>Работники: налоги и взносы с зарплаты</h2>
@@ -281,7 +282,7 @@ function build(){
   return {ev:ev,t0:t0};
 }
 function render(){
-  document.getElementById('knds-l').hidden=document.getElementById('kav-l').hidden=st.m!=='toour';
+  document.getElementById('knds-l').hidden=document.getElementById('kav-l').hidden=document.getElementById('kav-h').hidden=st.m!=='toour';
   var r=build(),ev=r.ev,h='',last='',lim=st.all?ev.length:Math.min(ev.length,8);
   var nx=document.getElementById('knext');
   if(ev.length){var e=ev[0],dd=Math.round((e.d-r.t0)/864e5);
