@@ -166,6 +166,51 @@
   .kal .ml .mv{color:var(--hint);font-size:12px;font-weight:400}
   .whobox .who{font-size:12px}
   @media (min-width:700px){.kal .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .pr-head,.pr-list{display:none}
+  @media print{
+    @page{size:A4 portrait;margin:0}
+    *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+    body{background:#fff!important}
+    main.wrap{max-width:none!important;padding:8mm 10mm 0!important}
+    main>*:not(.pr-head):not(h1):not(#kal):not(.pr-list){display:none!important}
+    .pr-head{display:flex!important;align-items:center;justify-content:space-between;border-bottom:1.2mm solid #2ed3b5;padding:0 0 2.5mm;margin:0 0 3mm}
+    .pr-brand{display:flex;align-items:center;gap:3mm}.pr-brand img{width:12mm;height:12mm}
+    .pr-brand b{display:block;font-size:18pt;color:#0f2440;line-height:1}.pr-brand small{display:block;font-size:9pt;color:#5b6470;margin-top:1mm}
+    .pr-year{font-size:34pt;font-weight:800;color:#0f2440;line-height:1}
+    h1{font-size:15pt!important;margin:0 0 2mm!important;color:#0f2440}
+    #kal{border:0!important;padding:0!important;margin:0!important;background:none!important}
+    #kal h2,#kal .prn{display:none!important}
+    #kal .leg{font-size:8.5pt!important;margin:0 0 2mm!important;gap:5mm!important}
+    #kal .leg span::before{width:4mm!important;height:4mm!important;border-radius:1mm!important;background:#2ed3b5!important}
+    #kal .leg span.p::before{background:#0f2440!important}
+    #kal .leg span.h::before{background:#fff!important;box-shadow:inset 0 0 0 .35mm #d9483b}
+    .kal .grid{grid-template-columns:repeat(3,1fr)!important;gap:2.5mm 4mm!important;margin:0!important}
+    .kal .mc{padding:1.5mm 1mm!important;border:0!important;background:none!important;break-inside:avoid}
+    .kal .mc h3{font-size:10pt!important;margin:0 0 .8mm!important;color:#0f2440;text-transform:uppercase;letter-spacing:.06em;border-bottom:.3mm solid #2ed3b5;padding-bottom:.6mm;text-align:center}
+    .kal .ml{display:none!important}
+    .kal .wk{gap:.6mm!important}
+    .kal .wk span{font-size:6.5pt!important;padding:0!important}
+    .kal .wk button{height:5.2mm!important;padding:0!important;font-size:8.5pt!important;border-radius:1.2mm!important;box-shadow:none!important;outline:0!important}
+    .kal .wk button.we{color:#d9483b!important}
+    .kal .wk button.hol{background:#fff!important;color:#d9483b!important;font-weight:700;box-shadow:inset 0 0 0 .3mm #d9483b!important}
+    .kal .wk button.sd{background:#2ed3b5!important;color:#0f2440!important;font-weight:800}
+    .kal .wk button.pay{background:#0f2440!important;color:#fff!important;font-weight:800}
+    .kal .wk button.sd.pay{background:linear-gradient(135deg,#2ed3b5 50%,#0f2440 50%)!important;color:#fff!important}
+    .pr-list{display:block!important;break-before:page;padding-top:0}
+    .pr-list h2{font-size:14pt;margin:0 0 1mm;color:#0f2440}
+    .pr-note{font-size:8pt;color:#5b6470;margin:0 0 2.5mm}
+    .pr-cols{columns:3;column-gap:5mm;font-size:7.6pt;line-height:1.3;color:#12161c}
+    .pm{break-inside:avoid;margin:0 0 2.2mm}
+    .pm h4{font-size:9pt;margin:0 0 .8mm;color:#0f2440;text-transform:uppercase;letter-spacing:.06em;border-bottom:.3mm solid #2ed3b5;padding-bottom:.4mm}
+    .pd{margin:0 0 1mm;break-inside:avoid}
+    .pd b{display:inline-block;color:#0f2440;background:#2ed3b5;border-radius:1mm;padding:0 1.2mm;font-size:7.4pt;margin-bottom:.3mm}
+    .pd b.p{background:#0f2440;color:#fff}
+    .pd span{display:block;padding-left:1.5mm}
+    .pd span i{font-style:normal;color:#5b6470;white-space:nowrap}
+    .pd em{font-style:normal;font-size:6.2pt;font-weight:700;border-radius:2mm;padding:0 1.2mm;margin-left:1mm;white-space:nowrap}
+    .pr-foot{display:flex!important;justify-content:space-between;align-items:center;margin-top:2mm;padding-top:2mm;border-top:.4mm solid #2ed3b5;font-size:8.5pt;color:#0f2440}
+    .pr-foot span:first-child{font-weight:800;font-size:10pt}
+  }
 </style>
 </head>
 <body>
@@ -183,6 +228,7 @@
 
 <main class="wrap">
   <p class="crumbs"><a href="/t-nalogi-n9ckq/">Налоги 2026-2027</a> › Учёт</p>
+  <div class="pr-head"><div class="pr-brand"><img src="/logo.svg?v=2" alt="EsepDos"><div><b>EsepDos</b><small>финансист на аутсорсе</small></div></div><div class="pr-year">2027</div></div>
   <h1>Налоговый календарь на 2027 год</h1>
   <p class="dates"><span><span class="tag ok">Действует</span></span><span>Опубликовано <b>08.12.2026</b></span><span>Обновлено <b>08.12.2026</b></span><span>Даты на 2027 год</span></p>
   <div class="box gm">
@@ -284,6 +330,56 @@
         </ul></div>
     </div>
   </div>
+  <div class="pr-list"><div class="pr-head"><div class="pr-brand"><img src="/logo.svg?v=2" alt="EsepDos"><div><b>EsepDos</b><small>финансист на аутсорсе</small></div></div><div class="pr-year">2027</div></div>
+    <h2>Сроки по датам</h2>
+    <p class="pr-note">25 числа платят за прошлый месяц. Если день выпал на выходной, срок уже перенесён. Цветная метка: кого касается.</p>
+    <div class="pr-cols">
+<div class="pm"><h4>Январь</h4>
+<div class="pd"><b class="p">25 пн</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Февраль</h4>
+<div class="pd"><b class="">15 пн</b><span>910: декларация <i>2 полуг. 2026</i><em class="w-upr">Упрощёнка</em></span><span>НДС: декларация <i>4 кв. 2026</i><em class="w-nds">Плательщики НДС</em></span><span>Форма 200 <i>4 кв. 2026</i><em class="w-zp">Есть работники</em><em class="w-our">ИП на общем режиме</em></span></div>
+<div class="pd"><b class="p">25 чт</b><span>910: уплата <i>2 полуг. 2026</i><em class="w-upr">Упрощёнка</em></span><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>НДС: уплата <i>4 кв. 2026</i><em class="w-nds">Плательщики НДС</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Март</h4>
+<div class="pd"><b class="p">25 чт</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+<div class="pd"><b class="">31 ср</b><span>Форма 220 (ИПН) <i>2026</i><em class="w-our">ИП на общем режиме</em></span><span>Форма 100 (КПН) <i>2026</i><em class="w-our">ТОО на общем режиме</em></span></div>
+</div>
+<div class="pm"><h4>Апрель</h4>
+<div class="pd"><b class="p">12 пн</b><span>ИПН: уплата <i>2026</i><em class="w-our">ИП на общем режиме</em></span><span>КПН: уплата <i>2026</i><em class="w-our">ТОО на общем режиме</em></span></div>
+<div class="pd"><b class="">20 вт</b><span>Расчёт авансов КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+<div class="pd"><b class="p">26 пн</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Май</h4>
+<div class="pd"><b class="">17 пн</b><span>НДС: декларация <i>1 кв.</i><em class="w-nds">Плательщики НДС</em></span><span>Форма 200 <i>1 кв.</i><em class="w-zp">Есть работники</em><em class="w-our">ИП на общем режиме</em></span></div>
+<div class="pd"><b class="p">25 вт</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>НДС: уплата <i>1 кв.</i><em class="w-nds">Плательщики НДС</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Июнь</h4>
+<div class="pd"><b class="p">25 пт</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Июль</h4>
+<div class="pd"><b class="p">26 пн</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Август</h4>
+<div class="pd"><b class="">16 пн</b><span>910: декларация <i>1 полуг. 2027</i><em class="w-upr">Упрощёнка</em></span><span>НДС: декларация <i>2 кв.</i><em class="w-nds">Плательщики НДС</em></span><span>Форма 200 <i>2 кв.</i><em class="w-zp">Есть работники</em><em class="w-our">ИП на общем режиме</em></span></div>
+<div class="pd"><b class="p">25 ср</b><span>910: уплата <i>1 полуг. 2027</i><em class="w-upr">Упрощёнка</em></span><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>НДС: уплата <i>2 кв.</i><em class="w-nds">Плательщики НДС</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Сентябрь</h4>
+<div class="pd"><b class="p">27 пн</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Октябрь</h4>
+<div class="pd"><b class="p">26 вт</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Ноябрь</h4>
+<div class="pd"><b class="">15 пн</b><span>НДС: декларация <i>3 кв.</i><em class="w-nds">Плательщики НДС</em></span><span>Форма 200 <i>3 кв.</i><em class="w-zp">Есть работники</em><em class="w-our">ИП на общем режиме</em></span></div>
+<div class="pd"><b class="p">25 чт</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>НДС: уплата <i>3 кв.</i><em class="w-nds">Плательщики НДС</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Декабрь</h4>
+<div class="pd"><b class="p">27 пн</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+    </div>
+    <div class="pr-foot"><span>esepdos.kz</span><span>Финансист на аутсорсе для малого и среднего бизнеса</span></div>
+  </div>
   <div class="box" id="hol">
     <h2>Праздники и переносы 2027 года</h2>
     <ul class="hl">
@@ -319,7 +415,6 @@
   </div>
   <div class="box rel">
     <h2>Ещё по теме</h2>
-    <a href="/t-nalogi-n9ckq/prazdniki.html">Праздники и выходные дни в 2026 и 2027 году ›</a>
     <a href="/t-nalogi-n9ckq/sroki-nalogov.html">Сроки налогов по режимам: таблицы ›</a>
     <a href="/t-nalogi-n9ckq/vznosy-ip-2027.html">Взносы ИП за себя в 2027 году ›</a>
     <a href="/t-nalogi-n9ckq/neuplata-peni.html">Пени и блокировка счёта при налоговом долге ›</a>
