@@ -111,6 +111,7 @@
   tr.hl-on,tbody.hl-on{animation:none}
   tr.hl-on>td,tbody.hl-on>tr>td{animation:hlt 4s ease-out}
   @keyframes hlt{0%,60%{background-color:#fff1a8}100%{background-color:transparent}}
+a.law{color:inherit;text-decoration:underline;text-decoration-color:#9aa3ad;text-underline-offset:2px}a.law:hover{color:var(--teal)}
 </style>
 <!--fix-ux--><style>
 :root{--teal:#0f7a6f}
@@ -176,6 +177,14 @@ main{padding-bottom:24px}
       <li>Для плательщиков НДС ошибка дороже: данные ЭСФ сверяются с декларацией по НДС и с данными покупателя.</li>
     </ul>
   </div>
+  <div class="box buh"><details style="margin-top:0;border-top:0;padding-top:0"><summary style="font-size:16px">Для бухгалтера: нормы и сложные случаи</summary><ul>
+      <li><b>Где норма:</b> признак ставят в графе 2 раздела G, значения описаны в пояснении к форме ЭСФ (<a class="law" href="https://adilet.zan.kz/rus/docs/V2500037241#z1561" target="_blank" rel="noopener">Правила № 629, п. 38</a>).</li>
+      <li><b>Признаки 1 и 2:</b> кроме признака, обязательны номер декларации на товары или заявления о ввозе (или СНТ) и номер позиции в ней (Правила № 629, п. 54-55).</li>
+      <li><b>Импортные товары:</b> продавец выписывает ЭСФ при любом режиме, даже не на НДС (<a class="law" href="https://adilet.zan.kz/rus/docs/K2500000214#z3661" target="_blank" rel="noopener">ст. 208 п. 1 пп. 9</a>).</li>
+      <li><b>Виртуальный склад:</b> если товар поступил и учтён в модуле «Виртуальный склад», ЭСФ выписывают только через модуль (<a class="law" href="https://adilet.zan.kz/rus/docs/K2500000214#z3662" target="_blank" rel="noopener">ст. 208 п. 1 пп. 10</a>). Перечень таких товаров утверждает уполномоченный орган (приказ № 661).</li>
+      <li><b>Исправленный ЭСФ:</b> получатель на НДС обязан подтвердить его или отклонить, без подтверждения исправление не действует. Получатель не на НДС вправе отклонить в течение 10 календарных дней (<a class="law" href="https://adilet.zan.kz/rus/docs/K2500000214#z8560" target="_blank" rel="noopener">ст. 499 п. 4</a>).</li>
+      <li><b>Штраф:</b> отдельного штрафа за неверный признак в КоАП нет. <a class="law" href="https://adilet.zan.kz/rus/docs/K1400000235#z3370" target="_blank" rel="noopener">Ст. 280-1 КоАП</a> касается невыписки ЭСФ и нарушения срока.</li>
+    </ul></details></div>
   <div class="box">
     <h2>Источник</h2>
     <a class="src" href="https://adilet.zan.kz/rus/docs/V2500037241#z1561" target="_blank" rel="noopener">Правила выписки ЭСФ, приказ МФ № 629, пояснение п. 38-55 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z3651" target="_blank" rel="noopener">Налоговый кодекс, ст. 208 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z8544" target="_blank" rel="noopener">ст. 499 ›</a>
@@ -183,6 +192,7 @@ main{padding-bottom:24px}
   <div class="box">
     <h2>История изменений</h2>
     <ul class="hist">
+      <li><time>08.12.2026</time>Добавили блок «Для бухгалтера».</li>
       <li><time>07.12.2026</time>Добавили на сайт, сверили с Правилами выписки ЭСФ.</li>
     </ul>
   </div>
