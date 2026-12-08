@@ -227,5 +227,32 @@ main{padding-bottom:24px}
 
 
 <script>document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var el=document.getElementById(a.getAttribute("href").slice(1));if(!el)return;el.classList.remove("hl-on");void el.offsetWidth;el.classList.add("hl-on");setTimeout(function(){el.classList.remove("hl-on")},4100)});</script>
+<!--gm-js--><style>
+.gm-inl{margin:8px 0 4px;padding:10px 12px;background:var(--tealbg);border-radius:12px;font-size:15px;color:#0f4f48}
+.gm-inl p{margin:0}.gm-inl p+p{margin-top:6px}.gm-inl ul{margin:4px 0 0;padding-left:18px}
+.gm-inl .src{display:none}
+.gm-back{position:fixed;left:12px;bottom:14px;z-index:40;font:inherit;font-size:14px;font-weight:700;color:#fff;background:var(--teal);border:0;border-radius:999px;padding:10px 14px;box-shadow:0 6px 18px rgba(18,22,28,.25);cursor:pointer}
+@media print{.gm-back{display:none}}
+</style>
+<script>
+(function(){
+var h=[].filter.call(document.querySelectorAll('h2'),function(x){return x.textContent.indexOf('Главное за минуту')>=0})[0];if(!h)return;
+var box=h.parentElement,back=null,from=null;
+function hideBack(){if(back){back.remove();back=null}}
+[].forEach.call(box.querySelectorAll('a[href^="#"]'),function(a){
+ var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+ var big=t.querySelector('table')||t.tagName==='TR'||t.tagName==='TBODY'||t.innerText.length>700;
+ if(big){a.addEventListener('click',function(){from=a.closest('li')||a;hideBack();back=document.createElement('button');back.type='button';back.className='gm-back';back.textContent='↑ К главному';back.onclick=function(){hideBack();var y=from.getBoundingClientRect().top+window.pageYOffset-90;window.scrollTo(0,y);from.classList.remove('hl-on');void from.offsetWidth;from.classList.add('hl-on');setTimeout(function(){from.classList.remove('hl-on')},2500)};document.body.appendChild(back)});return}
+ a.addEventListener('click',function(e){e.preventDefault();var li=a.closest('li')||a.parentElement,op=li.querySelector('.gm-inl');
+  if(op){op.remove();a.textContent='подробнее ↓';return}
+  var d=document.createElement('div');d.className='gm-inl';var c=t.cloneNode(true);
+  [].forEach.call(c.querySelectorAll('[id]'),function(x){x.removeAttribute('id')});
+  [].forEach.call(c.querySelectorAll('h2,h3'),function(x){x.remove()});
+  if(c.classList&&c.classList.contains('box')){while(c.firstChild)d.appendChild(c.firstChild)}else d.appendChild(c);
+  c.removeAttribute&&c.removeAttribute('id');li.appendChild(d);a.textContent='свернуть ↑'});
+});
+window.addEventListener('scroll',function(){if(back&&box.getBoundingClientRect().bottom>0)hideBack()},{passive:true});
+})();
+</script><!--/gm-js-->
 </body>
 </html>
