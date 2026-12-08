@@ -187,7 +187,8 @@ td.m{color:var(--red);font-weight:600}td.p{color:#13675e;font-weight:600}table.t
     <label for="sal" id="sallbl">Зарплата в месяц на руки, ₸</label>
     <input id="sal" inputmode="numeric" placeholder="например, 300 000" autocomplete="off">
     <p class="hint" id="salhint">Сколько обычно приходит на карту за полный месяц.</p>
-    <label class="chk"><input type="checkbox" id="vy"> Применять вычет 30 МРП (140 790 ₸): только по заявлению сотрудника и на одном месте работы</label>
+    <label class="chk"><input type="checkbox" id="vy" checked> Вычет 30 МРП (140 790 ₸) применить к отпускным</label>
+    <p class="hint">Так считает 1С: отпускные платят раньше зарплаты, и вычет за месяц уходит на них. Зарплата за остальные дни месяца придёт уже без вычета. Снимите галочку, если сотрудник не писал заявление на вычет или вычет в этом месяце уже применили.</p>
     <input id="d1" type="hidden" value=""><input id="d2" type="hidden" value="">
     <div class="dwrap" id="dwrap"><div class="row"><div><label for="f1">Первый день отпуска</label><div class="df"><input id="f1" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" autocomplete="off" maxlength="10"><button type="button" class="dic" id="i1" aria-label="Открыть календарь"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div></div><div><label for="f2">Последний день</label><div class="df"><input id="f2" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" autocomplete="off" maxlength="10"><button type="button" class="dic" id="i2" aria-label="Открыть календарь"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div></div></div>
     <div class="cal" id="cal" hidden><div class="chd"><button type="button" id="cpv" aria-label="Предыдущий месяц">‹</button><span id="ctt"></span><button type="button" id="cnx" aria-label="Следующий месяц">›</button></div>
@@ -314,7 +315,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 function CP(on){document.getElementById("cpy").hidden=!on;document.getElementById("cpyh").hidden=!on}
 function TX(el){return el.textContent.replace(/\s+/g," ").trim()}
 function CTEXT(){var L=["Расчёт отпускных (2027)"],M=document.querySelector('input[name="mode"]:checked').value;
- L.push((M==="n"?"Зарплата на руки: ":"Оклад до налогов: ")+document.getElementById("sal").value+" ₸");L.push(document.getElementById("vy").checked?"С вычетом 30 МРП":"Без вычета 30 МРП");
+ L.push((M==="n"?"Зарплата на руки: ":"Оклад до налогов: ")+document.getElementById("sal").value+" ₸");L.push(document.getElementById("vy").checked?"Вычет 30 МРП применён к отпускным":"Без вычета 30 МРП");
  var ac=document.getElementById("acc");if(ac&&ac.value)L.push("Начислено за 12 месяцев: "+ac.value+" ₸");
  L.push(TX(document.getElementById("span")));L.push("");L.push("Итог:");
  [].forEach.call(out.querySelectorAll(".res > div"),function(d){var b=d.querySelector("b"),sp=d.querySelector("span");L.push("• "+TX(b)+": "+(sp?TX(sp):""))});[].forEach.call(out.querySelectorAll(".lml,p.hint"),function(e){var c=e.cloneNode(true);[].forEach.call(c.querySelectorAll("a"),function(x){x.remove()});L.push(TX(c))});
@@ -353,10 +354,10 @@ function run(){
  ms.forEach(function(q){var WD=WDM(q[0],q[1]),wv=0;for(t=a;t<=b;t+=DAY){var dd=new Date(t);if(dd.getUTCFullYear()===q[0]&&dd.getUTCMonth()===q[1]&&T(t)==="w")wv++}
   var vac=A*wv,sal=S*(WD-wv)/WD,g=sal+vac;TOT+=vac;MS.push({y:q[0],m:q[1],WD:WD,wv:wv,vac:vac,sal:sal,g:g})});
  var one=MS.length===1,L=MS[0];
- var BN=0;MS.forEach(function(q){BN+=q.g?q.vac*net(q.g)/q.g:0});
+ var SO=Math.round(.1*Math.min(TOT,50*MZP)),SV=Math.round(.02*Math.min(TOT,20*MZP)),SI=Math.round(Math.max(0,TOT-SO-SV-VY)*.1),BN=Math.round(TOT)-SO-SV-SI;
  var h='<div class="res">';
  h+='<div class="big"><b>'+(M==="n"?'≈ '+F(BN):F(TOT))+' ₸</b><span>'+(M==="n"?'отпускные на руки ('+F(TOT)+' ₸ до налогов)':'отпускные до налогов (≈ '+F(BN)+' ₸ на руки)')+', придут не позже '+DM(p)+'</span></div>';
- if(one)h+='<div><b>'+F(net(L.g))+' ₸</b><span>на руки за '+MR[L.m]+': отпускные и зарплата вместе (обычно '+F(NS)+' ₸)</span></div>';
+ if(one)h+='<div><b>'+F(net(L.g))+' ₸</b><span>на руки за '+MR[L.m]+': отпускные и зарплата вместе (обычно '+F(NS)+' ₸)'+(L.sal>0?', из них в день зарплаты ≈ '+F(net(L.g)-BN)+' ₸':'')+'</span></div>';
  else h+='<div><b>'+W+'</b><span>'+PL(W)+' оплатят</span></div>';
  h+='</div>';
  if(b>Date.UTC(2027,11,31))h+='<p class="hint" style="margin-top:8px!important">Календарь 2028 года ещё не утверждён: январь 2028 посчитан без переносов.</p>';
@@ -383,7 +384,6 @@ function run(){
  if(PO)NP.push(PO+" "+PLN(PO,"выходной","выходных","выходных")+" (сб, вс)");
  x.push(R('Дни отпуска<span class="sub">'+(NP.length?'не оплачиваются: '+NP.join(", "):'все дни рабочие')+'</span>',N+' '+PLN(N,'день','дня','дней')+',<br>рабочих '+W));
  x.push(R('Выплатить не позже<span class="sub">за 3 рабочих дня до отпуска</span>',DM(p)));
- var SO=0,SV=0;
  MS.forEach(function(q){
   x.push('<tr class="mh"><td colspan="2">'+MI[q.m]+' '+q.y+'</td></tr>');
   x.push(R('Рабочих дней в месяце',q.WD+', в отпуске '+q.wv));
@@ -391,15 +391,14 @@ function run(){
   x.push(R('Отпускные<span class="sub">'+F(A)+' × '+q.wv+'</span>',F(q.vac)+' ₸'));
   x.push(R('Всего до налогов<span class="sub">обычно '+F(S)+' ₸</span>',F(q.g)+' ₸','sum'));
   x.push(R('На руки за месяц<span class="sub">обычно '+F(NS)+' ₸</span>',F(net(q.g))+' ₸'));
-  var o=Math.round(.1*Math.min(q.g,50*MZP)),v=Math.round(.02*Math.min(q.g,20*MZP)),sh=q.g?q.vac/q.g:0;
-  SO+=o*sh;SV+=v*sh});
- x.push('<tr class="mh"><td colspan="2">Удержания с отпускных</td></tr>');
+  });
+ x.push('<tr class="mh"><td colspan="2">Удержания с отпускных (выплата до отпуска)</td></tr>');
  x.push(R('ОПВ 10%','− '+F(SO)+' ₸','ded'));
  x.push(R('ВОСМС 2%','− '+F(SV)+' ₸','ded'));
- x.push(R('ИПН 10%'+(VY?'<span class="sub">вычет 30 МРП один на месяц, учтён вместе с зарплатой</span>':'<span class="sub">без вычета 30 МРП</span>'),'− '+F(TOT-Math.round(SO)-Math.round(SV)-Math.round(BN))+' ₸','ded'));
+ x.push(R('ИПН 10%'+(VY?(SI?'<span class="sub">('+F(TOT)+' − '+F(SO)+' − '+F(SV)+' − вычет 140 790) × 10%</span>':'<span class="sub">отпускные после ОПВ и ВОСМС меньше вычета 140 790 ₸, ИПН нет</span>'):'<span class="sub">без вычета 30 МРП</span>'),'− '+F(SI)+' ₸','ded'));
  x.push(R('Отпускные на руки','≈ '+F(BN)+' ₸','sum big'));
  x.push('</table>');
- x.push('<p class="hint cn">С отпускных удерживают то же, что с зарплаты, и считают вместе с зарплатой за месяц'+(VY?': ИПН один на всю сумму, вычет 30 МРП тоже один':'')+'. В таблице показана часть удержаний, которая приходится на отпускные.</p><p class="hint cn">Расчёт примерный: точный средний заработок считает бухгалтер по расчётным листкам. Он может отличаться, если за год были премии, повышение, больничный или другой отпуск.</p>');x.push('</details>');
+ x.push('<p class="hint cn">Отпускные платят отдельно, до отпуска, и удерживают с них то же, что с зарплаты'+(VY?'. Вычет 30 МРП дают один раз в месяц: раз он применён к отпускным, зарплата за отработанные дни этого месяца придёт уже без вычета. За месяц в целом налог тот же':'')+'.</p><p class="hint cn">Расчёт примерный: точный средний заработок считает бухгалтер по расчётным листкам. Он может отличаться, если за год были премии, повышение, больничный или другой отпуск.</p>');x.push('</details>');
  st.innerHTML=x.join("");CP(true);
 }
 function fmt(e){var el=e.target,v=el.value.replace(/[^0-9]/g,"");el.value=v?(+v).toString().replace(/\B(?=(\d{3})+(?!\d))/g," "):""}

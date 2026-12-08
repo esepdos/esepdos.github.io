@@ -208,7 +208,6 @@ td.m{color:var(--red);font-weight:600}td.p{color:#13675e;font-weight:600}
     <label for="sal" id="sallbl">Зарплата в месяц на руки, ₸</label>
     <input id="sal" inputmode="numeric" placeholder="например, 300 000" autocomplete="off">
     <p class="hint" id="salhint">Сколько обычно приходит на карту за полный месяц.</p>
-    <label class="chk"><input type="checkbox" id="vy"> Применять вычет 30 МРП (140 790 ₸): только по заявлению сотрудника и на одном месте работы</label>
     <input id="d1" type="hidden" value=""><input id="d2" type="hidden" value="">
     <div class="dwrap" id="dwrap"><div class="row"><div><label for="f1">Первый день болезни</label><div class="df"><input id="f1" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" autocomplete="off" maxlength="10"><button type="button" class="dic" id="i1" aria-label="Открыть календарь"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div></div><div><label for="f2">Последний день</label><div class="df"><input id="f2" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" autocomplete="off" maxlength="10"><button type="button" class="dic" id="i2" aria-label="Открыть календарь"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div></div></div>
     <div class="cal" id="cal" hidden><div class="chd"><button type="button" id="cpv" aria-label="Предыдущий месяц">‹</button><span id="ctt"></span><button type="button" id="cnx" aria-label="Следующий месяц">›</button></div>
@@ -378,7 +377,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 function CP(on){document.getElementById("cpy").hidden=!on;document.getElementById("cpyh").hidden=!on}
 function TX(el){return el.textContent.replace(/\s+/g," ").trim()}
 function CTEXT(){var L=["Расчёт больничного (2027)"],M=document.querySelector('input[name="mode"]:checked').value;
- L.push((M==="n"?"Зарплата на руки: ":"Оклад до налогов: ")+document.getElementById("sal").value+" ₸");L.push(document.getElementById("vy").checked?"С вычетом 30 МРП":"Без вычета 30 МРП");
+ L.push((M==="n"?"Зарплата на руки: ":"Оклад до налогов: ")+document.getElementById("sal").value+" ₸");
  var ac=document.getElementById("acc");if(ac&&ac.value)L.push("Начислено за 12 месяцев: "+ac.value+" ₸");
  L.push(TX(document.getElementById("span")));L.push("");L.push("Итог:");
  [].forEach.call(out.querySelectorAll(".res > div"),function(d){var b=d.querySelector("b"),sp=d.querySelector("span");L.push("• "+TX(b)+": "+(sp?TX(sp):""))});[].forEach.call(out.querySelectorAll(".lml,p.hint"),function(e){var c=e.cloneNode(true);[].forEach.call(c.querySelectorAll("a"),function(x){x.remove()});L.push(TX(c))});
@@ -389,7 +388,7 @@ function CPYOK(){var b=document.getElementById("cpy");b.textContent="Скопи�
 function CPYOLD(t){var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");CPYOK()}catch(e){}a.remove()}
 document.getElementById("cpy").onclick=function(){var t=CTEXT();if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(CPYOK,function(){CPYOLD(t)})}else CPYOLD(t)};
 function run(){
- VY=document.getElementById("vy").checked?140790:0;
+ VY=140790;
  var M=mode(),V=num("sal"),v1=document.getElementById("d1").value,v2=document.getElementById("d2").value;
  document.getElementById("sallbl").textContent=M==="n"?"Зарплата в месяц на руки, ₸":"Оклад в месяц до налогов, ₸";
  document.getElementById("salhint").textContent=M==="n"?"Сколько обычно приходит на карту за полный месяц.":"Сумма по трудовому договору, до удержаний.";
@@ -418,7 +417,7 @@ function run(){
  var BN=0;MS.forEach(function(q){BN+=q.g?q.ben*net(q.g)/q.g:0});
  var h='<div class="res">';
  if(one)h+='<div class="big"><b>'+(M==="n"?'≈ '+F(BN):F(TOT))+' ₸</b><span>'+(M==="n"?'больничный на руки ('+F(TOT)+' ₸ до налогов)':'больничный до налогов (≈ '+F(BN)+' ₸ на руки)')+', придёт в день зарплаты</span></div><div><b>'+F(net(L.g))+' ₸</b><span>на руки за '+MR[L.m]+': больничный и зарплата вместе</span></div>';
- else h+='<div class="big"><b>'+(M==="n"?'≈ '+F(BN):F(TOT))+' ₸</b><span>'+(M==="n"?'больничный на руки за все месяцы ('+F(TOT)+' ₸ до налогов)':'больничный до налогов за все месяцы (≈ '+F(BN)+' ₸ на руки)')+', придёт в дни зарплаты</span></div><div><b>'+W+'</b><span>'+PL(W)+' оплатят</span></div>';
+ else{h+='<div class="big"><b>'+(M==="n"?'≈ '+F(BN):F(TOT))+' ₸</b><span>'+(M==="n"?'больничный на руки за все месяцы ('+F(TOT)+' ₸ до налогов)':'больничный до налогов за все месяцы (≈ '+F(BN)+' ₸ на руки)')+', придёт в дни зарплаты</span></div>';MS.forEach(function(q){h+='<div><b>'+F(net(q.g))+' ₸</b><span>на руки за '+MR[q.m]+': больничный и зарплата вместе</span></div>'})}
  h+='</div>';
  if(b>Date.UTC(2027,11,31))h+='<p class="hint" style="margin-top:8px!important">Календарь 2028 года ещё не утверждён: январь 2028 посчитан без переносов и по МРП 2027 года.</p>';
  var CPD=MS.filter(function(q){return q.raw>q.cap}),CAPV=MS[0].cap;
@@ -453,10 +452,10 @@ function run(){
   SO+=o*sh;SV+=v*sh;SI+=ii*sh});
  x.push(R('ОПВ 10%','− '+F(SO)+' ₸','ded'));
  x.push(R('ВОСМС 2%','− '+F(SV)+' ₸','ded'));
- x.push(R('ИПН 10%'+(VY?'<span class="sub">вычет 30 МРП один на месяц, учтён вместе с зарплатой</span>':'<span class="sub">без вычета 30 МРП</span>'),'− '+F(TOT-Math.round(SO)-Math.round(SV)-Math.round(BN))+' ₸','ded'));
+ x.push(R('ИПН 10%'+'<span class="sub">вычет 30 МРП один на месяц, учтён вместе с зарплатой</span>','− '+F(TOT-Math.round(SO)-Math.round(SV)-Math.round(BN))+' ₸','ded'));
  x.push(R('Больничный на руки','≈ '+F(BN)+' ₸','sum big'));
  x.push('</table>');
- x.push('<p class="hint cn">Налоги с больничного считают вместе с зарплатой за месяц'+(VY?': ИПН один на всю сумму, вычет 30 МРП тоже один':'')+'. В таблице показана часть удержаний, которая приходится на больничный.</p><p class="hint cn">Расчёт примерный: точный средний заработок считает бухгалтер по расчётным листкам. Он может отличаться, если за год были премии, повышение, отпуск или другой больничный.</p>');x.push('</details>');
+ x.push('<p class="hint cn">Больничный платят вместе с зарплатой, и налоги считают со всей суммы за месяц: вычет 30 МРП (140&nbsp;790 ₸) один на всё, как в 1С. В таблице показана часть удержаний, которая приходится на больничный.</p><p class="hint cn">Расчёт примерный: точный средний заработок считает бухгалтер по расчётным листкам. Он может отличаться, если за год были премии, повышение, отпуск или другой больничный.</p>');x.push('</details>');
  st.innerHTML=x.join("");CP(true);
 }
 function fmt(e){var el=e.target,v=el.value.replace(/[^0-9]/g,"");el.value=v?(+v).toString().replace(/\B(?=(\d{3})+(?!\d))/g," "):""}
@@ -495,7 +494,7 @@ document.addEventListener("click",function(e){if(!document.getElementById("dwrap
 document.getElementById("cpv").onclick=function(e){e.stopPropagation();if(CY===2027&&CM===0)return;CM--;if(CM<0){CM=11;CY--}cdraw()};
 document.getElementById("cnx").onclick=function(e){e.stopPropagation();if(CY===2028)return;CM++;if(CM>11){CM=0;CY++}cdraw()};
 fill();cdraw();sync();
-[].forEach.call(document.querySelectorAll('input[name="mode"]'),function(r){r.addEventListener("change",run)});document.getElementById("vy").addEventListener("change",run);
+[].forEach.call(document.querySelectorAll('input[name="mode"]'),function(r){r.addEventListener("change",run)});
 })();
 </script>
 <script>
