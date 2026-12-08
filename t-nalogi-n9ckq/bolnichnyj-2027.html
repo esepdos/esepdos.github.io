@@ -195,7 +195,7 @@ td.m{color:var(--red);font-weight:600}td.p{color:#13675e;font-weight:600}
     <div class="cgrid"><div class="cin">
     <div class="mode" role="radiogroup" aria-label="Какую сумму вводите"><label><input type="radio" name="mode" value="n" checked> На руки</label><label><input type="radio" name="mode" value="g"> Оклад до налогов</label></div>
     <label for="sal" id="sallbl">Зарплата в месяц на руки, ₸</label>
-    <input id="sal" inputmode="numeric" value="300 000" autocomplete="off">
+    <input id="sal" inputmode="numeric" placeholder="например, 300 000" autocomplete="off">
     <p class="hint" id="salhint">Сколько обычно приходит на карту за полный месяц.</p>
     <div class="row">
       <div><label for="d1">Первый день болезни</label><input id="d1" type="date" value="2027-04-05" min="2027-01-01" max="2027-12-31"></div>
@@ -365,7 +365,8 @@ function run(){
  var M=mode(),V=num("sal"),v1=document.getElementById("d1").value,v2=document.getElementById("d2").value;
  document.getElementById("sallbl").textContent=M==="n"?"Зарплата в месяц на руки, ₸":"Оклад в месяц до налогов, ₸";
  document.getElementById("salhint").textContent=M==="n"?"Сколько обычно приходит на карту за полный месяц.":"Сумма по трудовому договору, до удержаний.";
- if(!V||!v1||!v2){out.innerHTML='<p class="hint">Введите сумму и даты болезни.</p>';st.innerHTML='';return}
+ if(v1&&v2&&P(v2)>=P(v1)&&P(v2)-P(v1)<400*DAY){var a0=P(v1),b0=P(v2),n0=0,w0=0,t0;for(t0=a0;t0<=b0;t0+=DAY){n0++;if(T(t0)==="w")w0++}var f1=new Date(a0),f2=new Date(b0);document.getElementById("span").innerHTML=((f1.getUTCMonth()===f2.getUTCMonth()&&f1.getUTCFullYear()===f2.getUTCFullYear())?'С '+f1.getUTCDate()+' по '+DM(b0):'С '+DM(a0)+' по '+DM(b0))+': '+n0+' '+PLN(n0,'день','дня','дней')+', из них <b>'+w0+' '+PLN(w0,'рабочий','рабочих','рабочих')+'</b>.'}
+ if(!V||!v1||!v2){out.innerHTML='';st.innerHTML='<li class="hint" style="list-style:none;margin-left:-22px">Введите зарплату, и здесь появится расчёт по шагам.</li>';return}
  var a=P(v1),b=P(v2);
  function err(t){out.innerHTML='<p class="err">'+t+'</p>';st.innerHTML='';document.getElementById("span").innerHTML=''}
  if(a<Date.UTC(2027,0,1)||a>Date.UTC(2027,11,31))return err('Первый день болезни должен быть в 2027 году.');
@@ -374,7 +375,7 @@ function run(){
  var S=M==="n"?Math.round(gross(V)/100)*100:V;var NS=M==="n"?V:net(S);
  var N=0,W=0,OFF=0,HL=[],t;for(t=a;t<=b;t+=DAY){N++;var k=T(t);if(k==="w")W++;else if(k==="h")HL.push(t);else OFF++}
  var e1=new Date(a),e2=new Date(b),same=e1.getUTCMonth()===e2.getUTCMonth()&&e1.getUTCFullYear()===e2.getUTCFullYear();
- document.getElementById("span").innerHTML=(same?'С '+e1.getUTCDate()+' по '+DM(b):'С '+DM(a)+' по '+DM(b))+': '+N+' '+PLN(N,'день','дня','дней')+', из них <b>'+W+' '+PL(W)+'</b>. Их и оплатят.';
+ document.getElementById("span").innerHTML=(same?'С '+e1.getUTCDate()+' по '+DM(b):'С '+DM(a)+' по '+DM(b))+': '+N+' '+PLN(N,'день','дня','дней')+', из них <b>'+W+' '+PLN(W,'рабочий','рабочих','рабочих')+'</b>.';
  var sd=new Date(a),y=sd.getUTCFullYear(),m=sd.getUTCMonth(),w12=0,i,fm,lm;
  for(i=0;i<12;i++){m--;if(m<0){m=11;y--}if(i===0)lm=[y,m];fm=[y,m];w12+=WDM(y,m)}
  var accIn=num("acc"),acc=accIn||S*12,A=acc/w12;
@@ -405,7 +406,7 @@ function run(){
 }
 function fmt(e){var el=e.target,v=el.value.replace(/[^0-9]/g,"");el.value=v?(+v).toString().replace(/\B(?=(\d{3})+(?!\d))/g," "):""}
 ["sal","acc"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",function(e){fmt(e);run()})});
-["d1","d2"].forEach(function(id){document.getElementById(id).addEventListener("change",run)});
+["d1","d2"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("change",run);el.addEventListener("click",function(){try{if(el.showPicker)el.showPicker()}catch(e){}})});
 [].forEach.call(document.querySelectorAll('input[name="mode"]'),function(r){r.addEventListener("change",run)});
 run();
 })();
