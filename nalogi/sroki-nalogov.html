@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Сроки налогов по режимам | EsepDos</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Когда сдавать отчёты и платить налоги: упрощёнка 910, ТОО на общем режиме (КПН, НДС), зарплата и форма 200. Таблицы по режимам.">
+<meta name="description" content="Когда сдавать отчёты и платить налоги: упрощёнка 910, ИП и ТОО на общем режиме (ИПН, КПН, НДС), зарплата и форма 200. Таблицы по режимам.">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -131,6 +131,33 @@
   .kal .leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--tealbg)}
   .kal .leg span.p::before{background:#fdecea}
   .kal .more2{font:inherit;font-size:14px;font-weight:600;color:var(--teal);background:none;border:0;padding:10px 0 0;cursor:pointer}
+  .kal .chk [hidden]{display:none}
+  .kal .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+  @media (min-width:640px){.kal .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .kal .mc{border:1px solid var(--line);border-radius:14px;padding:10px 10px 8px;background:#fff}
+  .kal .mc h3{margin:0 0 6px;font-size:15px;text-align:center}
+  .kal .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+  .kal .wk span{font-size:11px;color:var(--hint);padding:2px 0}
+  .kal .wk button{font:inherit;font-size:14px;border:0;background:none;border-radius:8px;padding:6px 0;color:var(--ink);cursor:default;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .kal .wk button.we{color:var(--red)}
+  .kal .wk button.hol{color:#fff;background:#e06a4f;font-weight:700}
+  .kal .wk button.sd{background:var(--tealbg);color:#13675e;font-weight:700;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--teal)}
+  .kal .wk button.pay{background:#fdecea;color:var(--red);font-weight:700;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--red)}
+  .kal .wk button.sd.pay{background:linear-gradient(135deg,var(--tealbg) 50%,#fdecea 50%);color:var(--ink)}
+  .kal .wk button.on{outline:2px solid var(--ink);outline-offset:1px}
+  .kal .wk button.x{visibility:hidden}
+  .kal .ml{margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:#2b323b}
+  .kal .ml li{display:flex;gap:8px;padding:5px 4px;border-top:1px solid var(--line);border-radius:6px}
+  .kal .ml li b{flex:0 0 52px;color:var(--teal)}
+  .kal .ml li.p b{color:var(--red)}
+  .kal .ml li i{font-style:normal;color:var(--hint)}
+  .kal .ml li.on{background:#fff1a8}
+  .kal .ml li.none{color:var(--hint);border-top:0}
+  .kal .leg{flex-wrap:wrap}
+  .kal .leg span.h::before{background:#e06a4f}
+  .kal .hl{margin:10px 0 0;padding-left:18px;font-size:14px;color:#2b323b}
+  .kal .prn{font:inherit;font-size:14px;font-weight:600;color:var(--teal);padding:7px 12px;border-radius:10px;border:1.5px solid var(--tealbg);background:#fff;cursor:pointer;float:right;margin-top:-4px}
+  @media print{header,.fab,.crumbs,.dates,main>.box:not(.kal),.sig,.disc,footer,.kal .opts,.kal .chk,.kal .next,.kal .prn{display:none!important}.kal{border:0!important;padding:0!important}.kal .mc{break-inside:avoid}.kal .grid{grid-template-columns:repeat(2,1fr)!important}}
 </style>
 </head>
 <body>
@@ -148,43 +175,28 @@
 <main class="wrap">
   <p class="crumbs"><a href="/nalogi/">Налоги 2026-2027</a> › Учёт</p>
   <h1>Сроки налогов: когда сдавать отчёты и платить</h1>
-  <p class="dates"><span><span class="tag ok">Действует с 2026</span></span><span>Опубликовано <b>07.12.2026</b></span><span>Обновлено <b>07.12.2026</b></span><span>Действует с 01.01.2026</span></p>
+  <p class="dates"><span><span class="tag ok">Действует с 2026</span></span><span>Опубликовано <b>07.12.2026</b></span><span>Обновлено <b>08.12.2026</b></span><span>Действует с 01.01.2026</span></p>
   <div class="box gm">
     <h2>Главное за минуту</h2>
     <ol>
       <li><b>Упрощёнка (910), ИП и ТОО:</b> декларация раз в полгода, сдать до 15 августа и 15 февраля, налог заплатить до 25 августа и 25 февраля. <a href="#d910">подробнее ↓</a></li>
       <li><b>ИП за себя:</b> пенсионные взносы, соцотчисления и медстраховка каждый месяц до 25 числа следующего месяца. <a href="#vznosy">подробнее ↓</a></li>
       <li><b>Есть работники (любой режим):</b> налоги и взносы с зарплаты до 25 числа следующего месяца, отчёт по форме 200 раз в квартал до 15 числа второго месяца. <a href="#zp">подробнее ↓</a></li>
+      <li><b>ИП на общем режиме:</b> декларация 220 до 31 марта, ИПН до 10 апреля, соцналог за себя 2 МРП каждый месяц, форма 200 раз в квартал. <a href="#ipour">подробнее ↓</a></li>
       <li><b>ТОО на общем режиме:</b> декларация по КПН до 31 марта, налог до 10 апреля. Авансы по КПН платят не все. <a href="#kpn">подробнее ↓</a></li>
       <li><b>Плательщик НДС:</b> декларация раз в квартал до 15 числа второго месяца, налог до 25 числа. <a href="#nds">подробнее ↓</a></li>
-      <li><b>Свой календарь:</b> выберите режим и получите сроки на 12 месяцев вперёд. <a href="#kal">открыть ↓</a></li>
+      <li><b>Налоговый календарь на 2027 год:</b> все сроки по месяцам, с переносами с выходных. <a href="/nalogi/kalendar-2027.html">открыть ›</a></li>
       <li><b>Срок выпал на выходной:</b> переносится на ближайший рабочий день. <a href="#vyh">подробнее ↓</a></li>
     </ol>
   </div>
   <div class="box">
-    <p><b>Коротко:</b> сроки зависят от режима. На упрощёнке главный отчёт сдают два раза в год, на общем режиме декларацию по КПН раз в год, НДС раз в квартал. Налоги и взносы с зарплаты платят каждый месяц у всех, у кого есть работники.</p>
+    <p><b>Коротко:</b> сроки зависят от режима. На упрощёнке главный отчёт сдают два раза в год, на общем режиме декларацию по ИПН (у ИП) или по КПН (у ТОО) раз в год, НДС раз в квартал. Налоги и взносы с зарплаты платят каждый месяц у всех, у кого есть работники.</p>
     <p class="vyvod"><b>Вывод для владельца:</b> запомните два числа: 15 (сдать отчёт) и 25 (заплатить). К ним привязано большинство основных сроков. Поставьте напоминания на год вперёд под свой режим.</p>
   </div>
-  <div class="box kal" id="kal">
-    <h2>Ваш календарь сроков</h2>
-    <p>Выберите режим, и календарь покажет ваши сроки на 12 месяцев вперёд. Выходные и праздники уже учтены: дата сдвинута на рабочий день.</p>
-    <div class="opts" id="kmode">
-      <button type="button" class="on" data-m="ip910">ИП на упрощёнке</button>
-      <button type="button" data-m="too910">ТОО на упрощёнке</button>
-      <button type="button" data-m="toour">ТОО на общем режиме</button>
-    </div>
-    <div class="chk">
-      <label><input type="checkbox" id="kzp" autocomplete="off"> есть работники</label>
-      <label id="knds-l" hidden><input type="checkbox" id="knds" autocomplete="off"> плательщик НДС</label>
-      <label id="kav-l" hidden><input type="checkbox" id="kav" autocomplete="off"> плачу авансы по КПН</label>
-      <small id="kav-h" hidden style="flex-basis:100%;width:100%;color:var(--hint);font-size:13px">Авансы платят, только если доход ТОО за позапрошлый год больше 600&nbsp;000 МРП и ТОО не новое (не год регистрации и не следующий). <a href="https://adilet.zan.kz/rus/docs/K2500000214" target="_blank" rel="noopener" style="color:var(--teal)">НК ст. 348-350</a></small>
-    </div>
-    <div class="next" id="knext"></div>
-    <div id="klist"></div>
-    <button type="button" class="more2" id="kmore">Показать все 12 месяцев ↓</button>
-    <div class="leg"><span>сдать отчёт</span><span class="p">заплатить</span></div>
-    <p class="chkd">Праздники с плавающей датой (Курбан айт) и переносы выходных по решению Правительства календарь не учитывает: в такие дни сверьтесь с производственным календарём.</p>
-  </div>
+  <a class="box hl" id="kal" href="/nalogi/kalendar-2027.html" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--teal)">
+    <b style="display:block;color:var(--teal);font-size:17px;margin-bottom:4px">Налоговый календарь на 2027 год ›</b>
+    <span style="font-size:15px;color:#2b323b">Все сроки года по месяцам, с праздниками и переносами с выходных. У каждого срока пометка, кого он касается.</span>
+  </a>
   <div class="box" id="upr">
     <h2>Упрощёнка (910): ИП и ТОО</h2>
     <table class="wide">
@@ -195,6 +207,18 @@
       <tr><td>Форма 200: ИПН и взносы с зарплаты (у ИП только если есть работники или договоры ГПХ)</td><td>15 мая, 15 августа, 15 ноября, 15 февраля</td><td>по срокам каждого платежа</td></tr>
     </table>
     <p style="margin-top:8px"><b>ИП на упрощёнке без работников форму 200 не сдаёт</b>: соцналога у упрощёнки нет, а взносы за себя отражаются в 910 (НК ст. 114 п. 4, ст. 722 п. 4). Упрощёнка не платит НДС. ТОО тоже может работать на упрощёнке, сроки те же, только налог называется КПН, а декларацию по КПН (форму 100) оно не сдаёт. Нельзя ТОО на упрощёнке, если доля других фирм в нём больше 25% или его учредитель сам на спецрежиме. <a href="/nalogi/uproshchenka-limity.html" style="color:var(--teal);font-weight:600">Все запреты ›</a></p>
+  </div>
+  <div class="box" id="ipour">
+    <h2>ИП на общем режиме: ИПН и соцналог за себя</h2>
+    <table class="wide">
+      <tr><th>Что</th><th>Сдать до</th><th>Заплатить до</th></tr>
+      <tr><td>Декларация по ИПН (форма 220) за год, ИПН 10%</td><td>31 марта следующего года</td><td>10 апреля следующего года</td></tr>
+      <tr><td>Соцналог за себя: 2 МРП в месяц (8&nbsp;650 ₸ в 2026, 9&nbsp;386 ₸ в 2027)</td><td>в форме 200</td><td>каждый месяц до 25 числа следующего</td></tr>
+      <tr><td>За себя: пенсионные взносы (ОПВ), соцотчисления (СО), медстраховка (ВОСМС)</td><td>отдельного отчёта нет</td><td>каждый месяц до 25 числа следующего</td></tr>
+      <tr><td>Форма 200, даже без работников</td><td>15 мая, 15 августа, 15 ноября, 15 февраля</td><td>по срокам каждого платежа</td></tr>
+      <tr><td>Декларация по НДС (форма 300), если стоите на учёте по НДС</td><td>15 мая, 15 августа, 15 ноября, 15 февраля</td><td>25 мая, 25 августа, 25 ноября, 25 февраля</td></tr>
+    </table>
+    <p style="margin-top:8px"><b>Авансов по ИПН у ИП на общем режиме нет:</b> налог платят один раз в год по декларации. Соцналог у ИП фиксированный: 2 МРП за себя и 1 МРП за каждого работника, от зарплаты не зависит. За декабрь соцналог платят в январе, поэтому берут МРП нового года. Форму 200 ИП на общем режиме сдаёт и без работников: он платит соцналог за себя (<a href="https://adilet.zan.kz/rus/docs/K2500000214" target="_blank" rel="noopener" style="color:var(--teal)">НК ст. 420, 421, 557, 562</a>). Если продажи с 1 января больше 10&nbsp;000 МРП, нужно встать на учёт по НДС. <a href="/nalogi/porog-nds-2027.html" style="color:var(--teal);font-weight:600">Порог НДС ›</a></p>
   </div>
   <div class="box" id="our">
     <h2>ТОО на общем режиме: КПН и НДС</h2>
@@ -215,7 +239,7 @@
       <tr><td>Пенсионные взносы работника (ОПВ) и работодателя (ОПВР)</td><td>25 числа месяца после выплаты</td></tr>
       <tr><td>Соцотчисления (СО)</td><td>25 числа следующего месяца</td></tr>
       <tr><td>Медстраховка: с работника (ВОСМС) и от работодателя (ООСМС)</td><td>25 числа месяца после выплаты</td></tr>
-      <tr><td>Соцналог (только общий режим)</td><td>25 числа следующего месяца</td></tr>
+      <tr><td>Соцналог (только общий режим: у ТОО 6%, у ИП 1 МРП за работника)</td><td>25 числа следующего месяца</td></tr>
     </table>
     <p style="margin-top:8px">Отчёт по всему этому один: форма 200, раз в квартал до 15 мая, 15 августа, 15 ноября и 15 февраля. По договорам ГПХ с физлицами сроки те же. <a href="/nalogi/stoimost-sotrudnika-2027.html" style="color:var(--teal);font-weight:600">Сколько стоит сотрудник ›</a></p>
   </div>
@@ -225,17 +249,19 @@
   </div>
   <div class="box">
     <h2>Источник</h2>
-    <a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214" target="_blank" rel="noopener">Налоговый кодекс, ст. 64, 114, 347-350, 359, 440, 445, 504-506, 560, 722-727 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2300000224" target="_blank" rel="noopener">Социальный кодекс, ст. 246, 248 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/Z1500000405" target="_blank" rel="noopener">Закон об ОСМС, ст. 30 ›</a>
+    <a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214" target="_blank" rel="noopener">Налоговый кодекс, ст. 64, 114, 347-350, 359, 415, 420, 421, 440, 445, 504-506, 557-562, 722-727 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2300000224" target="_blank" rel="noopener">Социальный кодекс, ст. 246, 248 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/Z1500000405" target="_blank" rel="noopener">Закон об ОСМС, ст. 30 ›</a>
   </div>
   <div class="box">
     <h2>История изменений</h2>
     <ul class="hist">
+      <li><time>08.12.2026</time>Добавили ИП на общем режиме; календарь сроков вынесли на отдельную страницу «Налоговый календарь на 2027 год».</li>
       <li><time>07.12.2026</time>Уточнили: ИП на упрощёнке без работников форму 200 не сдаёт; у авансов по КПН указали, когда их платят.</li>
       <li><time>07.12.2026</time>Добавили на сайт, сверили с Налоговым и Социальным кодексами.</li>
     </ul>
   </div>
   <div class="box rel">
     <h2>Ещё по теме</h2>
+    <a href="/nalogi/kalendar-2027.html">Налоговый календарь на 2027 год ›</a>
     <a href="/nalogi/uproshchenka-limity.html">Кто может работать на упрощённой декларации: лимиты и запреты ›</a>
     <a href="/nalogi/vznosy-ip-2027.html">Взносы ИП за себя в 2027 году ›</a>
     <a href="/nalogi/neuplata-peni.html">Пени и блокировка счёта при налоговом долге ›</a>
@@ -255,59 +281,6 @@
 <a class="fab" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="Написать в WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
 
-<script>
-(function(){
-var M=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
-var MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-var HOL=['01-01','01-02','01-07','03-08','03-21','03-22','03-23','05-01','05-07','05-09','07-06','08-30','10-25','12-16'];
-var st={m:'ip910',zp:false,nds:false,av:false,all:false};
-function p2(n){return (n<10?'0':'')+n}
-function work(d){while(d.getDay()===0||d.getDay()===6||HOL.indexOf(p2(d.getMonth()+1)+'-'+p2(d.getDate()))>=0){d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)}return d}
-function q(m,y){var qq=Math.floor(m/3);return qq===0?['4 квартал',y-1]:[qq+' квартал',y]}
-function build(){
-  var ev=[],now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  var ip=st.m==='ip910',upr=st.m!=='toour',our=st.m==='toour';
-  for(var k=-1;k<13;k++){
-    var y=now.getFullYear(),m=now.getMonth()+k;y+=Math.floor(m/12);m=((m%12)+12)%12;
-    var pm=(m+11)%12,py=m===0?y-1:y,pmn=M[pm]+(py!==y?' '+py:'');
-    function add(day,txt,per,pay){ev.push({d:work(new Date(y,m,day)),t:txt,p:per,pay:pay})}
-    if(ip)add(25,'Взносы ИП за себя: ОПВ, СО, ВОСМС','за '+pmn,1);
-    if(st.zp)add(25,'Налоги и взносы с зарплаты: ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС'+(our?', соцналог':''),'за '+pmn,1);
-    if(m%3===1){var qq=q(m,y);
-      if(st.zp||!ip)add(15,'Форма 200','за '+qq[0]+' '+qq[1],0);
-      if(our&&st.nds){add(15,'Декларация по НДС (форма 300)','за '+qq[0]+' '+qq[1],0);add(25,'Уплата НДС','за '+qq[0]+' '+qq[1],1)}}
-    if(upr&&(m===7||m===1)){var per=m===7?'за 1 полугодие '+y:'за 2 полугодие '+(y-1);
-      add(15,'Декларация 910',per,0);add(25,'Уплата '+(ip?'ИПН':'КПН')+' по 910',per,1)}
-    if(our){
-      if(m===2)add(31,'Декларация по КПН (форма 100)','за '+(y-1)+' год',0);
-      if(m===3)add(10,'Уплата КПН по декларации','за '+(y-1)+' год',1);
-      if(st.av){if(m===3)add(20,'Расчёт авансов по КПН','на апрель-декабрь '+y,0);add(25,'Аванс по КПН','за '+M[m],1)}}
-  }
-  var end=new Date(t0.getFullYear(),t0.getMonth()+12,t0.getDate());
-  ev=ev.filter(function(e){return e.d>=t0&&e.d<end}).sort(function(a,b){return a.d-b.d||a.pay-b.pay});
-  return {ev:ev,t0:t0};
-}
-function render(){
-  document.getElementById('knds-l').hidden=document.getElementById('kav-l').hidden=document.getElementById('kav-h').hidden=st.m!=='toour';
-  var r=build(),ev=r.ev,h='',last='',lim=st.all?ev.length:Math.min(ev.length,8);
-  var nx=document.getElementById('knext');
-  if(ev.length){var e=ev[0],dd=Math.round((e.d-r.t0)/864e5);
-    nx.innerHTML='<small>Ближайший срок</small><b>'+e.d.getDate()+' '+MG[e.d.getMonth()]+': '+e.t+'</b><br><span style="color:#aeb6c0;font-size:13px">'+e.p+' · '+(dd===0?'сегодня':'осталось '+dd+' '+pl(dd))+'</span>';}
-  for(var i=0;i<lim;i++){var e=ev[i],mk=M[e.d.getMonth()]+' '+e.d.getFullYear();
-    if(mk!==last){h+='<div class="mon">'+mk+'</div>';last=mk}
-    var dd=Math.round((e.d-r.t0)/864e5);
-    h+='<div class="ev'+(e.pay?' pay':'')+'"><div class="day"><b>'+e.d.getDate()+'</b><span>'+MG[e.d.getMonth()].slice(0,3)+'</span></div><div class="t">'+e.t+'<i>'+e.p+'</i>'+(dd<=7?'<span class="left">'+(dd===0?'сегодня':'через '+dd+' '+pl(dd))+'</span>':'')+'</div></div>';}
-  document.getElementById('klist').innerHTML=h;
-  var b=document.getElementById('kmore');b.hidden=ev.length<=8;b.textContent=st.all?'Свернуть ↑':'Показать все 12 месяцев ↓';
-}
-function pl(n){var a=n%10,b=n%100;return (a===1&&b!==11)?'день':(a>=2&&a<=4&&(b<10||b>=20))?'дня':'дней'}
-document.getElementById('kmode').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});st.m=b.getAttribute('data-m');render()});
-['zp','nds','av'].forEach(function(k){document.getElementById('k'+k).addEventListener('change',function(){st[k]=this.checked;render()})});
-document.getElementById('kmore').addEventListener('click',function(){st.all=!st.all;render()});
-render();
-})();
-</script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var el=document.getElementById(a.getAttribute("href").slice(1));if(!el)return;el.classList.remove("hl-on");void el.offsetWidth;el.classList.add("hl-on");setTimeout(function(){el.classList.remove("hl-on")},4100)});</script>
 </body>
 </html>
