@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Калькулятор зарплаты 2026: на руки и затраты | EsepDos</title>
-<meta name="description" content="Сколько сотрудник получит на руки и сколько он стоит работодателю в 2026 году: ОПВ, ВОСМС, ИПН, ОПВР, СО, ООСМС, социальный налог. ОУР и упрощёнка.">
+<title>Калькулятор зарплаты 2026 и 2027: на руки и затраты | EsepDos</title>
+<meta name="description" content="Сколько сотрудник получит на руки и сколько он стоит работодателю в 2026 и 2027 году: ОПВ, ВОСМС, ИПН, ОПВР, СО, ООСМС, социальный налог. ОУР и упрощёнка.">
 <link rel="canonical" href="https://esepdos.kz/kalkulyator-zarplaty.html">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2">
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<meta property="og:title" content="Калькулятор зарплаты 2026">
+<meta property="og:title" content="Калькулятор зарплаты 2026 и 2027">
 <meta property="og:image" content="https://esepdos.kz/og-esepdos-poleznoe.png">
 <style>
   :root{--teal:#1f9e90;--tealbg:#e8f6f4;--gold:#f4c542;--ink:#12161c;--hint:#5b6470;--line:#e4e7eb;--bg:#f6f7f9}
@@ -78,19 +78,21 @@
 </div></header>
 
 <main class="wrap">
-  <h1>Калькулятор зарплаты 2026</h1>
-  <p class="lead">Сколько сотрудник получит на руки и сколько он на самом деле стоит работодателю. По ставкам 2026 года и новому Налоговому кодексу Республики Казахстан.</p>
+  <h1>Калькулятор зарплаты 2026 и 2027</h1>
+  <p class="lead">Сколько сотрудник получит на руки и сколько он на самом деле стоит работодателю. По ставкам 2026 или 2027 года и новому Налоговому кодексу Республики Казахстан.</p>
 
   <div class="grid">
     <div class="card">
       <h2>Данные</h2>
+      <label>Год</label>
+      <div class="seg" id="yr"><button data-v="2026">2026</button><button class="on" data-v="2027">2027</button></div>
       <label>Что вы знаете</label>
       <div class="seg" id="mode"><button class="on" data-v="net">Сумма на руки</button><button data-v="gross">Начислено (до налогов)</button></div>
       <label for="sum" id="sumLabel">Сколько сотрудник должен получить на руки</label>
       <div class="in"><input id="sum" inputmode="numeric" value="300 000"><span>тг</span></div>
       <label>Налоговый режим работодателя</label>
       <div class="seg" id="reg"><button class="on" data-v="our">ТОО на ОУР</button><button data-v="ip">ИП на ОУР</button><button data-v="snr">Упрощёнка</button></div>
-      <label class="chk"><input type="checkbox" id="ded" checked> Применять базовый вычет 30 МРП (129 750 тг): только по заявлению сотрудника и только на одном месте работы</label>
+      <label class="chk"><input type="checkbox" id="ded" checked> <span>Применять базовый вычет 30 МРП (<span id="dedSum">140 790</span> тг): только по заявлению сотрудника и только на одном месте работы</span></label>
       <label for="cat">Кто сотрудник</label>
       <select id="cat" class="sel">
         <option value="obych">Обычный сотрудник</option>
@@ -118,7 +120,7 @@
       <div class="row"><span>ИПН</span><b id="o-ipn"></b></div>
       <div class="row tot"><span>На руки</span><b id="o-net"></b></div>
       <h3>Платит работодатель сверху</h3>
-      <div class="row"><span>ОПВР, 3,5%</span><b id="o-opvr"></b></div>
+      <div class="row"><span>ОПВР, <span id="opvrPct">4,5%</span></span><b id="o-opvr"></b></div>
       <div class="row"><span>СО, 5%</span><b id="o-so"></b></div>
       <div class="row"><span>ООСМС, 3%</span><b id="o-oosms"></b></div>
       <div class="row"><span>Социальный налог</span><b id="o-sn"></b></div>
@@ -128,33 +130,42 @@
   </div>
 
   <div class="card" style="margin-top:14px">
-    <h2>Ставки 2026, по которым считает калькулятор</h2>
+    <h2>Ставки <span id="yT">2027</span> года, по которым считает калькулятор</h2>
     <table>
       <tr><th>Что</th><th>Ставка</th><th>С какой суммы</th></tr>
-      <tr><td>ОПВ (пенсионные, работник)</td><td>10%</td><td>начислено, не больше 50 МЗП (4 250 000)</td></tr>
-      <tr><td>ВОСМС (медстрахование, работник)</td><td>2%</td><td>начислено, не больше 20 МЗП (1 700 000)</td></tr>
+      <tr><td>ОПВ (пенсионные, работник)</td><td>10%</td><td>начислено, не больше 50 МЗП (<span id="c50">5 500 000</span>)</td></tr>
+      <tr><td>ВОСМС (медстрахование, работник)</td><td>2%</td><td>начислено, не больше 20 МЗП (<span id="c20">2 200 000</span>)</td></tr>
       <tr><td>ИПН</td><td>10%, 15% с годового дохода сверх 8 500 МРП</td><td>начислено минус ОПВ, ВОСМС и вычет 30 МРП</td></tr>
-      <tr><td>ОПВР (пенсионные, работодатель)</td><td>3,5%</td><td>начислено, не меньше МЗП и не больше 50 МЗП</td></tr>
+      <tr><td>ОПВР (пенсионные, работодатель)</td><td id="opvrT">4,5%</td><td>начислено, не меньше МЗП и не больше 50 МЗП</td></tr>
       <tr><td>СО (соцотчисления)</td><td>5%</td><td>начислено минус ОПВ, от 1 до 7 МЗП</td></tr>
       <tr><td>ООСМС (медстрахование, работодатель)</td><td>3%</td><td>начислено, не больше 40 МЗП</td></tr>
       <tr><td>Социальный налог</td><td>6% (на упрощёнке не платится)</td><td>начислено минус ОПВ и ВОСМС, СО больше не вычитаются</td></tr>
     </table>
-    <p class="muted">ВОСМС 2% калькулятор удерживает со всех категорий: прямого освобождения работника в Законе об ОСМС нет, за льготников государство платит отдельно. Если ваш бухгалтер не удерживает ВОСМС с пенсионеров или студентов, сумма на руки будет больше на 2%. Нерезидентов калькулятор не считает. Соцналог на ОУР: ТОО 6%, не меньше чем с 14 МРП (НК ст. 556 п. 3; минимум не применяется в месяц приёма и в месяц увольнения работника, а если доход за месяц не начислен, соцналога нет), ИП 1 МРП за работника (НК ст. 557).</p>
-    <p class="muted">МРП 2026: 4 325 тг, МЗП 2026: 85 000 тг (Закон РК «О республиканском бюджете на 2026-2028 годы»). Ставка 15% считается по годовому доходу нарастающим итогом; калькулятор показывает её помесячно, примерно. Расчёт ориентировочный и не учитывает льготы отдельных категорий, больничные, отпускные и вычеты кроме базового.</p>
+    <p class="muted">ВОСМС 2% не удерживается с пенсионеров, людей с инвалидностью, студентов очной формы и многодетных матерей с наградами: медстраховку за них платит государство (Закон об ОСМС ст. 26 п. 1, ст. 28 п. 7). Нерезидентов калькулятор не считает. Соцналог на ОУР: ТОО 6%, не меньше чем с 14 МРП (НК ст. 556 п. 3; минимум не применяется в месяц приёма и в месяц увольнения работника, а если доход за месяц не начислен, соцналога нет), ИП 1 МРП за работника (НК ст. 557).</p>
+    <p class="muted"><span id="yNote">МРП 2027: 4 693 тг, МЗП 2027: 110 000 тг (Закон РК «О республиканском бюджете на 2027-2029 годы»).</span> Ставка 15% считается по годовому доходу нарастающим итогом; калькулятор показывает её помесячно, примерно. Расчёт ориентировочный и не учитывает льготы отдельных категорий, больничные, отпускные и вычеты кроме базового.</p>
   </div>
 </main>
 <footer>© 2026 EsepDos · <a href="/">esepdos.kz</a> · <a href="/privacy.html">Политика конфиденциальности</a></footer>
 
 <script>
-  const MZP = 85000, MRP = 4325, DED = 30 * MRP, THR = 8500 * MRP / 12;
+  const Y = {2026:{MZP:85000, MRP:4325, OPVR:0.035, b:'2026-2028'}, 2027:{MZP:110000, MRP:4693, OPVR:0.045, b:'2027-2029'}};
+  let yr = 2027, MZP, MRP, OPVR, DED, THR;
+  const sp = v => v.toLocaleString('ru-RU').replace(/,/g, ' ');
+  const pc = v => String(Math.round(v * 1000) / 10).replace('.', ',') + '%';
+  function setYear(y) {
+    yr = +y; const p = Y[yr]; MZP = p.MZP; MRP = p.MRP; OPVR = p.OPVR; DED = 30 * MRP; THR = 8500 * MRP / 12;
+    $('dedSum').textContent = sp(DED); $('opvrPct').textContent = pc(OPVR); $('opvrT').textContent = pc(OPVR);
+    $('yT').textContent = yr; $('c50').textContent = sp(50 * MZP); $('c20').textContent = sp(20 * MZP);
+    $('yNote').textContent = 'МРП ' + yr + ': ' + sp(MRP) + ' тг, МЗП ' + yr + ': ' + sp(MZP) + ' тг (Закон РК «О республиканском бюджете на ' + p.b + ' годы»).';
+  }
   const CAT = {
     obych:{t:''},
-    pens:{opv:0,opvr:0,so:0,oosms:0,t:'Пенсионер: нет ОПВ (Соц. кодекс ст. 248), ОПВР (ст. 251), СО (ст. 243) и ООСМС (Закон об ОСМС ст. 26-27).'},
-    inv12b:{opv:0,opvr:0,oosms:0,sd:5000,t:'Бессрочная инвалидность I-II группы: нет ОПВ (можно платить по заявлению), ОПВР, ООСМС; вычет по ИПН 5 000 МРП в год (НК ст. 404).'},
-    inv12:{oosms:0,sd:5000,t:'Инвалидность I-II группы не бессрочно: нет ООСМС; вычет по ИПН 5 000 МРП в год (НК ст. 404).'},
-    inv3:{oosms:0,sd:882,t:'Инвалидность III группы: нет ООСМС; вычет по ИПН 882 МРП в год (НК ст. 404).'},
-    stud:{oosms:0,t:'Студент очной формы: нет ООСМС (Закон об ОСМС ст. 26).'},
-    alka:{oosms:0,t:'Многодетная мать с наградой: нет ООСМС (Закон об ОСМС ст. 26).'}
+    pens:{opv:0,opvr:0,so:0,oosms:0,vosms:0,t:'Пенсионер: нет ОПВ (Соц. кодекс ст. 248), ОПВР (ст. 248), СО (ст. 243), ВОСМС и ООСМС (Закон об ОСМС ст. 27, 28).'},
+    inv12b:{opv:0,opvr:0,oosms:0,vosms:0,sd:5000,t:'Бессрочная инвалидность I-II группы: нет ОПВ (можно платить по заявлению), ОПВР, ВОСМС, ООСМС; вычет по ИПН 5 000 МРП в год (НК ст. 404).'},
+    inv12:{oosms:0,vosms:0,sd:5000,t:'Инвалидность I-II группы не бессрочно: нет ВОСМС и ООСМС; вычет по ИПН 5 000 МРП в год (НК ст. 404).'},
+    inv3:{oosms:0,vosms:0,sd:882,t:'Инвалидность III группы: нет ВОСМС и ООСМС; вычет по ИПН 882 МРП в год (НК ст. 404).'},
+    stud:{oosms:0,vosms:0,t:'Студент очной формы: нет ВОСМС и ООСМС (Закон об ОСМС ст. 26-28).'},
+    alka:{oosms:0,vosms:0,t:'Многодетная мать с наградой: нет ВОСМС и ООСМС (Закон об ОСМС ст. 26-28).'}
   };
   const $ = id => document.getElementById(id);
   const r = v => Math.round(v);
@@ -165,12 +176,12 @@
     const c = CAT[$('cat').value] || {}, ded = $('ded').checked;
     const k = (f, v) => (f in c ? 0 : v);
     const opv = k('opv', r(0.10 * Math.min(g, 50 * MZP)));
-    const vosms = r(0.02 * Math.min(g, 20 * MZP));
+    const vosms = k('vosms', r(0.02 * Math.min(g, 20 * MZP)));
     const sd = ((c.sd || 0) + ($('kid').checked ? 882 : 0)) * MRP / 12;
     const base = Math.max(0, g - opv - vosms - (ded ? DED : 0) - sd);
     const ipn = r(0.10 * Math.min(base, THR) + 0.15 * Math.max(0, base - THR));
     const net = g - opv - vosms - ipn;
-    const opvr = ($('b1975').checked || 'opvr' in c) ? 0 : (g > 0 ? r(0.035 * Math.min(Math.max(g, MZP), 50 * MZP)) : 0);
+    const opvr = ($('b1975').checked || 'opvr' in c) ? 0 : (g > 0 ? r(OPVR * Math.min(Math.max(g, MZP), 50 * MZP)) : 0);
     const so = ('so' in c || g <= 0) ? 0 : r(0.05 * Math.min(Math.max(g - opv, MZP), 7 * MZP));
     const oosms = k('oosms', r(0.03 * Math.min(g, 40 * MZP)));
     let sn = 0;
@@ -190,7 +201,7 @@
     $('cost').textContent = 'Работодателю сотрудник обходится в ' + fmt(x.total) + ' в месяц';
     $('o-gross').textContent = fmt(x.g);
     $('o-opv').textContent = x.opv || !x.g ? '−' + fmt(x.opv) : 'нет';
-    $('o-vosms').textContent = '−' + fmt(x.vosms);
+    $('o-vosms').textContent = x.vosms || !x.g ? '−' + fmt(x.vosms) : 'нет';
     $('o-ipn').textContent = '−' + fmt(x.ipn);
     $('o-net').textContent = fmt(x.net);
     $('o-opvr').textContent = x.opvr || !x.g ? fmt(x.opvr) : 'нет';
@@ -203,8 +214,10 @@
   function seg(id, cb) { $(id).querySelectorAll('button').forEach(b => b.onclick = () => { $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset.v); calc(); }); }
   seg('mode', v => { mode = v; $('sumLabel').textContent = v === 'gross' ? 'Зарплата, начислено за месяц' : 'Сколько сотрудник должен получить на руки'; });
   seg('reg', v => { reg = v; });
+  seg('yr', v => { setYear(v); });
   $('sum').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, ''); e.target.value = d ? Number(d).toLocaleString('ru-RU').replace(/,/g, ' ') : ''; calc(); });
   ['ded','b1975','kid','hire','cat'].forEach(id => $(id).onchange = calc);
+  setYear(2027);
   calc();
 </script>
 
