@@ -163,6 +163,7 @@ td.m{color:var(--red);font-weight:600}td.p{color:#13675e;font-weight:600}
 .cexp li b.t{display:block;color:var(--ink)}
 .cexp .lim{background:var(--warnbg);color:#5a3d0c;border-radius:8px;padding:2px 6px}
 .cexp .ok{background:var(--tealbg);color:#0f4f48;border-radius:8px;padding:2px 6px}
+.cpy{font:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--teal);border:0;border-radius:12px;padding:10px 16px;cursor:pointer;margin-top:4px}.cpy:hover{filter:brightness(1.08)}.cpy.ok{background:#0f4f48}.cexp li.hint{list-style:none;margin-left:-22px}
 .cexp .mh{font-weight:700;color:var(--teal);margin-top:4px}
 @media (min-width:860px){.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.cexp{margin-top:0;border-top:0;padding-top:0;border-left:1px dashed var(--line);padding-left:20px;position:sticky;top:76px}}
 </style>
@@ -219,7 +220,7 @@ td.m{color:var(--red);font-weight:600}td.p{color:#13675e;font-weight:600}
       <p class="hint">Узнайте у бухгалтера: она есть в расчётных листках, которые присылают каждый месяц. Если зарплата не менялась, оставьте пустым.</p>
     </details>
     <div id="out" aria-live="polite"></div>
-    </div><div class="cexp"><h3>Как посчитали</h3><ol id="steps"></ol></div></div>
+    </div><div class="cexp"><h3>Как посчитали</h3><ol id="steps"></ol><button type="button" class="cpy" id="cpy" hidden>Скопировать расчёт</button><p class="hint" id="cpyh" hidden>Текст можно вставить в WhatsApp или письмо.</p></div></div>
   </div>
 
   <div class="box" id="kto">
@@ -372,6 +373,21 @@ function gross(n){var lo=0,hi=n*2+1e6;for(var k=0;k<60;k++){var m=(lo+hi)/2;if(n
 function DM(t){var d=new Date(t);return d.getUTCDate()+" "+MN[d.getUTCMonth()]}
 function mode(){var r=document.querySelector('input[name="mode"]:checked');return r?r.value:"n"}
 var out=document.getElementById("out"),st=document.getElementById("steps");
+function CP(on){document.getElementById("cpy").hidden=!on;document.getElementById("cpyh").hidden=!on}
+function TX(el){return el.textContent.replace(/\s+/g," ").trim()}
+function CTEXT(){var L=["Расчёт больничного (2027)"],M=document.querySelector('input[name="mode"]:checked').value;
+ L.push((M==="n"?"Зарплата на руки: ":"Оклад до налогов: ")+document.getElementById("sal").value+" ₸");
+ var ac=document.getElementById("acc");if(ac&&ac.value)L.push("Начислено за 12 месяцев: "+ac.value+" ₸");
+ L.push(TX(document.getElementById("span")));L.push("");L.push("Итог:");
+ [].forEach.call(out.querySelectorAll(".res > div"),function(d){var b=d.querySelector("b"),sp=d.querySelector("span");L.push("• "+TX(b)+": "+(sp?TX(sp):""))});
+ L.push("");L.push("Как посчитали:");var n=0,note="";
+ [].forEach.call(st.querySelectorAll("li"),function(li){if(li.classList.contains("hint")){note=TX(li);return}
+  var mh=li.querySelector(".mh"),t=li.querySelector("b.t"),c=li.cloneNode(true);[].forEach.call(c.querySelectorAll(".mh,b.t"),function(e){e.remove()});
+  if(mh)L.push(TX(mh)+":");n++;L.push(n+". "+(t?TX(t)+": ":"")+TX(c))});
+ if(note)L.push(note);L.push("");L.push("Расчёт примерный. Посчитано на "+location.origin+location.pathname);return L.join("\n")}
+function CPYOK(){var b=document.getElementById("cpy");b.textContent="Скопировано ✓";b.classList.add("ok");setTimeout(function(){b.textContent="Скопировать расчёт";b.classList.remove("ok")},2000)}
+function CPYOLD(t){var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");CPYOK()}catch(e){}a.remove()}
+document.getElementById("cpy").onclick=function(){var t=CTEXT();if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(CPYOK,function(){CPYOLD(t)})}else CPYOLD(t)};
 function run(){
  var M=mode(),V=num("sal"),v1=document.getElementById("d1").value,v2=document.getElementById("d2").value;
  document.getElementById("sallbl").textContent=M==="n"?"Зарплата в месяц на руки, ₸":"Оклад в месяц до налогов, ₸";
@@ -379,9 +395,9 @@ function run(){
  if(v1&&v2&&P(v2)>=P(v1)&&P(v2)-P(v1)<400*DAY){var a0=P(v1),b0=P(v2),n0=0,w0=0,t0;for(t0=a0;t0<=b0;t0+=DAY){n0++;if(T(t0)==="w")w0++}var f1=new Date(a0),f2=new Date(b0);document.getElementById("span").innerHTML=((f1.getUTCMonth()===f2.getUTCMonth()&&f1.getUTCFullYear()===f2.getUTCFullYear())?'С '+f1.getUTCDate()+' по '+DM(b0):'С '+DM(a0)+' по '+DM(b0))+': '+n0+' '+PLN(n0,'день','дня','дней')+', из них <b>'+w0+' '+PLN(w0,'рабочий','рабочих','рабочих')+'</b>.'}
  if(v1&&!v2)document.getElementById("span").innerHTML='Первый день: '+DM(P(v1))+'. Теперь укажите последний день болезни.';
  if(!v1)document.getElementById("span").innerHTML='Укажите первый и последний день болезни: напечатайте или выберите в календаре.';
- if(!V||!v1||!v2){out.innerHTML='';st.innerHTML='<li class="hint" style="list-style:none;margin-left:-22px">Укажите зарплату и дни болезни, и здесь появится расчёт по шагам.</li>';return}
+ if(!V||!v1||!v2){out.innerHTML='';st.innerHTML='<li class="hint" style="list-style:none;margin-left:-22px">Укажите зарплату и дни болезни, и здесь появится расчёт по шагам.</li>';CP(false);return}
  var a=P(v1),b=P(v2);
- function err(t){out.innerHTML='<p class="err">'+t+'</p>';st.innerHTML='';document.getElementById("span").innerHTML=''}
+ function err(t){out.innerHTML='<p class="err">'+t+'</p>';st.innerHTML='';CP(false);document.getElementById("span").innerHTML=''}
  if(a<Date.UTC(2027,0,1)||a>Date.UTC(2027,11,31))return err('Первый день болезни должен быть в 2027 году.');
  if(b<a)return err('Последний день не может быть раньше первого.');
  if(b>Date.UTC(2028,0,31))return err('Слишком долгий срок: проверьте даты.');
@@ -418,7 +434,7 @@ function run(){
   x.push('<li><b class="t">Лимит за месяц</b>Больше 25 МРП не платят: 25 × '+F(MRP(q.y))+' = '+F(q.cap)+' ₸. '+(q.raw>q.cap?'<span class="lim">Сработал лимит: вместо '+F(q.raw)+' ₸ выплатят '+F(q.cap)+' ₸.</span>':'<span class="ok">Меньше лимита: выплатят полностью, '+F(q.raw)+' ₸.</span>')+'</li>');
   x.push('<li><b class="t">Что придёт за '+MR[q.m]+'</b>В '+MP[q.m]+' '+q.WD+' '+PL(q.WD)+', отработано '+(q.WD-q.ws)+'. Зарплата за них: '+F(S)+' × '+(q.WD-q.ws)+' ÷ '+q.WD+' = '+F(q.sal)+' ₸. Плюс больничный '+F(q.ben)+' ₸. Всего до налогов <b>'+F(q.g)+' ₸</b>, на руки около <b>'+F(net(q.g))+' ₸</b> (обычно '+F(NS)+').</li>')});
  x.push('<li class="hint">На руки: минус ОПВ 10%, ВОСМС 2% и ИПН 10% с вычетом 30 МРП, если других вычетов нет. Работодатель может доплатить разницу до оклада, но не обязан.</li>');
- st.innerHTML=x.join("");
+ st.innerHTML=x.join("");CP(true);
 }
 function fmt(e){var el=e.target,v=el.value.replace(/[^0-9]/g,"");el.value=v?(+v).toString().replace(/\B(?=(\d{3})+(?!\d))/g," "):""}
 ["sal","acc"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",function(e){fmt(e);run()})});
