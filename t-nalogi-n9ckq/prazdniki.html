@@ -180,29 +180,37 @@
   .stats b{display:block;font-size:26px;line-height:1.1}.stats span{font-size:13px;color:var(--hint)}
   .stats .r b{color:var(--red)}
   .yr[hidden]{display:none}
+  .pr-head,.pr-foot{display:none}
   @media print{
+    .pr-head{display:flex!important;align-items:center;justify-content:space-between;border-bottom:1.2mm solid #2ed3b5;padding:0 0 2.5mm;margin:0 0 3mm}
+    .pr-brand{display:flex;align-items:center;gap:3mm}.pr-brand img{width:12mm;height:12mm}
+    .pr-brand b{display:block;font-size:18pt;color:#0f2440;line-height:1}.pr-brand small{display:block;font-size:9pt;color:#5b6470;margin-top:1mm}
+    .pr-year{font-size:34pt;font-weight:800;color:#0f2440;letter-spacing:.02em;line-height:1}
+    .pr-foot{display:flex!important;justify-content:space-between;align-items:center;margin-top:3mm;padding-top:2mm;border-top:.4mm solid #2ed3b5;font-size:8.5pt;color:#0f2440}
+    .pr-foot span:first-child{font-weight:800;font-size:10pt}
+    h1 #yy,h1{color:#0f2440}
     @page{size:A4 portrait;margin:0}
     *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
     body{background:#fff!important}
     main.wrap{max-width:none!important;padding:8mm 10mm 0!important}
-    main>*:not(h1):not(.yr){display:none!important}
-    h1{font-size:17pt!important;margin:0 0 3mm!important}
-    .yr .stats{display:grid!important;gap:3mm!important;margin:0 0 3mm!important}
-    .yr .stats div{padding:1.5mm!important;border-radius:2mm!important}
-    .yr .stats b{font-size:13pt!important}.yr .stats span{font-size:8pt!important}
+    main>*:not(h1):not(.yr):not(.pr-head):not(.pr-foot){display:none!important}
+    h1{font-size:14pt!important;margin:0 0 2mm!important;font-weight:700}
+    .yr .stats{display:flex!important;gap:6mm!important;margin:0 0 2mm!important}
+    .yr .stats div{padding:0!important;border:0!important;background:none!important;display:flex;align-items:baseline;gap:1.5mm}
+    .yr .stats b{font-size:11pt!important;color:#0f2440}.yr .stats .r b{color:#d9483b}.yr .stats span{font-size:8.5pt!important}
     .yr .box{display:block!important;border:0!important;padding:0!important;margin:0!important;background:none!important}
     .kal h2,.kal .chkd{display:none!important}
     .lg2{font-size:8pt!important;margin:0 0 2mm!important}.lg2 i{width:6mm!important;height:4.5mm!important;font-size:7.5pt!important}
     .kal .grid{grid-template-columns:repeat(3,1fr)!important;gap:2.5mm!important;margin:0!important}
-    .kal .mc{padding:1.5mm 2mm!important;border-radius:2.5mm!important;break-inside:avoid}
-    .kal .mc h3{font-size:9.5pt!important;margin:0 0 .5mm!important}
+    .kal .mc{padding:1.5mm 2mm!important;border:0!important;background:none!important;break-inside:avoid}
+    .kal .mc h3{font-size:10pt!important;margin:0 0 .8mm!important;color:#0f2440;text-transform:uppercase;letter-spacing:.06em;border-bottom:.3mm solid #2ed3b5;padding-bottom:.6mm}
     .kal .wk{gap:.6mm!important}
     .kal .wk span{font-size:6.5pt!important;padding:0!important}
-    .kal .wk button{height:4.6mm!important;font-size:8pt!important;border-radius:1.2mm!important}
+    .kal .wk button{height:4.1mm!important;font-size:8pt!important;border-radius:1.2mm!important}
     .kal .wk button.dop{box-shadow:inset 0 0 0 1.3px #d9483b!important}
     .kal .mc .cnt{font-size:6.5pt!important;padding-top:.8mm!important}
     .yr .box+.box{margin-top:3mm!important}
-    .yr .box+.box h2{font-size:10pt!important;margin:0 0 1mm!important}
+    .yr .box+.box h2{font-size:10pt!important;margin:0 0 1mm!important;color:#0f2440}
     .yr .box+.box ul{columns:2;column-gap:6mm;margin:0!important;padding-left:4mm!important;font-size:7.5pt!important;line-height:1.35}
     .yr .box+.box p{display:none!important}
   }
@@ -232,6 +240,7 @@
 
 <main class="wrap">
   <p class="crumbs"><a href="/t-nalogi-n9ckq/">Налоги 2026-2027</a> › Учёт</p>
+  <div class="pr-head"><div class="pr-brand"><img src="/logo.svg?v=2" alt="EsepDos"><div><b>EsepDos</b><small>финансист на аутсорсе</small></div></div><div class="pr-year" id="yy2">2027</div></div>
   <h1>Праздники и выходные дни в Казахстане в <span id="yy">2027</span> году</h1>
   <p class="dates"><span><span class="tag ok">Действует</span></span><span>Опубликовано <b>08.12.2026</b></span><span>Обновлено <b>08.12.2026</b></span></p>
   <div class="ysel">
@@ -323,6 +332,7 @@
     <b style="display:block;color:var(--teal);font-size:17px;margin-bottom:4px">Налоговый календарь на 2027 год ›</b>
     <span style="font-size:15px;color:#2b323b">Когда сдавать отчёты и платить налоги: все сроки по месяцам, с переносами с выходных.</span>
   </a>
+  <div class="pr-foot"><span>esepdos.kz</span><span>Считаем деньги бизнеса, чтобы вы спокойно отдыхали в праздники</span></div>
   <div class="box">
     <h2>Источник</h2>
     <a class="src" href="https://adilet.zan.kz/rus/docs/Z010000267_" target="_blank" rel="noopener">Закон «О праздниках в Республике Казахстан» ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K1500000414" target="_blank" rel="noopener">Трудовой кодекс, ст. 84, 85 ›</a>
@@ -345,7 +355,7 @@
 <script>
 (function(){
 var s=document.getElementById('ysel');
-function show(y){[].forEach.call(document.querySelectorAll('.yr'),function(x){x.hidden=x.getAttribute('data-y')!==y});document.getElementById('yy').textContent=y;s.value=y}
+function show(y){[].forEach.call(document.querySelectorAll('.yr'),function(x){x.hidden=x.getAttribute('data-y')!==y});document.getElementById('yy').textContent=y;document.getElementById('yy2').textContent=y;s.value=y}
 var h=location.hash.replace('#',''),now=new Date(),def=String(now.getMonth()===11?now.getFullYear()+1:now.getFullYear());
 show(/^20(26|27)$/.test(h)?h:(/^20(26|27)$/.test(def)?def:'2027'));
 s.addEventListener('change',function(){show(s.value);history.replaceState(null,'','#'+s.value)});
