@@ -163,7 +163,7 @@ td.m{color:var(--red);font-weight:600}td.p{color:#13675e;font-weight:600}
 .cexp li b.t{display:block;color:var(--ink)}
 .cexp .lim{background:var(--warnbg);color:#5a3d0c;border-radius:8px;padding:2px 6px}
 .cexp .ok{background:var(--tealbg);color:#0f4f48;border-radius:8px;padding:2px 6px}
-.cpy{font:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--teal);border:0;border-radius:12px;padding:10px 16px;cursor:pointer;margin-top:4px}.cpy:hover{filter:brightness(1.08)}.cpy.ok{background:#0f4f48}.lml{margin:8px 0 0!important;font-size:14.5px;font-weight:600;border-radius:10px;padding:8px 12px}.lml.lim{background:var(--warnbg);color:#5a3d0c}.lml.ok{background:var(--tealbg);color:#0f4f48}.cexp li.hint{list-style:none;margin-left:-22px}
+.cpy{font:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--teal);border:0;border-radius:12px;padding:10px 16px;cursor:pointer;margin-top:4px}.cpy:hover{filter:brightness(1.08)}.cpy.ok{background:#0f4f48}.lml{margin:8px 0 0!important;font-size:14.5px;font-weight:600;border-radius:10px;padding:8px 12px}.lml.lim{background:var(--warnbg);color:#5a3d0c}.lml.ok{background:var(--tealbg);color:#0f4f48}.ctab{width:100%;border-collapse:collapse;font-size:14.5px;color:#2b323b}.ctab td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}.ctab td:last-child{text-align:right;white-space:nowrap;padding-left:10px;font-variant-numeric:tabular-nums}.ctab .sub{display:block;font-size:12.5px;color:var(--hint)}.ctab .sub.lim{color:#8a5a0c}.ctab tr.sum td{font-weight:700;color:var(--ink)}.ctab tr.big td{font-size:16px;color:#0f4f48;border-bottom:0}.ctab tr.ded td{color:var(--hint)}.ctab tr.mh td{font-weight:700;color:var(--teal);padding-top:12px}.cexp li.hint{list-style:none;margin-left:-22px}
 .cexp .mh{font-weight:700;color:var(--teal);margin-top:4px}
 @media (min-width:860px){.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.cexp{margin-top:0;border-top:0;padding-top:0;border-left:1px dashed var(--line);padding-left:20px;position:sticky;top:76px}}
 </style>
@@ -220,7 +220,7 @@ td.m{color:var(--red);font-weight:600}td.p{color:#13675e;font-weight:600}
       <p class="hint">Узнайте у бухгалтера: она есть в расчётных листках, которые присылают каждый месяц. Если зарплата не менялась, оставьте пустым.</p>
     </details>
     <div id="out" aria-live="polite"></div>
-    </div><div class="cexp"><h3>Как посчитали</h3><ol id="steps"></ol><button type="button" class="cpy" id="cpy" hidden>Скопировать расчёт</button><p class="hint" id="cpyh" hidden>Текст можно вставить в WhatsApp или письмо.</p></div></div>
+    </div><div class="cexp"><h3>Как посчитали</h3><div id="steps"></div><button type="button" class="cpy" id="cpy" hidden>Скопировать расчёт</button><p class="hint" id="cpyh" hidden>Текст можно вставить в WhatsApp или письмо.</p></div></div>
   </div>
 
   <div class="box" id="kto">
@@ -381,9 +381,7 @@ function CTEXT(){var L=["Расчёт больничного (2027)"],M=document
  L.push(TX(document.getElementById("span")));L.push("");L.push("Итог:");
  [].forEach.call(out.querySelectorAll(".res > div"),function(d){var b=d.querySelector("b"),sp=d.querySelector("span");L.push("• "+TX(b)+": "+(sp?TX(sp):""))});var lm=out.querySelector(".lml");if(lm)L.push(TX(lm));
  L.push("");L.push("Как посчитали:");var n=0,note="";
- [].forEach.call(st.querySelectorAll("li"),function(li){if(li.classList.contains("hint")){note=TX(li);return}
-  var mh=li.querySelector(".mh"),t=li.querySelector("b.t"),c=li.cloneNode(true);[].forEach.call(c.querySelectorAll(".mh,b.t"),function(e){e.remove()});
-  if(mh)L.push(TX(mh)+":");n++;L.push(n+". "+(t?TX(t)+": ":"")+TX(c))});
+ [].forEach.call(st.querySelectorAll("tr"),function(tr){var td=tr.querySelectorAll("td");if(td.length<2){L.push(TX(td[0])+":");return}var c=td[0].cloneNode(true);[].forEach.call(c.querySelectorAll(".sub"),function(e){e.remove()});L.push(TX(c)+": "+TX(td[1]))});var hp=st.querySelector("p.hint");if(hp)note=TX(hp);
  if(note)L.push(note);L.push("");L.push("Расчёт примерный. Посчитано на "+location.origin+location.pathname);return L.join("\n")}
 function CPYOK(){var b=document.getElementById("cpy");b.textContent="Скопировано ✓";b.classList.add("ok");setTimeout(function(){b.textContent="Скопировать расчёт";b.classList.remove("ok")},2000)}
 function CPYOLD(t){var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");CPYOK()}catch(e){}a.remove()}
@@ -395,7 +393,7 @@ function run(){
  if(v1&&v2&&P(v2)>=P(v1)&&P(v2)-P(v1)<400*DAY){var a0=P(v1),b0=P(v2),n0=0,w0=0,t0;for(t0=a0;t0<=b0;t0+=DAY){n0++;if(T(t0)==="w")w0++}var f1=new Date(a0),f2=new Date(b0);document.getElementById("span").innerHTML=((f1.getUTCMonth()===f2.getUTCMonth()&&f1.getUTCFullYear()===f2.getUTCFullYear())?'С '+f1.getUTCDate()+' по '+DM(b0):'С '+DM(a0)+' по '+DM(b0))+': '+n0+' '+PLN(n0,'день','дня','дней')+', из них <b>'+w0+' '+PLN(w0,'рабочий','рабочих','рабочих')+'</b>.'}
  if(v1&&!v2)document.getElementById("span").innerHTML='Первый день: '+DM(P(v1))+'. Теперь укажите последний день болезни.';
  if(!v1)document.getElementById("span").innerHTML='Укажите первый и последний день болезни: напечатайте или выберите в календаре.';
- if(!V||!v1||!v2){out.innerHTML='';st.innerHTML='<li class="hint" style="list-style:none;margin-left:-22px">Укажите зарплату и дни болезни, и здесь появится расчёт по шагам.</li>';CP(false);return}
+ if(!V||!v1||!v2){out.innerHTML='';st.innerHTML='<p class="hint">Укажите зарплату и дни болезни, и здесь появится расчёт.</p>';CP(false);return}
  var a=P(v1),b=P(v2);
  function err(t){out.innerHTML='<p class="err">'+t+'</p>';st.innerHTML='';CP(false);document.getElementById("span").innerHTML=''}
  if(a<Date.UTC(2027,0,1)||a>Date.UTC(2027,11,31))return err('Первый день болезни должен быть в 2027 году.');
@@ -425,16 +423,29 @@ function run(){
  var CPD=MS.filter(function(q){return q.raw>q.cap}),CAPV=MS[0].cap;
  h+=CPD.length?'<p class="lml lim">Больше '+F(CAPV)+' ₸ в месяц больничный не платят (лимит 25 МРП). '+(one?'В вашем расчёте лимит сработал.':'Лимит сработал за '+CPD.map(function(q){return MR[q.m]}).join(', ')+'.')+'</p>':'<p class="lml ok">Меньше лимита '+F(CAPV)+' ₸ в месяц (25 МРП): больничный оплатят полностью.</p>';
  out.innerHTML=h;
- var x=[],n=1;
- if(M==="n")x.push('<li><b class="t">Ваш оклад до налогов</b>Чтобы на руки приходило '+F(V)+' ₸, оклад должен быть около <b>'+F(S)+' ₸</b>: из него удерживают ОПВ 10%, ВОСМС 2% и ИПН 10% с вычетом 30 МРП. Дальше считаем от оклада.</li>');
- x.push('<li><b class="t">Средний заработок за день</b>Берём 12 месяцев до болезни: с '+MN[fm[1]]+' '+fm[0]+' по '+MR[lm[1]]+' '+lm[0]+'. '+(accIn?'Начислено за них '+F(acc)+' ₸.':'Зарплата за них: '+F(S)+' × 12 = '+F(acc)+' ₸.')+' Рабочих дней в этих месяцах '+w12+'. '+F(acc)+' ÷ '+w12+' = <b>'+F(A)+' ₸ в день</b>.</li>');
+ function R(l,v,c){return '<tr'+(c?' class="'+c+'"':'')+'><td>'+l+'</td><td>'+v+'</td></tr>'}
+ var x=['<table class="ctab">'];
+ if(M==="n")x.push(R('Оклад до налогов<span class="sub">чтобы на руки было '+F(V)+' ₸</span>','≈ '+F(S)+' ₸'));
+ x.push(R('МРП '+MS[0].y+' / лимит в месяц (25 МРП)',F(MRP(MS[0].y))+' / '+F(MS[0].cap)+' ₸'));
+ x.push(R('Расчётный период','с '+MN[fm[1]]+' '+fm[0]+'<br>по '+MR[lm[1]]+' '+lm[0]));
+ x.push(R('Начислено за период'+(accIn?'':'<span class="sub">'+F(S)+' × 12</span>'),F(acc)+' ₸'));
+ x.push(R('Рабочих дней в периоде',w12));
+ x.push(R('Средний за день<span class="sub">'+F(acc)+' ÷ '+w12+'</span>',F(A)+' ₸'));
  var hs=HL.map(function(q){var d=new Date(q),k=("0"+(d.getUTCMonth()+1)).slice(-2)+"-"+("0"+d.getUTCDate()).slice(-2);return DM(q)+(HN[d.getUTCFullYear()+"-"+k]?" ("+HN[d.getUTCFullYear()+"-"+k]+")":"")});
- x.push('<li><b class="t">Сколько дней оплатят</b>Болезнь '+N+' '+PLN(N,'день','дня','дней')+' по календарю. Не оплачиваются '+OFF+' '+PLN(OFF,'выходной','выходных','выходных')+(HL.length?' и '+HL.length+' '+PLN(HL.length,'праздник','праздника','праздников')+': '+hs.join(", "):'')+'. Оплатят <b>'+W+' '+PL(W)+'</b>.</li>');
+ x.push(R('Дни болезни<span class="sub">не оплачиваются: '+OFF+' '+PLN(OFF,'выходной','выходных','выходных')+(HL.length?' и '+HL.length+' '+PLN(HL.length,'праздник','праздника','праздников')+': '+HL.map(DM).join(', '):'')+'</span>',N+' '+PLN(N,'день','дня','дней')+',<br>рабочих '+W));
+ var SO=0,SV=0,SI=0;
  MS.forEach(function(q){
-  var pre=one?'':'<div class="mh">'+MI[q.m]+' '+q.y+'</div>';
-  x.push('<li>'+pre+'<b class="t">Больничный с учётом лимита</b>'+F(A)+' × '+q.ws+' = '+F(q.raw)+' ₸. Лимит 25 МРП: 25 × '+F(MRP(q.y))+' = '+F(q.cap)+' ₸ в месяц. '+(q.raw>q.cap?'<span class="lim">Сработал лимит: вместо '+F(q.raw)+' ₸ выплатят '+F(q.cap)+' ₸.</span>':'<span class="ok">Меньше лимита: выплатят полностью, '+F(q.raw)+' ₸.</span>')+'</li>');
-  x.push('<li><b class="t">Что придёт за '+MR[q.m]+'</b>В '+MP[q.m]+' '+q.WD+' '+PL(q.WD)+', отработано '+(q.WD-q.ws)+'. Зарплата за них: '+F(S)+' × '+(q.WD-q.ws)+' ÷ '+q.WD+' = '+F(q.sal)+' ₸. Плюс больничный '+F(q.ben)+' ₸. Всего до налогов <b>'+F(q.g)+' ₸</b>, на руки около <b>'+F(net(q.g))+' ₸</b> (обычно '+F(NS)+').</li>')});
- x.push('<li class="hint">На руки: минус ОПВ 10%, ВОСМС 2% и ИПН 10% с вычетом 30 МРП, если других вычетов нет. Работодатель может доплатить разницу до оклада, но не обязан.</li>');
+  if(!one)x.push('<tr class="mh"><td colspan="2">'+MI[q.m]+' '+q.y+'</td></tr>');
+  x.push(R('По среднему<span class="sub">'+F(A)+' × '+q.ws+'</span>',F(q.raw)+' ₸'));
+  x.push(R('Больничный с лимитом'+(q.raw>q.cap?'<span class="sub lim">сработал лимит</span>':'<span class="sub">меньше лимита</span>'),F(q.ben)+' ₸','sum'));
+  var o=Math.round(.1*Math.min(q.g,50*MZP)),v=Math.round(.02*Math.min(q.g,20*MZP)),ii=Math.round(Math.max(0,q.g-o-v-VY)*.1),sh=q.g?q.ben/q.g:0;
+  SO+=o*sh;SV+=v*sh;SI+=ii*sh});
+ x.push(R('ОПВ 10%','− '+F(SO)+' ₸','ded'));
+ x.push(R('ВОСМС 2%','− '+F(SV)+' ₸','ded'));
+ x.push(R('ИПН 10%','− '+F(TOT-Math.round(SO)-Math.round(SV)-Math.round(BN))+' ₸','ded'));
+ x.push(R('Больничный на руки','≈ '+F(BN)+' ₸','sum big'));
+ x.push('</table>');
+ x.push('<p class="hint">ИПН посчитан вместе с зарплатой за отработанные дни: вычет 30 МРП даётся один раз в месяц на весь доход. Работодатель может доплатить разницу до оклада, но не обязан.</p>');
  st.innerHTML=x.join("");CP(true);
 }
 function fmt(e){var el=e.target,v=el.value.replace(/[^0-9]/g,"");el.value=v?(+v).toString().replace(/\B(?=(\d{3})+(?!\d))/g," "):""}
