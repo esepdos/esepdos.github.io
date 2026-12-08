@@ -166,24 +166,30 @@
   .kal .ml .mv{color:var(--hint);font-size:12px;font-weight:400}
   .whobox .who{font-size:12px}
   @media (min-width:700px){.kal .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  .pr-head,.pr-list{display:none}
+  .pr-head,.pr-list,.pr-foot{display:none}
+  .ysel{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:0 0 12px}
+  .ysel label{font-size:15px;color:var(--hint);font-weight:600}
+  .ysel select{font:inherit;font-size:17px;font-weight:700;color:var(--ink);padding:8px 36px 8px 14px;border-radius:10px;border:1.5px solid var(--line);background:#f6f7f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2312161c' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;-webkit-appearance:none;appearance:none;cursor:pointer}
+  .ysel select:focus{outline:none;border-color:var(--teal)}
+  .ysel .prn{font:inherit;font-size:14px;font-weight:600;color:var(--teal);padding:8px 14px;border-radius:10px;border:1.5px solid var(--tealbg);background:#fff;cursor:pointer;margin-left:auto}
+  .kal[hidden],.pr-list[hidden],.box[hidden]{display:none!important}
   @media print{
     @page{size:A4 portrait;margin:0}
     *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
     body{background:#fff!important}
     main.wrap{max-width:none!important;padding:8mm 10mm 0!important}
-    main>*:not(.pr-head):not(h1):not(#kal):not(.pr-list){display:none!important}
+    main>*:not(.pr-head):not(h1):not(.kal):not(.pr-list){display:none!important}
+    main>[hidden],.pqh{display:none!important}
     .pr-head{display:flex!important;align-items:center;justify-content:space-between;border-bottom:1.2mm solid #2ed3b5;padding:0 0 2.5mm;margin:0 0 3mm}
     .pr-brand{display:flex;align-items:center;gap:3mm}.pr-brand img{width:12mm;height:12mm}
-    .pr-brand b{display:block;font-size:18pt;color:#0f2440;line-height:1}.pr-brand small{display:block;font-size:9pt;color:#5b6470;margin-top:1mm}
-    .pr-year{font-size:34pt;font-weight:800;color:#0f2440;line-height:1}
+    .pr-brand b{display:block;font-size:18pt;color:#0f2440;line-height:1}.pr-brand small{display:block;font-size:10.5pt;color:#1f2a37;font-weight:500;margin-top:1mm}
     h1{font-size:15pt!important;margin:0 0 2mm!important;color:#0f2440}
-    #kal{border:0!important;padding:0!important;margin:0!important;background:none!important}
-    #kal h2,#kal .prn{display:none!important}
-    #kal .leg{font-size:8.5pt!important;margin:0 0 2mm!important;gap:5mm!important}
-    #kal .leg span::before{width:4mm!important;height:4mm!important;border-radius:1mm!important;background:#2ed3b5!important}
-    #kal .leg span.p::before{background:#0f2440!important}
-    #kal .leg span.h::before{background:#fff!important;box-shadow:inset 0 0 0 .35mm #d9483b}
+    .kal{border:0!important;padding:0!important;margin:0!important;background:none!important}
+    .kal h2,.kal .prn{display:none!important}
+    .kal .leg{font-size:8.5pt!important;margin:0 0 2mm!important;gap:5mm!important}
+    .kal .leg span::before{width:4mm!important;height:4mm!important;border-radius:1mm!important;background:#d3f4ec!important;box-shadow:inset 0 0 0 .35mm #0f7a6f}
+    .kal .leg span.p::before{background:#fdecea!important;box-shadow:inset 0 0 0 .35mm #d9483b}
+    .kal .leg span.h::before{background:#e06a4f!important}
     .kal .grid{grid-template-columns:repeat(3,1fr)!important;gap:2.5mm 4mm!important;margin:0!important}
     .kal .mc{padding:1.5mm 1mm!important;border:0!important;background:none!important;break-inside:avoid}
     .kal .mc h3{font-size:10pt!important;margin:0 0 .8mm!important;color:#0f2440;text-transform:uppercase;letter-spacing:.06em;border-bottom:.3mm solid #2ed3b5;padding-bottom:.6mm;text-align:center}
@@ -192,10 +198,9 @@
     .kal .wk span{font-size:6.5pt!important;padding:0!important}
     .kal .wk button{height:5.2mm!important;padding:0!important;font-size:8.5pt!important;border-radius:1.2mm!important;box-shadow:none!important;outline:0!important}
     .kal .wk button.we{color:#d9483b!important}
-    .kal .wk button.hol{background:#fff!important;color:#d9483b!important;font-weight:700;box-shadow:inset 0 0 0 .3mm #d9483b!important}
-    .kal .wk button.sd{background:#2ed3b5!important;color:#0f2440!important;font-weight:800}
-    .kal .wk button.pay{background:#0f2440!important;color:#fff!important;font-weight:800}
-    .kal .wk button.sd.pay{background:linear-gradient(135deg,#2ed3b5 50%,#0f2440 50%)!important;color:#fff!important}
+    .kal .wk button.hol{background:#e06a4f!important;color:#fff!important;font-weight:700}
+    .kal .wk button.sd{background:#d3f4ec!important;color:#0f5f56!important;font-weight:800;box-shadow:inset 0 0 0 .35mm #0f7a6f!important}
+    .kal .wk button.pay{background:#fdecea!important;color:#c0392b!important;font-weight:800;box-shadow:inset 0 0 0 .35mm #d9483b!important}
     .pr-list{display:block!important;break-before:page;padding-top:0}
     .pr-list h2{font-size:14pt;margin:0 0 1mm;color:#0f2440}
     .pr-note{font-size:8pt;color:#5b6470;margin:0 0 2.5mm}
@@ -203,13 +208,21 @@
     .pm{break-inside:avoid;margin:0 0 2.2mm}
     .pm h4{font-size:9pt;margin:0 0 .8mm;color:#0f2440;text-transform:uppercase;letter-spacing:.06em;border-bottom:.3mm solid #2ed3b5;padding-bottom:.4mm}
     .pd{margin:0 0 1mm;break-inside:avoid}
-    .pd b{display:inline-block;color:#0f2440;background:#2ed3b5;border-radius:1mm;padding:0 1.2mm;font-size:7.4pt;margin-bottom:.3mm}
-    .pd b.p{background:#0f2440;color:#fff}
+    .pd b{display:inline-block;color:#0f5f56;background:#d3f4ec;border-radius:1mm;padding:0 1.2mm;font-size:7.4pt;margin-bottom:.3mm}
+    .pd b.p{background:#fdecea;color:#c0392b}
     .pd span{display:block;padding-left:1.5mm}
     .pd span i{font-style:normal;color:#5b6470;white-space:nowrap}
     .pd em{font-style:normal;font-size:6.2pt;font-weight:700;border-radius:2mm;padding:0 1.2mm;margin-left:1mm;white-space:nowrap}
     .pr-foot{display:flex!important;justify-content:space-between;align-items:center;margin-top:2mm;padding-top:2mm;border-top:.4mm solid #2ed3b5;font-size:8.5pt;color:#0f2440}
     .pr-foot span:first-child{font-weight:800;font-size:10pt}
+    .pr-foot2{border-top:0!important;margin-top:1mm!important;padding-top:0!important;font-size:7.5pt!important;color:#5b6470!important}.pr-foot2 span:first-child{font-weight:400!important;font-size:7.5pt!important}
+    body.pq .pr-list{break-before:auto;margin-top:5mm}
+    body.pq .kal .wk button{height:7.5mm!important;font-size:11pt!important}
+    body.pq .kal .wk span{font-size:8pt!important}
+    body.pq .kal .mc h3{font-size:12pt!important}
+    body.pq .pr-cols{font-size:9pt;line-height:1.35}
+    body.pq .pd b{font-size:8.5pt}
+    body.pq .pd em{font-size:7pt}
   }
 </style>
 <!--fix-ux--><style>
@@ -284,9 +297,9 @@ main{padding-bottom:24px}
 
 <main class="wrap">
   <p class="crumbs"><a href="/t-nalogi-n9ckq/">Налоги</a> › Учёт</p>
-  <div class="pr-head"><div class="pr-brand"><img src="/logo.svg?v=2" alt="EsepDos"><div><b>EsepDos</b><small>финансист на аутсорсе</small></div></div><div class="pr-year">2027</div></div>
-  <h1>Налоговый календарь на 2027 год</h1>
-  <p class="dates"><span>Опубликовано <b>08.12.2026</b></span><span>Обновлено <b>08.12.2026</b></span><span>Даты на 2027 год</span></p>
+  <div class="pr-head"><div class="pr-brand"><img src="/logo.svg?v=2" alt="EsepDos"><div><b>EsepDos</b><small>Друг в учёте. Партнёр в финансах</small></div></div></div>
+  <h1>Налоговый календарь на <span id="yy">2027</span> год<span id="yq"></span></h1>
+  <p class="dates"><span>Опубликовано <b>08.12.2026</b></span><span>Обновлено <b>08.12.2026</b></span><span>Даты на 2026 и 2027 год</span></p>
   <!--mw--><div class="box mw" id="mw">
     <h2>Мои сроки по месяцам</h2>
     <p class="hint">Выберите, кто вы: покажем только ваши сроки. Нажмите на дату с точкой, чтобы увидеть, что в этот день.</p>
@@ -306,7 +319,7 @@ main{padding-bottom:24px}
       </div>
       <div class="lst" id="mwl" aria-live="polite"></div>
     </div>
-    <a class="yr" href="#kal">Весь год одной таблицей ↓</a>
+    <a class="yr" href="#ksel">Весь год одной таблицей ↓</a>
   </div><!--/mw-->
   <div class="box gm">
     <h2>Главное за минуту</h2>
@@ -333,15 +346,21 @@ main{padding-bottom:24px}
     <p><span class="who w-zp">Есть работники</span> у кого есть работники или договоры ГПХ с физлицами, на любом режиме.</p>
     <p><span class="who w-av">ТОО с авансами по КПН</span> только ТОО на общем режиме с доходом за позапрошлый год больше 600&nbsp;000 МРП, кроме новых ТОО. У большинства малых ТОО авансов нет.</p>
   </div>
-  <div class="box kal" id="kal">
+  <div class="ysel" id="ksel">
+    <label for="ysel">Год</label>
+    <select id="ysel"><option value="2027" selected>2027 год</option><option value="2026">2026 год</option></select>
+    <label for="qsel">Печать</label>
+    <select id="qsel"><option value="0">Весь год</option><option value="1">1 квартал</option><option value="2">2 квартал</option><option value="3">3 квартал</option><option value="4">4 квартал</option></select>
     <button type="button" class="prn" id="kprint">Распечатать</button>
+  </div>
+  <div class="box kal" id="kal" data-y="2027">
     <h2>Календарь 2027</h2>
     <div class="leg"><span>сдать отчёт</span><span class="p">заплатить</span><span class="h">праздник или перенесённый выходной</span></div>
     <div class="grid">
       <div class="mc" id="m1"><h3>Январь 2027</h3><div class="wk"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
 <button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="hol" tabindex="-1">1</button><button type="button" class="we hol" tabindex="-1">2</button><button type="button" class="we" tabindex="-1">3</button><button type="button" class="hol" tabindex="-1">4</button><button type="button" tabindex="-1">5</button><button type="button" tabindex="-1">6</button><button type="button" class="hol" tabindex="-1">7</button><button type="button" tabindex="-1">8</button><button type="button" class="we" tabindex="-1">9</button><button type="button" class="we" tabindex="-1">10</button><button type="button" tabindex="-1">11</button><button type="button" tabindex="-1">12</button><button type="button" tabindex="-1">13</button><button type="button" tabindex="-1">14</button><button type="button" tabindex="-1">15</button><button type="button" class="we" tabindex="-1">16</button><button type="button" class="we" tabindex="-1">17</button><button type="button" tabindex="-1">18</button><button type="button" tabindex="-1">19</button><button type="button" tabindex="-1">20</button><button type="button" tabindex="-1">21</button><button type="button" tabindex="-1">22</button><button type="button" class="we" tabindex="-1">23</button><button type="button" class="we" tabindex="-1">24</button><button type="button" class="pay" data-k="2027-01-25" title="заплатить">25</button><button type="button" tabindex="-1">26</button><button type="button" tabindex="-1">27</button><button type="button" tabindex="-1">28</button><button type="button" tabindex="-1">29</button><button type="button" class="we" tabindex="-1">30</button><button type="button" class="we" tabindex="-1">31</button></div>
         <ul class="ml">
-          <li class="dg p" data-k="2027-01-25"><b>25 января, пн</b><span class="ln"><span class="who w-ip">Все ИП</span>Взносы ИП за себя за декабрь 2026: ОПВ, ОПВР, СО, ВОСМС</span><span class="ln"><span class="who w-our">ИП на общем режиме</span>Соцналог ИП за себя за декабрь 2026: 2 МРП (9&nbsp;386 ₸)</span><span class="ln"><span class="who w-zp">Есть работники</span>Налоги и взносы с зарплаты за декабрь 2026: ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС, на общем режиме ещё соцналог</span><span class="ln"><span class="who w-av">ТОО с авансами по КПН</span>Аванс по КПН за январь</span></li>
+          <li class="dg p" data-k="2027-01-25"><b>25 января, пн</b><span class="ln"><span class="who w-ip">Все ИП</span>Взносы ИП за себя за декабрь 2026: ОПВ, ОПВР, СО, ВОСМС</span><span class="ln"><span class="who w-our">ИП на общем режиме</span>Соцналог ИП за себя за декабрь 2026: 2 МРП (8&nbsp;650 ₸)</span><span class="ln"><span class="who w-zp">Есть работники</span>Налоги и взносы с зарплаты за декабрь 2026: ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС, на общем режиме ещё соцналог</span><span class="ln"><span class="who w-av">ТОО с авансами по КПН</span>Аванс по КПН за январь</span></li>
         </ul></div>
       <div class="mc" id="m2"><h3>Февраль 2027</h3><div class="wk"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
 <button type="button" tabindex="-1">1</button><button type="button" tabindex="-1">2</button><button type="button" tabindex="-1">3</button><button type="button" tabindex="-1">4</button><button type="button" tabindex="-1">5</button><button type="button" class="we" tabindex="-1">6</button><button type="button" class="we" tabindex="-1">7</button><button type="button" tabindex="-1">8</button><button type="button" tabindex="-1">9</button><button type="button" tabindex="-1">10</button><button type="button" tabindex="-1">11</button><button type="button" tabindex="-1">12</button><button type="button" class="we" tabindex="-1">13</button><button type="button" class="we" tabindex="-1">14</button><button type="button" class="sd" data-k="2027-02-15" title="сдать отчёт">15</button><button type="button" tabindex="-1">16</button><button type="button" tabindex="-1">17</button><button type="button" tabindex="-1">18</button><button type="button" tabindex="-1">19</button><button type="button" class="we" tabindex="-1">20</button><button type="button" class="we" tabindex="-1">21</button><button type="button" tabindex="-1">22</button><button type="button" tabindex="-1">23</button><button type="button" tabindex="-1">24</button><button type="button" class="pay" data-k="2027-02-25" title="заплатить">25</button><button type="button" tabindex="-1">26</button><button type="button" class="we" tabindex="-1">27</button><button type="button" class="we" tabindex="-1">28</button></div>
@@ -407,7 +426,7 @@ main{padding-bottom:24px}
         </ul></div>
     </div>
   </div>
-  <div class="pr-list"><div class="pr-head"><div class="pr-brand"><img src="/logo.svg?v=2" alt="EsepDos"><div><b>EsepDos</b><small>финансист на аутсорсе</small></div></div><div class="pr-year">2027</div></div>
+  <div class="pr-list" data-y="2027">
     <h2>Сроки по датам</h2>
     <p class="pr-note">25 числа платят за прошлый месяц. Если день выпал на выходной, срок уже перенесён. Цветная метка: кого касается.</p>
     <div class="pr-cols">
@@ -455,9 +474,152 @@ main{padding-bottom:24px}
 <div class="pd"><b class="p">27 пн</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
 </div>
     </div>
-    <div class="pr-foot"><span>esepdos.kz</span><span>Финансист на аутсорсе для малого и среднего бизнеса</span></div>
+    <div class="pr-foot"><span>esepdos.kz</span><span>Следим за сроками, чтобы бизнес не платил пени</span></div>
+    <div class="pr-foot pr-foot2"><span>Если срок выпал на выходной, в календаре он уже перенесён</span><span>Источник: Налоговый кодекс РК, ст. 64; Социальный кодекс; Закон об ОСМС</span></div>
   </div>
-  <div class="box" id="hol">
+  <div class="box kal" id="kal26" data-y="2026" hidden>
+    <h2>Календарь 2026</h2>
+    <div class="leg"><span>сдать отчёт</span><span class="p">заплатить</span><span class="h">праздник или перенесённый выходной</span></div>
+    <div class="grid">
+      <div class="mc" id="y26m1"><h3>Январь 2026</h3><div class="wk"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
+<button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="hol" tabindex="-1">1</button><button type="button" class="hol" tabindex="-1">2</button><button type="button" class="we" tabindex="-1">3</button><button type="button" class="we" tabindex="-1">4</button><button type="button" tabindex="-1">5</button><button type="button" tabindex="-1">6</button><button type="button" class="hol" tabindex="-1">7</button><button type="button" tabindex="-1">8</button><button type="button" tabindex="-1">9</button><button type="button" class="we" tabindex="-1">10</button><button type="button" class="we" tabindex="-1">11</button><button type="button" tabindex="-1">12</button><button type="button" tabindex="-1">13</button><button type="button" tabindex="-1">14</button><button type="button" tabindex="-1">15</button><button type="button" tabindex="-1">16</button><button type="button" class="we" tabindex="-1">17</button><button type="button" class="we" tabindex="-1">18</button><button type="button" tabindex="-1">19</button><button type="button" tabindex="-1">20</button><button type="button" tabindex="-1">21</button><button type="button" tabindex="-1">22</button><button type="button" tabindex="-1">23</button><button type="button" class="we" tabindex="-1">24</button><button type="button" class="we" tabindex="-1">25</button><button type="button" class="pay" data-k="2026-01-26" title="заплатить">26</button><button type="button" tabindex="-1">27</button><button type="button" tabindex="-1">28</button><button type="button" tabindex="-1">29</button><button type="button" tabindex="-1">30</button><button type="button" class="we" tabindex="-1">31</button></div>
+        <ul class="ml">
+          <li class="dg p" data-k="2026-01-26"><b>26 января, пн</b> <span class="mv">(перенос с 25.01)</span><span class="ln"><span class="who w-ip">Все ИП</span>Взносы ИП за себя за декабрь 2025: ОПВ, ОПВР, СО, ВОСМС</span><span class="ln"><span class="who w-our">ИП на общем режиме</span>Соцналог ИП за себя за декабрь 2025 (по правилам 2025 года)</span><span class="ln"><span class="who w-zp">Есть работники</span>Налоги и взносы с зарплаты за декабрь 2025: ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС, на общем режиме ещё соцналог</span><span class="ln"><span class="who w-av">ТОО с авансами по КПН</span>Аванс по КПН за январь</span></li>
+        </ul></div>
+      <div class="mc" id="y26m2"><h3>Февраль 2026</h3><div class="wk"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
+<button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="we" tabindex="-1">1</button><button type="button" tabindex="-1">2</button><button type="button" tabindex="-1">3</button><button type="button" tabindex="-1">4</button><button type="button" tabindex="-1">5</button><button type="button" tabindex="-1">6</button><button type="button" class="we" tabindex="-1">7</button><button type="button" class="we" tabindex="-1">8</button><button type="button" tabindex="-1">9</button><button type="button" tabindex="-1">10</button><button type="button" tabindex="-1">11</button><button type="button" tabindex="-1">12</button><button type="button" tabindex="-1">13</button><button type="button" class="we" tabindex="-1">14</button><button type="button" class="we" tabindex="-1">15</button><button type="button" class="sd" data-k="2026-02-16" title="сдать отчёт">16</button><button type="button" tabindex="-1">17</button><button type="button" tabindex="-1">18</button><button type="button" tabindex="-1">19</button><button type="button" tabindex="-1">20</button><button type="button" class="we" tabindex="-1">21</button><button type="button" class="we" tabindex="-1">22</button><button type="button" tabindex="-1">23</button><button type="button" tabindex="-1">24</button><button type="button" class="pay" data-k="2026-02-25" title="заплатить">25</button><button type="button" tabindex="-1">26</button><button type="button" tabindex="-1">27</button><button type="button" class="we" tabindex="-1">28</button></div>
+        <ul class="ml">
+          <li class="dg" data-k="2026-02-16"><b>16 февраля, пн</b> <span class="mv">(перенос с 15.02)</span><span class="ln"><span class="who w-upr">Упрощёнка</span>Декларация 910 за 2 полугодие 2025</span><span class="ln"><span class="who w-nds">Плательщики НДС</span>Декларация по НДС (форма 300) за 4 квартал 2025</span><span class="ln"><span class="who w-zp">Есть работники</span><span class="who w-our">ИП на общем режиме</span>Форма 200 за 4 квартал 2025</span></li>
+          <li class="dg p" data-k="2026-02-25"><b>25 февраля, ср</b><span class="ln"><span class="who w-upr">Упрощёнка</span>Уплата налога по 910 за 2 полугодие 2025</span><span class="ln"><span class="who w-ip">Все ИП</span>Взносы ИП за себя за январь: ОПВ, ОПВР, СО, ВОСМС</span><span class="ln"><span class="who w-our">ИП на общем режиме</span>Соцналог ИП за себя за январь: 2 МРП (8&nbsp;650 ₸)</span><span class="ln"><span class="who w-nds">Плательщики НДС</span>Уплата НДС за 4 квартал 2025</span><span class="ln"><span class="who w-zp">Есть работники</span>Налоги и взносы с зарплаты за январь: ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС, на общем режиме ещё соцналог</span><span class="ln"><span class="who w-av">ТОО с авансами по КПН</span>Аванс по КПН за февраль</span></li>
+        </ul></div>
+      <div class="mc" id="y26m3"><h3>Март 2026</h3><div class="wk"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
+<button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="we" tabindex="-1">1</button><button type="button" tabindex="-1">2</button><button type="button" tabindex="-1">3</button><button type="button" tabindex="-1">4</button><button type="button" tabindex="-1">5</button><button type="button" tabindex="-1">6</button><button type="button" class="we" tabindex="-1">7</button><button type="button" class="we hol" tabindex="-1">8</button><button type="button" class="hol" tabindex="-1">9</button><button type="button" tabindex="-1">10</button><button type="button" tabindex="-1">11</button><button type="button" tabindex="-1">12</button><button type="button" tabindex="-1">13</button><button type="button" class="we" tabindex="-1">14</button><button type="button" class="we" tabindex="-1">15</button><button type="button" tabindex="-1">16</button><button type="button" tabindex="-1">17</button><button type="button" tabindex="-1">18</button><button type="button" tabindex="-1">19</button><button type="button" tabindex="-1">20</button><button type="button" class="we hol" tabindex="-1">21</button><button type="button" class="we hol" tabindex="-1">22</button><button type="button" class="hol" tabindex="-1">23</button><button type="button" class="hol" tabindex="-1">24</button><button type="button" class="hol" tabindex="-1">25</button><button type="button" class="pay" data-k="2026-03-26" title="заплатить">26</button><button type="button" tabindex="-1">27</button><button type="button" class="we" tabindex="-1">28</button><button type="button" class="we" tabindex="-1">29</button><button type="button" tabindex="-1">30</button><button type="button" class="sd" data-k="2026-03-31" title="сдать отчёт">31</button></div>
+        <ul class="ml">
+          <li class="dg p" data-k="2026-03-26"><b>26 марта, чт</b> <span class="mv">(перенос с 25.03)</span><span class="ln"><span class="who w-ip">Все ИП</span>Взносы ИП за себя за февраль: ОПВ, ОПВР, СО, ВОСМС</span><span class="ln"><span class="who w-our">ИП на общем режиме</span>Соцналог ИП за себя за февраль: 2 МРП (8&nbsp;650 ₸)</span><span class="ln"><span class="who w-zp">Есть работники</span>Налоги и взносы с зарплаты за февраль: ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС, на общем режиме ещё соцналог</span><span class="ln"><span class="who w-av">ТОО с авансами по КПН</span>Аванс по КПН за март</span></li>
+          <li class="dg" data-k="2026-03-31"><b>31 марта, вт</b><span class="ln"><span class="who w-our">ИП на общем режиме</span>Декларация по ИПН (форма 220) за 2025 год</span><span class="ln"><span class="who w-our">ТОО на общем режиме</span>Декларация по КПН (форма 100) за 2025 год</span></li>
+        </ul></div>
+      <div class="mc" id="y26m4"><h3>Апрель 2026</h3><div class="wk"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
+<button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" tabindex="-1">1</button><button type="button" tabindex="-1">2</button><button type="button" tabindex="-1">3</button><button type="button" class="we" tabindex="-1">4</button><button type="button" class="we" tabindex="-1">5</button><button type="button" tabindex="-1">6</button><button type="button" tabindex="-1">7</button><button type="button" tabindex="-1">8</button><button type="button" tabindex="-1">9</button><button type="button" class="pay" data-k="2026-04-10" title="заплатить">10</button><button type="button" class="we" tabindex="-1">11</button><button type="button" class="we" tabindex="-1">12</button><button type="button" tabindex="-1">13</button><button type="button" tabindex="-1">14</button><button type="button" tabindex="-1">15</button><button type="button" tabindex="-1">16</button><button type="button" tabindex="-1">17</button><button type="button" class="we" tabindex="-1">18</button><button type="button" class="we" tabindex="-1">19</button><button type="button" class="sd" data-k="2026-04-20" title="сдать отчёт">20</button><button type="button" tabindex="-1">21</button><button type="button" tabindex="-1">22</button><button type="button" tabindex="-1">23</button><button type="button" tabindex="-1">24</button><button type="button" class="we" tabindex="-1">25</button><button type="button" class="we" tabindex="-1">26</button><button type="button" class="pay" data-k="2026-04-27" title="заплатить">27</button><button type="button" tabindex="-1">28</button><button type="button" tabindex="-1">29</button><button type="button" tabindex="-1">30</button></div>
+        <ul class="ml">
+          <li class="dg p" data-k="2026-04-10"><b>10 апреля, пт</b><span class="ln"><span class="who w-our">ИП на общем режиме</span>Уплата ИПН по декларации 220 за 2025 год</span><span class="ln"><span class="who w-our">ТОО на общем режиме</span>Уплата КПН по декларации за 2025 год</span></li>
+          <li class="dg" data-k="2026-04-20"><b>20 апреля, пн</b><span class="ln"><span class="who w-av">ТОО с авансами по КПН</span>Расчёт авансов по КПН на апрель-декабрь</span></li>
+          <li class="dg p" data-k="2026-04-27"><b>27 апреля, пн</b> <span class="mv">(перенос с 25.04)</span><span class="ln"><span class="who w-ip">Все ИП</span>Взносы ИП за себя за март: ОПВ, ОПВР, СО, ВОСМС</span><span class="ln"><span class="who w-our">ИП на общем режиме</span>Соцналог ИП за себя за март: 2 МРП (8&nbsp;650 ₸)</span><span class="ln"><span class="who w-zp">Есть работники</span>Налоги и взносы с зарплаты за март: ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС, на общем режиме ещё соцналог</span><span class="ln"><span class="who w-av">ТОО с авансами по КПН</span>Аванс по КПН за апрель</span></li>
+        </ul></div>
+      <div class="mc" id="y26m5"><h3>Май 2026</h3><div class="wk"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
+<button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="hol" tabindex="-1">1</button><button type="button" class="we" tabindex="-1">2</button><button type="button" class="we" tabindex="-1">3</button><button type="button" tabindex="-1">4</button><button type="button" tabindex="-1">5</button><button type="button" tabindex="-1">6</button><button type="button" class="hol" tabindex="-1">7</button><button type="button" tabindex="-1">8</button><button type="button" class="we hol" tabindex="-1">9</button><button type="button" class="we" tabindex="-1">10</button><button type="button" class="hol" tabindex="-1">11</button><button type="button" tabindex="-1">12</button><button type="button" tabindex="-1">13</button><button type="button" tabindex="-1">14</button><button type="button" class="sd" data-k="2026-05-15" title="сдать отчёт">15</button><button type="button" class="we" tabindex="-1">16</button><button type="button" class="we" tabindex="-1">17</button><button type="button" tabindex="-1">18</button><button type="button" tabindex="-1">19</button><button type="button" tabindex="-1">20</button><button type="button" tabindex="-1">21</button><button type="button" tabindex="-1">22</button><button type="button" class="we" tabindex="-1">23</button><button type="button" class="we" tabindex="-1">24</button><button type="button" class="pay" data-k="2026-05-25" title="заплатить">25</button><button type="button" tabindex="-1">26</button><button type="button" class="hol" tabindex="-1">27</button><button type="button" tabindex="-1">28</button><button type="button" tabindex="-1">29</button><button type="button" class="we" tabindex="-1">30</button><button type="button" class="we" tabindex="-1">31</button></div>
+        <ul class="ml">
+          <li class="dg" data-k="2026-05-15"><b>15 мая, пт</b><span class="ln"><span class="who w-nds">Плательщики НДС</span>Декларация по НДС (форма 300) за 1 квартал</span><span class="ln"><span class="who w-zp">Есть работники</span><span class="who w-our">ИП на общем режиме</span>Форма 200 за 1 квартал</span></li>
+          <li class="dg p" data-k="2026-05-25"><b>25 мая, пн</b><span class="ln"><span class="who w-ip">Все ИП</span>Взносы ИП за себя за апрель: ОПВ, ОПВР, СО, ВОСМС</span><span class="ln"><span class="who w-our">ИП на общем режиме</span>Соцналог ИП за себя за апрель: 2 МРП (8&nbsp;650 ₸)</span><span class="ln"><span class="who w-nds">Плательщики НДС</span>Уплата НДС за 1 квартал</span><span class="ln"><span class="who w-zp">Есть работники</span>Налоги и взносы с зарплаты за апрель: ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС, на общем режиме ещё соцналог</span><span class="ln"><span class="who w-av">ТОО с авансами по КПН</span>Аванс по КПН за май</span></li>
+        </ul></div>
+      <div class="mc" id="y26m6"><h3>Июнь 2026</h3><div class="wk"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
+<button type="button" tabindex="-1">1</button><button type="button" tabindex="-1">2</button><button type="button" tabindex="-1">3</button><button type="button" tabindex="-1">4</button><button type="button" tabindex="-1">5</button><button type="button" class="we" tabindex="-1">6</button><button type="button" class="we" tabindex="-1">7</button><button type="button" tabindex="-1">8</button><button type="button" tabindex="-1">9</button><button type="button" tabindex="-1">10</button><button type="button" tabindex="-1">11</button><button type="button" tabindex="-1">12</button><button type="button" class="we" tabindex="-1">13</button><button type="button" class="we" tabindex="-1">14</button><button type="button" tabindex="-1">15</button><button type="button" tabindex="-1">16</button><button type="button" tabindex="-1">17</button><button type="button" tabindex="-1">18</button><button type="button" tabindex="-1">19</button><button type="button" class="we" tabindex="-1">20</button><button type="button" class="we" tabindex="-1">21</button><button type="button" tabindex="-1">22</button><button type="button" tabindex="-1">23</button><button type="button" tabindex="-1">24</button><button type="button" class="pay" data-k="2026-06-25" title="заплатить">25</button><button type="button" tabindex="-1">26</button><button type="button" class="we" tabindex="-1">27</button><button type="button" class="we" tabindex="-1">28</button><button type="button" tabindex="-1">29</button><button type="button" tabindex="-1">30</button></div>
+        <ul class="ml">
+          <li class="dg p" data-k="2026-06-25"><b>25 июня, чт</b><span class="ln"><span class="who w-ip">Все ИП</span>Взносы ИП за себя за май: ОПВ, ОПВР, СО, ВОСМС</span><span class="ln"><span class="who w-our">ИП на общем режиме</span>Соцналог ИП за себя за май: 2 МРП (8&nbsp;650 ₸)</span><span class="ln"><span class="who w-zp">Есть работники</span>Налоги и взносы с зарплаты за май: ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС, на общем режиме ещё соцналог</span><span class="ln"><span class="who w-av">ТОО с авансами по КПН</span>Аванс по КПН за июнь</span></li>
+        </ul></div>
+      <div class="mc" id="y26m7"><h3>Июль 2026</h3><div class="wk"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
+<button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" tabindex="-1">1</button><button type="button" tabindex="-1">2</button><button type="button" tabindex="-1">3</button><button type="button" class="we" tabindex="-1">4</button><button type="button" class="we" tabindex="-1">5</button><button type="button" class="hol" tabindex="-1">6</button><button type="button" tabindex="-1">7</button><button type="button" tabindex="-1">8</button><button type="button" tabindex="-1">9</button><button type="button" tabindex="-1">10</button><button type="button" class="we" tabindex="-1">11</button><button type="button" class="we" tabindex="-1">12</button><button type="button" tabindex="-1">13</button><button type="button" tabindex="-1">14</button><button type="button" tabindex="-1">15</button><button type="button" tabindex="-1">16</button><button type="button" tabindex="-1">17</button><button type="button" class="we" tabindex="-1">18</button><button type="button" class="we" tabindex="-1">19</button><button type="button" tabindex="-1">20</button><button type="button" tabindex="-1">21</button><button type="button" tabindex="-1">22</button><button type="button" tabindex="-1">23</button><button type="button" tabindex="-1">24</button><button type="button" class="we" tabindex="-1">25</button><button type="button" class="we" tabindex="-1">26</button><button type="button" class="pay" data-k="2026-07-27" title="заплатить">27</button><button type="button" tabindex="-1">28</button><button type="button" tabindex="-1">29</button><button type="button" tabindex="-1">30</button><button type="button" tabindex="-1">31</button></div>
+        <ul class="ml">
+          <li class="dg p" data-k="2026-07-27"><b>27 июля, пн</b> <span class="mv">(перенос с 25.07)</span><span class="ln"><span class="who w-ip">Все ИП</span>Взносы ИП за себя за июнь: ОПВ, ОПВР, СО, ВОСМС</span><span class="ln"><span class="who w-our">ИП на общем режиме</span>Соцналог ИП за себя за июнь: 2 МРП (8&nbsp;650 ₸)</span><span class="ln"><span class="who w-zp">Есть работники</span>Налоги и взносы с зарплаты за июнь: ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС, на общем режиме ещё соцналог</span><span class="ln"><span class="who w-av">ТОО с авансами по КПН</span>Аванс по КПН за июль</span></li>
+        </ul></div>
+      <div class="mc" id="y26m8"><h3>Август 2026</h3><div class="wk"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
+<button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="we" tabindex="-1">1</button><button type="button" class="we" tabindex="-1">2</button><button type="button" tabindex="-1">3</button><button type="button" tabindex="-1">4</button><button type="button" tabindex="-1">5</button><button type="button" tabindex="-1">6</button><button type="button" tabindex="-1">7</button><button type="button" class="we" tabindex="-1">8</button><button type="button" class="we" tabindex="-1">9</button><button type="button" tabindex="-1">10</button><button type="button" tabindex="-1">11</button><button type="button" tabindex="-1">12</button><button type="button" tabindex="-1">13</button><button type="button" tabindex="-1">14</button><button type="button" class="we" tabindex="-1">15</button><button type="button" class="we" tabindex="-1">16</button><button type="button" class="sd" data-k="2026-08-17" title="сдать отчёт">17</button><button type="button" tabindex="-1">18</button><button type="button" tabindex="-1">19</button><button type="button" tabindex="-1">20</button><button type="button" tabindex="-1">21</button><button type="button" class="we" tabindex="-1">22</button><button type="button" class="we" tabindex="-1">23</button><button type="button" tabindex="-1">24</button><button type="button" class="pay" data-k="2026-08-25" title="заплатить">25</button><button type="button" tabindex="-1">26</button><button type="button" tabindex="-1">27</button><button type="button" tabindex="-1">28</button><button type="button" class="we" tabindex="-1">29</button><button type="button" class="we" tabindex="-1">30</button><button type="button" tabindex="-1">31</button></div>
+        <ul class="ml">
+          <li class="dg" data-k="2026-08-17"><b>17 августа, пн</b> <span class="mv">(перенос с 15.08)</span><span class="ln"><span class="who w-upr">Упрощёнка</span>Декларация 910 за 1 полугодие 2026</span><span class="ln"><span class="who w-nds">Плательщики НДС</span>Декларация по НДС (форма 300) за 2 квартал</span><span class="ln"><span class="who w-zp">Есть работники</span><span class="who w-our">ИП на общем режиме</span>Форма 200 за 2 квартал</span></li>
+          <li class="dg p" data-k="2026-08-25"><b>25 августа, вт</b><span class="ln"><span class="who w-upr">Упрощёнка</span>Уплата налога по 910 за 1 полугодие 2026</span><span class="ln"><span class="who w-ip">Все ИП</span>Взносы ИП за себя за июль: ОПВ, ОПВР, СО, ВОСМС</span><span class="ln"><span class="who w-our">ИП на общем режиме</span>Соцналог ИП за себя за июль: 2 МРП (8&nbsp;650 ₸)</span><span class="ln"><span class="who w-nds">Плательщики НДС</span>Уплата НДС за 2 квартал</span><span class="ln"><span class="who w-zp">Есть работники</span>Налоги и взносы с зарплаты за июль: ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС, на общем режиме ещё соцналог</span><span class="ln"><span class="who w-av">ТОО с авансами по КПН</span>Аванс по КПН за август</span></li>
+        </ul></div>
+      <div class="mc" id="y26m9"><h3>Сентябрь 2026</h3><div class="wk"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
+<button type="button" class="x" tabindex="-1"></button><button type="button" tabindex="-1">1</button><button type="button" tabindex="-1">2</button><button type="button" tabindex="-1">3</button><button type="button" tabindex="-1">4</button><button type="button" class="we" tabindex="-1">5</button><button type="button" class="we" tabindex="-1">6</button><button type="button" tabindex="-1">7</button><button type="button" tabindex="-1">8</button><button type="button" tabindex="-1">9</button><button type="button" tabindex="-1">10</button><button type="button" tabindex="-1">11</button><button type="button" class="we" tabindex="-1">12</button><button type="button" class="we" tabindex="-1">13</button><button type="button" tabindex="-1">14</button><button type="button" tabindex="-1">15</button><button type="button" tabindex="-1">16</button><button type="button" tabindex="-1">17</button><button type="button" tabindex="-1">18</button><button type="button" class="we" tabindex="-1">19</button><button type="button" class="we" tabindex="-1">20</button><button type="button" tabindex="-1">21</button><button type="button" tabindex="-1">22</button><button type="button" tabindex="-1">23</button><button type="button" tabindex="-1">24</button><button type="button" class="pay" data-k="2026-09-25" title="заплатить">25</button><button type="button" class="we" tabindex="-1">26</button><button type="button" class="we" tabindex="-1">27</button><button type="button" tabindex="-1">28</button><button type="button" tabindex="-1">29</button><button type="button" tabindex="-1">30</button></div>
+        <ul class="ml">
+          <li class="dg p" data-k="2026-09-25"><b>25 сентября, пт</b><span class="ln"><span class="who w-ip">Все ИП</span>Взносы ИП за себя за август: ОПВ, ОПВР, СО, ВОСМС</span><span class="ln"><span class="who w-our">ИП на общем режиме</span>Соцналог ИП за себя за август: 2 МРП (8&nbsp;650 ₸)</span><span class="ln"><span class="who w-zp">Есть работники</span>Налоги и взносы с зарплаты за август: ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС, на общем режиме ещё соцналог</span><span class="ln"><span class="who w-av">ТОО с авансами по КПН</span>Аванс по КПН за сентябрь</span></li>
+        </ul></div>
+      <div class="mc" id="y26m10"><h3>Октябрь 2026</h3><div class="wk"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
+<button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" tabindex="-1">1</button><button type="button" tabindex="-1">2</button><button type="button" class="we" tabindex="-1">3</button><button type="button" class="we" tabindex="-1">4</button><button type="button" tabindex="-1">5</button><button type="button" tabindex="-1">6</button><button type="button" tabindex="-1">7</button><button type="button" tabindex="-1">8</button><button type="button" tabindex="-1">9</button><button type="button" class="we" tabindex="-1">10</button><button type="button" class="we" tabindex="-1">11</button><button type="button" tabindex="-1">12</button><button type="button" tabindex="-1">13</button><button type="button" tabindex="-1">14</button><button type="button" tabindex="-1">15</button><button type="button" tabindex="-1">16</button><button type="button" class="we" tabindex="-1">17</button><button type="button" class="we" tabindex="-1">18</button><button type="button" tabindex="-1">19</button><button type="button" tabindex="-1">20</button><button type="button" tabindex="-1">21</button><button type="button" tabindex="-1">22</button><button type="button" tabindex="-1">23</button><button type="button" class="we" tabindex="-1">24</button><button type="button" class="we hol" tabindex="-1">25</button><button type="button" class="hol" tabindex="-1">26</button><button type="button" class="pay" data-k="2026-10-27" title="заплатить">27</button><button type="button" tabindex="-1">28</button><button type="button" tabindex="-1">29</button><button type="button" tabindex="-1">30</button><button type="button" class="we" tabindex="-1">31</button></div>
+        <ul class="ml">
+          <li class="dg p" data-k="2026-10-27"><b>27 октября, вт</b> <span class="mv">(перенос с 25.10)</span><span class="ln"><span class="who w-ip">Все ИП</span>Взносы ИП за себя за сентябрь: ОПВ, ОПВР, СО, ВОСМС</span><span class="ln"><span class="who w-our">ИП на общем режиме</span>Соцналог ИП за себя за сентябрь: 2 МРП (8&nbsp;650 ₸)</span><span class="ln"><span class="who w-zp">Есть работники</span>Налоги и взносы с зарплаты за сентябрь: ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС, на общем режиме ещё соцналог</span><span class="ln"><span class="who w-av">ТОО с авансами по КПН</span>Аванс по КПН за октябрь</span></li>
+        </ul></div>
+      <div class="mc" id="y26m11"><h3>Ноябрь 2026</h3><div class="wk"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
+<button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="x" tabindex="-1"></button><button type="button" class="we" tabindex="-1">1</button><button type="button" tabindex="-1">2</button><button type="button" tabindex="-1">3</button><button type="button" tabindex="-1">4</button><button type="button" tabindex="-1">5</button><button type="button" tabindex="-1">6</button><button type="button" class="we" tabindex="-1">7</button><button type="button" class="we" tabindex="-1">8</button><button type="button" tabindex="-1">9</button><button type="button" tabindex="-1">10</button><button type="button" tabindex="-1">11</button><button type="button" tabindex="-1">12</button><button type="button" tabindex="-1">13</button><button type="button" class="we" tabindex="-1">14</button><button type="button" class="we" tabindex="-1">15</button><button type="button" class="sd" data-k="2026-11-16" title="сдать отчёт">16</button><button type="button" tabindex="-1">17</button><button type="button" tabindex="-1">18</button><button type="button" tabindex="-1">19</button><button type="button" tabindex="-1">20</button><button type="button" class="we" tabindex="-1">21</button><button type="button" class="we" tabindex="-1">22</button><button type="button" tabindex="-1">23</button><button type="button" tabindex="-1">24</button><button type="button" class="pay" data-k="2026-11-25" title="заплатить">25</button><button type="button" tabindex="-1">26</button><button type="button" tabindex="-1">27</button><button type="button" class="we" tabindex="-1">28</button><button type="button" class="we" tabindex="-1">29</button><button type="button" tabindex="-1">30</button></div>
+        <ul class="ml">
+          <li class="dg" data-k="2026-11-16"><b>16 ноября, пн</b> <span class="mv">(перенос с 15.11)</span><span class="ln"><span class="who w-nds">Плательщики НДС</span>Декларация по НДС (форма 300) за 3 квартал</span><span class="ln"><span class="who w-zp">Есть работники</span><span class="who w-our">ИП на общем режиме</span>Форма 200 за 3 квартал</span></li>
+          <li class="dg p" data-k="2026-11-25"><b>25 ноября, ср</b><span class="ln"><span class="who w-ip">Все ИП</span>Взносы ИП за себя за октябрь: ОПВ, ОПВР, СО, ВОСМС</span><span class="ln"><span class="who w-our">ИП на общем режиме</span>Соцналог ИП за себя за октябрь: 2 МРП (8&nbsp;650 ₸)</span><span class="ln"><span class="who w-nds">Плательщики НДС</span>Уплата НДС за 3 квартал</span><span class="ln"><span class="who w-zp">Есть работники</span>Налоги и взносы с зарплаты за октябрь: ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС, на общем режиме ещё соцналог</span><span class="ln"><span class="who w-av">ТОО с авансами по КПН</span>Аванс по КПН за ноябрь</span></li>
+        </ul></div>
+      <div class="mc" id="y26m12"><h3>Декабрь 2026</h3><div class="wk"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
+<button type="button" class="x" tabindex="-1"></button><button type="button" tabindex="-1">1</button><button type="button" tabindex="-1">2</button><button type="button" tabindex="-1">3</button><button type="button" tabindex="-1">4</button><button type="button" class="we" tabindex="-1">5</button><button type="button" class="we" tabindex="-1">6</button><button type="button" tabindex="-1">7</button><button type="button" tabindex="-1">8</button><button type="button" tabindex="-1">9</button><button type="button" tabindex="-1">10</button><button type="button" tabindex="-1">11</button><button type="button" class="we" tabindex="-1">12</button><button type="button" class="we" tabindex="-1">13</button><button type="button" tabindex="-1">14</button><button type="button" tabindex="-1">15</button><button type="button" class="hol" tabindex="-1">16</button><button type="button" tabindex="-1">17</button><button type="button" tabindex="-1">18</button><button type="button" class="we" tabindex="-1">19</button><button type="button" class="we" tabindex="-1">20</button><button type="button" tabindex="-1">21</button><button type="button" tabindex="-1">22</button><button type="button" tabindex="-1">23</button><button type="button" tabindex="-1">24</button><button type="button" class="pay" data-k="2026-12-25" title="заплатить">25</button><button type="button" class="we" tabindex="-1">26</button><button type="button" class="we" tabindex="-1">27</button><button type="button" tabindex="-1">28</button><button type="button" tabindex="-1">29</button><button type="button" tabindex="-1">30</button><button type="button" tabindex="-1">31</button></div>
+        <ul class="ml">
+          <li class="dg p" data-k="2026-12-25"><b>25 декабря, пт</b><span class="ln"><span class="who w-ip">Все ИП</span>Взносы ИП за себя за ноябрь: ОПВ, ОПВР, СО, ВОСМС</span><span class="ln"><span class="who w-our">ИП на общем режиме</span>Соцналог ИП за себя за ноябрь: 2 МРП (8&nbsp;650 ₸)</span><span class="ln"><span class="who w-zp">Есть работники</span>Налоги и взносы с зарплаты за ноябрь: ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС, на общем режиме ещё соцналог</span><span class="ln"><span class="who w-av">ТОО с авансами по КПН</span>Аванс по КПН за декабрь</span></li>
+        </ul></div>
+    </div>
+  </div>
+  <div class="pr-list" data-y="2026" hidden>
+    <h2>Сроки по датам</h2>
+    <p class="pr-note">25 числа платят за прошлый месяц. Если день выпал на выходной, срок уже перенесён. Цветная метка: кого касается.</p>
+    <div class="pr-cols">
+<div class="pm"><h4>Январь</h4>
+<div class="pd"><b class="p">26 пн</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП<em class="w-our">ИП на общем режиме</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Февраль</h4>
+<div class="pd"><b class="">16 пн</b><span>910: декларация <i>2 полуг. 2025</i><em class="w-upr">Упрощёнка</em></span><span>НДС: декларация <i>4 кв. 2025</i><em class="w-nds">Плательщики НДС</em></span><span>Форма 200 <i>4 кв. 2025</i><em class="w-zp">Есть работники</em><em class="w-our">ИП на общем режиме</em></span></div>
+<div class="pd"><b class="p">25 ср</b><span>910: уплата <i>2 полуг. 2025</i><em class="w-upr">Упрощёнка</em></span><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>НДС: уплата <i>4 кв. 2025</i><em class="w-nds">Плательщики НДС</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Март</h4>
+<div class="pd"><b class="p">26 чт</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+<div class="pd"><b class="">31 вт</b><span>Форма 220 (ИПН) <i>2025</i><em class="w-our">ИП на общем режиме</em></span><span>Форма 100 (КПН) <i>2025</i><em class="w-our">ТОО на общем режиме</em></span></div>
+</div>
+<div class="pm"><h4>Апрель</h4>
+<div class="pd"><b class="p">10 пт</b><span>ИПН: уплата <i>2025</i><em class="w-our">ИП на общем режиме</em></span><span>КПН: уплата <i>2025</i><em class="w-our">ТОО на общем режиме</em></span></div>
+<div class="pd"><b class="">20 пн</b><span>Расчёт авансов КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+<div class="pd"><b class="p">27 пн</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Май</h4>
+<div class="pd"><b class="">15 пт</b><span>НДС: декларация <i>1 кв.</i><em class="w-nds">Плательщики НДС</em></span><span>Форма 200 <i>1 кв.</i><em class="w-zp">Есть работники</em><em class="w-our">ИП на общем режиме</em></span></div>
+<div class="pd"><b class="p">25 пн</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>НДС: уплата <i>1 кв.</i><em class="w-nds">Плательщики НДС</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Июнь</h4>
+<div class="pd"><b class="p">25 чт</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Июль</h4>
+<div class="pd"><b class="p">27 пн</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Август</h4>
+<div class="pd"><b class="">17 пн</b><span>910: декларация <i>1 полуг. 2026</i><em class="w-upr">Упрощёнка</em></span><span>НДС: декларация <i>2 кв.</i><em class="w-nds">Плательщики НДС</em></span><span>Форма 200 <i>2 кв.</i><em class="w-zp">Есть работники</em><em class="w-our">ИП на общем режиме</em></span></div>
+<div class="pd"><b class="p">25 вт</b><span>910: уплата <i>1 полуг. 2026</i><em class="w-upr">Упрощёнка</em></span><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>НДС: уплата <i>2 кв.</i><em class="w-nds">Плательщики НДС</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Сентябрь</h4>
+<div class="pd"><b class="p">25 пт</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Октябрь</h4>
+<div class="pd"><b class="p">27 вт</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Ноябрь</h4>
+<div class="pd"><b class="">16 пн</b><span>НДС: декларация <i>3 кв.</i><em class="w-nds">Плательщики НДС</em></span><span>Форма 200 <i>3 кв.</i><em class="w-zp">Есть работники</em><em class="w-our">ИП на общем режиме</em></span></div>
+<div class="pd"><b class="p">25 ср</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>НДС: уплата <i>3 кв.</i><em class="w-nds">Плательщики НДС</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+<div class="pm"><h4>Декабрь</h4>
+<div class="pd"><b class="p">25 пт</b><span>Взносы ИП за себя<em class="w-ip">Все ИП</em></span><span>Соцналог ИП 2 МРП<em class="w-our">ИП на общем режиме</em></span><span>Налоги и взносы с зарплаты<em class="w-zp">Есть работники</em></span><span>Аванс по КПН<em class="w-av">ТОО с авансами по КПН</em></span></div>
+</div>
+    </div>
+    <div class="pr-foot"><span>esepdos.kz</span><span>Следим за сроками, чтобы бизнес не платил пени</span></div>
+    <div class="pr-foot pr-foot2"><span>Если срок выпал на выходной, в календаре он уже перенесён</span><span>Источник: Налоговый кодекс РК, ст. 64; Социальный кодекс; Закон об ОСМС</span></div>
+  </div>
+  <div class="box" id="hol26" data-y="2026" hidden>
+    <h2>Праздники и переносы 2026 года</h2>
+    <ul class="hl">
+      <li>1-2 января: Новый год</li>
+      <li>7 января: православное Рождество</li>
+      <li>8 марта: Международный женский день (воскресенье, переносится на понедельник 9 марта)</li>
+      <li>15 марта: День Конституции. Праздник с 1 июля 2026 года (раньше был 30 августа), поэтому в 2026 году его ещё не отмечали</li>
+      <li>21-23 марта: Наурыз мейрамы (суббота 21 и воскресенье 22 марта переносятся на вторник 24 и среду 25 марта)</li>
+      <li>1 мая: Праздник единства народа Казахстана</li>
+      <li>7 мая: День защитника Отечества</li>
+      <li>9 мая: День Победы (суббота, переносится на понедельник 11 мая)</li>
+      <li>27 мая: Курбан айт, первый день</li>
+      <li>6 июля: День Столицы</li>
+      <li>25 октября: День Республики (воскресенье, переносится на понедельник 26 октября)</li>
+      <li>16 декабря: День Независимости</li>
+    </ul>
+    <p class="chkd">Отчёты и налоги за 2025 год (январь-апрель 2026) сдавали по правилам прежнего Налогового кодекса, сроки те же: 15 и 25 числа, годовые декларации до 31 марта.</p>
+  </div>
+  <div class="box" id="hol" data-y="2027">
     <h2>Праздники и переносы 2027 года</h2>
     <ul class="hl">
       <li>1-2 января: Новый год (суббота 2 января переносится на понедельник 4 января)</li>
@@ -507,11 +669,22 @@ main{padding-bottom:24px}
 <script>document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var el=document.getElementById(a.getAttribute("href").slice(1));if(!el)return;el.classList.remove("hl-on");void el.offsetWidth;el.classList.add("hl-on");setTimeout(function(){el.classList.remove("hl-on")},4100)});</script>
 <script>
 (function(){
-var g=document.getElementById('kal');
+[].forEach.call(document.querySelectorAll('.kal'),function(g){
 g.addEventListener('click',function(e){var b=e.target.closest('.wk button[data-k]');if(!b)return;var k=b.getAttribute('data-k'),on=b.classList.contains('on');
   [].forEach.call(g.querySelectorAll('.on'),function(x){x.classList.remove('on')});
   if(!on){b.classList.add('on');var li=g.querySelector('li[data-k="'+k+'"]');if(li){li.classList.add('on');}}});
-document.getElementById('kprint').addEventListener('click',function(){window.print()});
+});
+var ys=document.getElementById('ysel'),qs=document.getElementById('qsel'),MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+function setY(){var y=ys.value;[].forEach.call(document.querySelectorAll('main [data-y]'),function(el){el.hidden=el.getAttribute('data-y')!=y});document.getElementById('yy').textContent=y;}
+ys.addEventListener('change',setY);
+[].forEach.call(document.querySelectorAll('.kal .grid'),function(g){[].forEach.call(g.children,function(mc,i){mc.setAttribute('data-q',Math.floor(i/3)+1)})});
+[].forEach.call(document.querySelectorAll('.pr-list .pm'),function(pm){var i=MN.indexOf(pm.querySelector('h4').textContent);pm.setAttribute('data-q',Math.floor(i/3)+1)});
+function clr(){document.body.classList.remove('pq');document.getElementById('yq').textContent='';[].forEach.call(document.querySelectorAll('.pqh'),function(x){x.classList.remove('pqh')})}
+document.getElementById('kprint').addEventListener('click',function(){var q=qs.value;clr();
+  if(q!='0'){document.body.classList.add('pq');document.getElementById('yq').textContent=', '+q+' квартал';
+    [].forEach.call(document.querySelectorAll('[data-q]'),function(x){if(x.getAttribute('data-q')!=q)x.classList.add('pqh')});}
+  window.print();});
+window.addEventListener('afterprint',clr);
 })();
 </script>
 <!--mw-js--><script>
@@ -524,8 +697,8 @@ var WD=['вс','пн','вт','ср','чт','пт','сб'];
 var LB={'w-upr':'Упрощёнка','w-ip':'Все ИП','w-our':'Общий режим','w-nds':'Плательщики НДС','w-zp':'Есть работники','w-av':'ТОО с авансами по КПН'};
 function pad(n){return(n<10?'0':'')+n}
 function key(y,m,d){return y+'-'+pad(m+1)+'-'+pad(d)}
-var EV={},HOL={'2026-12-16':1};
-[].forEach.call(document.querySelectorAll('#kal li.dg[data-k]'),function(li){
+var EV={},HOL={};
+[].forEach.call(document.querySelectorAll('.kal li.dg[data-k]'),function(li){
   var e={p:li.classList.contains('p'),l:[]};
   [].forEach.call(li.querySelectorAll('.ln'),function(ln){
     var ws=[].map.call(ln.querySelectorAll('.who'),function(w){return{c:[].filter.call(w.classList,function(c){return c.indexOf('w-')==0})[0],n:w.textContent}});
@@ -534,17 +707,12 @@ var EV={},HOL={'2026-12-16':1};
   });
   EV[li.getAttribute('data-k')]=e;
 });
-EV['2026-12-25']={p:true,l:[
-  {w:[{c:'w-ip',n:'Все ИП'}],t:'Взносы ИП за себя за ноябрь: ОПВ, ОПВР, СО, ВОСМС'},
-  {w:[{c:'w-our',n:'ИП на общем режиме'}],t:'Соцналог ИП за себя за ноябрь: 2 МРП (8\u00a0650 ₸)'},
-  {w:[{c:'w-zp',n:'Есть работники'}],t:'Налоги и взносы с зарплаты за ноябрь: ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС, на общем режиме ещё соцналог'},
-  {w:[{c:'w-av',n:'ТОО с авансами по КПН'}],t:'Аванс по КПН за декабрь'}]};
-for(var i=1;i<=12;i++){var mc=document.getElementById('m'+i);if(!mc)continue;
-  [].forEach.call(mc.querySelectorAll('.wk button'),function(b){if(b.classList.contains('hol')&&b.textContent)HOL[key(2027,i-1,+b.textContent)]=1;});}
-var MONTHS=[[2026,11]];for(i=0;i<12;i++)MONTHS.push([2027,i]);
+[].forEach.call(document.querySelectorAll('.kal[data-y]'),function(k){var y=+k.getAttribute('data-y');
+  [].forEach.call(k.querySelectorAll('.grid>.mc'),function(mc,i){[].forEach.call(mc.querySelectorAll('.wk button.hol'),function(b){if(b.textContent)HOL[key(y,i,+b.textContent)]=1;});});});
+var i,MONTHS=[];for(i=0;i<24;i++)MONTHS.push([2026+Math.floor(i/12),i%12]);
 var now=new Date(),T=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
 var mi=0;
-if(now.getFullYear()==2027)mi=now.getMonth()+1;else if(now.getFullYear()>2027)mi=12;else if(now.getMonth()<11)mi=0;
+mi=Math.max(0,Math.min(23,(now.getFullYear()-2026)*12+now.getMonth()));
 var sel=[],day=null;
 try{var sv=JSON.parse(localStorage.getItem('nalogiKal')||'null');
   if(sv&&sv.s)sel=sv.s;
