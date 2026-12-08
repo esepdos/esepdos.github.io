@@ -390,7 +390,7 @@ function run(){
  var M=mode(),V=num("sal"),v1=document.getElementById("d1").value,v2=document.getElementById("d2").value;
  document.getElementById("sallbl").textContent=M==="n"?"Зарплата в месяц на руки, ₸":"Оклад в месяц до налогов, ₸";
  document.getElementById("salhint").textContent=M==="n"?"Сколько обычно приходит на карту за полный месяц.":"Сумма по трудовому договору, до удержаний.";
- if(v1&&v2&&P(v2)>=P(v1)&&P(v2)-P(v1)<400*DAY){var a0=P(v1),b0=P(v2),n0=0,w0=0,t0;for(t0=a0;t0<=b0;t0+=DAY){n0++;if(T(t0)==="w")w0++}var f1=new Date(a0),f2=new Date(b0);document.getElementById("span").innerHTML=((f1.getUTCMonth()===f2.getUTCMonth()&&f1.getUTCFullYear()===f2.getUTCFullYear())?'С '+f1.getUTCDate()+' по '+DM(b0):'С '+DM(a0)+' по '+DM(b0))+': '+n0+' '+PLN(n0,'день','дня','дней')+', из них <b>'+w0+' '+PLN(w0,'рабочий','рабочих','рабочих')+'</b>.'}
+ if(v1&&v2&&P(v2)>=P(v1)&&P(v2)-P(v1)<400*DAY){var a0=P(v1),b0=P(v2),n0=0,w0=0,t0;for(t0=a0;t0<=b0;t0+=DAY){n0++;if(T(t0)==="w")w0++}var f1=new Date(a0),f2=new Date(b0);document.getElementById("span").innerHTML=((f1.getUTCMonth()===f2.getUTCMonth()&&f1.getUTCFullYear()===f2.getUTCFullYear())?'Больничный с '+f1.getUTCDate()+' по '+DM(b0):'Больничный с '+DM(a0)+' по '+DM(b0))+': '+n0+' '+PLN(n0,'день','дня','дней')+', из них <b>'+w0+' '+PLN(w0,'рабочий','рабочих','рабочих')+'</b>.'}
  if(v1&&!v2)document.getElementById("span").innerHTML='Первый день: '+DM(P(v1))+'. Теперь укажите последний день болезни.';
  if(!v1)document.getElementById("span").innerHTML='Укажите первый и последний день болезни: напечатайте или выберите в календаре.';
  if(!V||!v1||!v2){out.innerHTML='';st.innerHTML='<p class="hint">Укажите зарплату и дни болезни, и здесь появится расчёт.</p>';CP(false);return}
@@ -402,7 +402,7 @@ function run(){
  var S=M==="n"?Math.round(gross(V)/100)*100:V;var NS=M==="n"?V:net(S);
  var N=0,W=0,OFF=0,HL=[],t;for(t=a;t<=b;t+=DAY){N++;var k=T(t);if(k==="w")W++;else if(k==="h")HL.push(t);else OFF++}
  var e1=new Date(a),e2=new Date(b),same=e1.getUTCMonth()===e2.getUTCMonth()&&e1.getUTCFullYear()===e2.getUTCFullYear();
- document.getElementById("span").innerHTML=(same?'С '+e1.getUTCDate()+' по '+DM(b):'С '+DM(a)+' по '+DM(b))+': '+N+' '+PLN(N,'день','дня','дней')+', из них <b>'+W+' '+PLN(W,'рабочий','рабочих','рабочих')+'</b>.';
+ document.getElementById("span").innerHTML=(same?'Больничный с '+e1.getUTCDate()+' по '+DM(b):'Больничный с '+DM(a)+' по '+DM(b))+': '+N+' '+PLN(N,'день','дня','дней')+', из них <b>'+W+' '+PLN(W,'рабочий','рабочих','рабочих')+'</b>.';
  var sd=new Date(a),y=sd.getUTCFullYear(),m=sd.getUTCMonth(),w12=0,i,fm,lm;
  for(i=0;i<12;i++){m--;if(m<0){m=11;y--}if(i===0)lm=[y,m];fm=[y,m];w12+=WDM(y,m)}
  var accIn=num("acc"),acc=accIn||S*12,A=acc/w12;
