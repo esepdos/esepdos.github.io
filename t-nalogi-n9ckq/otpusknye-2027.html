@@ -128,7 +128,7 @@ main{padding-bottom:24px}
 .expl{margin-top:12px!important;background:var(--warnbg);border-radius:12px;padding:10px 12px;color:#5a3d0c!important}
 .expl.up{background:var(--tealbg);color:#0f4f48!important}
 .err{color:var(--red)!important;font-weight:600}
-td.m{color:var(--red);font-weight:600}td.p{color:#13675e;font-weight:600}
+td.m{color:var(--red);font-weight:600}td.p{color:#13675e;font-weight:600}table.tight td,table.tight th{padding:4px 5px}table.tight th{font-size:12.5px;-webkit-hyphens:manual;hyphens:manual;overflow-wrap:normal;word-break:normal}b.mt{color:var(--red)}b.pt{color:#13675e}
 @media print{.fab,.calc .quick{display:none}}
 .lml.up{background:var(--tealbg);color:#0f4f48;font-weight:500}
 .mode{display:flex;gap:6px;background:var(--bg);border-radius:12px;padding:4px;margin-top:4px}
@@ -220,16 +220,16 @@ td.m{color:var(--red);font-weight:600}td.p{color:#13675e;font-weight:600}
 
   <div class="box">
     <h2>Когда выгоднее уйти в отпуск в 2027 году</h2>
-    <p>При одинаковой зарплате весь год. Процент показывает, насколько день отпуска оплачивается дороже или дешевле дня по окладу в этом месяце.</p>
-    <table><tr><th style="width:26%">Месяц</th><th style="width:20%">Рабочих<br>дней</th><th>Праздники продлят отпуск</th><th style="width:26%">День отпуска</th></tr>
-    <tr><td>Январь</td><td>18</td><td>+2: 1, 2</td><td class="m">−13%<br><small>меньше денег</small></td></tr><tr><td>Февраль</td><td>20</td><td>нет</td><td class="m">−2%<br><small>чуть меньше</small></td></tr><tr><td>Март</td><td>18</td><td>+5: 8, 15, 21, 22, 23</td><td class="m">−12%<br><small>меньше денег</small></td></tr><tr><td>Апрель</td><td>22</td><td>нет</td><td class="p">+7%<br><small>больше денег</small></td></tr><tr><td>Май</td><td>18</td><td>+3: 1, 7, 9</td><td class="m">−12%<br><small>меньше денег</small></td></tr><tr><td>Июнь</td><td>22</td><td>нет</td><td class="p">+7%<br><small>больше денег</small></td></tr><tr><td>Июль</td><td>21</td><td>+1: 6</td><td class="p">+2%<br><small>чуть больше</small></td></tr><tr><td>Август</td><td>22</td><td>нет</td><td class="p">+7%<br><small>больше денег</small></td></tr><tr><td>Сентябрь</td><td>22</td><td>нет</td><td class="p">+7%<br><small>больше денег</small></td></tr><tr><td>Октябрь</td><td>20</td><td>+1: 25</td><td class="m">−3%<br><small>чуть меньше</small></td></tr><tr><td>Ноябрь</td><td>22</td><td>нет</td><td class="p">+7%<br><small>больше денег</small></td></tr><tr><td>Декабрь</td><td>22</td><td>+1: 16</td><td class="p">+7%<br><small>больше денег</small></td></tr></table>
+    <p>При одинаковой зарплате весь год. Процент показывает, насколько день отпуска оплачивается дороже или дешевле дня по окладу в этом месяце: <b class="mt">минус</b> значит меньше денег за месяц, <b class="pt">плюс</b> больше.</p>
+    <table class="tight"><tr><th style="width:26%">Месяц</th><th style="width:20%">Рабочих<br>дней</th><th>Праздники продлят отпуск</th><th style="width:26%">День отпуска против оклада</th></tr>
+    <tr><td>Январь</td><td>18</td><td>+2: 1, 2</td><td class="m">−13%</td></tr><tr><td>Февраль</td><td>20</td><td>нет</td><td class="m">−2%</td></tr><tr><td>Март</td><td>18</td><td>+5: 8, 15, 21, 22, 23</td><td class="m">−12%</td></tr><tr><td>Апрель</td><td>22</td><td>нет</td><td class="p">+7%</td></tr><tr><td>Май</td><td>18</td><td>+3: 1, 7, 9</td><td class="m">−12%</td></tr><tr><td>Июнь</td><td>22</td><td>нет</td><td class="p">+7%</td></tr><tr><td>Июль</td><td>21</td><td>+1: 6</td><td class="p">+2%</td></tr><tr><td>Август</td><td>22</td><td>нет</td><td class="p">+7%</td></tr><tr><td>Сентябрь</td><td>22</td><td>нет</td><td class="p">+7%</td></tr><tr><td>Октябрь</td><td>20</td><td>+1: 25</td><td class="m">−3%</td></tr><tr><td>Ноябрь</td><td>22</td><td>нет</td><td class="p">+7%</td></tr><tr><td>Декабрь</td><td>22</td><td>+1: 16</td><td class="p">+7%</td></tr></table>
     <p style="margin-top:10px"><b>Больше денег:</b> апрель, июнь, август, сентябрь, ноябрь, декабрь. <b>Дольше отдых:</b> март (5 праздников), май (3) и январь (2): отпуск растягивается, но за этот месяц придёт меньше.</p>
   </div>
 
   <div class="box">
     <h2>Как считать дни отпуска</h2>
     <ul>
-      <li>Отпуск 24 календарных дня, если трудовой договор не даёт больше (ТК, ст. 88). Его можно делить на части, одна часть не меньше 14 дней (ст. 92).</li>
+      <li>Отпуск 24 календарных дня, если трудовой договор не даёт больше (ТК, ст. 88). Его можно делить на части, одна часть не меньше 14 календарных дней (ст. 92 п. 3). Если ни одна часть не дотягивает до 14 дней, это нарушение Трудового кодекса. А если отпуск или его часть не дали два года подряд, штраф по КоАП ст. 88: для малого бизнеса 40 МРП.</li>
       <li>Праздничные дни в отпуск не входят, отпуск на них продлевается (ст. 90). Это только государственные праздники: 1-2 января, 8 марта, 15 марта, 21-23 марта, 1, 7 и 9 мая, 6 июля, 25 октября, 16 декабря.</li>
       <li>Рождество 7 января, Курбан айт и выходные по переносу праздниками не считаются: они входят в отпуск, как суббота и воскресенье.</li>
     </ul>
