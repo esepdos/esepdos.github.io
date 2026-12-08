@@ -193,10 +193,10 @@ td.m{color:var(--red);font-weight:600}td.p{color:#13675e;font-weight:600}
   <div class="box calc" id="calc">
     <h2>Калькулятор больничного 2027</h2>
     <div class="cgrid"><div class="cin">
-    <div class="mode" role="radiogroup" aria-label="Какую сумму вводите"><label><input type="radio" name="mode" value="g" checked> Оклад до налогов</label><label><input type="radio" name="mode" value="n"> На руки</label></div>
-    <label for="sal" id="sallbl">Оклад в месяц до налогов, ₸</label>
+    <div class="mode" role="radiogroup" aria-label="Какую сумму вводите"><label><input type="radio" name="mode" value="n" checked> На руки</label><label><input type="radio" name="mode" value="g"> Оклад до налогов</label></div>
+    <label for="sal" id="sallbl">Зарплата в месяц на руки, ₸</label>
     <input id="sal" inputmode="numeric" value="300 000" autocomplete="off">
-    <p class="hint" id="salhint">Сумма по трудовому договору, до удержаний.</p>
+    <p class="hint" id="salhint">Сколько обычно приходит на карту за полный месяц.</p>
     <div class="row">
       <div><label for="d1">Первый день болезни</label><input id="d1" type="date" value="2027-04-05" min="2027-01-01" max="2027-12-31"></div>
       <div><label for="d2">Последний день</label><input id="d2" type="date" value="2027-04-16" min="2027-01-01" max="2028-01-31"></div>
@@ -359,7 +359,7 @@ function num(id){return +(document.getElementById(id).value||"").replace(/[^0-9]
 function net(g){var o=Math.round(.1*Math.min(g,50*MZP)),v=Math.round(.02*Math.min(g,20*MZP)),i=Math.round(Math.max(0,g-o-v-VY)*.1);return Math.round(g)-o-v-i}
 function gross(n){var lo=0,hi=n*2+1e6;for(var k=0;k<60;k++){var m=(lo+hi)/2;if(net(m)<n)lo=m;else hi=m}return Math.round(hi)}
 function DM(t){var d=new Date(t);return d.getUTCDate()+" "+MN[d.getUTCMonth()]}
-function mode(){var r=document.querySelector('input[name="mode"]:checked');return r?r.value:"g"}
+function mode(){var r=document.querySelector('input[name="mode"]:checked');return r?r.value:"n"}
 var out=document.getElementById("out"),st=document.getElementById("steps");
 function run(){
  var M=mode(),V=num("sal"),v1=document.getElementById("d1").value,v2=document.getElementById("d2").value;
@@ -371,7 +371,7 @@ function run(){
  if(a<Date.UTC(2027,0,1)||a>Date.UTC(2027,11,31))return err('Первый день болезни должен быть в 2027 году.');
  if(b<a)return err('Последний день не может быть раньше первого.');
  if(b>Date.UTC(2028,0,31))return err('Слишком долгий срок: проверьте даты.');
- var S=M==="n"?Math.round(gross(V)/100)*100:V;
+ var S=M==="n"?Math.round(gross(V)/100)*100:V;var NS=M==="n"?V:net(S);
  var N=0,W=0,OFF=0,HL=[],t;for(t=a;t<=b;t+=DAY){N++;var k=T(t);if(k==="w")W++;else if(k==="h")HL.push(t);else OFF++}
  var e1=new Date(a),e2=new Date(b),same=e1.getUTCMonth()===e2.getUTCMonth()&&e1.getUTCFullYear()===e2.getUTCFullYear();
  document.getElementById("span").innerHTML=(same?'С '+e1.getUTCDate()+' по '+DM(b):'С '+DM(a)+' по '+DM(b))+': '+N+' '+PLN(N,'день','дня','дней')+', из них <b>'+W+' '+PL(W)+'</b>. Их и оплатят.';
@@ -385,7 +385,7 @@ function run(){
   var raw=A*ws,cap=25*MRP(q[0]),ben=Math.min(raw,cap),sal=S*(WD-ws)/WD,g=sal+ben;TOT+=ben;MS.push({y:q[0],m:q[1],WD:WD,ws:ws,raw:raw,cap:cap,ben:ben,sal:sal,g:g})});
  var one=MS.length===1,L=MS[0];
  var h='<div class="res"><div class="big"><b>'+F(TOT)+' ₸</b><span>больничный до налогов, придёт в день зарплаты</span></div>';
- if(one)h+='<div><b>'+F(net(L.g))+' ₸</b><span>на руки за '+MR[L.m]+' вместе с зарплатой</span></div><div><b>'+F(net(S))+' ₸</b><span>обычно на руки за полный месяц</span></div>';
+ if(one)h+='<div><b>'+F(net(L.g))+' ₸</b><span>на руки за '+MR[L.m]+' вместе с зарплатой</span></div><div><b>'+F(NS)+' ₸</b><span>обычно на руки за полный месяц</span></div>';
  else h+='<div><b>'+W+'</b><span>'+PL(W)+' оплатят</span></div><div><b>'+F(A)+' ₸</b><span>средний заработок за день</span></div>';
  h+='</div>';
  if(b>Date.UTC(2027,11,31))h+='<p class="hint" style="margin-top:8px!important">Календарь 2028 года ещё не утверждён: январь 2028 посчитан без переносов и по МРП 2027 года.</p>';
@@ -399,7 +399,7 @@ function run(){
   var pre=one?'':'<div class="mh">'+MI[q.m]+' '+q.y+'</div>';
   x.push('<li>'+pre+'<b class="t">Больничный по среднему</b>'+F(A)+' × '+q.ws+' = '+F(q.raw)+' ₸.</li>');
   x.push('<li><b class="t">Лимит за месяц</b>Больше 25 МРП не платят: 25 × '+F(MRP(q.y))+' = '+F(q.cap)+' ₸. '+(q.raw>q.cap?'<span class="lim">'+F(q.raw)+' больше лимита, поэтому заплатят только '+F(q.cap)+' ₸.</span>':'<span class="ok">'+F(q.raw)+' меньше лимита, платят полностью.</span>')+'</li>');
-  x.push('<li><b class="t">Что придёт за '+MR[q.m]+'</b>В '+MP[q.m]+' '+q.WD+' '+PL(q.WD)+', отработано '+(q.WD-q.ws)+'. Зарплата за них: '+F(S)+' × '+(q.WD-q.ws)+' ÷ '+q.WD+' = '+F(q.sal)+' ₸. Плюс больничный '+F(q.ben)+' ₸. Всего до налогов <b>'+F(q.g)+' ₸</b>, на руки около <b>'+F(net(q.g))+' ₸</b> (обычно '+F(net(S))+').</li>')});
+  x.push('<li><b class="t">Что придёт за '+MR[q.m]+'</b>В '+MP[q.m]+' '+q.WD+' '+PL(q.WD)+', отработано '+(q.WD-q.ws)+'. Зарплата за них: '+F(S)+' × '+(q.WD-q.ws)+' ÷ '+q.WD+' = '+F(q.sal)+' ₸. Плюс больничный '+F(q.ben)+' ₸. Всего до налогов <b>'+F(q.g)+' ₸</b>, на руки около <b>'+F(net(q.g))+' ₸</b> (обычно '+F(NS)+').</li>')});
  x.push('<li class="hint">На руки: минус ОПВ 10%, ВОСМС 2% и ИПН 10% с вычетом 30 МРП, если других вычетов нет. Работодатель может доплатить разницу до оклада, но не обязан.</li>');
  st.innerHTML=x.join("");
 }
