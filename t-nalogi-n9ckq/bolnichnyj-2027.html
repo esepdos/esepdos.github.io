@@ -381,8 +381,8 @@ function CTEXT(){var L=["Расчёт больничного (2027)"],M=document
  L.push(TX(document.getElementById("span")));L.push("");L.push("Итог:");
  [].forEach.call(out.querySelectorAll(".res > div"),function(d){var b=d.querySelector("b"),sp=d.querySelector("span");L.push("• "+TX(b)+": "+(sp?TX(sp):""))});[].forEach.call(out.querySelectorAll(".lml,p.hint"),function(e){L.push(TX(e))});
  L.push("");L.push("Как посчитали:");var n=0,note="";
- [].forEach.call(st.querySelectorAll("tr"),function(tr){var td=tr.querySelectorAll("td");if(td.length<2){L.push(TX(td[0])+":");return}function TB(el,keep){var c=el.cloneNode(true);[].forEach.call(c.querySelectorAll("br"),function(b){b.replaceWith(" ")});var sb=c.querySelector(".sub"),st2=sb?TX(sb):"";[].forEach.call(c.querySelectorAll(".sub"),function(e){e.remove()});return[TX(c),st2]}var l=TB(td[0]),v=TB(td[1]);L.push(l[0]+": "+v[0]+(l[1]?" ("+l[1]+")":""))});[].forEach.call(st.querySelectorAll("p.cn"),function(e,i){if(i<2)L.push(TX(e))});
- if(note)L.push(note);L.push("");var pn=st.querySelectorAll("p.cn");if(pn[2])L.push(TX(pn[2]));L.push("Посчитано на "+location.origin+location.pathname);return L.join("\n")}
+ [].forEach.call(st.querySelectorAll("tr"),function(tr){var td=tr.querySelectorAll("td");if(td.length<2){L.push(TX(td[0])+":");return}function TB(el,keep){var c=el.cloneNode(true);[].forEach.call(c.querySelectorAll("br"),function(b){b.replaceWith(" ")});var sb=c.querySelector(".sub"),st2=sb?TX(sb):"";[].forEach.call(c.querySelectorAll(".sub"),function(e){e.remove()});return[TX(c),st2]}var l=TB(td[0]),v=TB(td[1]);L.push(l[0]+": "+v[0]+(l[1]?" ("+l[1]+")":""))});[].forEach.call(st.querySelectorAll("p.cn"),function(e,i){if(i<1)L.push(TX(e))});
+ if(note)L.push(note);L.push("");var pn=st.querySelectorAll("p.cn");if(pn[1])L.push(TX(pn[1]));L.push("Посчитано на "+location.origin+location.pathname);return L.join("\n")}
 function CPYOK(){var b=document.getElementById("cpy");b.textContent="Скопировано ✓";b.classList.add("ok");setTimeout(function(){b.textContent="Скопировать расчёт";b.classList.remove("ok")},2000)}
 function CPYOLD(t){var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");CPYOK()}catch(e){}a.remove()}
 document.getElementById("cpy").onclick=function(){var t=CTEXT();if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(CPYOK,function(){CPYOLD(t)})}else CPYOLD(t)};
@@ -422,7 +422,8 @@ function run(){
  if(b>Date.UTC(2027,11,31))h+='<p class="hint" style="margin-top:8px!important">Календарь 2028 года ещё не утверждён: январь 2028 посчитан без переносов и по МРП 2027 года.</p>';
  var CPD=MS.filter(function(q){return q.raw>q.cap}),CAPV=MS[0].cap;
  h+=CPD.length?'<p class="lml lim">Больше '+F(CAPV)+' ₸ в месяц больничный не платят (лимит 25 МРП). '+(one?'В вашем расчёте лимит сработал.':'Лимит сработал за '+CPD.map(function(q){return MR[q.m]}).join(', ')+'.')+'</p>':'<p class="lml ok">Меньше лимита '+F(CAPV)+' ₸ в месяц (25 МРП): больничный оплатят полностью.</p>';
- if(one&&L.raw<=L.cap&&S/L.WD>A+0.5)h+='<p class="lml gr">Меньше обычного, потому что больничный считают по среднему за год ('+F(A)+' ₸ в день), а день по окладу в '+MP[L.m]+' стоит '+F(S/L.WD)+' ₸.</p>';
+ var DOP='Работодатель может доплатить до полного оклада по своему желанию, например по коллективному договору. Обязанности нет.';
+ h+='<p class="lml gr">'+((one&&L.raw<=L.cap&&S/L.WD>A+0.5)?'Меньше обычного, потому что больничный считают по среднему за год ('+F(A)+' ₸ в день), а день по окладу в '+MP[L.m]+' стоит '+F(S/L.WD)+' ₸. ':'')+DOP+'</p>';
  out.innerHTML=h;
  function R(l,v,c){return '<tr'+(c?' class="'+c+'"':'')+'><td>'+l+'</td><td>'+v+'</td></tr>'}
  var x=['<table class="ctab">'];
@@ -446,7 +447,7 @@ function run(){
  x.push(R('ИПН 10%','− '+F(TOT-Math.round(SO)-Math.round(SV)-Math.round(BN))+' ₸','ded'));
  x.push(R('Больничный на руки','≈ '+F(BN)+' ₸','sum big'));
  x.push('</table>');
- x.push('<p class="hint cn">Налоги с больничного те же, что с зарплаты. Вычет 30 МРП даётся один раз в месяц на всю сумму: и на больничный, и на зарплату за отработанные дни. Поэтому ИПН с больничного обычно есть.</p><p class="hint cn">Работодатель может доплатить до полного оклада по своему желанию, например по коллективному договору. Обязанности нет.</p><p class="hint cn">Расчёт примерный: точный средний заработок считает бухгалтер по расчётным листкам. Он может отличаться, если за год были премии, повышение, отпуск или другой больничный.</p>');
+ x.push('<p class="hint cn">Налоги с больничного те же, что с зарплаты. Вычет 30 МРП даётся один раз в месяц на всю сумму: и на больничный, и на зарплату за отработанные дни. Поэтому ИПН с больничного обычно есть.</p><p class="hint cn">Расчёт примерный: точный средний заработок считает бухгалтер по расчётным листкам. Он может отличаться, если за год были премии, повышение, отпуск или другой больничный.</p>');
  st.innerHTML=x.join("");CP(true);
 }
 function fmt(e){var el=e.target,v=el.value.replace(/[^0-9]/g,"");el.value=v?(+v).toString().replace(/\B(?=(\d{3})+(?!\d))/g," "):""}
