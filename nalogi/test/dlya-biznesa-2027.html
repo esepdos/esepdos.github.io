@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Налоги 2027 для вашего бизнеса | EsepDos</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Ответьте на три вопроса о бизнесе и увидьте, что изменится в налогах и зарплате в 2027 году именно для вас.">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Налоги простым языком">
+<meta property="og:description" content="Коротко, с выводом для владельца и ссылкой на закон">
+<meta property="og:image" content="https://esepdos.kz/og-esepdos-sq2.png">
+<style>
+  :root{--teal:#1f9e90;--tealbg:#e8f6f4;--tealdk:#13675e;--ink:#12161c;--hint:#5b6470;--line:#e4e7eb;--bg:#f6f7f9;--warn:#b7791f;--warnbg:#fdf4e3;--red:#c0563b;--redbg:#fbeee9;--green:#1e7a3c;--greenbg:#e6f4ea}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px}
+  header{position:sticky;top:0;z-index:30;background:rgba(246,247,249,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+  .brand img{width:34px;height:34px}
+  .brand b{display:block;font-size:17px;line-height:1.1}.brand small{display:block;font-size:12px;color:var(--hint)}
+  .mode{display:flex;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:3px}
+  .mode button{font:inherit;font-size:13px;font-weight:700;border:0;background:transparent;color:var(--hint);padding:7px 10px;border-radius:9px;cursor:pointer;white-space:nowrap}
+  .mode button.on{background:var(--teal);color:#fff}
+  .test{background:#fff7dc;border:1px solid #f1d58a;border-radius:12px;padding:8px 12px;margin:14px 0 0;font-size:13px;color:#6b4a12}
+  h1{font-size:28px;line-height:1.2;margin:22px 0 8px}
+  h2{font-size:21px;line-height:1.25;margin:34px 0 6px}
+  .lead{color:#2b323b;margin:0 0 14px;max-width:760px}
+  .sub{color:var(--hint);font-size:14px;margin:0 0 12px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+  .q{margin:0 0 16px}
+  .q:last-child{margin-bottom:0}
+  .ql{font-size:14px;font-weight:700;color:var(--hint);margin:0 0 8px}
+  .ql span{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;align-items:center;justify-content:center;margin-right:6px}
+  .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  @media (min-width:700px){.opts.four{grid-template-columns:repeat(4,minmax(0,1fr))}.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:699px){.opts.three button:nth-child(3){grid-column:1 / span 2}}
+  .opts button{font:inherit;font-size:15px;font-weight:600;padding:11px 10px;border-radius:13px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;line-height:1.25;text-align:center}
+  .opts button small{display:block;font-size:12px;font-weight:500;color:var(--hint)}
+  .opts button.on{border-color:var(--teal);background:var(--tealbg);color:var(--tealdk)}
+  .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+  @media (max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}}
+  label.f{display:block;font-size:13px;color:var(--hint);font-weight:600}
+  label.f input{display:block;width:100%;margin-top:4px;font:inherit;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  label.f input:focus{outline:0;border-color:var(--teal)}
+  .chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:#2b323b;margin-top:10px;cursor:pointer}
+  .chk input{margin-top:3px;accent-color:var(--teal);width:16px;height:16px}
+  .res{margin-top:16px;border-radius:18px;background:linear-gradient(135deg,#13675e,#1f9e90);color:#fff;padding:18px}
+  .res small{display:block;font-size:14px;opacity:.85}
+  .res .big{font-size:34px;font-weight:800;line-height:1.15;margin:4px 0}
+  .res .per{font-size:15px;opacity:.9}
+  .res .bits{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .res .bits span{background:rgba(255,255,255,.16);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+  .accbox{margin-top:16px;background:var(--bg);border-radius:16px;padding:14px 16px;overflow-x:auto}
+  .accbox h3{font-size:16px;margin:0 0 4px}
+  .accbox th{color:var(--ink);padding-top:14px}
+  .accbox td:not(:first-child),.accbox th:not(:first-child){white-space:nowrap}
+  @media (max-width:560px){.accbox{padding:12px 10px}.accbox table{font-size:12.5px}.accbox td,.accbox th{padding:6px 3px}}
+  .todo{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .todo h3{font-size:16px;margin:0 0 8px}
+  .todo ol{margin:0;padding-left:20px;font-size:15px;color:#2b323b}
+  .todo li+li{margin-top:5px}
+  .todo li b{color:var(--ink)}
+  /* таблица изменений */
+  .tbl{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .th,.tr{display:grid;grid-template-columns:96px minmax(0,1.3fr) minmax(0,1fr) 92px 22px;gap:12px;padding:12px 16px;align-items:start}
+  .th{font-size:12px;font-weight:700;color:var(--hint);text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid var(--line);background:#fafbfc}
+  .tr{border-bottom:1px solid var(--line);cursor:pointer}
+  .tr:hover{background:#fafcfc}
+  .tr .d{font-size:14px;font-weight:700;color:var(--teal)}
+  .tr .w b{display:block;font-size:16px;line-height:1.3}
+  .tr .w s{color:var(--hint)}
+  .tr .w i{font-style:normal;font-size:14px;color:#2b323b}
+  .tr .m{font-size:15px;font-weight:700}
+  .tr .m.up{color:var(--red)}.tr .m.down{color:var(--green)}.tr .m.neu{color:#2b323b;font-weight:600}
+  .tr .m small{display:block;font-size:12px;font-weight:500;color:var(--hint)}
+  .tr .ar{color:var(--hint);font-size:14px;transition:transform .15s;text-align:right}
+  .tr.open .ar{transform:rotate(90deg)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .tag.ok{background:var(--tealbg);color:var(--tealdk)}
+  .tag.now{background:var(--greenbg);color:var(--green)}
+  .tag.pr{background:var(--warnbg);color:var(--warn)}
+  .more{display:none;padding:0 16px 14px 124px;border-bottom:1px solid var(--line);background:#fafcfc}
+  .more.open{display:block}
+  .more p{margin:0;font-size:14px;color:#2b323b}
+  .more p+p{margin-top:6px}
+  .more a{font-size:13px;font-weight:600;color:var(--teal);text-decoration:none}
+  .tot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;background:var(--tealbg);font-weight:700;color:var(--tealdk)}
+  .empty{padding:14px 16px;font-size:14px;color:var(--hint)}
+  @media (max-width:640px){
+    .th{display:none}
+    .tr{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 14px}
+    .tr .d{grid-column:1;grid-row:1;font-size:12px}
+    .tr .s{grid-column:2;grid-row:1;text-align:right}
+    .tr .w{grid-column:1 / span 2;grid-row:2}
+    .tr .m{grid-column:1;grid-row:3}
+    .tr .ar{grid-column:2;grid-row:3;align-self:center}
+    .more{padding:0 14px 14px}
+  }
+  /* вопросы */
+  .qa{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px}
+  .qa .top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+  .qa h3{font-size:19px;line-height:1.3;margin:0 0 8px}
+  .qa p{margin:0;font-size:15px;color:#2b323b}
+  .qa p+p{margin-top:8px}
+  .calc{margin-top:12px;background:var(--bg);border-radius:14px;padding:14px}
+  .calc .out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+  @media (max-width:560px){.calc .out{grid-template-columns:minmax(0,1fr)}}
+  .calc .out div{background:#fff;border-radius:12px;padding:10px 12px;border:1px solid var(--line)}
+  .calc .out small{display:block;font-size:12px;color:var(--hint)}
+  .calc .out b{font-size:20px}
+  .calc .out .hl{border-color:var(--teal);background:var(--tealbg)}
+  .verdict{margin-top:10px!important;font-weight:600;color:var(--tealdk)!important}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+  td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+  td:first-child,th:first-child{text-align:left}
+  th{color:var(--hint);font-weight:600}
+  tr.t td{font-weight:700;border-top:2px solid var(--ink)}
+  blockquote{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--teal);background:var(--tealbg);border-radius:0 10px 10px 0;font-size:14px;color:#0f4f48}
+  .vyvod{background:var(--tealbg);border-radius:12px;padding:10px 12px;margin-top:10px!important;color:#0f4f48!important}
+  .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .acts a,.acts button{font:inherit;font-size:14px;font-weight:600;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}
+  .acts .sh{display:inline-flex;align-items:center;gap:7px;border-color:var(--teal);color:var(--tealdk)}
+  .acts .full{border-color:var(--teal);color:var(--tealdk)}
+  .src{display:inline-block;margin-top:10px;margin-right:12px;font-size:13px;font-weight:600;color:var(--teal);text-decoration:none}
+  .chkd{font-size:12px;color:var(--hint);margin-top:8px!important}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;padding:9px 14px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+  .toast.on{opacity:1}
+  .allq{display:block;margin-top:14px;text-align:center;background:#fff;border:1.5px dashed var(--line);border-radius:14px;padding:12px;font-weight:600;color:var(--teal);text-decoration:none}
+  /* режимы */
+  body:not(.acc) .acc{display:none!important}
+  body.acc .own{display:none!important}
+  .sig{margin:28px 0 10px;font-size:14px;color:#667}
+  .sig a{color:#0f8a7d;font-weight:600;text-decoration:none}
+  .disc{font-size:13px;color:var(--hint);margin:14px 0 0}
+  footer{padding:24px 0 34px;font-size:13px;color:var(--hint);text-align:center}
+  footer a{color:var(--teal)}
+  .fab{position:fixed;right:16px;bottom:16px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(18,22,28,.28);text-decoration:none}
+  @media (min-width:820px){h1{font-size:34px}}
+  @media (max-width:420px){.brand small{display:none}.mode button{padding:7px 8px}}
+</style>
+</head>
+<body>
+<!--tbar--><style>.tbar{background:#fff7dc;border-bottom:1px solid #f1d58a;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;line-height:1.3}.tbar .tin{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:6px;overflow-x:auto}.tbar b{color:#6b4a12;white-space:nowrap;margin-right:4px}.tbar a{flex:0 0 auto;white-space:nowrap;text-decoration:none;color:#12161c;font-weight:600;background:#fff;border:1.5px solid #e4e7eb;border-radius:10px;padding:5px 10px}@media print{.tbar{display:none}}</style><nav class="tbar" aria-label="Тестовая версия"><div class="tin"><b>Тест раздела «Налоги», на сайте не опубликован</b><a href="/nalogi/test/">Все темы</a><a href="/nalogi/test/dlya-biznesa-2027.html">Налоги 2027 для вашего бизнеса</a><a href="/nalogi/test/prazdniki.html">Праздники</a><a href="/nalogi/test/kalendar-2027.html">Налоговый календарь</a></div></nav><!--/tbar-->
+
+
+
+
+
+<header><div class="wrap">
+  <a class="brand" href="/"><img src="/logo.svg" width="34" height="34" alt="EsepDos"><div><b>EsepDos</b><small>Налоги 2026-2027</small></div></a>
+  <div class="mode" role="group" aria-label="Как показывать"><button data-m="own" class="on">Собственник</button><button data-m="acc">Бухгалтер</button></div>
+</div></header>
+
+<main class="wrap">
+
+  <h1>Налоги 2027: что изменится именно для вас</h1>
+  <p class="lead own">Ответьте на три вопроса, и страница посчитает, сколько ваш бизнес заплатит в 2027 году по сравнению с 2026, и что сделать до 31 декабря.</p>
+  <p class="lead acc">Режим для бухгалтера: те же расчёты, но с формулами, статьями и текстом норм, которые можно скопировать или переслать.</p>
+
+  <!-- 1. Кто вы -->
+  <div class="card" id="who">
+    <div class="q">
+      <p class="ql"><span>1</span>Кто вы</p>
+      <div class="opts three" id="kind">
+        <button data-k="ip" class="on">ИП</button>
+        <button data-k="too">ТОО</button>
+        <button data-k="sz">Самозанятый<small>физлицо, через приложение</small></button>
+      </div>
+    </div>
+    <div id="biz">
+      <div class="q">
+        <p class="ql"><span>2</span>Режим</p>
+        <div class="opts" id="rej">
+          <button data-j="upr" class="on">Упрощёнка<small>упрощённая декларация, 4%</small></button>
+          <button data-j="our">Общий режим<small>ОУР</small></button>
+        </div>
+      </div>
+      <div class="q" id="qnds" style="display:none">
+        <p class="ql"><span>3</span>Плательщик НДС</p>
+        <div class="opts" id="nds">
+          <button data-v="0" class="on">Нет</button>
+          <button data-v="1">Да</button>
+        </div>
+      </div>
+      <div class="q">
+        <p class="ql"><span id="numEmp">3</span>Есть сотрудники</p>
+        <div class="opts" id="emp">
+          <button data-v="1" class="on">Да</button>
+          <button data-v="0">Нет</button>
+        </div>
+        <div id="empBox" style="margin-top:10px">
+          <div class="fields">
+            <label class="f">Сколько человек в штате<input id="n" type="number" inputmode="numeric" min="1" max="500" value="3"></label>
+            <label class="f">Средний оклад сейчас, ₸ в месяц<input id="g" type="text" inputmode="numeric" value="150 000"></label>
+          </div>
+          <label class="chk"><input type="checkbox" id="full" checked> Все работают на полной ставке</label>
+          <div id="qep" style="margin-top:12px">
+            <p class="ql" style="margin-bottom:6px">Как платите налоги с зарплаты</p>
+            <div class="opts" id="ep">
+              <button data-e="0" class="on">Обычный порядок<small>ИПН, ОПВ, СО и другие отдельно</small></button>
+              <button data-e="1">Единый платёж<small>один процент с зарплаты</small></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="q" id="szBox" style="display:none">
+      <p class="ql"><span>2</span>Доход в месяц</p>
+      <div class="fields"><label class="f">Сколько примерно получаете, ₸ в месяц<input id="szi" type="text" inputmode="numeric" value="300 000"></label><div></div></div>
+    </div>
+
+    <div class="acc accbox"><h3>Подробный расчёт: 2026 и 2027</h3><table id="accTbl"></table></div>
+    <div class="res own" id="res">
+      <small id="rLbl">В 2027 году обязательные платежи и зарплаты вырастут примерно на</small>
+      <div class="big" id="rTot">0 ₸</div>
+      <div class="per" id="rPer"></div>
+      <div class="bits" id="rBits"></div>
+    </div>
+    <div class="todo own"><h3>Что сделать до 31 декабря</h3><ol id="todo"></ol></div>
+    <div class="todo acc"><h3>Бухгалтеру до 1 января</h3><ol id="todoAcc"></ol></div>
+  </div>
+
+  <!-- 2. Таблица -->
+  <h2>Что меняется: было → стало</h2>
+  <p class="sub own">Показаны только изменения для вашего бизнеса. Нажмите на строку, чтобы узнать, что делать.</p>
+  <p class="sub acc">Нажмите на строку: норма, формула и источник.</p>
+  <div class="tbl">
+    <div class="th"><div>С какой даты</div><div>Что меняется</div><div>Для вас в деньгах</div><div>Статус</div><div></div></div>
+    <div id="rows"></div>
+    <div class="tot"><span>Итого рост за 2027 год</span><span id="tTot">0 ₸</span></div>
+  </div>
+
+  <!-- 3. Вопросы -->
+  <h2>Частые вопросы с расчётом</h2>
+  <p class="sub">Цифры в расчётах можно менять. Расчётом можно поделиться, а в режиме бухгалтера скопировать норму со ссылкой на закон.</p>
+
+  <article class="qa" id="q-cost">
+    <div class="top"><span class="tag ok">Принято</span></div>
+    <h3>Сколько стоит сотрудник в 2027 году</h3>
+    <p class="own"><b>Коротко:</b> к окладу добавляются взносы и налоги работодателя. Сколько именно, зависит от режима. Посчитайте на своей зарплате:</p>
+    <p class="acc"><b>Коротко:</b> удержания из оклада (ОПВ 10%, ВОСМС 2%, ИПН 10% после вычета 30 МРП) и начисления работодателя (ОПВР 4,5%, СО 5% от оклада за минусом ОПВ, ООСМС 3%, соцналог по режиму).</p>
+    <div class="calc">
+      <div class="fields"><label class="f">Оклад, ₸ в месяц<input id="c1g" type="text" inputmode="numeric" value="300 000"></label><label class="f">Режим<input id="c1r" type="text" readonly></label></div>
+      <div class="out"><div><small>На руки сотруднику</small><b id="c1net"></b></div><div><small>Сверху платит работодатель</small><b id="c1emp"></b></div><div class="hl"><small>Всего расходы в месяц</small><b id="c1tot"></b></div></div>
+      <table class="acc" id="c1tbl"></table>
+    </div>
+    <p class="vyvod own" id="c1v"></p>
+    <div class="acts">
+      <a class="full" href="/kalkulyator-zarplaty.html">Полный расчёт в калькуляторе зарплаты ›</a>
+      <button class="acc" data-copy="cost">Скопировать нормы со ссылками</button>
+    </div>
+    <a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z6958" target="_blank" rel="noopener">Налоговый кодекс, ст. 403 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z9450" target="_blank" rel="noopener">ст. 556 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z9471" target="_blank" rel="noopener">ст. 557 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2300000224#z3208" target="_blank" rel="noopener">Социальный кодекс, ст. 249 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2300000224#z3232" target="_blank" rel="noopener">ст. 251 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2300000224#z3113" target="_blank" rel="noopener">ст. 244 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/Z1500000405#z27" target="_blank" rel="noopener">Закон об ОСМС, ст. 27 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/Z1500000405#z28" target="_blank" rel="noopener">ст. 28 ›</a>
+    <p class="chkd">Сверено с законом 03.12.2026 · без больничных, отпускных и льготных категорий; расчёт для оклада до 600 000 ₸</p>
+  </article>
+
+  <article class="qa" id="q-ep">
+    <div class="top"><span class="tag ok">Принято</span></div>
+    <h3>Единый платёж или обычный порядок: что выгоднее на упрощёнке</h3>
+    <p class="own"><b>Коротко:</b> единый платёж 25,8% с зарплаты в 2027 году. При небольших зарплатах дешевле обычный порядок, примерно с 200 000 ₸ выгоднее единый платёж. Поменять выбор в середине года нельзя.</p>
+    <p class="acc"><b>Коротко:</b> ЕП (НК ст. 820-823) заменяет ИПН, ОПВ, ОПВР, СО, ВОСМС и ООСМС. Ставка 24,8% (2026), 25,8% (2027), 26,3% (2028). Для упрощённой декларации и КХ, микро-, малый и средний бизнес; нерезиденты не входят. Вычет 30 МРП при ЕП не применяется. Порядок не меняется в течение года.</p>
+    <div class="calc">
+      <div class="fields"><label class="f">Оклад, ₸ в месяц<input id="c2g" type="text" inputmode="numeric" value="200 000"></label><div></div></div>
+      <div class="out"><div><small>Обычный порядок, всего в бюджет</small><b id="c2a"></b></div><div><small>Единый платёж 25,8%</small><b id="c2b"></b></div><div class="hl"><small>Разница за год на сотрудника</small><b id="c2d"></b></div></div>
+      <p class="acc" id="c2f" style="font-size:13px;color:var(--hint);margin-top:8px"></p>
+    </div>
+    <p class="verdict" id="c2v"></p>
+    <div class="acts">
+      <button class="sh" data-share="ep"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Поделиться расчётом</button>
+      <button class="acc" data-copy="ep">Скопировать норму со ссылкой</button>
+    </div>
+    <a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z12988" target="_blank" rel="noopener">Налоговый кодекс, ст. 820-823 ›</a>
+    <p class="chkd">Сверено с законом 03.12.2026 · сравнение на упрощёнке, соцналог там не платится</p>
+  </article>
+
+  <article class="qa" id="q-sn">
+    <div class="top"><span class="tag now">Действует с 2026</span><span class="tag ok">сумма растёт в 2027</span></div>
+    <h3>Минимальный соцналог: 3 942 ₸ за работника</h3>
+    <p class="own"><b>Коротко:</b> если сотрудник получает мало (например, на полставки), соцналог всё равно платится не меньше чем с 14 МРП. В 2027 году это 3 942 ₸ в месяц за человека. Касается ТОО на общем режиме.</p>
+    <p class="acc"><b>Норма:</b> НК ст. 556 п. 3. Ставка 6% (ст. 557), СО из соцналога не вычитается (ст. 558). Не применяется в месяц приёма и в месяц увольнения; если доход не начислен, минимума нет.</p>
+    <blockquote class="acc">«В случае если объект налогообложения … составляет за календарный месяц сумму от одного теңге до 14-кратного месячного расчетного показателя, действующего на первое число этого календарного месяца, то объект налогообложения определяется исходя из 14-кратного месячного расчетного показателя»</blockquote>
+    <div class="calc">
+      <div class="fields"><label class="f">Оклад сотрудника, ₸ в месяц<input id="c3g" type="text" inputmode="numeric" value="55 000"></label><div></div></div>
+      <label class="chk"><input type="checkbox" id="c3m"> Это месяц приёма или увольнения</label>
+      <div class="out"><div><small>База для соцналога</small><b id="c3a"></b></div><div><small>6% от базы</small><b id="c3b"></b></div><div class="hl"><small>Платить соцналог</small><b id="c3c"></b></div></div>
+    </div>
+    <p class="verdict" id="c3v"></p>
+    <div class="acts">
+      <button class="sh" data-share="sn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Поделиться расчётом</button>
+      <button class="acc" data-copy="sn">Скопировать норму со ссылкой</button>
+    </div>
+    <a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z9450" target="_blank" rel="noopener">Налоговый кодекс, ст. 556 п. 3 ›</a>
+    <p class="chkd">Сверено с законом 03.12.2026</p>
+  </article>
+
+  <a class="allq" href="/nalogi/test/#items">Ещё 12 вопросов: НДС, льготы, пени, план счетов ›</a>
+
+  <p class="sig">EsepDos: финансист на аутсорсе для малого и среднего бизнеса. <a href="/">Подробнее ›</a></p>
+  <p class="disc">Расчёты ориентировочные, для общего ознакомления; это не налоговая консультация. Каждая цифра сверена с официальным текстом закона на дату проверки.</p>
+</main>
+<footer>© 2026 EsepDos · <a href="/">esepdos.kz</a> · <a href="/privacy.html">Политика конфиденциальности</a></footer>
+<div class="toast" id="toast"></div>
+<a class="fab" href="https://wa.me/77052747373" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+<script>
+(function(){
+  var Y = {
+    2026:{MRP:4325, MZP:85000, OPVR:0.035, EP:0.248, VY:129750},
+    2027:{MRP:4693, MZP:110000, OPVR:0.045, EP:0.258, VY:140790}
+  };
+  var NAMES = {ipu:'ИП на упрощёнке', tou:'ТОО на упрощёнке', ipo:'ИП на общем режиме', too:'ТОО на общем режиме', sz:'Самозанятый'};
+  var S = {reg:'ipu', kind:'ip', rej:'upr', nds:false, emp:true, n:3, g:150000, full:true, ep:false, szi:300000, mode:'own'};
+  var $ = function(id){return document.getElementById(id);};
+  function fmt(v){ v = Math.round(v); return (v<0?'−':'') + Math.abs(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ') + ' ₸'; }
+  function sgn(v){ return (v>0?'+':'') + fmt(v); }
+  function num(el){ var v = parseInt(String(el.value).replace(/\D/g,''),10); return isNaN(v)?0:v; }
+  function nice(el){ var v=num(el); el.value = v ? v.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ') : ''; }
+  function upr(r){ return r==='ipu'||r==='tou'; }
+  function isIP(r){ return r==='ipu'||r==='ipo'; }
+
+  // удержания из оклада (обычный порядок)
+  function ipn(g, y){ return Math.max(0, 0.1*(g - 0.1*g - 0.02*g - Y[y].VY)); }
+  function hold(g, y){ return 0.1*g + 0.02*g + ipn(g,y); }
+  // соцналог работодателя за одного сотрудника
+  function sn(g, y, r, hireMonth){
+    if (r==='too'){
+      var base = 0.88*g, min = 14*Y[y].MRP;
+      if (base>0 && base<min && !hireMonth) base = min;
+      return 0.06*base;
+    }
+    if (r==='ipo') return Y[y].MRP;
+    return 0;
+  }
+  // начисления работодателя сверху (обычный порядок)
+  // Соц. кодекс ст. 251 п.2: база ОПВР не меньше 1 МЗП и не больше 50 МЗП
+  function opvrF(g, y){ var M=Y[y].MZP; return g>0 ? Y[y].OPVR*Math.min(Math.max(g,M),50*M) : 0; }
+  // Соц. кодекс ст. 245 п.1: объект СО (доход минус ОПВ) не меньше 1 МЗП и не больше 7 МЗП
+  function soF(g, y){ var M=Y[y].MZP; return g>0 ? 0.05*Math.min(Math.max(0.9*g,M),7*M) : 0; }
+  function emp(g, y, r){ return opvrF(g,y) + soF(g,y) + 0.03*g + sn(g,y,r); }
+
+  var SZLIM = {2026:300*4325, 2027:300*4693};
+  function szRows(){
+    var inc=S.szi, pay=0.04*Math.min(inc,SZLIM[2027]), out=[];
+    out.push({d:'01.01.2027', t:'Лимит дохода самозанятого', w:'300 МРП: <s>1 297 500</s> → 1 407 900 ₸ в месяц', st:'ok', good:true,
+      m:null, mt: inc>SZLIM[2027] ? 'ваш доход выше лимита' : 'можно зарабатывать больше',
+      own:'Режим самозанятого можно применять, пока доход за месяц не больше 300 МРП. Лимит растёт вместе с МРП. Нанимать работников на этом режиме нельзя.',
+      acc:'НК ст. 718 п. 2: граждане РК и кандасы, не ИП, без работников, доход за месяц не больше 300 МРП на 1 января, виды деятельности из перечня Правительства.',
+      src:'https://adilet.zan.kz/rus/docs/K2500000214'});
+    out.push({d:'с 2026', t:'Платежи самозанятого', w:'ИПН 0% + соцплатежи 4% с дохода', st:'now',
+      m:null, mt:'около '+fmt(pay)+' в месяц, ставки те же',
+      own:'Налог на доход 0%. С дохода платятся пенсионные взносы, соцотчисления и медстрахование, всего 4%. Всё считается и платится в специальном мобильном приложении до 25 числа следующего месяца.',
+      acc:'НК ст. 720: ИПН 0%, уплата до 25 числа. Соцкодекс ст. 101-1: ОПВ 1%, ОПВР 1%, СО 1% (СО с дохода не больше 7 МЗП). Закон об ОСМС ст. 28: ВОСМС 1%. Через интернет-платформу удерживает оператор (НК ст. 721).',
+      src:'https://adilet.zan.kz/rus/docs/K2300000224#z3103'});
+    return out;
+  }
+
+  // Подробный расчёт для бухгалтера: 2026 и 2027 за месяц
+  function accCalc(){
+    var r=S.reg, H='', row=function(n,a,b,cls){ return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+n+'</td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td><td>'+(Math.round(b-a)===0?'0':sgn(b-a))+'</td></tr>'; };
+    var head=function(t){ return '<tr><th>'+t+'</th><th>2026</th><th>2027</th><th>Разница</th></tr>'; };
+    if (r==='sz'){
+      var i6=Math.min(S.szi,SZLIM[2026]), i7=Math.min(S.szi,SZLIM[2027]);
+      H += head('Самозанятый, доход '+fmt(S.szi)+' в месяц');
+      H += row('ИПН 0% (НК ст. 720)',0,0)+row('ОПВ 1%',0.01*i6,0.01*i7)+row('ОПВР 1%',0.01*i6,0.01*i7)+row('СО 1%',0.01*i6,0.01*i7)+row('ВОСМС 1%',0.01*i6,0.01*i7)+row('Итого в месяц',0.04*i6,0.04*i7,'t');
+      H += '<tr><td colspan="4" style="text-align:left;color:var(--hint)">Доход для взносов не больше лимита режима: 1 297 500 ₸ (2026), 1 407 900 ₸ (2027). Соцкодекс ст. 101-1, Закон об ОСМС ст. 28.</td></tr>';
+      $('accTbl').innerHTML=H; return;
+    }
+    var n=S.emp?S.n:0, g=S.g, g7=(S.full&&g>0&&g<Y[2027].MZP)?Y[2027].MZP:g, ep=upr(r)&&S.ep;
+    if (n>0){
+      if (ep){
+        H += head('На одного сотрудника, единый платёж');
+        H += row('Оклад',g,g7)+row('ЕП 24,8% / 25,8%',Y[2026].EP*g,Y[2027].EP*g7,'t');
+      } else {
+        var y6={opv:0.1*g,vos:0.02*g,ipn:ipn(g,2026),opvr:opvrF(g,2026),so:soF(g,2026),oos:0.03*g,sn:sn(g,2026,r)};
+        var y7={opv:0.1*g7,vos:0.02*g7,ipn:ipn(g7,2027),opvr:opvrF(g7,2027),so:soF(g7,2027),oos:0.03*g7,sn:sn(g7,2027,r)};
+        H += head('На одного сотрудника в месяц');
+        H += row('Оклад',g,g7)+row('ОПВ 10%',y6.opv,y7.opv)+row('ВОСМС 2%',y6.vos,y7.vos)+row('ИПН 10% (вычет 129 750 / 140 790)',y6.ipn,y7.ipn);
+        H += row('На руки',g-y6.opv-y6.vos-y6.ipn,g7-y7.opv-y7.vos-y7.ipn,'t');
+        H += row('ОПВР 3,5% / 4,5%, не меньше чем с МЗП',y6.opvr,y7.opvr)+row('СО 5% × (оклад − ОПВ), не меньше чем с МЗП',y6.so,y7.so)+row('ООСМС 3%',y6.oos,y7.oos);
+        if (r==='too') H += row('Соцналог 6% × (оклад − ОПВ − ВОСМС), не меньше чем с 14 МРП',y6.sn,y7.sn);
+        if (r==='ipo') H += row('Соцналог ИП: 1 МРП за работника',y6.sn,y7.sn);
+        var e6=y6.opvr+y6.so+y6.oos+y6.sn, e7=y7.opvr+y7.so+y7.oos+y7.sn;
+        H += row('Расходы работодателя на сотрудника',g+e6,g7+e7,'t');
+      }
+      H += '<tr><td colspan="4" style="text-align:left;color:var(--hint)">'+(g7>g?'Оклад 2027 поднят до МЗП 110 000 ₸ (полная ставка). ':'')+'Сотрудников: '+n+'. За год на всех: разница × 12 × '+n+'.</td></tr>';
+    }
+    if (isIP(r)){
+      H += head('ИП за себя в месяц');
+      H += row('ОПВ 10% от 1 МЗП',8500,11000)+row('СО 5% от 1 МЗП',4250,5500)+row('ВОСМС 5% от 1,4 МЗП',5950,7700);
+      if (r==='ipo') H += row('Соцналог ИП за себя, 2 МРП',2*Y[2026].MRP,2*Y[2027].MRP);
+      H += row('Итого за себя', 18700+(r==='ipo'?2*Y[2026].MRP:0), 24200+(r==='ipo'?2*Y[2027].MRP:0),'t');
+    }
+    if (!H) H='<tr><td style="text-align:left;color:var(--hint)">Без сотрудников у ТОО на этом режиме расчёта по зарплате нет. Изменения по ставкам в таблице ниже.</td></tr>';
+    $('accTbl').innerHTML=H;
+  }
+  function rows(){
+    if (S.reg==='sz') return szRows();
+    var r=S.reg, n=S.emp?S.n:0, g=S.g, ep=upr(r)&&S.ep;
+    var g7 = (S.full && g>0 && g<Y[2027].MZP) ? Y[2027].MZP : g;
+    var out=[];
+    if (n>0){
+      var raise = g7-g;
+      out.push({d:'01.01.2027', t:'Минимальная зарплата', w:'<s>85 000</s> → 110 000 ₸', st:'ok',
+        m: raise>0 ? (raise*12*n*(ep?1:1.03)) : null,
+        mt: raise>0 ? (ep?'поднять оклады до 110 000 ₸':'оклады до 110 000 ₸, с ООСМС') : (S.full?'ваши оклады уже выше':'на неполной ставке можно меньше'),
+        own:'За полную ставку нельзя платить меньше 110 000 ₸ в месяц. Обновите трудовые договоры и штатное расписание с 1 января.',
+        acc:'Закон о республиканском бюджете на 2027-2029 годы (подписан 30.11.2026): МЗП 110 000 ₸, МРП 4 693 ₸. В расчёте прибавка к окладу плюс ООСМС 3% с прибавки; ОПВР, СО и соцналог в своих строках.',
+        src:'https://www.akorda.kz/ru/glavoy-gosudarstva-podpisan-zakon-respubliki-kazahstan-o-respublikanskom-byudzhete-na-2027-2029-gody-301022'});
+      if (!ep){
+        out.push({d:'01.01.2027', t:'ОПВР, пенсионные взносы работодателя', w:'<s>3,5%</s> → 4,5% от оклада', st:'ok',
+          m:(opvrF(g7,2027) - opvrF(g,2026))*12*n, mt:'на '+n+' чел.',
+          own:'Работодатель платит на 1% больше от каждого оклада, и не меньше чем с МЗП, даже на неполной ставке. За сотрудников, родившихся до 1975 года, ОПВР не платится.',
+          acc:'Социальный кодекс ст. 251: 3,5% с 2026, 4,5% с 01.01.2027, 5% с 2028; база не меньше 1 МЗП и не больше 50 МЗП (п. 2). Формула: (4,5% × max(оклад 2027; 110 000) − 3,5% × max(оклад 2026; 85 000)) × 12 × число сотрудников.',
+          src:'https://adilet.zan.kz/rus/docs/K2300000224#z3232'});
+        var dso=(soF(g7,2027)-soF(g,2026))*12*n;
+        out.push({d:'01.01.2027', t:'Соцотчисления (СО) 5%', w:'минимум <s>4 250</s> → 5 500 ₸ за работника', st:'ok',
+          m:dso, mt: Math.round(dso)===0 ? 'ставка та же, оклады выше минимума' : 'минимум растёт вместе с МЗП',
+          own:'Ставка не меняется, но СО платится не меньше чем с МЗП. При окладе примерно до 122 000 ₸ это 5 500 ₸ в месяц за человека.',
+          acc:'Социальный кодекс ст. 244: 5%; ст. 245 п. 1: объект (доход минус ОПВ) не меньше 1 МЗП и не больше 7 МЗП. Формула: 5% × max(оклад − ОПВ; МЗП).',
+          src:'https://adilet.zan.kz/rus/docs/K2300000224#z3113'});
+      }
+      if (r==='too'){
+        var dsn = (sn(g7,2027,r)-sn(g,2026,r))*12*n;
+        var minNow = 0.88*g7 < 14*Y[2027].MRP;
+        out.push({d:'с 2026', t:'Минимальный соцналог', w:'<s>3 633</s> → 3 942 ₸ за работника в месяц', st:'now',
+          m:dsn, mt: minNow ? 'оклад низкий, платите минимум' : 'минимум вас не касается: база выше 14 МРП',
+          own:'Соцналог 6%, но не меньше 3 942 ₸ в месяц за человека. При окладе от 110 000 ₸ на полной ставке минимум не нужен: база и так выше. Сумма в строке включает рост соцналога от новых окладов.',
+          acc:'НК ст. 556 п. 3: база от 1 ₸ до 14 МРП берётся как 14 МРП (кроме месяца приёма и увольнения). Ставка 6% (ст. 557), СО не вычитается (ст. 558). База = оклад − ОПВ − ВОСМС.',
+          src:'https://adilet.zan.kz/rus/docs/K2500000214#z9450', q:'q-sn'});
+      }
+      if (r==='ipo'){
+        out.push({d:'01.01.2027', t:'Соцналог ИП за работников', w:'1 МРП: <s>4 325</s> → 4 693 ₸ за человека', st:'ok',
+          m:(Y[2027].MRP-Y[2026].MRP)*12*n, mt:'на '+n+' чел.',
+          own:'ИП на общем режиме платит соцналог не с зарплаты, а фиксированно: 1 МРП в месяц за каждого работника. МРП вырос, сумма тоже.',
+          acc:'НК ст. 557: ИП на общеустановленном режиме платит 1 МРП за каждого работника в месяц; СО не вычитается (ст. 558).',
+          src:'https://adilet.zan.kz/rus/docs/K2500000214#z9471'});
+      }
+      if (ep){
+        out.push({d:'01.01.2027', t:'Ставка единого платежа', w:'<s>24,8%</s> → 25,8% от зарплаты', st:'ok',
+          m:(Y[2027].EP*g7 - Y[2026].EP*g)*12*n, mt:'всего в бюджет и фонды за год',
+          own:'Единый платёж растёт на 1%. Он включает и то, что раньше удерживалось из зарплаты. Проверьте, выгоден ли он вам при ваших окладах: расчёт ниже.',
+          acc:'НК ст. 820-823: 24,8% (2026), 25,8% (2027), 26,3% (2028). Заменяет ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС. Формула: (25,8% × оклад 2027 − 24,8% × оклад 2026) × 12 × число сотрудников.',
+          src:'https://adilet.zan.kz/rus/docs/K2500000214#z12988', q:'q-ep'});
+      } else {
+        var gain = ipn(g7,2026) - ipn(g7,2027);
+        out.push({d:'01.01.2027', t:'Базовый вычет 30 МРП', w:'<s>129 750</s> → 140 790 ₸ в месяц', st:'ok', good:true,
+          m:null, mt: gain>0 ? ('+'+fmt(gain)+' в месяц на руки каждому') : 'при таком окладе ИПН и так 0',
+          own:'С этой суммы не берут ИПН, поэтому сотрудники получат чуть больше на руки. Возьмите у каждого заявление на вычет: применяется только у одного работодателя.',
+          acc:'НК ст. 403: 30 МРП в месяц, не больше 360 МРП в год; ст. 437: по заявлению работника, у одного налогового агента. При едином платеже не применяется.',
+          src:'https://adilet.zan.kz/rus/docs/K2500000214#z6958'});
+      }
+    }
+    if (isIP(r)){
+      out.push({d:'01.01.2027', t:'Взносы ИП за себя', w:'<s>18 700</s> → 24 200 ₸ в месяц', st:'ok',
+        m:66000, mt:'+5 500 ₸ в месяц',
+        own:'ОПВ, СО и ВОСМС за себя считаются от МЗП и растут вместе с ней. Платите каждый месяц до 25 числа.',
+        acc:'ОПВ 10% от 1 МЗП (11 000), СО 5% от 1 МЗП (5 500), ВОСМС 5% от 1,4 МЗП (7 700). Социальный кодекс ст. 244, 249; Закон об ОСМС.',
+        src:'https://adilet.zan.kz/rus/docs/K2300000224#z3208'});
+    }
+    if (r==='ipo'){
+      out.push({d:'01.01.2027', t:'Соцналог ИП за себя', w:'2 МРП: <s>8 650</s> → 9 386 ₸ в месяц', st:'ok',
+        m:(Y[2027].MRP-Y[2026].MRP)*2*12, mt:'за год',
+        own:'Соцналог за себя на общем режиме фиксированный, 2 МРП в месяц.',
+        acc:'НК ст. 557: ИП на общеустановленном режиме платит соцналог 2 МРП за себя; СО не вычитается (ст. 558).',
+        src:'https://adilet.zan.kz/rus/docs/K2500000214#z9471'});
+    }
+    if (upr(r)){
+      out.push({d:'01.01.2027', t:'Лимит дохода для упрощёнки', w:'<s>2 595 000 000</s> → 2 815 800 000 ₸ в год', st:'ok', good:true,
+        m:null, mt:'можно заработать больше и остаться на упрощёнке',
+        own:'Лимит 600 000 МРП растёт вместе с МРП. Проверьте и запреты: нет ли у вас или учредителей второго бизнеса на спецрежиме.',
+        acc:'НК ст. 723: доход не больше 600 000 МРП; запреты: доля других юрлиц больше 25%, учредитель в другой фирме на спецрежиме, ИП учредитель ТОО на спецрежиме, НКО, СЭЗ, Астана Хаб, совместная деятельность.',
+        src:'https://adilet.zan.kz/rus/docs/K2500000214#z11859'});
+    } else {
+      out.push({d:'01.01.2027', t:'Порог постановки на НДС', w:'<s>43 250 000</s> → 46 930 000 ₸ оборота', st:'ok', good:true,
+        m:null, mt:'немного свободнее',
+        own:'Если вы ещё не на НДС и оборот близок к 45 млн ₸, следите за ним каждый месяц. После превышения встать на учёт нужно за 5 рабочих дней.',
+        acc:'НК ст. 99 п. 4 пп. 2: 10 000 МРП на 1 января; ст. 101 п. 3: заявление не позднее 5 рабочих дней со дня превышения; при крупной сделке до её совершения.',
+        src:'https://adilet.zan.kz/rus/docs/K2500000214#z1654'});
+      if (S.nds) out.pop();
+      if (S.nds) out.push({d:'01.01.2027', t:'НДС на лекарства и медуслуги', w:'<s>5%</s> → 10%', st:'ok',
+        m:null, mt:'если продаёте лекарства, медизделия или медуслуги',
+        own:'Пониженная ставка для медицины растёт вдвое. Остальные товары и услуги по-прежнему 16%. Пересчитайте цены и прайсы с 1 января.',
+        acc:'НК ст. 503 п. 2: 5% с 01.01.2026, 10% с 01.01.2027 для лекарств и медизделий из перечня Правительства и медуслуг по лицензии; освобождённые по ст. 474 не затрагиваются. Основная ставка 16% (п. 1), декларация раз в квартал до 15 числа второго месяца (ст. 504, 505).',
+        src:'https://adilet.zan.kz/rus/docs/K2500000214#z8609'});
+      if (r==='too') out.push({d:'01.01.2027', t:'КПН для школ, садиков, клиник', w:'<s>5%</s> → 10%', st:'ok',
+        m:null, mt:'если вы соцсфера: КПН вдвое больше',
+        own:'Касается ТОО, у которых не меньше 90% дохода от медицины, образования, спорта, культуры и других соцуслуг. Заложите вдвое больший КПН в план.',
+        acc:'НК ст. 357: 5% за 2026 год, 10% с 2027 года для социальной сферы; ст. 15: не меньше 90% совокупного годового дохода от указанной деятельности.',
+        src:'https://adilet.zan.kz/rus/docs/K2500000214#z6247'});
+      if (r==='too') out.push({d:'01.01.2027', t:'Новый план счетов', w:'приказ Минфина № 533 от 06.08.2026', st:'ok',
+        m:null, mt:'обновить 1С в январе',
+        own:'2026 год закрываете по старому плану счетов, 2027 ведёте по новому. Попросите бухгалтера обновить 1С.',
+        acc:'Приказ МФ РК от 06.08.2026 № 533, вводится с 01.01.2027: доходы и расходы по операционной, инвестиционной и финансовой деятельности; расходы по КПН на 7500; на 1070 цифровой тенге и электронные деньги.',
+        src:'https://adilet.zan.kz/rus/docs/V070004771_'});
+    }
+    out.push({d:'дата неизвестна', t:'Kaspi QR и терминалы', w:'банки будут сообщать о таких оплатах', st:'pr',
+      m:null, mt:'оборот станет виден налоговой',
+      own:'Пока это проект поправок. Уже сейчас банки сообщают суммы поступлений за месяц на счета ИП на спецрежиме. Доход в декларации должен совпадать с выпиской.',
+      acc:'Действует: НК ст. 55 (сведения банков). Проект поправок в НК: отдельные сведения о платежах через терминалы и QR. Не закон.',
+      src:'https://legalacts.egov.kz/npa/view?id=15902818'});
+    return out;
+  }
+
+  function stTag(s){ return s==='now'?'<span class="tag now">Действует</span>':(s==='pr'?'<span class="tag pr">Проект</span>':'<span class="tag ok">Принято</span>'); }
+
+  function render(){
+    var R = rows(), html='', tot=0, bits=[];
+    R.forEach(function(x,i){
+      var mm;
+      if (x.m!==null && x.m!==undefined){
+        tot += x.m;
+        if (Math.round(x.m)!==0) bits.push(x.t+': '+sgn(x.m));
+        mm = '<div class="m '+(x.m>0?'up':(x.m<0?'down':'neu'))+'">'+(Math.round(x.m)===0?'0 ₸':sgn(x.m)+' за год')+'<small>'+x.mt+'</small></div>';
+      } else mm = '<div class="m '+(x.good?'down':'neu')+'">'+x.mt+'</div>';
+      html += '<div class="tr" data-i="'+i+'"><div class="d">'+x.d+'</div><div class="w"><b>'+x.t+'</b><i>'+x.w+'</i></div>'+mm+'<div class="s">'+stTag(x.st)+'</div><div class="ar">›</div></div>'+
+        '<div class="more" id="mo'+i+'"><p class="own">'+x.own+'</p><p class="acc">'+x.acc+'</p><p>'+(x.q?'<a href="#'+x.q+'">Посчитать ниже ›</a> &nbsp; ':'')+'<a href="'+x.src+'" target="_blank" rel="noopener">Источник ›</a></p></div>';
+    });
+    $('rows').innerHTML = html;
+    $('tTot').textContent = sgn(tot);
+    $('rTot').textContent = fmt(tot) + ' за год';
+    if (S.reg==='sz'){
+      var pay=0.04*Math.min(S.szi,SZLIM[2027]);
+      $('rLbl').textContent='В 2027 году вы будете платить с дохода примерно';
+      $('rTot').textContent = fmt(pay) + ' в месяц';
+      $('rPer').textContent = '4% соцплатежей, налог на доход 0% · ставки как в 2026 году, вырос только лимит дохода';
+    } else {
+      $('rLbl').textContent='В 2027 году обязательные платежи и зарплаты вырастут примерно на';
+      $('rPer').textContent = 'это около ' + fmt(tot/12) + ' в месяц · ' + NAMES[S.reg] + (S.reg==='ipo'||S.reg==='too'?(S.nds?', плательщик НДС':', без НДС'):'') + (S.emp&&S.n>0?', сотрудников: '+S.n:', без сотрудников');
+    }
+    accCalc();
+    $('rBits').innerHTML = bits.map(function(b){return '<span>'+b+'</span>';}).join('');
+    todo();
+    calc1();
+  }
+
+  function todo(){
+    var r=S.reg, n=S.emp?S.n:0, g=S.g, L=[];
+    if (r==='sz'){
+      L.push('<b>Проверьте, что ваш вид деятельности</b> есть в перечне Правительства для самозанятых.');
+      L.push('<b>Следите за доходом:</b> не больше 1 407 900 ₸ в месяц, иначе режим самозанятого применять нельзя.');
+      if (S.szi>SZLIM[2027]) L.push('<b>Ваш доход выше лимита.</b> Обсудите с бухгалтером регистрацию ИП и подходящий режим.');
+      L.push('<b>Каждую оплату проводите через специальное мобильное приложение:</b> по нему считаются налог и взносы.');
+      L.push('<b>Работников нанимать нельзя:</b> для этого нужен ИП.');
+      $('todo').innerHTML = L.map(function(x){return '<li>'+x+'</li>';}).join('');
+      todoAcc(); return;
+    }
+    if (n>0 && S.full && g<Y[2027].MZP) L.push('<b>Поднимите оклады до 110 000 ₸</b> с 1 января и обновите трудовые договоры.');
+    if (isIP(r)) L.push('<b>Заложите +66 000 ₸</b> взносов за себя на год: 24 200 ₸ в месяц.');
+    if (upr(r)) L.push('<b>Проверьте запреты упрощёнки:</b> нет ли у вас или учредителей второго бизнеса на спецрежиме.');
+    if (upr(r) && n>0) L.push('<b>Решите до января:</b> единый платёж или обычный порядок. Посчитайте ниже, поменять в середине года нельзя.');
+    if (n>0 && !(upr(r)&&S.ep)) L.push('<b>Соберите заявления на вычет 30 МРП</b> и документы льготников: пенсионеров, инвалидов, студентов.');
+    if (r==='too') L.push('<b>Обновите 1С под новый план счетов</b> (приказ № 533), 2026 год закройте по старому.');
+    if (!upr(r) && !S.nds) L.push('<b>Следите за оборотом:</b> порог постановки на НДС 46 930 000 ₸ за год.');
+    if (!upr(r) && S.nds) L.push('<b>Если продаёте лекарства или медуслуги,</b> пересчитайте цены: НДС 10% с 1 января.');
+    if (r==='too' || r==='ipo') L.push('<b>Покупки у упрощенцев</b> на вычеты не берутся, в 2027 году так же, как в 2026-м (<a href="https://adilet.zan.kz/rus/docs/K2500000214#z5015" target="_blank" rel="noopener">НК ст. 286 пп. 16</a>). Когда заключаете договоры на 2027 год, сравнивайте цену с поставщиком на ОУР с учётом этого: каждые 100 000 ₸ покупок у упрощенца прибавляют к налогу примерно '+(r==='too'?'20 000 ₸':'10 000 ₸')+'. На 3 декабря 2026 года изменений нет: в проекте поправок на 2027 год эта норма не меняется, но до принятия её ещё могут поправить.');
+    L.push('<b>Сверьте доход с выпиской:</b> оплаты через Kaspi QR и терминал налоговая видит.');
+    $('todo').innerHTML = L.map(function(x){return '<li>'+x+'</li>';}).join('');
+    todoAcc();
+  }
+  function todoAcc(){
+    var r=S.reg, n=S.emp?S.n:0, ep=upr(r)&&S.ep, A=[];
+    var li=function(L){ $('todoAcc').innerHTML = L.map(function(x){return '<li>'+x+'</li>';}).join(''); };
+    if (r==='sz'){
+      A.push('<b>Лимит режима</b> с 01.01.2027: 1 407 900 ₸ в месяц (300 МРП), НК ст. 718.');
+      A.push('<b>Соцплатежи</b> без изменений: ОПВ 1%, ОПВР 1%, СО 1%, ВОСМС 1% с дохода; ИПН 0%.');
+      li(A); return;
+    }
+    A.push('<b>Обновите параметры в 1С:</b> МЗП 110 000 ₸, МРП 4 693 ₸'+(n>0&&!ep?', ОПВР 4,5%, вычет 30 МРП 140 790 ₸':'')+(n>0&&ep?', ставка ЕП 25,8%':'')+'.');
+    if (n>0) A.push('<b>Оклады ниже 110 000 ₸</b> на полной ставке поднимите с января; ОПВР и СО считайте не меньше чем с МЗП.');
+    if (n>0 && !ep) A.push('<b>Заявления на вычет 30 МРП</b> (у одного агента, НК ст. 437) и документы льготников: пенсионеры, инвалиды, студенты, родившиеся до 1975.');
+    if (upr(r) && n>0) A.push('<b>Единый платёж или обычный порядок</b> выберите до начала года: в течение года не меняется (НК ст. 820-823).');
+    if (r==='too') A.push('<b>Новый план счетов</b> (приказ МФ № 533 от 06.08.2026): 2026 год закройте по старому, 2027 ведите по новому; КПН на 7500.');
+    if (r==='too' && n>0) A.push('<b>Минимальный соцналог</b> 3 942 ₸ за работника (14 МРП, НК ст. 556 п. 3), кроме месяца приёма и увольнения.');
+    if (r==='ipo') A.push('<b>Соцналог ИП:</b> 2 МРП за себя (9 386 ₸) и 1 МРП за каждого работника (4 693 ₸), НК ст. 557.');
+    if (isIP(r)) A.push('<b>Взносы ИП за себя</b> с января: ОПВ 11 000, СО 5 500, ВОСМС 7 700, итого 24 200 ₸, до 25 числа.');
+    if (!upr(r) && S.nds) A.push('<b>Ставки НДС в справочниках:</b> лекарства, медизделия и медуслуги 10% с 01.01.2027 (НК ст. 503 п. 2), остальное 16%.');
+    if (!upr(r) && !S.nds) A.push('<b>Порог НДС</b> 46 930 000 ₸ (10 000 МРП): заявление не позднее 5 рабочих дней после превышения (НК ст. 101).');
+    if (r==='too' || r==='ipo') A.push('<b>Покупки у упрощенцев</b> не относите на вычеты: '+(r==='too'?'по КПН':'по ИПН ИП на ОУР')+' (<a href="https://adilet.zan.kz/rus/docs/K2500000214#z5015" target="_blank" rel="noopener">НК ст. 286 пп. 16</a>'+(r==='ipo'?', для ИП <a href="https://adilet.zan.kz/rus/docs/K2500000214#z6808" target="_blank" rel="noopener">ст. 393</a>':'')+'). Режим поставщика проверяйте на дату поставки: у товаров это дата передачи, у работ и услуг дата акта. Поставщик на ОУР без НДС обычно не обязан выписывать ЭСФ (<a href="https://adilet.zan.kz/rus/docs/K2500000214#z3651" target="_blank" rel="noopener">ст. 208 п. 1</a>), вычет по его поставкам подтверждается первичкой (<a href="https://adilet.zan.kz/rus/docs/K2500000214#z4434" target="_blank" rel="noopener">ст. 257 п. 4</a>).');
+    if (r==='too') A.push('<b>КПН соцсферы</b> 10% с 2027 года, если доход от соцдеятельности не меньше 90% (НК ст. 357, 15).');
+    li(A);
+  }
+
+  // Вопрос 1: стоимость сотрудника
+  function calc1(){
+    var g=num($('c1g')), r=(S.reg==='sz'?'ipu':S.reg), ep=upr(r)&&S.ep&&S.reg!=='sz';
+    $('c1r').value = NAMES[r] + (ep?', единый платёж':'');
+    var net, e, rowsH;
+    if (ep){
+      net = null; e = Y[2027].EP*g;
+      $('c1net').textContent = 'по долям в ставке ЕП';
+      $('c1emp').textContent = fmt(e); $('c1tot').textContent = fmt(g+e);
+      $('c1tbl').innerHTML = '<tr><th>Единый платёж</th><th>₸</th></tr><tr><td>25,8% × '+fmt(g)+'</td><td>'+fmt(e)+'</td></tr><tr><td colspan="2" style="text-align:left;color:var(--hint)">При едином платеже вычет 30 МРП не применяется. Сколько из ЕП удерживать из оклада, зависит от долей ИПН, ОПВ и ВОСМС в ставке.</td></tr>';
+      $('c1v').innerHTML = '<b>Вывод для владельца:</b> при едином платеже сверху оклада закладывайте около 26%.';
+    } else {
+      var opv=0.1*g, vos=0.02*g, i=ipn(g,2027);
+      net = g-opv-vos-i; e = emp(g,2027,r);
+      var opvr=opvrF(g,2027), so=soF(g,2027), oos=0.03*g, s=sn(g,2027,r);
+      $('c1net').textContent = fmt(net); $('c1emp').textContent = fmt(e); $('c1tot').textContent = fmt(g+e);
+      $('c1tbl').innerHTML = '<tr><th>Удерживается из оклада</th><th>₸</th></tr><tr><td>ОПВ 10%</td><td>'+fmt(opv)+'</td></tr><tr><td>ВОСМС 2%</td><td>'+fmt(vos)+'</td></tr><tr><td>ИПН 10% × (оклад − ОПВ − ВОСМС − 140 790)</td><td>'+fmt(i)+'</td></tr>'+
+        '<tr><th>Сверху платит работодатель</th><th>₸</th></tr><tr><td>ОПВР 4,5%, не меньше чем с МЗП</td><td>'+fmt(opvr)+'</td></tr><tr><td>СО 5% × (оклад − ОПВ), не меньше чем с МЗП</td><td>'+fmt(so)+'</td></tr><tr><td>ООСМС 3%</td><td>'+fmt(oos)+'</td></tr>'+
+        (r==='too'?'<tr><td>Соцналог 6% × (оклад − ОПВ − ВОСМС), не меньше чем с 14 МРП</td><td>'+fmt(s)+'</td></tr>':'')+
+        (r==='ipo'?'<tr><td>Соцналог ИП: 1 МРП за работника</td><td>'+fmt(s)+'</td></tr>':'')+
+        (upr(r)?'<tr><td>Соцналог на упрощёнке не платится (ст. 555)</td><td>0 ₸</td></tr>':'')+
+        '<tr class="t"><td>Всего расходы</td><td>'+fmt(g+e)+'</td></tr>';
+      $('c1v').innerHTML = '<b>Вывод для владельца:</b> сверху оклада закладывайте около '+(g?Math.round(e/g*1000)/10:0).toString().replace('.',',')+'% на налоги и взносы работодателя.';
+    }
+    var t = 'Расчёт на 2027 год ('+NAMES[r]+'): оклад '+fmt(g)+(net!==null?', на руки '+fmt(net):'')+', сверху платит работодатель '+fmt(e)+', всего расходы '+fmt(g+e)+' в месяц. Подробнее: '+location.href.split('#')[0]+'#q-cost';
+  }
+
+  // Вопрос 2: ЕП
+  function calc2(){
+    var g=num($('c2g'));
+    var a = 0.12*g + ipn(g,2027) + opvrF(g,2027) + soF(g,2027) + 0.03*g, b = Y[2027].EP*g, d=(a-b)*12;
+    $('c2a').textContent = fmt(a); $('c2b').textContent = fmt(b);
+    $('c2d').textContent = (d>=0?'ЕП дешевле на ':'обычный дешевле на ')+fmt(Math.abs(d));
+    $('c2f').textContent = 'Обычный порядок: ОПВ 10% + ВОСМС 2% + ИПН ('+fmt(ipn(g,2027))+') + ОПВР 4,5% + СО 5% × (оклад − ОПВ) + ООСМС 3%. ЕП: 25,8% × оклад. Точка равенства около 201 000 ₸.';
+    $('c2v').textContent = d>=0 ? 'При окладе '+fmt(g)+' единый платёж выгоднее.' : 'При окладе '+fmt(g)+' обычный порядок выгоднее.';
+    var t='Сравнение на 2027 год, упрощёнка, оклад '+fmt(g)+': обычный порядок '+fmt(a)+' в месяц, единый платёж '+fmt(b)+'. '+$('c2v').textContent+' Поменять порядок в середине года нельзя. Подробнее: '+location.href.split('#')[0]+'#q-ep';
+    SHARE.ep=t;
+  }
+
+  // Вопрос 3: минимальный соцналог
+  function calc3(){
+    var g=num($('c3g')), hm=$('c3m').checked, base=0.88*g, min=14*Y[2027].MRP;
+    var pay = sn(g,2027,'too',hm), six=0.06*base;
+    $('c3a').textContent = fmt(base); $('c3b').textContent = fmt(six); $('c3c').textContent = fmt(pay);
+    var v;
+    if (g===0) v='Если доход за месяц не начислен, минимума нет.';
+    else if (hm) v='В месяц приёма или увольнения минимум не применяется: платите 6% от базы.';
+    else if (base<min) v='База ниже 14 МРП (65 702 ₸), поэтому соцналог платится с минимума: доплата '+fmt(pay-six)+' в месяц, около '+fmt((pay-six)*12)+' за год.';
+    else v='База выше 14 МРП, минимум не применяется.';
+    $('c3v').textContent = v;
+    var t='Соцналог 2027, оклад '+fmt(g)+': платить '+fmt(pay)+' в месяц. '+v+' Подробнее: '+location.href.split('#')[0]+'#q-sn';
+    SHARE.sn=t;
+  }
+
+  var SHARE = {};
+  var COPY = {
+    cost:'Налоговый кодекс РК, ст. 403 (базовый вычет 30 МРП), ст. 556 и 557 (соцналог 6%, минимум 14 МРП), ст. 558 (СО не вычитается): https://adilet.zan.kz/rus/docs/K2500000214\nСоциальный кодекс РК (ОПВ 10%, ОПВР 4,5% с 2027, СО 5%): https://adilet.zan.kz/rus/docs/K2300000224\nЗакон об ОСМС (ВОСМС 2%, ООСМС 3%): https://adilet.zan.kz/rus/docs/Z1500000405',
+    ep:'Налоговый кодекс РК, ст. 820-823: единый платёж 24,8% (2026), 25,8% (2027), 26,3% (2028); заменяет ИПН, ОПВ, ОПВР, СО, ВОСМС, ООСМС; для упрощённой декларации и КХ; порядок не меняется в течение года. https://adilet.zan.kz/rus/docs/K2500000214',
+    sn:'Налоговый кодекс РК, ст. 556 п. 3: «В случае если объект налогообложения … составляет за календарный месяц сумму от одного теңге до 14-кратного месячного расчетного показателя, действующего на первое число этого календарного месяца, то объект налогообложения определяется исходя из 14-кратного месячного расчетного показателя». Не применяется в месяц приёма и увольнения. https://adilet.zan.kz/rus/docs/K2500000214'
+  };
+  function toast(t){ var el=$('toast'); el.textContent=t; el.classList.add('on'); setTimeout(function(){el.classList.remove('on');},1800); }
+  document.querySelectorAll('[data-share]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = SHARE[b.getAttribute('data-share')] || '';
+      if (navigator.share && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) { navigator.share({text:t}).catch(function(){}); return; }
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){toast('Расчёт скопирован, вставьте его в сообщение');},function(){toast('Не удалось скопировать');});
+      else toast('Не удалось скопировать');
+    });
+  });
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = COPY[b.getAttribute('data-copy')];
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){toast('Скопировано');},function(){toast('Не удалось скопировать');});
+      else toast('Не удалось скопировать');
+    });
+  });
+
+  // события
+  function pick(groupId, attr, cb){
+    $(groupId).addEventListener('click', function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      $(groupId).querySelectorAll('button').forEach(function(x){x.classList.toggle('on', x===b);});
+      cb(b.getAttribute(attr));
+    });
+  }
+  function sync(){
+    S.reg = S.kind==='sz' ? 'sz' : (S.kind==='ip' ? (S.rej==='upr'?'ipu':'ipo') : (S.rej==='upr'?'tou':'too'));
+    $('biz').style.display = S.kind==='sz' ? 'none' : '';
+    $('szBox').style.display = S.kind==='sz' ? '' : 'none';
+    $('qnds').style.display = S.rej==='our' ? '' : 'none';
+    $('numEmp').textContent = S.rej==='our' ? '4' : '3';
+    $('empBox').style.display = S.emp ? '' : 'none';
+    $('qep').style.display = S.rej==='upr' ? '' : 'none';
+    render();
+  }
+  pick('kind','data-k',function(v){ S.kind=v; sync(); });
+  pick('rej','data-j',function(v){ S.rej=v; if (v==='upr'){ S.nds=false; $('nds').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-v')==='0');}); } sync(); });
+  pick('nds','data-v',function(v){ S.nds = v==='1'; sync(); });
+  pick('emp','data-v',function(v){ S.emp = v==='1'; sync(); });
+  $('szi').addEventListener('input',function(){ S.szi=num(this); render(); });
+  $('szi').addEventListener('blur',function(){ nice(this); });
+  pick('ep','data-e',function(v){ S.ep = v==='1'; render(); });
+  $('n').addEventListener('input',function(){ S.n=Math.min(500,num(this)); render(); });
+  $('g').addEventListener('input',function(){ S.g=Math.min(600000,num(this)); render(); });
+  $('g').addEventListener('blur',function(){ nice(this); });
+  $('full').addEventListener('change',function(){ S.full=this.checked; render(); });
+  $('rows').addEventListener('click',function(e){
+    var tr=e.target.closest('.tr'); if(!tr || e.target.closest('a')) return;
+    tr.classList.toggle('open'); $('mo'+tr.getAttribute('data-i')).classList.toggle('open');
+  });
+  ['c1g','c2g','c3g'].forEach(function(id){
+    $(id).addEventListener('input',function(){ if(num(this)>600000) this.value='600 000'; id==='c1g'?calc1():(id==='c2g'?calc2():calc3()); });
+    $(id).addEventListener('blur',function(){ nice(this); });
+  });
+  $('c3m').addEventListener('change',calc3);
+  document.querySelector('.mode').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+    document.body.classList.toggle('acc', b.getAttribute('data-m')==='acc');
+    try{ localStorage.setItem('esd-mode', b.getAttribute('data-m')); }catch(_){}
+  });
+  try{ if(localStorage.getItem('esd-mode')==='acc') document.querySelector('.mode [data-m=acc]').click(); }catch(_){}
+
+  render(); calc2(); calc3();
+})();
+</script>
+</body>
+</html>
