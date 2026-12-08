@@ -379,7 +379,7 @@ function CTEXT(){var L=["Расчёт больничного (2027)"],M=document
  L.push((M==="n"?"Зарплата на руки: ":"Оклад до налогов: ")+document.getElementById("sal").value+" ₸");
  var ac=document.getElementById("acc");if(ac&&ac.value)L.push("Начислено за 12 месяцев: "+ac.value+" ₸");
  L.push(TX(document.getElementById("span")));L.push("");L.push("Итог:");
- [].forEach.call(out.querySelectorAll(".res > div"),function(d){var b=d.querySelector("b"),sp=d.querySelector("span");L.push("• "+TX(b)+": "+(sp?TX(sp):""))});var lm=out.querySelector(".lml");if(lm)L.push(TX(lm));
+ [].forEach.call(out.querySelectorAll(".res > div"),function(d){var b=d.querySelector("b"),sp=d.querySelector("span");L.push("• "+TX(b)+": "+(sp?TX(sp):""))});[].forEach.call(out.querySelectorAll(".lml,p.hint"),function(e){L.push(TX(e))});
  L.push("");L.push("Как посчитали:");var n=0,note="";
  [].forEach.call(st.querySelectorAll("tr"),function(tr){var td=tr.querySelectorAll("td");if(td.length<2){L.push(TX(td[0])+":");return}function TB(el,keep){var c=el.cloneNode(true);[].forEach.call(c.querySelectorAll("br"),function(b){b.replaceWith(" ")});var sb=c.querySelector(".sub"),st2=sb?TX(sb):"";[].forEach.call(c.querySelectorAll(".sub"),function(e){e.remove()});return[TX(c),st2]}var l=TB(td[0]),v=TB(td[1]);L.push(l[0]+": "+v[0]+(l[1]?" ("+l[1]+")":""))});var hp=st.querySelector("p.hint");if(hp)note=TX(hp);
  if(note)L.push(note);L.push("");L.push("Расчёт примерный. Посчитано на "+location.origin+location.pathname);return L.join("\n")}
@@ -422,6 +422,7 @@ function run(){
  if(b>Date.UTC(2027,11,31))h+='<p class="hint" style="margin-top:8px!important">Календарь 2028 года ещё не утверждён: январь 2028 посчитан без переносов и по МРП 2027 года.</p>';
  var CPD=MS.filter(function(q){return q.raw>q.cap}),CAPV=MS[0].cap;
  h+=CPD.length?'<p class="lml lim">Больше '+F(CAPV)+' ₸ в месяц больничный не платят (лимит 25 МРП). '+(one?'В вашем расчёте лимит сработал.':'Лимит сработал за '+CPD.map(function(q){return MR[q.m]}).join(', ')+'.')+'</p>':'<p class="lml ok">Меньше лимита '+F(CAPV)+' ₸ в месяц (25 МРП): больничный оплатят полностью.</p>';
+ if(one&&L.raw<=L.cap&&S/L.WD>A+0.5)h+='<p class="hint" style="margin-top:8px!important">Меньше обычного, потому что больничный считают по среднему за год ('+F(A)+' ₸ в день), а день по окладу в '+MP[L.m]+' стоит '+F(S/L.WD)+' ₸.</p>';
  out.innerHTML=h;
  function R(l,v,c){return '<tr'+(c?' class="'+c+'"':'')+'><td>'+l+'</td><td>'+v+'</td></tr>'}
  var x=['<table class="ctab">'];
