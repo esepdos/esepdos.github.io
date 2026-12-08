@@ -163,7 +163,7 @@ td.m{color:var(--red);font-weight:600}td.p{color:#13675e;font-weight:600}
 .cexp li b.t{display:block;color:var(--ink)}
 .cexp .lim{background:var(--warnbg);color:#5a3d0c;border-radius:8px;padding:2px 6px}
 .cexp .ok{background:var(--tealbg);color:#0f4f48;border-radius:8px;padding:2px 6px}
-.cpy{font:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--teal);border:0;border-radius:12px;padding:10px 16px;cursor:pointer;margin-top:4px}.cpy:hover{filter:brightness(1.08)}.cpy.ok{background:#0f4f48}.cexp li.hint{list-style:none;margin-left:-22px}
+.cpy{font:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--teal);border:0;border-radius:12px;padding:10px 16px;cursor:pointer;margin-top:4px}.cpy:hover{filter:brightness(1.08)}.cpy.ok{background:#0f4f48}.lml{margin:8px 0 0!important;font-size:14.5px;font-weight:600;border-radius:10px;padding:8px 12px}.lml.lim{background:var(--warnbg);color:#5a3d0c}.lml.ok{background:var(--tealbg);color:#0f4f48}.cexp li.hint{list-style:none;margin-left:-22px}
 .cexp .mh{font-weight:700;color:var(--teal);margin-top:4px}
 @media (min-width:860px){.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.cexp{margin-top:0;border-top:0;padding-top:0;border-left:1px dashed var(--line);padding-left:20px;position:sticky;top:76px}}
 </style>
@@ -379,7 +379,7 @@ function CTEXT(){var L=["Расчёт больничного (2027)"],M=document
  L.push((M==="n"?"Зарплата на руки: ":"Оклад до налогов: ")+document.getElementById("sal").value+" ₸");
  var ac=document.getElementById("acc");if(ac&&ac.value)L.push("Начислено за 12 месяцев: "+ac.value+" ₸");
  L.push(TX(document.getElementById("span")));L.push("");L.push("Итог:");
- [].forEach.call(out.querySelectorAll(".res > div"),function(d){var b=d.querySelector("b"),sp=d.querySelector("span");L.push("• "+TX(b)+": "+(sp?TX(sp):""))});
+ [].forEach.call(out.querySelectorAll(".res > div"),function(d){var b=d.querySelector("b"),sp=d.querySelector("span");L.push("• "+TX(b)+": "+(sp?TX(sp):""))});var lm=out.querySelector(".lml");if(lm)L.push(TX(lm));
  L.push("");L.push("Как посчитали:");var n=0,note="";
  [].forEach.call(st.querySelectorAll("li"),function(li){if(li.classList.contains("hint")){note=TX(li);return}
   var mh=li.querySelector(".mh"),t=li.querySelector("b.t"),c=li.cloneNode(true);[].forEach.call(c.querySelectorAll(".mh,b.t"),function(e){e.remove()});
@@ -422,6 +422,8 @@ function run(){
  else h+='<div class="big"><b>'+F(TOT)+' ₸</b><span>больничный до налогов, придёт в дни зарплаты</span></div><div><b>'+W+'</b><span>'+PL(W)+' оплатят</span></div><div><b>'+F(A)+' ₸</b><span>средний заработок за день</span></div>';
  h+='</div>';
  if(b>Date.UTC(2027,11,31))h+='<p class="hint" style="margin-top:8px!important">Календарь 2028 года ещё не утверждён: январь 2028 посчитан без переносов и по МРП 2027 года.</p>';
+ var CPD=MS.filter(function(q){return q.raw>q.cap}),CAPV=MS[0].cap;
+ h+=CPD.length?'<p class="lml lim">Больше '+F(CAPV)+' ₸ в месяц больничный не платят (лимит 25 МРП). '+(one?'В вашем расчёте лимит сработал.':'Лимит сработал за '+CPD.map(function(q){return MR[q.m]}).join(', ')+'.')+'</p>':'<p class="lml ok">Меньше лимита '+F(CAPV)+' ₸ в месяц (25 МРП): больничный оплатят полностью.</p>';
  out.innerHTML=h;
  var x=[],n=1;
  if(M==="n")x.push('<li><b class="t">Ваш оклад до налогов</b>Чтобы на руки приходило '+F(V)+' ₸, оклад должен быть около <b>'+F(S)+' ₸</b>: из него удерживают ОПВ 10%, ВОСМС 2% и ИПН 10% с вычетом 30 МРП. Дальше считаем от оклада.</li>');
@@ -430,8 +432,7 @@ function run(){
  x.push('<li><b class="t">Сколько дней оплатят</b>Болезнь '+N+' '+PLN(N,'день','дня','дней')+' по календарю. Не оплачиваются '+OFF+' '+PLN(OFF,'выходной','выходных','выходных')+(HL.length?' и '+HL.length+' '+PLN(HL.length,'праздник','праздника','праздников')+': '+hs.join(", "):'')+'. Оплатят <b>'+W+' '+PL(W)+'</b>.</li>');
  MS.forEach(function(q){
   var pre=one?'':'<div class="mh">'+MI[q.m]+' '+q.y+'</div>';
-  x.push('<li>'+pre+'<b class="t">Больничный по среднему</b>'+F(A)+' × '+q.ws+' = '+F(q.raw)+' ₸.</li>');
-  x.push('<li><b class="t">Лимит за месяц</b>Больше 25 МРП не платят: 25 × '+F(MRP(q.y))+' = '+F(q.cap)+' ₸. '+(q.raw>q.cap?'<span class="lim">Сработал лимит: вместо '+F(q.raw)+' ₸ выплатят '+F(q.cap)+' ₸.</span>':'<span class="ok">Меньше лимита: выплатят полностью, '+F(q.raw)+' ₸.</span>')+'</li>');
+  x.push('<li>'+pre+'<b class="t">Больничный с учётом лимита</b>'+F(A)+' × '+q.ws+' = '+F(q.raw)+' ₸. Лимит 25 МРП: 25 × '+F(MRP(q.y))+' = '+F(q.cap)+' ₸ в месяц. '+(q.raw>q.cap?'<span class="lim">Сработал лимит: вместо '+F(q.raw)+' ₸ выплатят '+F(q.cap)+' ₸.</span>':'<span class="ok">Меньше лимита: выплатят полностью, '+F(q.raw)+' ₸.</span>')+'</li>');
   x.push('<li><b class="t">Что придёт за '+MR[q.m]+'</b>В '+MP[q.m]+' '+q.WD+' '+PL(q.WD)+', отработано '+(q.WD-q.ws)+'. Зарплата за них: '+F(S)+' × '+(q.WD-q.ws)+' ÷ '+q.WD+' = '+F(q.sal)+' ₸. Плюс больничный '+F(q.ben)+' ₸. Всего до налогов <b>'+F(q.g)+' ₸</b>, на руки около <b>'+F(net(q.g))+' ₸</b> (обычно '+F(NS)+').</li>')});
  x.push('<li class="hint">На руки: минус ОПВ 10%, ВОСМС 2% и ИПН 10% с вычетом 30 МРП, если других вычетов нет. Работодатель может доплатить разницу до оклада, но не обязан.</li>');
  st.innerHTML=x.join("");CP(true);
