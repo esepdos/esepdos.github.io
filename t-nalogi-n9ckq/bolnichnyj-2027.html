@@ -385,9 +385,12 @@ function run(){
  ms.forEach(function(q){var WD=WDM(q[0],q[1]),ws=0;for(t=a;t<=b;t+=DAY){var dd=new Date(t);if(dd.getUTCFullYear()===q[0]&&dd.getUTCMonth()===q[1]&&T(t)==="w")ws++}
   var raw=A*ws,cap=25*MRP(q[0]),ben=Math.min(raw,cap),sal=S*(WD-ws)/WD,g=sal+ben;TOT+=ben;MS.push({y:q[0],m:q[1],WD:WD,ws:ws,raw:raw,cap:cap,ben:ben,sal:sal,g:g})});
  var one=MS.length===1,L=MS[0];
- var h='<div class="res"><div class="big"><b>'+F(TOT)+' ₸</b><span>больничный до налогов, придёт в день зарплаты</span></div>';
- if(one)h+='<div><b>'+F(net(L.g))+' ₸</b><span>на руки за '+MR[L.m]+' вместе с зарплатой</span></div><div><b>'+F(NS)+' ₸</b><span>обычно на руки за полный месяц</span></div>';
- else h+='<div><b>'+W+'</b><span>'+PL(W)+' оплатят</span></div><div><b>'+F(A)+' ₸</b><span>средний заработок за день</span></div>';
+ var BN=0;MS.forEach(function(q){BN+=q.g?q.ben*net(q.g)/q.g:0});
+ var h='<div class="res">';
+ if(M==="n"&&one)h+='<div class="big"><b>'+F(net(L.g))+' ₸</b><span>на руки за '+MR[L.m]+': больничный и зарплата вместе</span></div><div><b>≈ '+F(BN)+' ₸</b><span>больничный на руки ('+F(TOT)+' ₸ до налогов)</span></div><div><b>'+F(NS)+' ₸</b><span>обычно на руки за полный месяц</span></div>';
+ else if(M==="n")h+='<div class="big"><b>≈ '+F(BN)+' ₸</b><span>больничный на руки за все месяцы ('+F(TOT)+' ₸ до налогов), придёт в дни зарплаты</span></div><div><b>'+W+'</b><span>'+PL(W)+' оплатят</span></div><div><b>'+F(NS)+' ₸</b><span>обычно на руки за полный месяц</span></div>';
+ else if(one)h+='<div class="big"><b>'+F(TOT)+' ₸</b><span>больничный до налогов, придёт в день зарплаты</span></div><div><b>'+F(net(L.g))+' ₸</b><span>на руки за '+MR[L.m]+' вместе с зарплатой</span></div><div><b>'+F(NS)+' ₸</b><span>обычно на руки за полный месяц</span></div>';
+ else h+='<div class="big"><b>'+F(TOT)+' ₸</b><span>больничный до налогов, придёт в дни зарплаты</span></div><div><b>'+W+'</b><span>'+PL(W)+' оплатят</span></div><div><b>'+F(A)+' ₸</b><span>средний заработок за день</span></div>';
  h+='</div>';
  if(b>Date.UTC(2027,11,31))h+='<p class="hint" style="margin-top:8px!important">Календарь 2028 года ещё не утверждён: январь 2028 посчитан без переносов и по МРП 2027 года.</p>';
  out.innerHTML=h;
