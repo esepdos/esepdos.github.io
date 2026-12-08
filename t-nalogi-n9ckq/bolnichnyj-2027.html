@@ -145,6 +145,16 @@ td.m{color:var(--red);font-weight:600}td.p{color:#13675e;font-weight:600}
 .mode label{flex:1;margin:0!important;text-align:center;font-size:14px;font-weight:600;padding:8px 6px;border-radius:9px;cursor:pointer;color:var(--hint)}
 .mode input{position:absolute;opacity:0;width:1px;height:1px}
 .mode label:has(input:checked){background:#fff;color:var(--teal);box-shadow:0 1px 4px rgba(18,22,28,.12)}
+.cal{border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+.chd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.chd span{font-weight:700}
+.chd button{font:inherit;font-size:20px;width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--teal);cursor:pointer}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.cwd span{font-size:12px;color:var(--hint);text-align:center;padding:2px 0}
+.cd{font:inherit;font-size:15px;height:38px;border-radius:9px;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:0}
+.cd.o{color:#9aa3ad}.cd.h{background:#fdecec;color:var(--red)}
+.cd.in{background:var(--tealbg);color:#0f4f48}.cd.in.o{color:#7d8790;text-decoration:line-through}.cd.in.h{background:#fdecec;color:var(--red);text-decoration:line-through}
+.cd.e{background:var(--teal)!important;color:#fff!important;text-decoration:none!important}.cd.td{box-shadow:inset 0 0 0 1.5px var(--teal)}
+.clg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--hint);margin-top:8px}.clg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.clg .lh{background:#fdecec}.clg .lo{background:var(--bg)}.clg .li{background:var(--tealbg)}
 .span{margin:8px 0 0!important;font-size:14.5px;color:#2b323b;background:var(--bg);border-radius:10px;padding:8px 12px}
 .cexp{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
 .cexp h3{font-size:16px;margin:0 0 8px}
@@ -197,10 +207,11 @@ td.m{color:var(--red);font-weight:600}td.p{color:#13675e;font-weight:600}
     <label for="sal" id="sallbl">Зарплата в месяц на руки, ₸</label>
     <input id="sal" inputmode="numeric" placeholder="например, 300 000" autocomplete="off">
     <p class="hint" id="salhint">Сколько обычно приходит на карту за полный месяц.</p>
-    <div class="row">
-      <div><label for="d1">Первый день болезни</label><input id="d1" type="date" value="2027-04-05" min="2027-01-01" max="2027-12-31"></div>
-      <div><label for="d2">Последний день</label><input id="d2" type="date" value="2027-04-16" min="2027-01-01" max="2028-01-31"></div>
-    </div>
+    <label>Дни болезни</label>
+    <input id="d1" type="hidden" value=""><input id="d2" type="hidden" value="">
+    <div class="cal" id="cal"><div class="chd"><button type="button" id="cpv" aria-label="Предыдущий месяц">‹</button><span id="ctt"></span><button type="button" id="cnx" aria-label="Следующий месяц">›</button></div>
+    <div class="cg cwd"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="cg" id="cgr"></div>
+    <div class="clg"><span><i class="lh"></i>праздник</span><span><i class="lo"></i>выходной</span><span><i class="li"></i>дни болезни</span></div></div>
     <p class="span" id="span"></p>
     <details><summary>Зарплата за последние 12 месяцев менялась?</summary>
       <label for="acc">Начислено зарплаты за 12 месяцев до болезни (до налогов), ₸</label>
@@ -366,7 +377,9 @@ function run(){
  document.getElementById("sallbl").textContent=M==="n"?"Зарплата в месяц на руки, ₸":"Оклад в месяц до налогов, ₸";
  document.getElementById("salhint").textContent=M==="n"?"Сколько обычно приходит на карту за полный месяц.":"Сумма по трудовому договору, до удержаний.";
  if(v1&&v2&&P(v2)>=P(v1)&&P(v2)-P(v1)<400*DAY){var a0=P(v1),b0=P(v2),n0=0,w0=0,t0;for(t0=a0;t0<=b0;t0+=DAY){n0++;if(T(t0)==="w")w0++}var f1=new Date(a0),f2=new Date(b0);document.getElementById("span").innerHTML=((f1.getUTCMonth()===f2.getUTCMonth()&&f1.getUTCFullYear()===f2.getUTCFullYear())?'С '+f1.getUTCDate()+' по '+DM(b0):'С '+DM(a0)+' по '+DM(b0))+': '+n0+' '+PLN(n0,'день','дня','дней')+', из них <b>'+w0+' '+PLN(w0,'рабочий','рабочих','рабочих')+'</b>.'}
- if(!V||!v1||!v2){out.innerHTML='';st.innerHTML='<li class="hint" style="list-style:none;margin-left:-22px">Введите зарплату, и здесь появится расчёт по шагам.</li>';return}
+ if(v1&&!v2)document.getElementById("span").innerHTML='Первый день: '+DM(P(v1))+'. Теперь нажмите последний день болезни.';
+ if(!v1)document.getElementById("span").innerHTML='Нажмите в календаре первый день болезни, потом последний.';
+ if(!V||!v1||!v2){out.innerHTML='';st.innerHTML='<li class="hint" style="list-style:none;margin-left:-22px">Укажите зарплату и дни болезни, и здесь появится расчёт по шагам.</li>';return}
  var a=P(v1),b=P(v2);
  function err(t){out.innerHTML='<p class="err">'+t+'</p>';st.innerHTML='';document.getElementById("span").innerHTML=''}
  if(a<Date.UTC(2027,0,1)||a>Date.UTC(2027,11,31))return err('Первый день болезни должен быть в 2027 году.');
@@ -402,16 +415,30 @@ function run(){
  MS.forEach(function(q){
   var pre=one?'':'<div class="mh">'+MI[q.m]+' '+q.y+'</div>';
   x.push('<li>'+pre+'<b class="t">Больничный по среднему</b>'+F(A)+' × '+q.ws+' = '+F(q.raw)+' ₸.</li>');
-  x.push('<li><b class="t">Лимит за месяц</b>Больше 25 МРП не платят: 25 × '+F(MRP(q.y))+' = '+F(q.cap)+' ₸. '+(q.raw>q.cap?'<span class="lim">'+F(q.raw)+' больше лимита, поэтому заплатят только '+F(q.cap)+' ₸.</span>':'<span class="ok">'+F(q.raw)+' меньше лимита, платят полностью.</span>')+'</li>');
+  x.push('<li><b class="t">Лимит за месяц</b>Больше 25 МРП не платят: 25 × '+F(MRP(q.y))+' = '+F(q.cap)+' ₸. '+(q.raw>q.cap?'<span class="lim">Сработал лимит: вместо '+F(q.raw)+' ₸ выплатят '+F(q.cap)+' ₸.</span>':'<span class="ok">Меньше лимита: выплатят полностью, '+F(q.raw)+' ₸.</span>')+'</li>');
   x.push('<li><b class="t">Что придёт за '+MR[q.m]+'</b>В '+MP[q.m]+' '+q.WD+' '+PL(q.WD)+', отработано '+(q.WD-q.ws)+'. Зарплата за них: '+F(S)+' × '+(q.WD-q.ws)+' ÷ '+q.WD+' = '+F(q.sal)+' ₸. Плюс больничный '+F(q.ben)+' ₸. Всего до налогов <b>'+F(q.g)+' ₸</b>, на руки около <b>'+F(net(q.g))+' ₸</b> (обычно '+F(NS)+').</li>')});
  x.push('<li class="hint">На руки: минус ОПВ 10%, ВОСМС 2% и ИПН 10% с вычетом 30 МРП, если других вычетов нет. Работодатель может доплатить разницу до оклада, но не обязан.</li>');
  st.innerHTML=x.join("");
 }
 function fmt(e){var el=e.target,v=el.value.replace(/[^0-9]/g,"");el.value=v?(+v).toString().replace(/\B(?=(\d{3})+(?!\d))/g," "):""}
 ["sal","acc"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",function(e){fmt(e);run()})});
-["d1","d2"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("change",run);el.addEventListener("click",function(){try{if(el.showPicker)el.showPicker()}catch(e){}})});
+var CA=null,CB=null,now=new Date(),T0=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),CY=2027,CM=0;
+if(T0>=Date.UTC(2027,0,1)&&T0<=Date.UTC(2027,11,31)){CA=T0;CM=now.getMonth()}
+function iso(t){return new Date(t).toISOString().slice(0,10)}
+function sync(){document.getElementById("d1").value=CA===null?"":iso(CA);document.getElementById("d2").value=CB===null?"":iso(CB);run()}
+function cdraw(){document.getElementById("ctt").textContent=MI[CM]+" "+CY;var f=Date.UTC(CY,CM,1),fd=(new Date(f).getUTCDay()+6)%7,h="",t;
+ for(var i=0;i<fd;i++)h+='<span></span>';
+ for(t=f;new Date(t).getUTCMonth()===CM;t+=DAY){var k=T(t),c="cd"+(k==="o"?" o":k==="h"?" h":""),hi=CB===null?CA:CB;
+  if(CA!==null&&t>=CA&&t<=hi)c+=" in";if(t===CA||t===CB)c+=" e";if(t===T0)c+=" td";
+  var d=new Date(t),hn=HN[CY+"-"+("0"+(CM+1)).slice(-2)+"-"+("0"+d.getUTCDate()).slice(-2)]||"";
+  h+='<button type="button" class="'+c+'" data-t="'+t+'"'+(hn?' title="'+hn+'"':'')+'>'+d.getUTCDate()+'</button>'}
+ var g=document.getElementById("cgr");g.innerHTML=h;
+ [].forEach.call(g.querySelectorAll("button"),function(el){el.onclick=function(){var v=+el.getAttribute("data-t");
+  if(CA===null||CB!==null){if(v>Date.UTC(2027,11,31))return;CA=v;CB=null}else if(v<CA){CA=v}else{CB=v}cdraw();sync()}})}
+document.getElementById("cpv").onclick=function(){if(CY===2027&&CM===0)return;CM--;if(CM<0){CM=11;CY--}cdraw()};
+document.getElementById("cnx").onclick=function(){if(CY===2028)return;CM++;if(CM>11){CM=0;CY++}cdraw()};
+cdraw();sync();
 [].forEach.call(document.querySelectorAll('input[name="mode"]'),function(r){r.addEventListener("change",run)});
-run();
 })();
 </script>
 </body>
