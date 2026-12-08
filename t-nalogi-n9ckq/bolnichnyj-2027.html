@@ -145,7 +145,7 @@ td.m{color:var(--red);font-weight:600}td.p{color:#13675e;font-weight:600}
 .mode label{flex:1;margin:0!important;text-align:center;font-size:14px;font-weight:600;padding:8px 6px;border-radius:9px;cursor:pointer;color:var(--hint)}
 .mode input{position:absolute;opacity:0;width:1px;height:1px}
 .mode label:has(input:checked){background:#fff;color:var(--teal);box-shadow:0 1px 4px rgba(18,22,28,.12)}
-.cal{border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+.dwrap{position:relative}.df{position:relative}.df input{padding:10px 36px 10px 10px;font-size:16px}.dic{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:34px;height:38px;border:0;background:transparent;color:var(--hint);cursor:pointer;border-radius:9px;display:flex;align-items:center;justify-content:center}.dic:hover{color:var(--teal)}.df input.bad{border-color:var(--red)}.cal{position:absolute;z-index:20;top:100%;left:0;margin-top:6px;width:330px;max-width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff;box-shadow:0 8px 24px rgba(18,22,28,.16)}.cal.r{left:auto;right:0}.cal[hidden]{display:none}
 .chd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.chd span{font-weight:700}
 .chd button{font:inherit;font-size:20px;width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--teal);cursor:pointer}
 .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.cwd span{font-size:12px;color:var(--hint);text-align:center;padding:2px 0}
@@ -207,11 +207,11 @@ td.m{color:var(--red);font-weight:600}td.p{color:#13675e;font-weight:600}
     <label for="sal" id="sallbl">Зарплата в месяц на руки, ₸</label>
     <input id="sal" inputmode="numeric" placeholder="например, 300 000" autocomplete="off">
     <p class="hint" id="salhint">Сколько обычно приходит на карту за полный месяц.</p>
-    <label>Дни болезни</label>
     <input id="d1" type="hidden" value=""><input id="d2" type="hidden" value="">
-    <div class="cal" id="cal"><div class="chd"><button type="button" id="cpv" aria-label="Предыдущий месяц">‹</button><span id="ctt"></span><button type="button" id="cnx" aria-label="Следующий месяц">›</button></div>
+    <div class="dwrap" id="dwrap"><div class="row"><div><label for="f1">Первый день болезни</label><div class="df"><input id="f1" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" autocomplete="off" maxlength="10"><button type="button" class="dic" id="i1" aria-label="Открыть календарь"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div></div><div><label for="f2">Последний день</label><div class="df"><input id="f2" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" autocomplete="off" maxlength="10"><button type="button" class="dic" id="i2" aria-label="Открыть календарь"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div></div></div>
+    <div class="cal" id="cal" hidden><div class="chd"><button type="button" id="cpv" aria-label="Предыдущий месяц">‹</button><span id="ctt"></span><button type="button" id="cnx" aria-label="Следующий месяц">›</button></div>
     <div class="cg cwd"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="cg" id="cgr"></div>
-    <div class="clg"><span><i class="lh"></i>праздник</span><span><i class="lo"></i>выходной</span><span><i class="li"></i>дни болезни</span></div></div>
+    <div class="clg"><span><i class="lh"></i>праздник</span><span><i class="lo"></i>выходной</span><span><i class="li"></i>дни болезни</span></div></div></div>
     <p class="span" id="span"></p>
     <details><summary>Зарплата за последний год менялась? (повышение, премии)</summary>
       <label for="acc">Сумма начислений за 12 месяцев до болезни, до налогов, ₸</label>
@@ -377,8 +377,8 @@ function run(){
  document.getElementById("sallbl").textContent=M==="n"?"Зарплата в месяц на руки, ₸":"Оклад в месяц до налогов, ₸";
  document.getElementById("salhint").textContent=M==="n"?"Сколько обычно приходит на карту за полный месяц.":"Сумма по трудовому договору, до удержаний.";
  if(v1&&v2&&P(v2)>=P(v1)&&P(v2)-P(v1)<400*DAY){var a0=P(v1),b0=P(v2),n0=0,w0=0,t0;for(t0=a0;t0<=b0;t0+=DAY){n0++;if(T(t0)==="w")w0++}var f1=new Date(a0),f2=new Date(b0);document.getElementById("span").innerHTML=((f1.getUTCMonth()===f2.getUTCMonth()&&f1.getUTCFullYear()===f2.getUTCFullYear())?'С '+f1.getUTCDate()+' по '+DM(b0):'С '+DM(a0)+' по '+DM(b0))+': '+n0+' '+PLN(n0,'день','дня','дней')+', из них <b>'+w0+' '+PLN(w0,'рабочий','рабочих','рабочих')+'</b>.'}
- if(v1&&!v2)document.getElementById("span").innerHTML='Первый день: '+DM(P(v1))+'. Теперь нажмите последний день болезни.';
- if(!v1)document.getElementById("span").innerHTML='Нажмите в календаре первый день болезни, потом последний.';
+ if(v1&&!v2)document.getElementById("span").innerHTML='Первый день: '+DM(P(v1))+'. Теперь укажите последний день болезни.';
+ if(!v1)document.getElementById("span").innerHTML='Укажите первый и последний день болезни: напечатайте или выберите в календаре.';
  if(!V||!v1||!v2){out.innerHTML='';st.innerHTML='<li class="hint" style="list-style:none;margin-left:-22px">Укажите зарплату и дни болезни, и здесь появится расчёт по шагам.</li>';return}
  var a=P(v1),b=P(v2);
  function err(t){out.innerHTML='<p class="err">'+t+'</p>';st.innerHTML='';document.getElementById("span").innerHTML=''}
@@ -422,10 +422,14 @@ function run(){
 }
 function fmt(e){var el=e.target,v=el.value.replace(/[^0-9]/g,"");el.value=v?(+v).toString().replace(/\B(?=(\d{3})+(?!\d))/g," "):""}
 ["sal","acc"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",function(e){fmt(e);run()})});
-var CA=null,CB=null,now=new Date(),T0=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),CY=2027,CM=0;
-if(T0>=Date.UTC(2027,0,1)&&T0<=Date.UTC(2027,11,31)){CA=T0;CM=now.getMonth()}
+var CA=null,CB=null,now=new Date(),T0=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),CY=2027,CM=0,TG=1,MINT=Date.UTC(2027,0,1),MAXT=Date.UTC(2028,0,31);
+if(T0>=MINT&&T0<=Date.UTC(2027,11,31)){CA=T0;CM=now.getMonth()}
+var cal=document.getElementById("cal"),F1=document.getElementById("f1"),F2=document.getElementById("f2");
 function iso(t){return new Date(t).toISOString().slice(0,10)}
+function dmy(t){var d=new Date(t);return("0"+d.getUTCDate()).slice(-2)+"."+("0"+(d.getUTCMonth()+1)).slice(-2)+"."+d.getUTCFullYear()}
+function pdmy(v){var m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(v);if(!m)return null;var t=Date.UTC(+m[3],m[2]-1,+m[1]),d=new Date(t);if(d.getUTCDate()!==+m[1]||d.getUTCMonth()!==m[2]-1)return null;return(t<MINT||t>MAXT)?null:t}
 function sync(){document.getElementById("d1").value=CA===null?"":iso(CA);document.getElementById("d2").value=CB===null?"":iso(CB);run()}
+function fill(){F1.value=CA===null?"":dmy(CA);F2.value=CB===null?"":dmy(CB);F1.classList.remove("bad");F2.classList.remove("bad")}
 function cdraw(){document.getElementById("ctt").textContent=MI[CM]+" "+CY;var f=Date.UTC(CY,CM,1),fd=(new Date(f).getUTCDay()+6)%7,h="",t;
  for(var i=0;i<fd;i++)h+='<span></span>';
  for(t=f;new Date(t).getUTCMonth()===CM;t+=DAY){var k=T(t),c="cd"+(k==="o"?" o":k==="h"?" h":""),hi=CB===null?CA:CB;
@@ -433,11 +437,25 @@ function cdraw(){document.getElementById("ctt").textContent=MI[CM]+" "+CY;var f=
   var d=new Date(t),hn=HN[CY+"-"+("0"+(CM+1)).slice(-2)+"-"+("0"+d.getUTCDate()).slice(-2)]||"";
   h+='<button type="button" class="'+c+'" data-t="'+t+'"'+(hn?' title="'+hn+'"':'')+'>'+d.getUTCDate()+'</button>'}
  var g=document.getElementById("cgr");g.innerHTML=h;
- [].forEach.call(g.querySelectorAll("button"),function(el){el.onclick=function(){var v=+el.getAttribute("data-t");
-  if(CA===null||CB!==null){if(v>Date.UTC(2027,11,31))return;CA=v;CB=null}else if(v<CA){CA=v}else{CB=v}cdraw();sync()}})}
-document.getElementById("cpv").onclick=function(){if(CY===2027&&CM===0)return;CM--;if(CM<0){CM=11;CY--}cdraw()};
-document.getElementById("cnx").onclick=function(){if(CY===2028)return;CM++;if(CM>11){CM=0;CY++}cdraw()};
-cdraw();sync();
+ [].forEach.call(g.querySelectorAll("button"),function(el){el.onclick=function(e){e.stopPropagation();var v=+el.getAttribute("data-t");
+  if(TG===1){if(v>Date.UTC(2027,11,31))return;CA=v;if(CB!==null&&CB<CA)CB=null;fill();sync();copen(2)}
+  else{if(CA===null||v<CA){CA=v;CB=null;fill();sync();cdraw();return}CB=v;fill();sync();cclose()}}})}
+function copen(n){TG=n;var t=n===1?CA:(CB!==null?CB:CA);if(t!==null){var d=new Date(t);CY=d.getUTCFullYear();CM=d.getUTCMonth()}cal.classList.toggle("r",n===2);cal.hidden=false;cdraw()}
+function cclose(){cal.hidden=true}
+[[F1,1],[F2,2]].forEach(function(p){var el=p[0],n=p[1];
+ el.addEventListener("click",function(){copen(n)});
+ el.addEventListener("focus",function(){copen(n)});
+ el.addEventListener("input",function(){var v=el.value.replace(/[^0-9]/g,"").slice(0,8);el.value=v.length>4?v.slice(0,2)+"."+v.slice(2,4)+"."+v.slice(4):v.length>2?v.slice(0,2)+"."+v.slice(2):v;
+  el.classList.remove("bad");function clr(){if(n===1)CA=null;else CB=null;sync()}if(el.value.length<10){clr();return}var t=pdmy(el.value);if(t===null){el.classList.add("bad");clr();return}
+  if(n===1){CA=t;if(CB!==null&&CB<CA)CB=null}else{if(CA!==null&&t<CA){el.classList.add("bad");clr();return}CB=t}
+  var d=new Date(t);CY=d.getUTCFullYear();CM=d.getUTCMonth();cdraw();sync();if(n===1){F2.focus()}else{cclose()}});
+ el.addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Tab")cclose()})});
+document.getElementById("i1").onclick=function(e){e.stopPropagation();F1.focus();copen(1)};
+document.getElementById("i2").onclick=function(e){e.stopPropagation();F2.focus();copen(2)};
+document.addEventListener("click",function(e){if(!document.getElementById("dwrap").contains(e.target))cclose()});
+document.getElementById("cpv").onclick=function(e){e.stopPropagation();if(CY===2027&&CM===0)return;CM--;if(CM<0){CM=11;CY--}cdraw()};
+document.getElementById("cnx").onclick=function(e){e.stopPropagation();if(CY===2028)return;CM++;if(CM>11){CM=0;CY++}cdraw()};
+fill();cdraw();sync();
 [].forEach.call(document.querySelectorAll('input[name="mode"]'),function(r){r.addEventListener("change",run)});
 })();
 </script>
