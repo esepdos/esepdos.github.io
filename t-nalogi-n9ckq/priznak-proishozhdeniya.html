@@ -143,12 +143,12 @@ main{padding-bottom:24px}
   <div class="box gm">
     <h2>Главное за минуту</h2>
     <ol>
-      <li><b>Купили товар в Казахстане и перепродаёте:</b> признак 5. <a href="#p5">подробнее ↓</a></li>
-      <li><b>Сами ввезли из-за рубежа:</b> признак 1 или 2, и нужен номер декларации на товары или заявления о ввозе. <a href="#p12">подробнее ↓</a></li>
-      <li><b>Произвели сами в Казахстане:</b> обычно признак 4. <a href="#p34">подробнее ↓</a></li>
-      <li><b>Работы и услуги:</b> всегда признак 6, не 5. <a href="#p6">подробнее ↓</a></li>
-      <li><b>Товар на виртуальном складе:</b> ЭСФ выписывается только через модуль «Виртуальный склад», признак подставится сам. <a href="#vs">подробнее ↓</a></li>
-      <li><b>Режим не важен:</b> правило одно для упрощёнки, общего режима и плательщиков НДС. <a href="#risk">подробнее ↓</a></li>
+      <li><b>Купили товар в Казахстане и перепродаёте:</b> признак 5. <a href="#p5">про признак 5 ↓</a></li>
+      <li><b>Сами ввезли из-за рубежа:</b> признак 1 или 2, и нужен номер декларации на товары или заявления о ввозе. <a href="#p12">про ввоз ↓</a></li>
+      <li><b>Произвели сами в Казахстане:</b> обычно признак 4. <a href="#p34">про производство ↓</a></li>
+      <li><b>Работы и услуги:</b> всегда признак 6, не 5. <a href="#p6">про услуги ↓</a></li>
+      <li><b>Товар на виртуальном складе:</b> ЭСФ выписывается только через модуль «Виртуальный склад», признак подставится сам. <a href="#vs">про склад ↓</a></li>
+      <li><b>Режим не важен:</b> правило одно для упрощёнки, общего режима и плательщиков НДС. <a href="#risk">чем рискуете ↓</a></li>
     </ol>
   </div>
   <div class="box">
@@ -202,5 +202,35 @@ main{padding-bottom:24px}
 
 
 <script>document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var el=document.getElementById(a.getAttribute("href").slice(1));if(!el)return;el.classList.remove("hl-on");void el.offsetWidth;el.classList.add("hl-on");setTimeout(function(){el.classList.remove("hl-on")},4100)});</script>
+<!--gm-js--><style>
+.gm-soft{animation:gmsoft 2.4s ease-out}
+@keyframes gmsoft{0%,40%{box-shadow:0 0 0 3px rgba(31,158,144,.4)}100%{box-shadow:0 0 0 3px rgba(31,158,144,0)}}
+tr.gm-soft,tbody.gm-soft{animation:gmrow 2.4s ease-out}
+@keyframes gmrow{0%,40%{background:#e8f6f4}100%{background:transparent}}
+.gm-back{position:fixed;left:12px;bottom:14px;z-index:40;font:inherit;font-size:14px;font-weight:700;color:#fff;background:var(--teal);border:0;border-radius:999px;padding:10px 14px;box-shadow:0 6px 18px rgba(18,22,28,.25);cursor:pointer;animation:gmin .25s ease-out}
+@keyframes gmin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media print{.gm-back{display:none}}
+</style>
+<script>
+(function(){
+var h=[].filter.call(document.querySelectorAll('h2'),function(x){return x.textContent.indexOf('Главное за минуту')>=0})[0];if(!h)return;
+var box=h.parentElement,back=null,from=null,lock=0;
+function hideBack(){if(back){back.remove();back=null}}
+function soft(el){el.classList.remove('gm-soft','hl-on');void el.offsetWidth;el.classList.add('gm-soft');setTimeout(function(){el.classList.remove('gm-soft')},2500)}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function go(el,done){lock=Date.now()+1600;var r=el.getBoundingClientRect(),vh=window.innerHeight,y0=window.pageYOffset,y=y0+r.top;
+ y=r.height<vh*0.6?y-(vh-r.height)/2:y-90;y=Math.max(0,Math.min(y,document.documentElement.scrollHeight-vh));
+ var d=y-y0,T=800,t0=Date.now();
+ var iv=setInterval(function(){var p=Math.min(1,(Date.now()-t0)/T);window.scrollTo(0,y0+d*ease(p));if(p>=1){clearInterval(iv);if(done)done()}},16)}
+[].forEach.call(box.querySelectorAll('a[href^="#"]'),function(a){
+ var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+ a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();from=a.closest('li')||a;hideBack();
+  var shown=false;go(t,function(){if(!shown){shown=true;soft(t)}});
+  back=document.createElement('button');back.type='button';back.className='gm-back';back.textContent='↑ К главному';
+  back.onclick=function(){hideBack();var f=from,s2=false;go(f,function(){if(!s2){s2=true;soft(f)}})};document.body.appendChild(back)});
+});
+window.addEventListener('scroll',function(){if(back&&Date.now()>lock&&box.getBoundingClientRect().bottom>60)hideBack()},{passive:true});
+})();
+</script><!--/gm-js-->
 </body>
 </html>

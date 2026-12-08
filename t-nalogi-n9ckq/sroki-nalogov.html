@@ -189,14 +189,14 @@ main{padding-bottom:24px}
   <div class="box gm">
     <h2>Главное за минуту</h2>
     <ol>
-      <li><b>Упрощёнка (910), ИП и ТОО:</b> декларация раз в полгода, сдать до 15 августа и 15 февраля, налог заплатить до 25 августа и 25 февраля. <a href="#d910">подробнее ↓</a></li>
-      <li><b>ИП за себя:</b> пенсионные взносы, соцотчисления и медстраховка каждый месяц до 25 числа следующего месяца. <a href="#vznosy">подробнее ↓</a></li>
-      <li><b>Есть работники (любой режим):</b> налоги и взносы с зарплаты до 25 числа следующего месяца, отчёт по форме 200 раз в квартал до 15 числа второго месяца. <a href="#zp">подробнее ↓</a></li>
-      <li><b>ИП на общем режиме:</b> декларация 220 до 31 марта, ИПН до 10 апреля, соцналог за себя 2 МРП каждый месяц, форма 200 раз в квартал. <a href="#ipour">подробнее ↓</a></li>
-      <li><b>ТОО на общем режиме:</b> декларация по КПН до 31 марта, налог до 10 апреля. Авансы по КПН платят не все. <a href="#kpn">подробнее ↓</a></li>
-      <li><b>Плательщик НДС:</b> декларация раз в квартал до 15 числа второго месяца, налог до 25 числа. <a href="#nds">подробнее ↓</a></li>
+      <li><b>Упрощёнка (910), ИП и ТОО:</b> декларация раз в полгода, сдать до 15 августа и 15 февраля, налог заплатить до 25 августа и 25 февраля. <a href="#d910">сроки 910 ↓</a></li>
+      <li><b>ИП за себя:</b> пенсионные взносы, соцотчисления и медстраховка каждый месяц до 25 числа следующего месяца. <a href="#vznosy">таблица взносов ↓</a></li>
+      <li><b>Есть работники (любой режим):</b> налоги и взносы с зарплаты до 25 числа следующего месяца, отчёт по форме 200 раз в квартал до 15 числа второго месяца. <a href="#zp">таблица по зарплате ↓</a></li>
+      <li><b>ИП на общем режиме:</b> декларация 220 до 31 марта, ИПН до 10 апреля, соцналог за себя 2 МРП каждый месяц, форма 200 раз в квартал. <a href="#ipour">сроки 220 ↓</a></li>
+      <li><b>ТОО на общем режиме:</b> декларация по КПН до 31 марта, налог до 10 апреля. Авансы по КПН платят не все. <a href="#kpn">сроки КПН ↓</a></li>
+      <li><b>Плательщик НДС:</b> декларация раз в квартал до 15 числа второго месяца, налог до 25 числа. <a href="#nds">сроки НДС ↓</a></li>
       <li><b>Налоговый календарь на 2027 год:</b> все сроки по месяцам, с переносами с выходных. <a href="/t-nalogi-n9ckq/kalendar-2027.html">открыть ›</a></li>
-      <li><b>Срок выпал на выходной:</b> переносится на ближайший рабочий день. <a href="#vyh">подробнее ↓</a></li>
+      <li><b>Срок выпал на выходной:</b> переносится на ближайший рабочий день. <a href="#vyh">выходные и штраф ↓</a></li>
     </ol>
   </div>
   <div class="box">
@@ -285,5 +285,35 @@ main{padding-bottom:24px}
 
 
 <script>document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var el=document.getElementById(a.getAttribute("href").slice(1));if(!el)return;el.classList.remove("hl-on");void el.offsetWidth;el.classList.add("hl-on");setTimeout(function(){el.classList.remove("hl-on")},4100)});</script>
+<!--gm-js--><style>
+.gm-soft{animation:gmsoft 2.4s ease-out}
+@keyframes gmsoft{0%,40%{box-shadow:0 0 0 3px rgba(31,158,144,.4)}100%{box-shadow:0 0 0 3px rgba(31,158,144,0)}}
+tr.gm-soft,tbody.gm-soft{animation:gmrow 2.4s ease-out}
+@keyframes gmrow{0%,40%{background:#e8f6f4}100%{background:transparent}}
+.gm-back{position:fixed;left:12px;bottom:14px;z-index:40;font:inherit;font-size:14px;font-weight:700;color:#fff;background:var(--teal);border:0;border-radius:999px;padding:10px 14px;box-shadow:0 6px 18px rgba(18,22,28,.25);cursor:pointer;animation:gmin .25s ease-out}
+@keyframes gmin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media print{.gm-back{display:none}}
+</style>
+<script>
+(function(){
+var h=[].filter.call(document.querySelectorAll('h2'),function(x){return x.textContent.indexOf('Главное за минуту')>=0})[0];if(!h)return;
+var box=h.parentElement,back=null,from=null,lock=0;
+function hideBack(){if(back){back.remove();back=null}}
+function soft(el){el.classList.remove('gm-soft','hl-on');void el.offsetWidth;el.classList.add('gm-soft');setTimeout(function(){el.classList.remove('gm-soft')},2500)}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function go(el,done){lock=Date.now()+1600;var r=el.getBoundingClientRect(),vh=window.innerHeight,y0=window.pageYOffset,y=y0+r.top;
+ y=r.height<vh*0.6?y-(vh-r.height)/2:y-90;y=Math.max(0,Math.min(y,document.documentElement.scrollHeight-vh));
+ var d=y-y0,T=800,t0=Date.now();
+ var iv=setInterval(function(){var p=Math.min(1,(Date.now()-t0)/T);window.scrollTo(0,y0+d*ease(p));if(p>=1){clearInterval(iv);if(done)done()}},16)}
+[].forEach.call(box.querySelectorAll('a[href^="#"]'),function(a){
+ var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+ a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();from=a.closest('li')||a;hideBack();
+  var shown=false;go(t,function(){if(!shown){shown=true;soft(t)}});
+  back=document.createElement('button');back.type='button';back.className='gm-back';back.textContent='↑ К главному';
+  back.onclick=function(){hideBack();var f=from,s2=false;go(f,function(){if(!s2){s2=true;soft(f)}})};document.body.appendChild(back)});
+});
+window.addEventListener('scroll',function(){if(back&&Date.now()>lock&&box.getBoundingClientRect().bottom>60)hideBack()},{passive:true});
+})();
+</script><!--/gm-js-->
 </body>
 </html>
