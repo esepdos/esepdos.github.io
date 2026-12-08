@@ -217,7 +217,7 @@
   .kal .wk button.hol{background:#d9483b;color:#fff;font-weight:700;box-shadow:none}
   .kal .wk button.dop{background:#fff;color:#d9483b;font-weight:700;box-shadow:inset 0 0 0 2px #d9483b}
   .kal .wk button.we:not(.hol):not(.dop){color:#d9483b}
-  .kal .wk button[title]{cursor:help}
+  .kal .wk button[data-tip]{cursor:pointer}.tipx{position:fixed;z-index:100;display:none;max-width:260px;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:7px 10px;border-radius:9px;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
   .lg2{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:#2b323b;margin:4px 0 2px}
   .lg2 span{display:flex;align-items:center;gap:7px}
   .lg2 i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:28px;height:24px;border-radius:7px;font-weight:700;font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -367,6 +367,15 @@ show(/^20(26|27)$/.test(h)?h:(/^20(26|27)$/.test(def)?def:'2027'));
 s.addEventListener('change',function(){show(s.value);history.replaceState(null,'','#'+s.value)});
 document.getElementById('kprint').addEventListener('click',function(){window.print()});
 })();
+</script>
+<script>
+(function(){var tip=document.createElement("div");tip.className="tipx";tip.setAttribute("role","tooltip");document.body.appendChild(tip);
+var MG={"Январь":"января","Февраль":"февраля","Март":"марта","Апрель":"апреля","Май":"мая","Июнь":"июня","Июль":"июля","Август":"августа","Сентябрь":"сентября","Октябрь":"октября","Ноябрь":"ноября","Декабрь":"декабря"};
+[].forEach.call(document.querySelectorAll(".kal .wk button[title]"),function(b){var mc=b.closest(".mc"),h=mc&&mc.querySelector("h3"),m=h?MG[h.textContent.trim()]:"";b.setAttribute("data-tip",(m?b.textContent.trim()+" "+m+": ":"")+b.title);b.removeAttribute("title")});
+function show(b){tip.textContent=b.getAttribute("data-tip");tip.style.display="block";var r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,x=Math.max(8,Math.min(r.left+r.width/2-w/2,innerWidth-w-8)),y=r.top-h-8;if(y<70)y=r.bottom+8;tip.style.left=x+"px";tip.style.top=y+"px"}
+function hide(){tip.style.display="none"}
+function on(e){var b=e.target.closest&&e.target.closest("[data-tip]");if(b)show(b);else hide()}
+document.addEventListener("mouseover",on);document.addEventListener("click",on,true);addEventListener("scroll",hide,{passive:true});addEventListener("resize",hide)})();
 </script>
 </body>
 </html>
