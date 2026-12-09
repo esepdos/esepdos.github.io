@@ -71,3 +71,4 @@ html[data-theme=dark] .leg{color:var(--ink)!important}
 html[data-theme=dark] a.calc,html[data-theme=dark] .ql span{color:#0f2440!important}
 html[data-theme=dark] main [style*="color:#2b323b"],html[data-theme=dark] main [style*="color:#12161c"]{color:var(--ink)!important}
 html[data-theme=dark] .out>div,html[data-theme=dark] .stats>div{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)}
+html[data-theme=dark] .who button,html[data-theme=dark] .too button{border-color:var(--line)!important}html[data-theme=dark] .who button[aria-pressed="true"],html[data-theme=dark] .too button[aria-pressed="true"]{background:#1e3350!important;border-color:#7fa6d6!important;color:#fff!important}
