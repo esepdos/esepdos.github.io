@@ -80,3 +80,7 @@ html[data-theme=dark] [style*="#fff6d6"]{background:#33290c!important;color:#f3d
 html[data-theme=dark] .cta-wa a{color:var(--teal)!important}
 html[data-theme=dark] .cta-wa svg{color:var(--teal);fill:var(--teal)}
 .hero .lead{margin-left:0!important}
+/* Скриншоты приложения: днём светлые, ночью тёмные */
+.shot .sd{display:none!important}
+html[data-theme=dark] .shot .sl{display:none!important}
+html[data-theme=dark] .shot .sd{display:block!important}
