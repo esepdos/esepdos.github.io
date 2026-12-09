@@ -116,6 +116,12 @@ main{padding-bottom:24px}
 .kto{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px;font-size:14px;color:var(--hint)}
 .kto a{font-weight:600;color:var(--teal);background:#fff;border:1.5px solid #cfe7e3;border-radius:999px;padding:7px 13px;text-decoration:none}
 .kto a:hover,.kto a:focus-visible{background:var(--tealbg);border-color:var(--teal)}
+.box details.acc{margin:0!important;border:0!important;padding:0!important}
+.acc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:18px;font-weight:700;color:var(--ink)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:after{content:'+';color:var(--teal);font-size:26px;font-weight:600;line-height:1}
+.acc[open] summary:after{content:'−'}
+.acc[open] summary{margin-bottom:8px}
 #ip,#rab,#too{scroll-margin-top:84px}
 html{scroll-behavior:smooth}
 </style>
@@ -143,17 +149,17 @@ html{scroll-behavior:smooth}
     <p><b>Коротко:</b> удобнее всего платить в приложении своего банка, в разделе налогов и бюджетных платежей. Получатель и коды там уже подставлены: вы выбираете, что платите, за какой месяц, и вводите сумму.</p>
     <p class="vyvod"><b>Главное:</b> указывайте месяц, <b>за который</b> платите, а не месяц оплаты. В январе вы платите за декабрь. Квитанцию сохраняйте.</p>
   </div>
-  <div class="box" id="ip">
-    <h2>ИП без работников</h2>
+  <div class="box" id="ip"><details class="acc">
+    <summary>ИП без работников</summary>
     <ol>
       <li><b>Взносы за себя: каждый месяц до 25 числа</b> за прошлый месяц. Это 4 платежа: пенсионные взносы (ОПВ), пенсионные взносы работодателя (ОПВР), соцотчисления (СО) и медстраховка (ВОСМС). <a href="/t-nalogi-n9ckq/vznosy-ip-2027.html">Сколько платить в 2027 году ›</a></li>
       <li>В приложении банка найдите раздел налогов и выберите взносы ИП за себя. Укажите месяц, за который платите, и сумму по каждому из 4 взносов.</li>
       <li><b>Налог на упрощёнке</b> платят два раза в год, после отчёта 910: выберите ИПН и введите сумму из отчёта.</li>
       <li><b>ИП на общем режиме</b> платит ещё соцналог и ИПН. Суммы и сроки: <a href="/t-nalogi-n9ckq/kalendar-2027.html">налоговый календарь ›</a></li>
     </ol>
-  </div>
-  <div class="box" id="rab">
-    <h2>Есть работники: ИП или ТОО</h2>
+  </details></div>
+  <div class="box" id="rab"><details class="acc">
+    <summary>Есть работники: ИП или ТОО</summary>
     <ol>
       <li><b>До 25 числа</b> платите налоги и взносы с зарплаты за прошлый месяц.</li>
       <li><b>Налоги с зарплаты:</b> ИПН, удержанный у работников, и соцналог, если вы на общем режиме.</li>
@@ -161,11 +167,11 @@ html{scroll-behavior:smooth}
       <li>Если вы выбрали <b>единый платёж</b>, всё это платится одной суммой, тоже со списком работников.</li>
       <li>Обычно платёжки готовит бухгалтер или программа учёта и отправляет в банк, а владелец только подтверждает.</li>
     </ol>
-  </div>
-  <div class="box" id="too">
-    <h2>ТОО: налоги компании</h2>
+  </details></div>
+  <div class="box" id="too"><details class="acc">
+    <summary>ТОО: налоги компании</summary>
     <p>КПН, НДС, налог на имущество и транспортный налог платят в разделе налогов по сумме из декларации или расчёта. Сроки разные: <a href="/t-nalogi-n9ckq/kalendar-2027.html">налоговый календарь ›</a></p>
-  </div>
+  </details></div>
   <div class="box">
     <h2>Частые ошибки</h2>
     <ul>
@@ -223,5 +229,10 @@ html{scroll-behavior:smooth}
 
 
 
+<script>
+(function(){function op(h){var b=h&&document.querySelector(h+' details.acc');if(b)b.open=true}
+document.querySelectorAll('.kto a').forEach(function(a){a.addEventListener('click',function(){op(a.getAttribute('href'))})});
+op(location.hash);})();
+</script>
 </body>
 </html>
