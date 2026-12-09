@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Сроки налогов по режимам | EsepDos</title>
-<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://esepdos.kz/nalogi/sroki-nalogov.html">
 <meta name="description" content="Когда сдавать отчёты и платить налоги: упрощёнка 910, ИП и ТОО на общем режиме (ИПН, КПН, НДС), зарплата и форма 200. Таблицы по режимам.">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -62,7 +62,7 @@
   .empty a{color:var(--teal);font-weight:600}
   .sig{margin:28px 0 10px;font-size:14px;color:#667}
   .sig a{color:#0f8a7d;font-weight:600;text-decoration:none}
-  .disc{font-size:13px;color:var(--hint);margin:18px 0 0}
+  .disc{font-size:13px;color:var(--hint);margin:18px 0 0}.box .disc{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line)}
   footer{padding:24px 0 34px;font-size:13px;color:var(--hint);text-align:center}
   footer a{color:var(--teal)}
   .fab{position:fixed;right:16px;bottom:16px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(18,22,28,.28);text-decoration:none;transition:transform .15s}
@@ -158,7 +158,17 @@
   .kal .hl{margin:10px 0 0;padding-left:18px;font-size:14px;color:#2b323b}
   .kal .prn{font:inherit;font-size:14px;font-weight:600;color:var(--teal);padding:7px 12px;border-radius:10px;border:1.5px solid var(--tealbg);background:#fff;cursor:pointer;float:right;margin-top:-4px}
   @media print{header,.fab,.crumbs,.dates,main>.box:not(.kal),.sig,.disc,footer,.kal .opts,.kal .chk,.kal .next,.kal .prn{display:none!important}.kal{border:0!important;padding:0!important}.kal .mc{break-inside:avoid}.kal .grid{grid-template-columns:repeat(2,1fr)!important}}
+a.law{color:inherit;text-decoration:underline;text-decoration-color:#9aa3ad;text-underline-offset:2px}a.law:hover{color:var(--teal)}
 </style>
+<!--fix-ux--><style>
+:root{--teal:#0f7a6f}
+td,th{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.sig a{color:#0f7a6f}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{padding-bottom:24px}
+@media (max-width:819px){.search{position:static}}
+@media (max-width:959px){.fab{width:46px;height:46px;right:12px;bottom:12px;opacity:.92}.fab svg{width:24px;height:24px}}
+</style><!--/fix-ux-->
 </head>
 <body>
 
@@ -167,30 +177,30 @@
 
 
 
+
 <header><div class="wrap">
-  <a class="brand" href="/"><img src="/logo.svg?v=2" width="34" height="34" alt="EsepDos"><div><b>EsepDos</b><small>Налоги 2026-2027</small></div></a>
+  <a class="brand" href="/"><img src="/logo.svg?v=2" width="34" height="34" alt="EsepDos"><div><b>EsepDos</b><small>Друг в учёте. Партнёр в финансах</small></div></a>
   <a class="hbtn" href="/nalogi/">Все темы</a>
 </div></header>
 
 <main class="wrap">
-  <p class="crumbs"><a href="/nalogi/">Налоги 2026-2027</a> › Учёт</p>
+  <p class="crumbs"><a href="/nalogi/">Налоги</a> › Учёт</p>
   <h1>Сроки налогов: когда сдавать отчёты и платить</h1>
   <p class="dates"><span><span class="tag ok">Действует с 2026</span></span><span>Опубликовано <b>07.12.2026</b></span><span>Обновлено <b>08.12.2026</b></span><span>Действует с 01.01.2026</span></p>
   <div class="box gm">
     <h2>Главное за минуту</h2>
     <ol>
-      <li><b>Упрощёнка (910), ИП и ТОО:</b> декларация раз в полгода, сдать до 15 августа и 15 февраля, налог заплатить до 25 августа и 25 февраля. <a href="#d910">подробнее ↓</a></li>
-      <li><b>ИП за себя:</b> пенсионные взносы, соцотчисления и медстраховка каждый месяц до 25 числа следующего месяца. <a href="#vznosy">подробнее ↓</a></li>
-      <li><b>Есть работники (любой режим):</b> налоги и взносы с зарплаты до 25 числа следующего месяца, отчёт по форме 200 раз в квартал до 15 числа второго месяца. <a href="#zp">подробнее ↓</a></li>
-      <li><b>ИП на общем режиме:</b> декларация 220 до 31 марта, ИПН до 10 апреля, соцналог за себя 2 МРП каждый месяц, форма 200 раз в квартал. <a href="#ipour">подробнее ↓</a></li>
-      <li><b>ТОО на общем режиме:</b> декларация по КПН до 31 марта, налог до 10 апреля. Авансы по КПН платят не все. <a href="#kpn">подробнее ↓</a></li>
-      <li><b>Плательщик НДС:</b> декларация раз в квартал до 15 числа второго месяца, налог до 25 числа. <a href="#nds">подробнее ↓</a></li>
+      <li><b>Упрощёнка (910), ИП и ТОО:</b> декларация раз в полгода, сдать до 15 августа и 15 февраля, налог заплатить до 25 августа и 25 февраля. <a href="#d910">сроки 910 ↓</a></li>
+      <li><b>ИП за себя:</b> пенсионные взносы, соцотчисления и медстраховка каждый месяц до 25 числа следующего месяца. <a href="#vznosy">таблица взносов ↓</a></li>
+      <li><b>Есть работники (любой режим):</b> налоги и взносы с зарплаты до 25 числа следующего месяца, отчёт по форме 200 раз в квартал до 15 числа второго месяца. <a href="#zp">таблица по зарплате ↓</a></li>
+      <li><b>ИП на общем режиме:</b> декларация 220 до 31 марта, ИПН до 10 апреля, соцналог за себя 2 МРП за каждый месяц с доходом, форма 200 раз в квартал. <a href="#ipour">сроки 220 ↓</a></li>
+      <li><b>ТОО на общем режиме:</b> декларация по КПН до 31 марта, налог до 10 апреля. Авансы по КПН платят не все. <a href="#kpn">сроки КПН ↓</a></li>
+      <li><b>Плательщик НДС:</b> декларация раз в квартал до 15 числа второго месяца, налог до 25 числа. <a href="#nds">сроки НДС ↓</a></li>
       <li><b>Налоговый календарь на 2027 год:</b> все сроки по месяцам, с переносами с выходных. <a href="/nalogi/kalendar-2027.html">открыть ›</a></li>
-      <li><b>Срок выпал на выходной:</b> переносится на ближайший рабочий день. <a href="#vyh">подробнее ↓</a></li>
+      <li><b>Срок выпал на выходной:</b> переносится на ближайший рабочий день. <a href="#vyh">выходные и штраф ↓</a></li>
     </ol>
   </div>
   <div class="box">
-    <p><b>Коротко:</b> сроки зависят от режима. На упрощёнке главный отчёт сдают два раза в год, на общем режиме декларацию по ИПН (у ИП) или по КПН (у ТОО) раз в год, НДС раз в квартал. Налоги и взносы с зарплаты платят каждый месяц у всех, у кого есть работники.</p>
     <p class="vyvod"><b>Вывод для владельца:</b> запомните два числа: 15 (сдать отчёт) и 25 (заплатить). К ним привязано большинство основных сроков. Поставьте напоминания на год вперёд под свой режим.</p>
   </div>
   <a class="box hl" id="kal" href="/nalogi/kalendar-2027.html" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--teal)">
@@ -203,7 +213,7 @@
       <tr><th>Что</th><th>Сдать до</th><th>Заплатить до</th></tr>
       <tbody id="d910"><tr><td>Декларация 910 за 1 полугодие</td><td>15 августа</td><td>25 августа</td></tr>
       <tr><td>Декларация 910 за 2 полугодие</td><td>15 февраля</td><td>25 февраля</td></tr></tbody>
-      <tr id="vznosy"><td>ИП за себя: пенсионные взносы (ОПВ), соцотчисления (СО), медстраховка (ВОСМС)</td><td>отдельного отчёта нет, показываются в 910</td><td>каждый месяц до 25 числа следующего</td></tr>
+      <tr id="vznosy"><td>ИП за себя: пенсионные взносы (ОПВ и ОПВР), соц&shy;отчисления (СО), медстраховка (ВОСМС)</td><td>отдельного отчёта нет, показы&shy;ваются в 910</td><td>каждый месяц до 25 числа следующего</td></tr>
       <tr><td>Форма 200: ИПН и взносы с зарплаты (у ИП только если есть работники или договоры ГПХ)</td><td>15 мая, 15 августа, 15 ноября, 15 февраля</td><td>по срокам каждого платежа</td></tr>
     </table>
     <p style="margin-top:8px"><b>ИП на упрощёнке без работников форму 200 не сдаёт</b>: соцналога у упрощёнки нет, а взносы за себя отражаются в 910 (НК ст. 114 п. 4, ст. 722 п. 4). Упрощёнка не платит НДС. ТОО тоже может работать на упрощёнке, сроки те же, только налог называется КПН, а декларацию по КПН (форму 100) оно не сдаёт. Нельзя ТОО на упрощёнке, если доля других фирм в нём больше 25% или его учредитель сам на спецрежиме. <a href="/nalogi/uproshchenka-limity.html" style="color:var(--teal);font-weight:600">Все запреты ›</a></p>
@@ -214,22 +224,22 @@
       <tr><th>Что</th><th>Сдать до</th><th>Заплатить до</th></tr>
       <tr><td>Декларация по ИПН (форма 220) за год, ИПН 10%</td><td>31 марта следующего года</td><td>10 апреля следующего года</td></tr>
       <tr><td>Соцналог за себя: 2 МРП в месяц (8&nbsp;650 ₸ в 2026, 9&nbsp;386 ₸ в 2027)</td><td>в форме 200</td><td>каждый месяц до 25 числа следующего</td></tr>
-      <tr><td>За себя: пенсионные взносы (ОПВ), соцотчисления (СО), медстраховка (ВОСМС)</td><td>отдельного отчёта нет</td><td>каждый месяц до 25 числа следующего</td></tr>
+      <tr><td>За себя: пенсионные взносы (ОПВ и ОПВР), соц&shy;отчисления (СО), медстраховка (ВОСМС)</td><td>отдельного отчёта нет</td><td>каждый месяц до 25 числа следующего</td></tr>
       <tr><td>Форма 200, даже без работников</td><td>15 мая, 15 августа, 15 ноября, 15 февраля</td><td>по срокам каждого платежа</td></tr>
       <tr><td>Декларация по НДС (форма 300), если стоите на учёте по НДС</td><td>15 мая, 15 августа, 15 ноября, 15 февраля</td><td>25 мая, 25 августа, 25 ноября, 25 февраля</td></tr>
     </table>
-    <p style="margin-top:8px"><b>Авансов по ИПН у ИП на общем режиме нет:</b> налог платят один раз в год по декларации. Соцналог у ИП фиксированный: 2 МРП за себя и 1 МРП за каждого работника, от зарплаты не зависит. За декабрь соцналог платят в январе, поэтому берут МРП нового года. Форму 200 ИП на общем режиме сдаёт и без работников: он платит соцналог за себя (<a href="https://adilet.zan.kz/rus/docs/K2500000214" target="_blank" rel="noopener" style="color:var(--teal)">НК ст. 420, 421, 557, 562</a>). Если продажи с 1 января больше 10&nbsp;000 МРП, нужно встать на учёт по НДС. <a href="/nalogi/porog-nds-2027.html" style="color:var(--teal);font-weight:600">Порог НДС ›</a></p>
+    <p style="margin-top:8px"><b>Авансов по ИПН у ИП на общем режиме нет:</b> налог платят один раз в год по декларации. Соцналог у ИП фиксированный: 2 МРП за себя и 1 МРП за каждого работника, от зарплаты не зависит. За месяц без дохода соцналог за себя не платят, за работника без начисленного дохода тоже (НК <a href="https://adilet.zan.kz/rus/docs/K2500000214#z9469" target="_blank" rel="noopener" style="color:var(--teal)">ст. 556 п. 4</a>); взносы за себя платят. За декабрь соцналог платят в январе, поэтому берут МРП нового года. Форму 200 ИП на общем режиме сдаёт и без работников: он платит соцналог за себя (НК ст. <a href="https://adilet.zan.kz/rus/docs/K2500000214#z7199" target="_blank" rel="noopener" style="color:var(--teal)">420</a>, <a href="https://adilet.zan.kz/rus/docs/K2500000214#z7203" target="_blank" rel="noopener" style="color:var(--teal)">421</a>, <a href="https://adilet.zan.kz/rus/docs/K2500000214#z9471" target="_blank" rel="noopener" style="color:var(--teal)">557</a>, <a href="https://adilet.zan.kz/rus/docs/K2500000214#z9504" target="_blank" rel="noopener" style="color:var(--teal)">562</a>). Если продажи с 1 января больше 10&nbsp;000 МРП, нужно встать на учёт по НДС. <a href="/nalogi/porog-nds-2027.html" style="color:var(--teal);font-weight:600">Порог НДС ›</a></p>
   </div>
   <div class="box" id="our">
     <h2>ТОО на общем режиме: КПН и НДС</h2>
     <table class="wide">
       <tr><th>Что</th><th>Сдать до</th><th>Заплатить до</th></tr>
       <tbody id="kpn"><tr><td>Декларация по КПН (форма 100) за год</td><td>31 марта</td><td>10 апреля</td></tr>
-      <tr><td>Авансы по КПН за январь, февраль, март<br><small>только если доход за позапрошлый год больше 600&nbsp;000 МРП и ТОО не новое (<a href="https://adilet.zan.kz/rus/docs/K2500000214" target="_blank" rel="noopener" style="color:var(--teal)">ст. 348, 349</a>)</small></td><td>считает налоговая</td><td>25 января, 25 февраля, 25 марта</td></tr>
-      <tr><td>Авансы по КПН за апрель-декабрь<br><small>в том же случае (<a href="https://adilet.zan.kz/rus/docs/K2500000214" target="_blank" rel="noopener" style="color:var(--teal)">ст. 350</a>)</small></td><td>расчёт до 20 апреля</td><td>каждый месяц до 25 числа</td></tr></tbody>
+      <tr><td>Авансы по КПН за январь, февраль, март<br><small>только если доход за позапрошлый год больше 600&nbsp;000 МРП и ТОО не новое (ст. <a href="https://adilet.zan.kz/rus/docs/K2500000214#z6141" target="_blank" rel="noopener" style="color:var(--teal)">348</a>, <a href="https://adilet.zan.kz/rus/docs/K2500000214#z6157" target="_blank" rel="noopener" style="color:var(--teal)">349</a>)</small></td><td>считает налоговая</td><td>25 января, 25 февраля, 25 марта</td></tr>
+      <tr><td>Авансы по КПН за апрель-декабрь<br><small>в том же случае (<a href="https://adilet.zan.kz/rus/docs/K2500000214#z6161" target="_blank" rel="noopener" style="color:var(--teal)">ст. 350</a>)</small></td><td>расчёт до 20 апреля</td><td>каждый месяц до 25 числа</td></tr></tbody>
       <tr id="nds"><td>Декларация по НДС (форма 300), если стоите на учёте по НДС</td><td>15 мая, 15 августа, 15 ноября, 15 февраля</td><td>25 мая, 25 августа, 25 ноября, 25 февраля</td></tr>
     </table>
-    <p style="margin-top:8px"><b>Авансы по КПН платят не все.</b> Не платят ТОО, у которых доход за позапрошлый год не больше 600&nbsp;000 МРП, и новые ТОО в год регистрации и следующий год (<a href="https://adilet.zan.kz/rus/docs/K2500000214" target="_blank" rel="noopener" style="color:var(--teal)">НК ст. 348 п. 1</a>). Поэтому у многих малых ТОО авансов нет: проверьте свой доход за позапрошлый год.</p>
+    <p style="margin-top:8px"><b>Авансы по КПН платят не все.</b> Не платят ТОО, у которых доход за позапрошлый год не больше 600&nbsp;000 МРП, и новые ТОО в год регистрации и следующий год (<a href="https://adilet.zan.kz/rus/docs/K2500000214#z6141" target="_blank" rel="noopener" style="color:var(--teal)">НК ст. 348 п. 1</a>). Поэтому у многих малых ТОО авансов нет: проверьте свой доход за позапрошлый год.</p>
   </div>
   <div class="box" id="zp">
     <h2>Работники: налоги и взносы с зарплаты</h2>
@@ -237,7 +247,7 @@
       <tr><th>Что</th><th>Заплатить до</th></tr>
       <tr><td>ИПН, удержанный из зарплаты</td><td>25 числа месяца после выплаты</td></tr>
       <tr><td>Пенсионные взносы работника (ОПВ) и работодателя (ОПВР)</td><td>25 числа месяца после выплаты</td></tr>
-      <tr><td>Соцотчисления (СО)</td><td>25 числа следующего месяца</td></tr>
+      <tr><td>Соц&shy;отчисления (СО)</td><td>25 числа следующего месяца</td></tr>
       <tr><td>Медстраховка: с работника (ВОСМС) и от работодателя (ООСМС)</td><td>25 числа месяца после выплаты</td></tr>
       <tr><td>Соцналог (только общий режим: у ТОО 6%, у ИП 1 МРП за работника)</td><td>25 числа следующего месяца</td></tr>
     </table>
@@ -245,16 +255,27 @@
   </div>
   <div class="box" id="vyh">
     <h2>Выходные и штраф</h2>
-    <p>Если последний день срока выпал на выходной или праздник, сдать и заплатить можно в ближайший рабочий день. За опоздание с оплатой со следующего дня начисляются пени, а при долге выше порога налоговая может заблокировать счёт. <a href="/nalogi/neuplata-peni.html" style="color:var(--teal);font-weight:600">Что бывает при долге ›</a></p>
+    <p>Если последний день срока выпал на выходной или праздник, сдать и заплатить можно в ближайший рабочий день. За опоздание с оплатой со следующего дня начисляются пени, а при долге выше порога налоговая может заблокировать счёт. В 2027 году с переносами: ИПН и КПН по годовой декларации до 12 апреля, декларация 910 за 1 полугодие до 16 августа. <a href="/nalogi/kalendar-2027.html" style="color:var(--teal);font-weight:600">Все даты 2027 года ›</a> <a href="/nalogi/neuplata-peni.html" style="color:var(--teal);font-weight:600">Что бывает при долге ›</a></p>
   </div>
+  <div class="box buh"><details style="margin-top:0;border-top:0;padding-top:0"><summary style="font-size:16px">Для бухгалтера: нормы и сложные случаи</summary><ul>
+      <li><b>Авансы КПН за январь-март:</b> платит только ТОО, которое было плательщиком авансов в прошлом году. Сумму начисляет налоговая: 1/12 от авансов по расчёту за прошлый год за каждый месяц, срок 25 число каждого месяца 1 квартала (<a class="law" href="https://adilet.zan.kz/rus/docs/K2500000214#z6157" target="_blank" rel="noopener">ст. 349</a>).</li>
+      <li><b>Авансы КПН с апреля:</b> 1/12 от КПН за прошлый год по годовой декларации за каждый месяц, с отдельными случаями в той же статье (<a class="law" href="https://adilet.zan.kz/rus/docs/K2500000214#z6163" target="_blank" rel="noopener">ст. 350 п. 2</a>).</li>
+      <li><b>Кто не платит авансы:</b> ТОО с совокупным годовым доходом за позапрошлый год не больше 600&nbsp;000 МРП и новые ТОО в год регистрации и следующий год (<a class="law" href="https://adilet.zan.kz/rus/docs/K2500000214#z6142" target="_blank" rel="noopener">ст. 348 п. 1</a>).</li>
+      <li><b>Нулевая отчётность:</b> при отсутствии объекта налогообложения отчётность не сдают. Исключение: если были выплаты, которые не являются доходом или не облагаются, отчёт с ними сдают (<a class="law" href="https://adilet.zan.kz/rus/docs/K2500000214#z1873" target="_blank" rel="noopener">ст. 114 п. 4 пп. 2</a>).</li>
+      <li><b>Соцналог ИП на общем режиме:</b> 2 МРП за себя и 1 МРП за каждого работника по МРП на дату уплаты (<a class="law" href="https://adilet.zan.kz/rus/docs/K2500000214#z9476" target="_blank" rel="noopener">ст. 557 п. 3</a>). Поэтому за декабрь 2026 года, который платят в январе, берут МРП 2027 года: 9&nbsp;386&nbsp;₸ за себя.</li>
+      <li><b>Месяц без дохода:</b> сам ИП, не получавший дохода в месяце, и работники, которым не начислялся доход, объектом соцналога не являются; также ИП в период приостановления отчётности по ст. 117 (<a class="law" href="https://adilet.zan.kz/rus/docs/K2500000214#z9469" target="_blank" rel="noopener">ст. 556 п. 4</a>; налоговый период по соцналогу: месяц, ст. 561). Взносы за себя по Социальному кодексу это не отменяет.</li>
+      <li><b>Единый платёж:</b> налоговый агент перечисляет его общей суммой не позднее 25 числа месяца, следующего за отчётным (<a class="law" href="https://adilet.zan.kz/rus/docs/K2500000214#z13013" target="_blank" rel="noopener">ст. 823 п. 5</a>).</li>
+    </ul></details></div>
   <div class="box">
     <h2>Источник</h2>
-    <a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214" target="_blank" rel="noopener">Налоговый кодекс, ст. 64, 114, 347-350, 359, 415, 420, 421, 440, 445, 504-506, 557-562, 722-727 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2300000224" target="_blank" rel="noopener">Социальный кодекс, ст. 246, 248 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/Z1500000405" target="_blank" rel="noopener">Закон об ОСМС, ст. 30 ›</a>
+    <a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z1017" target="_blank" rel="noopener">Налоговый кодекс, ст. 64 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z1860" target="_blank" rel="noopener">ст. 114 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z6134" target="_blank" rel="noopener">ст. 347-350 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z6272" target="_blank" rel="noopener">ст. 359 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z7121" target="_blank" rel="noopener">ст. 415 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z7199" target="_blank" rel="noopener">ст. 420, 421 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z7445" target="_blank" rel="noopener">ст. 440 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z7494" target="_blank" rel="noopener">ст. 445 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z8625" target="_blank" rel="noopener">ст. 504-506 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z9471" target="_blank" rel="noopener">ст. 557-562 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2500000214#z11851" target="_blank" rel="noopener">ст. 722-727 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2300000224#z3146" target="_blank" rel="noopener">Социальный кодекс, ст. 246 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/K2300000224#z3162" target="_blank" rel="noopener">ст. 248 ›</a><a class="src" href="https://adilet.zan.kz/rus/docs/Z1500000405#z30" target="_blank" rel="noopener">Закон об ОСМС, ст. 30 ›</a>
+    <p style="font-size:13px;color:var(--hint);margin:10px 0 0">Налоговый кодекс № 214-VIII в редакции 01.07.2026.</p>
+    <p class="disc">Страница для общего ознакомления, это не налоговая консультация. Сверено с официальным текстом на дату обновления.</p>
   </div>
   <div class="box">
     <h2>История изменений</h2>
     <ul class="hist">
-      <li><time>08.12.2026</time>Добавили ИП на общем режиме; календарь сроков вынесли на отдельную страницу «Налоговый календарь на 2027 год».</li>
+      <li><time>08.12.2026</time>Добавили ИП на общем режиме; календарь сроков вынесли на отдельную страницу «Налоговый календарь на 2027 год»; добавили блок «Для бухгалтера».</li>
       <li><time>07.12.2026</time>Уточнили: ИП на упрощёнке без работников форму 200 не сдаёт; у авансов по КПН указали, когда их платят.</li>
       <li><time>07.12.2026</time>Добавили на сайт, сверили с Налоговым и Социальным кодексами.</li>
     </ul>
@@ -268,19 +289,42 @@
   </div>
 
 
-  <div class="box prod">
-    <p><b>Финансист EsepDos:</b> каждую неделю сверяет банки и программы учёта, раз в месяц показывает, сколько заработал бизнес и хватит ли денег, и подсказывает, как изменения в налогах скажутся на ваших расходах.</p>
-    <a class="more" href="/tseny.html">Рассчитать стоимость</a> <a class="more ghost" href="/finansist.html">Подробнее</a>
-  </div>
-
   <p class="sig">EsepDos: финансист на аутсорсе для малого и среднего бизнеса. <a href="/">Подробнее ›</a></p>
-  <p class="disc">Страница для общего ознакомления, это не налоговая консультация. Сверено с официальным текстом на дату обновления.</p>
 </main>
 <footer>© 2026 EsepDos · <a href="/">esepdos.kz</a> · <a href="/privacy.html">Политика конфиденциальности</a></footer>
 
-<a class="fab" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="Написать в WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
 
 <script>document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var el=document.getElementById(a.getAttribute("href").slice(1));if(!el)return;el.classList.remove("hl-on");void el.offsetWidth;el.classList.add("hl-on");setTimeout(function(){el.classList.remove("hl-on")},4100)});</script>
+<!--gm-js--><style>
+.gm-soft{animation:gmsoft 2.4s ease-out}
+@keyframes gmsoft{0%,40%{box-shadow:0 0 0 3px rgba(31,158,144,.4)}100%{box-shadow:0 0 0 3px rgba(31,158,144,0)}}
+tr.gm-soft,tbody.gm-soft{animation:gmrow 2.4s ease-out}
+@keyframes gmrow{0%,40%{background:#e8f6f4}100%{background:transparent}}
+.gm-back{position:fixed;left:12px;bottom:14px;z-index:40;font:inherit;font-size:14px;font-weight:700;color:#fff;background:var(--teal);border:0;border-radius:999px;padding:10px 14px;box-shadow:0 6px 18px rgba(18,22,28,.25);cursor:pointer;animation:gmin .25s ease-out}
+@keyframes gmin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media print{.gm-back{display:none}}
+</style>
+<script>
+(function(){
+var h=[].filter.call(document.querySelectorAll('h2'),function(x){return x.textContent.indexOf('Главное за минуту')>=0})[0];if(!h)return;
+var box=h.parentElement,back=null,from=null,lock=0;
+function hideBack(){if(back){back.remove();back=null}}
+function soft(el){el.classList.remove('gm-soft','hl-on');void el.offsetWidth;el.classList.add('gm-soft');setTimeout(function(){el.classList.remove('gm-soft')},2500)}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function go(el,done){lock=Date.now()+1600;var r=el.getBoundingClientRect(),vh=window.innerHeight,y0=window.pageYOffset,y=y0+r.top;
+ y=r.height<vh*0.6?y-(vh-r.height)/2:y-90;y=Math.max(0,Math.min(y,document.documentElement.scrollHeight-vh));
+ var d=y-y0,T=800,t0=Date.now();
+ var iv=setInterval(function(){var p=Math.min(1,(Date.now()-t0)/T);window.scrollTo(0,y0+d*ease(p));if(p>=1){clearInterval(iv);if(done)done()}},16)}
+[].forEach.call(box.querySelectorAll('a[href^="#"]'),function(a){
+ var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+ a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();from=a.closest('li')||a;hideBack();
+  var shown=false;go(t,function(){if(!shown){shown=true;soft(t)}});
+  back=document.createElement('button');back.type='button';back.className='gm-back';back.textContent='↑ К главному';
+  back.onclick=function(){hideBack();var f=from,s2=false;go(f,function(){if(!s2){s2=true;soft(f)}})};document.body.appendChild(back)});
+});
+window.addEventListener('scroll',function(){if(back&&Date.now()>lock&&box.getBoundingClientRect().bottom>60)hideBack()},{passive:true});
+})();
+</script><!--/gm-js-->
 </body>
 </html>

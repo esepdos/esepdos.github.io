@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Налоги 2026-2027 простым языком: ЭСФ, НДС, ИП, зарплата | EsepDos</title>
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Налоги в Казахстане в 2026 и 2027 году простым языком: ЭСФ, НДС, упрощёнка, взносы ИП, зарплата и пени. Коротко, с выводом для владельца и ссылкой на закон.">
+<title>Налоги простым языком: сроки, расчёты и разъяснения | EsepDos</title>
+<link rel="canonical" href="https://esepdos.kz/nalogi/">
+<meta name="description" content="Налоги Казахстана простым языком: сроки, расчёты и разъяснения по ИП, ТОО, НДС, КПН, ИПН и зарплате для предпринимателей и бухгалтеров.">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="Налоги простым языком">
-<meta property="og:description" content="Коротко, с выводом для владельца и ссылкой на закон">
+<meta property="og:description" content="Сроки, расчёты и разъяснения по налогам Казахстана для предпринимателей и бухгалтеров">
 <meta property="og:image" content="https://esepdos.kz/og-esepdos-sq2.png">
 <style>
   :root{--teal:#1f9e90;--tealbg:#e8f6f4;--ink:#12161c;--hint:#5b6470;--line:#e4e7eb;--bg:#f6f7f9;--warn:#b7791f;--warnbg:#fdf4e3;--red:#c0563b}
@@ -62,7 +62,7 @@
   .empty a{color:var(--teal);font-weight:600}
   .sig{margin:28px 0 10px;font-size:14px;color:#667}
   .sig a{color:#0f8a7d;font-weight:600;text-decoration:none}
-  .disc{font-size:13px;color:var(--hint);margin:18px 0 0}
+  .disc{font-size:13px;color:var(--hint);margin:18px 0 0}.box .disc{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line)}
   footer{padding:24px 0 34px;font-size:13px;color:var(--hint);text-align:center}
   footer a{color:var(--teal)}
   .fab{position:fixed;right:16px;bottom:16px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(18,22,28,.28);text-decoration:none;transition:transform .15s}
@@ -103,52 +103,183 @@
   .prod{background:var(--tealbg);border-color:#cfe7e3}.prod p{margin:0 0 6px}.more.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal);margin-left:6px}
   .card-l{display:block;text-decoration:none;color:inherit}.card-l:hover{border-color:var(--teal)}.it[hidden]{display:none}.hl{display:block;text-decoration:none;color:inherit;border:2px solid var(--teal)}.hl b{display:block;color:var(--teal);font-size:17px;margin-bottom:4px}.hl span{font-size:15px;color:#2b323b}.muted{color:var(--hint)}
   @media (min-width:760px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .cals{display:grid;grid-template-columns:minmax(0,1fr);gap:0 12px}@media (min-width:640px){.cals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<!--fix-ux--><style>
+:root{--teal:#0f7a6f}
+td,th{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.sig a{color:#0f7a6f}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{padding-bottom:24px}
+@media (max-width:819px){.search{position:static}}
+@media (max-width:959px){.fab{width:46px;height:46px;right:12px;bottom:12px;opacity:.92}.fab svg{width:24px;height:24px}}
+</style><!--/fix-ux-->
+<!--kto-vy--><style>
+.lead{margin-bottom:12px}
+.me{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 14px}
+.me h2{font-size:15px;margin:0 0 8px;color:var(--hint);font-weight:700}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:700px){.who{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.who button{font:inherit;font-size:15px;font-weight:600;color:var(--teal);background:#fff;border:1.5px solid #cfe7e3;border-radius:12px;padding:11px 6px;cursor:pointer;min-height:46px;line-height:1.2}
+.who button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.who button:focus-visible,.allbtn:focus-visible{outline:3px solid #2ed3b5;outline-offset:2px}
+.too{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;font-size:14px;color:var(--hint)}
+[hidden]{display:none!important}
+.too button{font:inherit;font-size:14px;font-weight:600;color:var(--teal);background:#fff;border:1.5px solid #cfe7e3;border-radius:999px;padding:5px 12px;cursor:pointer}
+.too button[aria-pressed="true"]{background:var(--tealbg);border-color:var(--teal);color:#13675e}
+.hint{font-size:14px;color:var(--hint);margin:10px 0 0}
+.dl{display:block;background:#1e3a5f;color:#fff;border-radius:16px;padding:14px 16px;margin:12px 0 0;text-decoration:none}
+.dl .k{font-size:13px;color:#c9d6e6}
+.dl .d{display:block;font-size:24px;font-weight:700;color:#2ed3b5;line-height:1.2;margin:2px 0 4px}
+.dl ul{margin:0;padding-left:18px;font-size:15px;line-height:1.4}
+.dl .nx{display:block;margin-top:8px;font-size:13px;color:#c9d6e6}
+.dl .go{display:block;margin-top:6px;font-size:13px;font-weight:600;color:#fff;text-decoration:underline}
+.ch{display:block;background:var(--tealbg);border-radius:14px;padding:11px 14px;margin:10px 0 0;color:#0f4f48;text-decoration:none;font-size:15px}
+.ch a{display:block;color:#0f4f48;text-decoration:none;padding:6px 0;border-top:1px solid #cfe7e3;line-height:1.35}.ch small+a{border-top:0}.ch+.ch{margin-top:8px}#ch .ch{margin:10px 0 0}#ch+.dl{margin-top:10px}
+.ch a:hover{text-decoration:underline}
+.ch small{display:block;font-size:12px;color:#13675e;font-weight:700}
+.qs{list-style:none;margin:10px 0 0;padding:0}
+.qs a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 2px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px;line-height:1.3}
+.qs a span{flex:0 0 auto;color:var(--teal);font-size:13px;font-weight:700;white-space:nowrap}
+.qs a:hover{color:var(--teal)}
+.qs a span.qt{flex:1 1 auto;color:inherit;font-size:16px;font-weight:400;white-space:normal}.qs a span.qt small{display:block;font-size:13.5px;color:var(--hint);margin-top:3px;line-height:1.35}
+.calc{display:inline-block;margin-top:12px;font-size:15px;font-weight:700;color:#fff;background:var(--teal);padding:9px 14px;border-radius:12px;text-decoration:none}
+
+.tools a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;line-height:1.25}
+.tools a small{display:block;font-weight:400;color:var(--hint);font-size:12px;margin-top:2px}
+.allbtn{display:flex;justify-content:space-between;align-items:center;width:100%;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px;cursor:pointer;margin:0 0 12px}
+.allbtn span{color:var(--teal);font-size:14px}
+</style><!--/kto-vy-->
+<!--poisk-css--><style>.ptop{margin:0 0 14px}.plab{display:block;font-size:15px;font-weight:700;color:var(--hint);margin:0 0 6px}.ptop .search{position:static;padding:0}#vse .search{padding-top:0}</style><!--/poisk-css-->
+<style>
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 10px}@media (min-width:700px){.tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 16px}@media (min-width:700px){.nums{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.nums a{background:var(--tealbg);border-radius:12px;padding:7px 10px;text-decoration:none;color:#13675e;font-weight:700;font-size:14px;line-height:1.25}
+.nums a small{display:block;font-weight:500;color:var(--hint);font-size:11.5px}
+@media (max-width:699px){.nums a:last-child{grid-column:1/-1}}
+.side{display:none}
+@media (min-width:1280px){
+ .nums{display:none}
+ .side{display:block;position:fixed;top:84px;width:150px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;line-height:1.3;z-index:5}
+ .side.r{right:calc(50% - 450px - 166px)}
+ .side .sh{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--hint);margin:0 0 8px}
+ .side a{display:block;color:var(--ink);text-decoration:none;font-weight:600;padding:6px 0;border-top:1px solid var(--line)}
+ .side a:hover{color:var(--teal)}
+ .side .st{display:flex;flex-wrap:wrap;gap:4px;padding:2px 0 8px}
+ .side .st a{border:1px solid var(--tealbg);border-radius:8px;padding:2px 6px;font-size:12px;color:#13675e;font-weight:600}
+ .side.r a{color:#13675e;font-weight:700}
+ .side.r a small{display:block;color:var(--hint);font-weight:500;font-size:11.5px}
+}
+@media (min-width:1440px){.side{width:196px;font-size:14px;padding:14px}.side.r{right:calc(50% - 450px - 222px)}}
+@media print{.side,.nums{display:none!important}}
+</style>
+<style>.tagnote{margin:10px 0 0;font-size:13px;color:var(--hint);line-height:1.9}.tagnote .tag{margin:0 4px 0 0}.tagnote .tag+.tag,.tagnote .tag:nth-of-type(2){margin-left:10px}</style>
+<style>
+.who{grid-template-columns:1fr 1fr 1.6fr}
+@media (max-width:640px){
+ main.wrap{display:flex;flex-direction:column}
+ main.wrap>h1{font-size:23px;margin:4px 0 4px;line-height:1.2}
+ main.wrap>.lead{font-size:14px;line-height:1.45;margin:0 0 12px}
+ main.wrap>.tools,main.wrap>.nums{order:1}
+ main.wrap>.me~*{order:2}
+ main.wrap>.me{margin-bottom:12px}
+}
 </style>
 </head>
 <body>
+
 <header><div class="wrap">
-  <a class="brand" href="/"><img src="/logo.svg?v=2" width="34" height="34" alt="EsepDos"><div><b>EsepDos</b><small>Налоги 2026-2027</small></div></a>
+  <a class="brand" href="/"><img src="/logo.svg?v=2" width="34" height="34" alt="EsepDos"><div><b>EsepDos</b><small>Друг в учёте. Партнёр в финансах</small></div></a>
   <a class="hbtn" href="/">На главную</a>
 </div></header>
 
 <main class="wrap">
-  <h1>Налоги 2026-2027 простым языком</h1>
-  <p class="lead">Что меняется для ИП и ТОО: ЭСФ, НДС, упрощёнка, взносы, зарплата и пени. Коротко, с выводом для владельца и ссылкой на закон.</p>
-  <a class="box hl" href="/nalogi/izmeneniya-2027.html"><b>Что меняется с 1 января 2027 года ›</b><span>Всё главное на одной странице: что уже принято, что в проекте, что сделать до 31 декабря, и расчёт стоимости команды</span></a>
-  <div class="search">
-    <div class="in"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Поиск: ЭСФ, НДС, взносы ИП, МРП…" aria-label="Поиск по темам" autocomplete="off"></div>
-    <div class="cats" id="cats"><button type="button" class="on" data-c="">Все темы</button><button type="button" data-c="ЭСФ и документы">ЭСФ и документы</button><button type="button" data-c="НДС">НДС</button><button type="button" data-c="ИП">ИП</button><button type="button" data-c="Зарплата">Зарплата</button><button type="button" data-c="Проверки и долги">Проверки и долги</button><button type="button" data-c="Учёт">Учёт</button><button type="button" data-c="Торговля">Торговля</button></div>
+  <h1>Налоги простым языком</h1>
+  <p class="lead">Сроки, расчёты и разъяснения по налогам Казахстана для предпринимателей и бухгалтеров.</p>
+  <nav class="tools" aria-label="Разделы">
+    <a href="/nalogi/kalendar-2027.html">Налоговый календарь<small>сроки отчётов и платежей</small></a>
+    <a href="/nalogi/izmeneniya-2027.html">Налоговые изменения<small>что меняется с 2027</small></a>
+    <a href="#vse" data-go="Калькуляторы">Калькуляторы<small>зарплата, отпускные, больничный</small></a>
+    <a href="#vse" data-go="">Разъяснения<small>ИП, ТОО, НДС, КПН, ИПН, ЭСФ</small></a>
+  </nav>
+  <div class="nums" aria-label="Цифры 2027">
+    <a href="/nalogi/mzp-mrp-2027.html"><small>МРП 2027</small>4&nbsp;693 ₸</a>
+    <a href="/nalogi/mzp-mrp-2027.html"><small>МЗП 2027</small>110&nbsp;000 ₸</a>
+    <a href="/nalogi/vychet-30-mrp.html"><small>Вычет 30 МРП</small>140&nbsp;790 ₸</a>
+    <a href="/nalogi/vznosy-ip-2027.html"><small>Взносы ИП за себя</small>29&nbsp;150 ₸</a>
+    <a href="/nalogi/porog-nds-2027.html"><small>Порог НДС</small>46&nbsp;930&nbsp;000 ₸</a>
   </div>
+<!--me-->
+  <section class="me" aria-labelledby="meh">
+    <h2 id="meh">Кто вы? Можно выбрать несколько</h2>
+    <div class="who" id="who">
+      <button type="button" data-p="i" aria-pressed="false">ИП</button>
+      <button type="button" data-p="t" aria-pressed="false">ТОО</button>
+      <button type="button" data-p="r" aria-pressed="false">Есть работники</button>
+    </div>
+    <div class="too" id="ipr" hidden>Режим ИП: <button type="button" data-ir="u" aria-pressed="true">упрощёнка</button><button type="button" data-ir="o" aria-pressed="false">ОУР</button></div>
+    <div class="too" id="too" hidden>Режим ТОО: <button type="button" data-tr="s" aria-pressed="true">упрощёнка</button><button type="button" data-tr="g" aria-pressed="false">ОУР</button></div>
+    <p class="hint" id="hint">Выберите, и покажем главное именно для вас, ваш ближайший срок и ваши вопросы. Сайт запомнит выбор.</p>
+    <div id="ch"></div>
+    <a class="dl" id="dl" href="/nalogi/kalendar-2027.html"></a>
+    <ul class="qs" id="qs"></ul>
+    <a class="calc" href="/nalogi/dlya-biznesa-2027.html">Посчитать налоги 2027 для моего бизнеса ›</a>
+  </section>
+  <!--poisk--><div class="ptop"><label class="plab" for="q">Или найдите тему сами</label>
+  <div class="search">
+    <div class="in"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Например: ЭСФ, взносы, НДС" aria-label="Поиск по темам" autocomplete="off"></div>
+  </div></div><!--/poisk-->
+  <button type="button" class="allbtn" id="allbtn" aria-expanded="true" aria-controls="vse">Все темы карточками (26) <span id="allarr">⌃</span></button>
+  <div id="vse">
+<!--/me-->
+  <div class="search">
+    <div class="cats" id="cats"><button type="button" class="on" data-c="">Все темы</button><button type="button" data-c="ИП">ИП</button><button type="button" data-c="ТОО">ТОО</button><button type="button" data-c="НДС">НДС</button><button type="button" data-c="КПН">КПН</button><button type="button" data-c="ИПН">ИПН</button><button type="button" data-c="Зарплата">Зарплата</button><button type="button" data-c="ЭСФ">ЭСФ</button><button type="button" data-c="Калькуляторы">Калькуляторы</button></div>
+    <p class="tagnote"><span class="tag ok">Действует</span> правило уже работает <span class="tag ok">Принято</span> закон подписан, новые суммы с 1 января 2027 года</p>
+  </div>
+  <h2 class="vh">Все статьи</h2>
   <div class="items" id="items">
-    <a class="it card-l" href="/nalogi/prazdniki.html" data-cat="Учёт"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">Учёт</span></div><h3>Праздники и выходные дни в Казахстане: 2026 и 2027</h3><p>Календарь праздников с выбором года: праздничные дни, переносы выходных, рабочие дни по месяцам.</p></a>
-    <a class="it card-l" href="/nalogi/kalendar-2027.html" data-cat="Учёт"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">Учёт</span></div><h3>Налоговый календарь на 2027 год</h3><p>Когда сдавать отчёты и платить налоги в 2027 году: по месяцам, с переносами с выходных и пометкой, кого касается.</p></a>
-    <a class="it card-l" href="/nalogi/sroki-nalogov.html" data-cat="Учёт"><div class="top"><span class="tag ok">Действует с 2026</span><span class="tag cat">Учёт</span></div><h3>Сроки налогов: когда сдавать отчёты и платить</h3><p>Когда сдавать отчёты и платить налоги: упрощёнка 910, ИП и ТОО на общем режиме (ИПН, КПН, НДС), зарплата и форма 200. Таблицы по режимам.</p></a>
-    <a class="it card-l" href="/nalogi/esf-bez-nds.html" data-cat="ЭСФ и документы"><div class="top"><span class="tag ok">Действует с 2026</span><span class="tag cat">ЭСФ и документы</span></div><h3>Кто выписывает ЭСФ без НДС: упрощёнка, ОУР и договор</h3><p>Кто обязан выписывать ЭСФ без НДС в 2026 году: упрощёнка, ИП на ОУР, порог по сумме, чек ККМ и договор. Как было в 2025 году.</p></a>
-    <a class="it card-l" href="/nalogi/priznak-proishozhdeniya.html" data-cat="ЭСФ и документы"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">ЭСФ и документы</span></div><h3>Признак происхождения товара в ЭСФ: какой ставить</h3><p>Какой признак происхождения ставить в ЭСФ: 1-6, когда товар куплен в Казахстане (5), ввезён (1, 2), произведён (4), услуги (6).</p></a>
+    <a class="it card-l" href="/kalkulyator-zarplaty.html" data-cat="Калькуляторы|Зарплата|ИПН"><div class="top"><span class="tag cat">Калькуляторы</span></div><h3>Калькулятор зарплаты 2026 и 2027: на руки и затраты</h3><p>Сколько сотрудник получит на руки и сколько он стоит работодателю: ОПВ, ВОСМС, ИПН, ОПВР, СО, ООСМС, социальный налог.</p></a>
+    <a class="it card-l" href="/nalogi/dlya-biznesa-2027.html" data-cat="Калькуляторы|ИП|ТОО"><div class="top"><span class="tag cat">Калькуляторы</span></div><h3>Налоги 2027 для вашего бизнеса</h3><p>Ответьте на три вопроса о бизнесе и увидьте, что изменится в налогах и зарплате в 2027 году именно для вас.</p></a>
+    <a class="it card-l" href="/nalogi/prazdniki.html" data-cat="Зарплата"><div class="top"><span class="tag cat">Календарь</span></div><h3>Календарь на 2026 и 2027 год: праздники и выходные в Казахстане</h3><p>Календарь праздников с выбором года: праздничные дни, переносы выходных, рабочие дни по месяцам.</p></a>
+    <a class="it card-l" href="/nalogi/kalendar-2027.html" data-cat="ИП|ТОО"><div class="top"><span class="tag cat">Календарь</span></div><h3>Налоговый календарь на 2027 год</h3><p>Когда сдавать отчёты и платить налоги в 2026 и 2027 году: по месяцам, с переносами с выходных и пометкой, кого касается.</p></a>
+    <a class="it card-l" href="/nalogi/sroki-nalogov.html" data-cat="ИП|ТОО"><div class="top"><span class="tag ok">Действует с 2026</span><span class="tag cat">ИП</span></div><h3>Сроки налогов: когда сдавать отчёты и платить</h3><p>Когда сдавать отчёты и платить налоги: упрощёнка 910, ИП и ТОО на общем режиме (ИПН, КПН, НДС), зарплата и форма 200. Таблицы по режимам.</p></a>
+    <a class="it card-l" href="/nalogi/dividendy-too.html" data-cat="ТОО|ИПН"><div class="top"><span class="tag ok">Действует с 2026</span><span class="tag cat">ТОО</span></div><h3>Дивиденды из ТОО: налог 5% и как владельцу получить свой доход</h3><p>ИПН 5% с дивидендов, сроки уплаты и пример расчёта на 2027 год.</p></a>
+    <a class="it card-l" href="/nalogi/esf-bez-nds.html" data-cat="ЭСФ|ИП"><div class="top"><span class="tag ok">Действует с 2026</span><span class="tag cat">ЭСФ</span></div><h3>Нужно ли выписывать ЭСФ, если вы не на НДС</h3><p>Кто обязан выписывать ЭСФ без НДС в 2026 году: упрощёнка, ИП на ОУР, порог по сумме, чек ККМ и договор. Как было в 2025 году.</p></a>
+    <a class="it card-l" href="/nalogi/priznak-proishozhdeniya.html" data-cat="ЭСФ"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">ЭСФ</span></div><h3>Признак происхождения товара в ЭСФ: какой ставить</h3><p>Какой признак происхождения ставить в ЭСФ: 1-6, когда товар куплен в Казахстане (5), ввезён (1, 2), произведён (4), услуги (6).</p></a>
     <a class="it card-l" href="/nalogi/nds-16-vydelit.html" data-cat="НДС"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">НДС</span></div><h3>НДС 16%: как выделить его из суммы</h3><p>Формулы для НДС 16%: выделить из суммы, начислить сверху, найти цену без НДС. С примерами.</p></a>
     <a class="it card-l" href="/nalogi/nds-medicina-2027.html" data-cat="НДС"><div class="top"><span class="tag ok">Принято</span><span class="tag cat">НДС</span></div><h3>НДС на лекарства и медуслуги 10% с 2027 года</h3><p>Ставка НДС на облагаемые лекарства, медизделия и медуслуги растёт с 5% до 10%: пример пересчёта цены.</p></a>
-    <a class="it card-l" href="/nalogi/porog-nds-2027.html" data-cat="НДС"><div class="top"><span class="tag ok">Принято</span><span class="tag cat">НДС</span></div><h3>Порог НДС в 2027 году: 46 930 000 ₸ оборота</h3><p>С какого оборота вставать на НДС в 2027 году: порог 10 000 МРП, срок заявления и пример.</p></a>
-    <a class="it card-l" href="/nalogi/vznosy-ip-2027.html" data-cat="ИП"><div class="top"><span class="tag ok">Принято</span><span class="tag cat">ИП</span></div><h3>Взносы ИП за себя в 2027 году: 24 200 ₸ в месяц</h3><p>Сколько ИП платит за себя в 2027 году: ОПВ, СО и ВОСМС от МЗП 110 000 ₸, сроки и пример за год.</p></a>
-    <a class="it card-l" href="/nalogi/uproshchenka-limity.html" data-cat="ИП"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">ИП</span></div><h3>Кто может работать на упрощённой декларации: лимиты и запреты</h3><p>Лимит дохода для упрощёнки в 2027 году, ставка 4% и кому этот режим нельзя применять.</p></a>
-    <a class="it card-l" href="/nalogi/vychet-30-mrp.html" data-cat="Зарплата"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">Зарплата</span></div><h3>Базовый вычет 30 МРП в 2027 году: 140 790 ₸ в месяц</h3><p>Что такое базовый вычет 30 МРП, кому он положен и сколько он даёт сотруднику на руки в 2027 году.</p></a>
-    <a class="it card-l" href="/nalogi/edinyj-platezh-2027.html" data-cat="Зарплата"><div class="top"><span class="tag ok">Принято</span><span class="tag cat">Зарплата</span></div><h3>Единый платёж с зарплаты в 2027 году: 25,8%</h3><p>Как работает единый платёж с зарплаты, кто может его применять и при какой зарплате он выгоден в 2027 году.</p></a>
-    <a class="it card-l" href="/nalogi/lgoty-sotrudnikov.html" data-cat="Зарплата"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">Зарплата</span></div><h3>Льготы по налогам за пенсионеров, инвалидов и студентов</h3><p>За каких сотрудников работодатель платит меньше взносов и у кого большой вычет по ИПН: таблица по категориям.</p></a>
+    <a class="it card-l" href="/nalogi/porog-nds-2027.html" data-cat="НДС|ИП|ТОО"><div class="top"><span class="tag ok">Принято</span><span class="tag cat">НДС</span></div><h3>Порог НДС в 2027 году: 46 930 000 ₸ оборота</h3><p>С какого оборота вставать на НДС в 2027 году: порог 10 000 МРП, срок заявления и пример.</p></a>
+    <a class="it card-l" href="/nalogi/vznosy-ip-2027.html" data-cat="ИП"><div class="top"><span class="tag ok">Принято</span><span class="tag cat">ИП</span></div><h3>Взносы ИП за себя в 2027 году: 29 150 ₸ в месяц</h3><p>Сколько ИП платит за себя в 2027 году: ОПВ, ОПВР, СО и ВОСМС от МЗП 110 000 ₸, сроки и пример за год.</p></a>
+    <a class="it card-l" href="/nalogi/uproshchenka-limity.html" data-cat="ИП|ТОО"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">ИП</span></div><h3>Кто может работать на упрощённой декларации: лимиты и запреты</h3><p>Лимит дохода для упрощёнки в 2027 году, ставка 4% и кому этот режим нельзя применять.</p></a>
+    <a class="it card-l" href="/nalogi/vychet-30-mrp.html" data-cat="ИПН|Зарплата"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">ИПН</span></div><h3>Базовый вычет 30 МРП в 2027 году: 140 790 ₸ в месяц</h3><p>Что такое базовый вычет 30 МРП, кому он положен и сколько он даёт сотруднику на руки в 2027 году.</p></a>
+    <a class="it card-l" href="/nalogi/edinyj-platezh-2027.html" data-cat="Зарплата|ИПН"><div class="top"><span class="tag ok">Принято</span><span class="tag cat">Зарплата</span></div><h3>Единый платёж с зарплаты в 2027 году: 25,8%</h3><p>Как работает единый платёж с зарплаты, кто может его применять и при какой зарплате он выгоден в 2027 году.</p></a>
+    <a class="it card-l" href="/nalogi/lgoty-sotrudnikov.html" data-cat="Зарплата|ИПН"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">Зарплата</span></div><h3>Льготы по налогам за пенсионеров, инвалидов и студентов</h3><p>За каких сотрудников работодатель платит меньше взносов и у кого большой вычет по ИПН: таблица по категориям.</p></a>
     <a class="it card-l" href="/nalogi/mzp-mrp-2027.html" data-cat="Зарплата"><div class="top"><span class="tag ok">Принято</span><span class="tag cat">Зарплата</span></div><h3>МЗП 110 000 ₸ и МРП 4 693 ₸ с 1 января 2027 года</h3><p>Минимальная зарплата и МРП в 2027 году: сколько будет стоить сотрудник и что ещё вырастет вместе с ними.</p></a>
+    <a class="it card-l" href="/nalogi/otpusknye-2027.html" data-cat="Зарплата|Калькуляторы"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">Зарплата</span></div><h3>Отпускные в 2027 году: сколько получите и когда выгоднее уйти в отпуск</h3><p>Калькулятор: сколько дней засчитают, когда выходить на работу и почему за месяц отпуска приходит меньше оклада.</p></a>
+    <a class="it card-l" href="/nalogi/bolnichnyj-2027.html" data-cat="Зарплата|Калькуляторы"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">Зарплата</span></div><h3>Больничный в 2027 году: кто платит и сколько получите</h3><p>Калькулятор: работодатель платит с первого дня по среднему заработку, но не больше 25 МРП (117&nbsp;325 ₸) в месяц.</p></a>
     <a class="it card-l" href="/nalogi/stoimost-sotrudnika-2027.html" data-cat="Зарплата"><div class="top"><span class="tag ok">Принято</span><span class="tag cat">Зарплата</span></div><h3>Сколько стоит сотрудник работодателю в 2027 году</h3><p>Расчёт по окладу 300 000 ₸: сколько сотрудник получит на руки и сколько обойдётся работодателю в 2027 году.</p></a>
-    <a class="it card-l" href="/nalogi/kaspi-qr-nalogovaya.html" data-cat="Проверки и долги"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">Проверки и долги</span></div><h3>Видит ли налоговая оплаты через Kaspi QR и терминал</h3><p>Что банки уже сообщают налоговой о поступлениях на карты и счета ИП и что добавится по проекту поправок.</p></a>
-    <a class="it card-l" href="/nalogi/esf-priostanovka.html" data-cat="Проверки и долги"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">Проверки и долги</span></div><h3>Почему могут приостановить выписку ЭСФ</h3><p>За что налоговая приостанавливает выписку электронных счетов-фактур, когда снимают и что меняется по проекту поправок.</p></a>
-    <a class="it card-l" href="/nalogi/neuplata-peni.html" data-cat="Проверки и долги"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">Проверки и долги</span></div><h3>Что будет, если не уплатить налог вовремя</h3><p>Пени, блокировка счетов, инкассо и запрет на выезд: что бывает при налоговом долге и сколько стоит просрочка.</p></a>
-    <a class="it card-l" href="/nalogi/kpn-socsfera-2027.html" data-cat="Учёт"><div class="top"><span class="tag ok">Принято</span><span class="tag cat">Учёт</span></div><h3>КПН 10% для школ, садиков и клиник с 2027 года</h3><p>Ставка КПН для организаций социальной сферы растёт с 5% до 10%: кто считается соцсферой и пример расчёта.</p></a>
-    <a class="it card-l" href="/nalogi/plan-schetov-2027.html" data-cat="Учёт"><div class="top"><span class="tag ok">Принято</span><span class="tag cat">Учёт</span></div><h3>Новый план счетов с 2027 года: что поменять в 1С</h3><p>Приказ Минфина № 533 меняет типовой план счетов с 1 января 2027 года: что поменяется и что сделать бухгалтеру.</p></a>
-    <a class="it card-l" href="/nalogi/markirovka-2027.html" data-cat="Торговля"><div class="top"><span class="tag ok">Принято</span><span class="tag cat">Торговля</span></div><h3>Маркировка товаров в 2027 году: что и с какой даты</h3><p>Какие товары нужно маркировать с 2027 года: пиво в банках, одежда, средства для волос и зубов, растительные масла, сладости, бритвы. Даты по приказу № 199-НҚ.</p></a>
+    <a class="it card-l" href="/nalogi/kaspi-qr-nalogovaya.html" data-cat="ИП"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">ИП</span></div><h3>Видит ли налоговая оплаты через Kaspi QR и терминал</h3><p>Что банки уже сообщают налоговой о поступлениях на карты и счета ИП и что добавится по проекту поправок.</p></a>
+    <a class="it card-l" href="/nalogi/esf-priostanovka.html" data-cat="ЭСФ"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">ЭСФ</span></div><h3>Почему могут приостановить выписку ЭСФ</h3><p>За что налоговая приостанавливает выписку электронных счетов-фактур, когда снимают и что меняется по проекту поправок.</p></a>
+    <a class="it card-l" href="/nalogi/neuplata-peni.html" data-cat="ИП|ТОО"><div class="top"><span class="tag ok">Действует</span><span class="tag cat">ИП</span></div><h3>Что будет, если не уплатить налог вовремя</h3><p>Пени, блокировка счетов, инкассо и запрет на выезд: что бывает при налоговом долге и сколько стоит просрочка.</p></a>
+    <a class="it card-l" href="/nalogi/kpn-socsfera-2027.html" data-cat="КПН|ТОО"><div class="top"><span class="tag ok">Принято</span><span class="tag cat">КПН</span></div><h3>КПН 10% для школ, садиков и клиник с 2027 года</h3><p>Ставка КПН для организаций социальной сферы растёт с 5% до 10%: кто считается соцсферой и пример расчёта.</p></a>
+    <a class="it card-l" href="/nalogi/plan-schetov-2027.html" data-cat="ТОО"><div class="top"><span class="tag ok">Принято</span><span class="tag cat">ТОО</span></div><h3>Новый план счетов с 2027 года: что поменять в 1С</h3><p>Приказ Минфина № 533 меняет типовой план счетов с 1 января 2027 года: что поменяется и что сделать бухгалтеру.</p></a>
+    <a class="it card-l" href="/nalogi/markirovka-2027.html" data-cat="ЭСФ"><div class="top"><span class="tag ok">Принято</span><span class="tag cat">ЭСФ</span></div><h3>Маркировка товаров в 2027 году: что и с какой даты</h3><p>Какие товары нужно маркировать с 2027 года: пиво в банках, одежда, средства для волос и зубов, растительные масла, сладости, бритвы. Даты по приказу № 199-НҚ.</p></a>
   </div>
   <p class="muted" id="none" hidden>Ничего не нашлось. Попробуйте другое слово или <a href="https://wa.me/77052747373" target="_blank" rel="noopener">спросите нас в WhatsApp</a>.</p>
-
-  <div class="box prod" style="margin-top:22px">
-    <p><b>Не хотите разбираться сами?</b> ЭСФ и ЭАВР за вас выпишет бухгалтер: <a href="/dokumenty.html">EsepDos Документы</a>, от 3&nbsp;500 ₸ за комплект. А финансист покажет, сколько зарабатывает бизнес и хватит ли денег: <a href="/finansist.html">Финансист EsepDos</a>.</p>
   </div>
+
   <p class="disc">Страницы для общего ознакомления, это не налоговая консультация. Каждая сверена с официальным текстом на дату обновления.</p>
+<p class="sig">EsepDos: финансист на аутсорсе для малого и среднего бизнеса. <a href="/">Подробнее ›</a></p>
 </main>
+<aside class="side r" aria-label="Цифры 2027">
+  <b class="sh">Цифры 2027</b>
+  <a href="/nalogi/mzp-mrp-2027.html"><small>МРП</small>4&nbsp;693 ₸</a>
+  <a href="/nalogi/mzp-mrp-2027.html"><small>МЗП</small>110&nbsp;000 ₸</a>
+  <a href="/nalogi/vychet-30-mrp.html"><small>Вычет 30 МРП</small>140&nbsp;790 ₸</a>
+  <a href="/nalogi/vznosy-ip-2027.html"><small>Взносы ИП за себя</small>29&nbsp;150 ₸ в месяц</a>
+  <a href="/nalogi/porog-nds-2027.html"><small>Порог НДС</small>46&nbsp;930&nbsp;000 ₸</a>
+  <a href="/nalogi/sroki-nalogov.html"><small>Сроки</small>15 сдать, 25 заплатить</a>
+</aside>
 <footer>© 2026 EsepDos · <a href="/">esepdos.kz</a> · <a href="/privacy.html">Политика конфиденциальности</a></footer>
 <script>
 (function(){
@@ -157,7 +288,7 @@
   function run(){
     var w=norm(q.value.trim()).split(/\s+/).filter(Boolean), n=0;
     its.forEach(function(el){
-      var t=norm(el.textContent), ok=(!cur||el.getAttribute('data-cat')===cur)&&w.every(function(x){return t.indexOf(x)>=0;});
+      var t=norm(el.textContent), ok=(!cur||el.getAttribute('data-cat').split('|').indexOf(cur)>=0)&&w.every(function(x){return t.indexOf(x)>=0;});
       el.hidden=!ok; if(ok)n++;
     });
     none.hidden=n>0;
@@ -166,5 +297,80 @@
   cs.forEach(function(b){b.addEventListener('click',function(){cs.forEach(function(x){x.classList.remove('on');});b.classList.add('on');cur=b.getAttribute('data-c');run();});});
 })();
 </script>
+<!--kto-vy-js--><script>
+(function(){
+var B='/nalogi/';
+var E=[
+['2026-12-25','Взносы ИП за себя за ноябрь','uo'],['2026-12-25','Соцналог ИП 2 МРП за ноябрь','o'],['2026-12-25','Налоги и взносы с зарплаты за ноябрь','r'],
+['2027-02-15','Декларация 910 за 2 полугодие 2026','uS'],['2027-02-15','Форма 200 за 4 квартал 2026','ro'],
+['2027-02-25','Налог по 910 за 2 полугодие 2026','uS'],
+['2027-03-31','Форма 220 (ИПН) за 2026','o'],['2027-03-31','Форма 100 (КПН) за 2026','G'],
+['2027-04-12','ИПН за 2026','o'],['2027-04-12','КПН за 2026','G'],
+['2027-05-17','Форма 200 за 1 квартал','ro'],
+['2027-08-16','Декларация 910 за 1 полугодие 2027','uS'],['2027-08-16','Форма 200 за 2 квартал','ro'],
+['2027-08-25','Налог по 910 за 1 полугодие 2027','uS'],
+['2027-11-15','Форма 200 за 3 квартал','ro']];
+var M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+var MI=['декабрь','январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь'];
+['2027-01-25','2027-02-25','2027-03-25','2027-04-26','2027-05-25','2027-06-25','2027-07-26','2027-08-25','2027-09-27','2027-10-26','2027-11-25','2027-12-27'].forEach(function(d,i){
+ E.push([d,'Взносы ИП за себя за '+MI[i],'uo']);E.push([d,'Соцналог ИП 2 МРП за '+MI[i],'o']);E.push([d,'Налоги и взносы с зарплаты за '+MI[i],'r']);});
+E.sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:0});
+var GA=[['МРП 4 693 ₸ и минимальная зарплата 110 000 ₸ с 1 января 2027 года','mzp-mrp-2027.html'],['Сроки отчётов: запомните 15 (сдать) и 25 (заплатить)','sroki-nalogov.html'],['НДС с оборота больше 46 930 000 ₸ за год','porog-nds-2027.html'],['ЭСФ без НДС нужен не всем: зависит от режима и способа оплаты','esf-bez-nds.html'],['Сколько стоит сотрудник: посчитайте по своему окладу и режиму','dlya-biznesa-2027.html']];
+var GM={u:['ИП на упрощёнке',[['Налог 4% с дохода, отчёт 910 два раза в год: до 16 августа и до 15 февраля','uproshchenka-limity.html'],['Взносы за себя каждый месяц до 25 числа: минимум 29 150 ₸, на 7 475 ₸ больше, чем в 2026 году','vznosy-ip-2027.html'],['Упрощёнка, пока доход до 2 815 800 000 ₸ за год','uproshchenka-limity.html'],['Платят на счёт? ЭСФ на любую сумму в течение 15 дней','esf-bez-nds.html']]],
+o:['ИП на ОУР',[['ИПН 10% с дохода за минусом расходов, декларация 220 раз в год','sroki-nalogov.html'],['Каждый месяц до 25 числа: взносы за себя 29 150 ₸ и соцналог 9 386 ₸','vznosy-ip-2027.html'],['Оборот за год больше 46 930 000 ₸: заявление на НДС в течение 5 рабочих дней','porog-nds-2027.html'],['Сроки отчётов: запомните 15 (сдать) и 25 (заплатить)','sroki-nalogov.html']]],
+t:['ТОО',[['Деньги ТОО не ваши: свой доход получаете дивидендами (ИПН 5%) или зарплатой директора','dividendy-too.html'],['Директор, даже единственный участник, работник: зарплата и налоги с неё каждый месяц','uproshchenka-limity.html'],['@@TR@@',''],['НДС с оборота больше 46 930 000 ₸ за год','porog-nds-2027.html']]],
+r:['Есть работники',[['Сколько стоит сотрудник: посчитайте по своему окладу и режиму','dlya-biznesa-2027.html'],['ОПВР 4,5% вместо 3,5%, минимальная зарплата 110 000 ₸','mzp-mrp-2027.html'],['Не облагается ИПН 140 790 ₸ в месяц (вычет 30 МРП)','vychet-30-mrp.html'],['Налоги с зарплаты до 25 числа, отпускные за 3 рабочих дня до отпуска','otpusknye-2027.html']]]};
+var Q={u:[['Сколько взносов платить за себя в 2027?','29 150 ₸','vznosy-ip-2027.html'],['Можно ли остаться на упрощёнке в 2027?','лимиты','uproshchenka-limity.html'],['Нужно ли выписывать ЭСФ, если платят на счёт?','','esf-bez-nds.html'],['Видит ли налоговая оплаты через Kaspi QR?','','kaspi-qr-nalogovaya.html'],['Что будет, если не уплатить налог вовремя?','пени','neuplata-peni.html']],
+o:[['Когда сдавать 220 и платить ИПН?','сроки','sroki-nalogov.html'],['Нужен ли ЭСФ, если я без НДС?','','esf-bez-nds.html'],['Сколько взносов платить за себя в 2027?','29 150 ₸','vznosy-ip-2027.html'],['С какого оборота вставать на НДС?','','porog-nds-2027.html'],['Как выделить НДС 16% из суммы?','','nds-16-vydelit.html']],
+t:[['Когда сдавать отчёты и платить налоги?','сроки','sroki-nalogov.html'],['Как получить свой доход из ТОО: дивиденды','5%','dividendy-too.html'],['С какого оборота вставать на НДС?','','porog-nds-2027.html'],['Какой признак происхождения ставить в ЭСФ?','','priznak-proishozhdeniya.html'],['Почему могут приостановить выписку ЭСФ?','','esf-priostanovka.html'],['Что поменять в 1С: новый план счетов','','plan-schetov-2027.html']],
+r:[['Сколько стоит сотрудник в 2027?','расчёт','stoimost-sotrudnika-2027.html'],['Отпускные 2027: сколько получите','калькулятор','otpusknye-2027.html'],['Больничный 2027: сколько заплатят','калькулятор','bolnichnyj-2027.html'],['Единый платёж или обычный порядок?','25,8%','edinyj-platezh-2027.html'],['Сколько не облагается ИПН: вычет 30 МРП','140 790 ₸','vychet-30-mrp.html'],['МЗП и МРП с 1 января 2027','','mzp-mrp-2027.html'],['Льготы за пенсионеров, инвалидов и студентов','','lgoty-sotrudnikov.html']]};
+var QA={"Сколько взносов платить за себя в 2027?": "29 150 ₸ в месяц от МЗП 110 000 ₸. На общем режиме ещё соцналог 9 386 ₸ за месяц с доходом", "Можно ли остаться на упрощёнке в 2027?": "Да, если доход за год до 600 000 МРП (2 815 800 000 ₸) и деятельность не запрещена. Налог 4%", "Нужно ли выписывать ЭСФ, если платят на счёт?": "На упрощёнке да, при любой сумме, если не выдан чек ККМ. Срок 15 календарных дней", "Видит ли налоговая оплаты через Kaspi QR?": "Да: банки уже сообщают налоговой суммы поступлений за месяц на счета ИП на спецрежиме", "С какого оборота вставать на НДС?": "С 46 930 000 ₸ оборота за год (10 000 МРП). Заявление в течение 5 рабочих дней", "Когда сдавать 220 и платить ИПН?": "Декларация 220 до 31 марта, ИПН до 10 апреля (в 2027 году до 12 апреля). Авансов нет", "Нужен ли ЭСФ, если я без НДС?": "ИП на ОУР без НДС не обязан, кроме особых случаев. На упрощёнке нужен при оплате на счёт", "Как выделить НДС 16% из суммы?": "Сумма × 16 / 116. Из 116 000 ₸ НДС 16 000 ₸", "Когда сдавать отчёты и платить налоги?": "Запомните 15 (сдать отчёт) и 25 (заплатить). Декларация ТОО по КПН до 31 марта", "Как получить свой доход из ТОО: дивиденды": "Деньги ТОО не ваши: забрать можно дивидендами (ИПН 5%) или зарплатой директора", "Какой признак происхождения ставить в ЭСФ?": "Перепродажа: 5, свой ввоз: 1 или 2, своё производство: обычно 4, работы и услуги: 6", "Почему могут приостановить выписку ЭСФ?": "Чаще всего из-за неисполненного уведомления налоговой, у плательщика НДС ещё за полгода без отчётов", "Что поменять в 1С: новый план счетов": "С 1 января 2027 года новый типовой план счетов (приказ № 533): доходы и расходы делятся на три вида", "Сколько стоит сотрудник в 2027?": "Оклад 300 000 ₸: на руки 251 679 ₸, работодателю 351 840 ₸ (ТОО на ОУР)", "Отпускные 2027: сколько получите": "По среднему за 12 месяцев, только за рабочие дни отпуска. Платят за 3 рабочих дня до начала", "Больничный 2027: сколько заплатят": "Платит работодатель, не больше 25 МРП (117 325 ₸) в месяц. Выходные и праздники не оплачиваются", "Единый платёж или обычный порядок?": "25,8% с зарплаты в 2027 году. При зарплате выше 200 000 ₸ на человека обычно выгоднее", "Сколько не облагается ИПН: вычет 30 МРП": "140 790 ₸ в месяц по заявлению сотрудника, только на одном месте работы", "МЗП и МРП с 1 января 2027": "МЗП 110 000 ₸, МРП 4 693 ₸. От них считают взносы, вычеты, пороги и штрафы", "Льготы за пенсионеров, инвалидов и студентов": "За них меньше взносов, у инвалидов большой вычет по ИПН. Соцналог платится за всех", "Нужно ли выписывать ЭСФ без НДС?": "На упрощёнке да, при любой сумме, если нет чека ККМ. ИП на ОУР без НДС не обязан", "Что будет, если не уплатить налог вовремя?": "Пени около 19,7% годовых, а при долге от 20 МРП налоговая может заблокировать счёт"};
+var POP=[['Сколько взносов платить за себя в 2027?','29 150 ₸','vznosy-ip-2027.html'],['Сколько стоит сотрудник в 2027?','расчёт','stoimost-sotrudnika-2027.html'],['Нужно ли выписывать ЭСФ без НДС?','','esf-bez-nds.html'],['С какого оборота вставать на НДС?','','porog-nds-2027.html'],['Что будет, если не уплатить налог вовремя?','пени','neuplata-peni.html']];
+var st={p:[],tr:'s'};try{var s=JSON.parse(localStorage.getItem('nalogiMe')||'{}');if(s.p)st.p=s.p;if(s.tr)st.tr=s.tr;}catch(e){}
+function save(){try{localStorage.setItem('nalogiMe',JSON.stringify(st))}catch(e){}}
+function keys(){var k='';st.p.forEach(function(p){if(p==='t')k+=(st.tr==='s'?'S':'G');else k+=p;});return k;}
+function fmt(d){var x=d.split('-');return (+x[2])+' '+M[+x[1]-1];}
+function today(){var n=new Date();return n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function render(){
+ var ipOn=st.p.indexOf('u')>=0||st.p.indexOf('o')>=0;
+ document.querySelectorAll('#who button').forEach(function(b){var on=b.dataset.p==='i'?ipOn:st.p.indexOf(b.dataset.p)>=0;b.setAttribute('aria-pressed',on?'true':'false')});
+ document.querySelectorAll('#ipr button').forEach(function(b){b.setAttribute('aria-pressed',st.p.indexOf(b.dataset.ir)>=0?'true':'false')});
+ document.getElementById('ipr').hidden=!ipOn;
+ document.querySelectorAll('#too button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tr===st.tr?'true':'false')});
+ document.getElementById('too').hidden=st.p.indexOf('t')<0;
+ document.getElementById('hint').hidden=st.p.length>0;
+ var k=keys(),td=today(),dl=document.getElementById('dl');
+ var mine=E.filter(function(e){if(e[0]<td)return false;if(!k)return /[uor]/.test(e[2]);for(var i=0;i<e[2].length;i++)if(k.indexOf(e[2][i])>=0)return true;return false;});
+ if(!mine.length){dl.innerHTML='<span class="k">Ближайший срок</span><span class="d">Сроки 2028 скоро</span><span class="go">Налоговый календарь ›</span>';}
+ else{var d0=mine[0][0],now=mine.filter(function(e){return e[0]===d0}),nx=mine.filter(function(e){return e[0]>d0})[0];
+  var items=now.map(function(e){return '<li>'+esc(e[1])+'</li>'}).join('');
+  if(!k)items='<li>Платежи за прошлый месяц: взносы ИП за себя, налоги с зарплаты</li>';
+  dl.innerHTML='<span class="k">'+(k?'Ваш ближайший срок':'Ближайший срок для всех')+'</span><span class="d">'+fmt(d0)+'</span><ul>'+items+'</ul>'+(nx&&k?'<span class="nx">Следующий: '+fmt(nx[0])+', '+esc(/^[А-ЯЁA-Z][а-яёa-z]/.test(nx[1])?nx[1].charAt(0).toLowerCase()+nx[1].slice(1):nx[1])+'</span>':'')+'<span class="go">Весь календарь 2027 ›</span>';}
+ var ch=document.getElementById('ch'),h='';st.p.forEach(function(p){var g=GM[p];h+='<div class="ch"><small>Главное для вас в 2027: '+g[0]+'</small>'+g[1].map(function(l){if(l[0]==='@@TR@@')l=st.tr==='s'?['На упрощёнке налог 4% с дохода и отчёт 910 два раза в год','uproshchenka-limity.html']:['На общем режиме КПН с прибыли и декларация раз в год','sroki-nalogov.html'];return '<a href="'+B+l[1]+'">'+l[0]+' ›</a>'}).join('')+'</div>';});if(!st.p.length)h='<div class="ch"><small>Главное для всех в 2027</small>'+GA.map(function(l){return '<a href="'+B+l[1]+'">'+l[0]+' ›</a>'}).join('')+'</div>';ch.innerHTML=h;
+ var seen={},rows=[],src=st.p.length?[]:POP;st.p.forEach(function(p){src=src.concat(Q[p])});
+ src.forEach(function(q){if(seen[q[2]])return;seen[q[2]]=1;rows.push(q)});rows=rows.slice(0,st.p.length>1?7:5);
+ document.getElementById('qs').innerHTML=rows.map(function(q){var a=QA[q[0]];if(a&&q[0]==='Сколько взносов платить за себя в 2027?'&&st.p.indexOf('u')>=0&&st.p.indexOf('o')<0)a=a.replace(/ На общем режиме.*$/,'');return '<li><a href="'+B+q[2]+'"><span class="qt">'+esc(q[0])+(a?'<small>'+esc(a)+'</small>':'')+'</span><span>'+(!a&&q[1]?esc(q[1])+' ':'')+'›</span></a></li>'}).join('');
+}
+document.getElementById('who').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var p=b.dataset.p;
+ if(p==='i'){var k=st.p.indexOf('u')>=0?'u':(st.p.indexOf('o')>=0?'o':'');if(k)st.p.splice(st.p.indexOf(k),1);else st.p.unshift('u');}
+ else{var i=st.p.indexOf(p);if(i>=0)st.p.splice(i,1);else st.p.push(p);}save();render();});
+document.getElementById('ipr').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.ir,o=k==='u'?'o':'u',i=st.p.indexOf(o);if(i>=0)st.p[i]=k;else if(st.p.indexOf(k)<0)st.p.unshift(k);save();render();});
+document.getElementById('too').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.tr=b.dataset.tr;save();render();});
+var vse=document.getElementById('vse'),ab=document.getElementById('allbtn'),ar=document.getElementById('allarr');
+function setAll(o){vse.hidden=!o;ab.setAttribute('aria-expanded',o?'true':'false');ar.textContent=o?'скрыть':'открыть';}
+setAll(location.hash==='#vse');
+ab.addEventListener('click',function(){setAll(vse.hidden);});
+render();
+})();
+</script><!--/kto-vy-js-->
+<!--poisk-js--><script>
+(function(){var q=document.getElementById('q'),v=document.getElementById('vse'),tl=document.querySelector('.tools'),ab=document.getElementById('allbtn'),ar=document.getElementById('allarr'),was=null;
+q.addEventListener('input',function(){var on=!!q.value.trim();
+ if(on){if(was===null)was=!v.hidden;v.hidden=false;tl.hidden=true;ab.hidden=true;}
+ else{tl.hidden=false;ab.hidden=false;if(was!==null){v.hidden=!was;ab.setAttribute('aria-expanded',was?'true':'false');ar.textContent=was?'скрыть':'открыть';was=null;}}});
+})();
+</script><!--/poisk-js-->
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-go]');if(!a)return;e.preventDefault();var v=document.getElementById('vse'),ab=document.getElementById('allbtn');v.hidden=false;ab.setAttribute('aria-expanded','true');document.getElementById('allarr').textContent='скрыть';var b=document.querySelector('#cats button[data-c="'+a.getAttribute('data-go')+'"]');if(b)b.click();var c=document.getElementById('cats'),y=c.getBoundingClientRect().top+scrollY-80;window.scrollTo({top:y,behavior:'smooth'});});</script>
 </body>
 </html>
