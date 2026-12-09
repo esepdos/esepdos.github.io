@@ -47,3 +47,19 @@ html[data-theme=dark] .wm .w2{color:#4fd6c1}
 .subnav a.sx{color:var(--teal);margin-left:auto}
 @media (min-width:960px){.subnav .sw{padding:0 40px}.subnav a{font-size:15px}}
 @media (min-width:1600px){.subnav .sw{max-width:1360px}}
+
+/* Общий подвал сайта (как на главной): на страницах «Полезного» */
+footer#contacts{background:#12161c;color:#aeb6bf;padding:34px 0 26px;font-size:14px;text-align:left;margin-top:40px}
+footer#contacts a{color:#e6ebef;text-decoration:none}
+footer#contacts a:hover{color:#fff;text-decoration:underline}
+.fgrid{display:grid;grid-template-columns:1fr;gap:22px}
+.fbrand{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.fbrand b{color:#fff;font-size:17px}
+.fgrid h4{color:#fff;font-size:14px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.05em}
+.fgrid ul{list-style:none;margin:0;padding:0}
+.fgrid li{padding:4px 0}
+.legal{border-top:1px solid #2a3038;margin-top:24px;padding-top:16px;font-size:13px;color:#8a939d;display:flex;flex-wrap:wrap;gap:6px 14px}
+.f-ln{display:flex;flex-direction:column;gap:6px;font-size:14px}
+@media (max-width:599px){.f-ln{flex-direction:row;flex-wrap:wrap;gap:6px 16px;width:100%}}
+@media (min-width:600px){.fgrid{grid-template-columns:1fr 1fr}}
+@media (min-width:960px){.fgrid{grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px}}

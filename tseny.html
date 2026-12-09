@@ -186,7 +186,7 @@
     ol.steps li{padding:46px 0 0 0}
     .demos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
     .demo{margin-bottom:0;height:100%}
-    .prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+    .prices{display:block;columns:2;column-gap:16px}.prices>.card{break-inside:avoid;margin:0 0 16px!important}.prices>#dokumenty{column-span:all}
     .split.three{grid-template-columns:repeat(3,1fr)}
     .faq{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
     .final{text-align:center;padding:26px 32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center;max-width:760px;margin-left:auto;margin-right:auto}
@@ -223,7 +223,8 @@
   }
   .forwho{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
   @media (min-width:960px){.forwho{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.dd-m a small{display:block;font-size:12px;font-weight:400;color:var(--hint);margin-top:2px;white-space:normal}.dd.open .dd-m{display:flex}</style>
+.dd-m a small{display:block;font-size:12px;font-weight:400;color:var(--hint);margin-top:2px;white-space:normal}.dd.open .dd-m{display:flex}  .lnk{color:var(--teal);font-weight:600;text-decoration:none}.lnk:hover{text-decoration:underline}
+</style>
 <!-- Яндекс Метрика: счётчик посещений сайта (только esepdos.kz, без Вебвизора) -->
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114790636,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a,button");if(!a)return;var h=a.getAttribute("href")||"";var g=h.indexOf("wa.me")>=0?"whatsapp":h.indexOf("tel:")===0?"phone":h==="#calc"?"calc":h.indexOf("app.esepdos.kz")>=0?"login":h.indexOf("demo")>=0?"demo":"";if(g)ym(114790636,"reachGoal",g);},true);</script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114790636" width="1" height="1" style="position:absolute;left:-9999px" alt=""></div></noscript>
