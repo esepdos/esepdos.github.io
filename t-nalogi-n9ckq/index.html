@@ -119,7 +119,7 @@ main{padding-bottom:24px}
 .me{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 14px}
 .me h2{font-size:15px;margin:0 0 8px;color:var(--hint);font-weight:700}
 .who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media (min-width:700px){.who{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:700px){.who{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .who button{font:inherit;font-size:15px;font-weight:600;color:var(--teal);background:#fff;border:1.5px solid #cfe7e3;border-radius:12px;padding:11px 6px;cursor:pointer;min-height:46px;line-height:1.2}
 .who button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
 .who button:focus-visible,.allbtn:focus-visible{outline:3px solid #2ed3b5;outline-offset:2px}
@@ -174,6 +174,17 @@ main{padding-bottom:24px}
 @media print{.side,.nums{display:none!important}}
 </style>
 <style>.tagnote{margin:10px 0 0;font-size:13px;color:var(--hint);line-height:1.9}.tagnote .tag{margin:0 4px 0 0}.tagnote .tag+.tag,.tagnote .tag:nth-of-type(2){margin-left:10px}</style>
+<style>
+.who{grid-template-columns:1fr 1fr 1.6fr}
+@media (max-width:640px){
+ main.wrap{display:flex;flex-direction:column}
+ main.wrap>h1{font-size:23px;margin:4px 0 4px;line-height:1.2}
+ main.wrap>.lead{font-size:14px;line-height:1.45;margin:0 0 12px}
+ main.wrap>.tools,main.wrap>.nums{order:1}
+ main.wrap>.me~*{order:2}
+ main.wrap>.me{margin-bottom:12px}
+}
+</style>
 </head>
 <body>
 
@@ -202,11 +213,11 @@ main{padding-bottom:24px}
   <section class="me" aria-labelledby="meh">
     <h2 id="meh">Кто вы? Можно выбрать несколько</h2>
     <div class="who" id="who">
-      <button type="button" data-p="u" aria-pressed="false">ИП на упрощёнке</button>
-      <button type="button" data-p="o" aria-pressed="false">ИП на ОУР</button>
+      <button type="button" data-p="i" aria-pressed="false">ИП</button>
       <button type="button" data-p="t" aria-pressed="false">ТОО</button>
       <button type="button" data-p="r" aria-pressed="false">Есть работники</button>
     </div>
+    <div class="too" id="ipr" hidden>Режим ИП: <button type="button" data-ir="u" aria-pressed="true">упрощёнка</button><button type="button" data-ir="o" aria-pressed="false">ОУР</button></div>
     <div class="too" id="too" hidden>Режим ТОО: <button type="button" data-tr="s" aria-pressed="true">упрощёнка</button><button type="button" data-tr="g" aria-pressed="false">ОУР</button></div>
     <p class="hint" id="hint">Выберите, и покажем главное именно для вас, ваш ближайший срок и ваши вопросы. Сайт запомнит выбор.</p>
     <div id="ch"></div>
@@ -304,7 +315,7 @@ var MI=['декабрь','январь','февраль','март','апрел�
 ['2027-01-25','2027-02-25','2027-03-25','2027-04-26','2027-05-25','2027-06-25','2027-07-26','2027-08-25','2027-09-27','2027-10-26','2027-11-25','2027-12-27'].forEach(function(d,i){
  E.push([d,'Взносы ИП за себя за '+MI[i],'uo']);E.push([d,'Соцналог ИП 2 МРП за '+MI[i],'o']);E.push([d,'Налоги и взносы с зарплаты за '+MI[i],'r']);});
 E.sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:0});
-var GA=[['МРП 4 693 ₸ и минимальная зарплата 110 000 ₸ с 1 января 2027 года','mzp-mrp-2027.html'],['Сроки отчётов: запомните 15 (сдать) и 25 (заплатить)','sroki-nalogov.html'],['НДС с оборота больше 46 930 000 ₸ за год','porog-nds-2027.html'],['ЭСФ без НДС нужен не всем: зависит от режима и способа оплаты','esf-bez-nds.html'],['Сотрудник с окладом 300 000 ₸ обойдётся примерно в 351 840 ₸','stoimost-sotrudnika-2027.html']];
+var GA=[['МРП 4 693 ₸ и минимальная зарплата 110 000 ₸ с 1 января 2027 года','mzp-mrp-2027.html'],['Сроки отчётов: запомните 15 (сдать) и 25 (заплатить)','sroki-nalogov.html'],['НДС с оборота больше 46 930 000 ₸ за год','porog-nds-2027.html'],['ЭСФ без НДС нужен не всем: зависит от режима и способа оплаты','esf-bez-nds.html'],['Сколько стоит сотрудник: посчитайте по своему окладу и режиму','dlya-biznesa-2027.html']];
 var GM={u:['ИП на упрощёнке',[['Налог 4% с дохода, отчёт 910 два раза в год: до 16 августа и до 15 февраля','uproshchenka-limity.html'],['Взносы за себя каждый месяц до 25 числа: минимум 29 150 ₸, на 7 475 ₸ больше, чем в 2026 году','vznosy-ip-2027.html'],['Упрощёнка, пока доход до 2 815 800 000 ₸ за год','uproshchenka-limity.html'],['Платят на счёт? ЭСФ на любую сумму в течение 15 дней','esf-bez-nds.html']]],
 o:['ИП на ОУР',[['ИПН 10% с дохода за минусом расходов, декларация 220 раз в год','sroki-nalogov.html'],['Каждый месяц до 25 числа: взносы за себя 29 150 ₸ и соцналог 9 386 ₸','vznosy-ip-2027.html'],['Оборот за год больше 46 930 000 ₸: заявление на НДС в течение 5 рабочих дней','porog-nds-2027.html'],['Сроки отчётов: запомните 15 (сдать) и 25 (заплатить)','sroki-nalogov.html']]],
 t:['ТОО',[['Деньги ТОО не ваши: свой доход получаете дивидендами (ИПН 5%) или зарплатой директора','dividendy-too.html'],['Директор, даже единственный участник, работник: зарплата и налоги с неё каждый месяц','uproshchenka-limity.html'],['@@TR@@',''],['НДС с оборота больше 46 930 000 ₸ за год','porog-nds-2027.html']]],
@@ -322,7 +333,10 @@ function fmt(d){var x=d.split('-');return (+x[2])+' '+M[+x[1]-1];}
 function today(){var n=new Date();return n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function render(){
- document.querySelectorAll('#who button').forEach(function(b){b.setAttribute('aria-pressed',st.p.indexOf(b.dataset.p)>=0?'true':'false')});
+ var ipOn=st.p.indexOf('u')>=0||st.p.indexOf('o')>=0;
+ document.querySelectorAll('#who button').forEach(function(b){var on=b.dataset.p==='i'?ipOn:st.p.indexOf(b.dataset.p)>=0;b.setAttribute('aria-pressed',on?'true':'false')});
+ document.querySelectorAll('#ipr button').forEach(function(b){b.setAttribute('aria-pressed',st.p.indexOf(b.dataset.ir)>=0?'true':'false')});
+ document.getElementById('ipr').hidden=!ipOn;
  document.querySelectorAll('#too button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tr===st.tr?'true':'false')});
  document.getElementById('too').hidden=st.p.indexOf('t')<0;
  document.getElementById('hint').hidden=st.p.length>0;
@@ -338,7 +352,10 @@ function render(){
  src.forEach(function(q){if(seen[q[2]])return;seen[q[2]]=1;rows.push(q)});rows=rows.slice(0,st.p.length>1?7:5);
  document.getElementById('qs').innerHTML=rows.map(function(q){var a=QA[q[0]];if(a&&q[0]==='Сколько взносов платить за себя в 2027?'&&st.p.indexOf('u')>=0&&st.p.indexOf('o')<0)a=a.replace(/ На общем режиме.*$/,'');return '<li><a href="'+B+q[2]+'"><span class="qt">'+esc(q[0])+(a?'<small>'+esc(a)+'</small>':'')+'</span><span>'+(!a&&q[1]?esc(q[1])+' ':'')+'›</span></a></li>'}).join('');
 }
-document.getElementById('who').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var p=b.dataset.p,i=st.p.indexOf(p);if(i>=0)st.p.splice(i,1);else st.p.push(p);save();render();});
+document.getElementById('who').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var p=b.dataset.p;
+ if(p==='i'){var k=st.p.indexOf('u')>=0?'u':(st.p.indexOf('o')>=0?'o':'');if(k)st.p.splice(st.p.indexOf(k),1);else st.p.unshift('u');}
+ else{var i=st.p.indexOf(p);if(i>=0)st.p.splice(i,1);else st.p.push(p);}save();render();});
+document.getElementById('ipr').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.ir,o=k==='u'?'o':'u',i=st.p.indexOf(o);if(i>=0)st.p[i]=k;else if(st.p.indexOf(k)<0)st.p.unshift(k);save();render();});
 document.getElementById('too').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.tr=b.dataset.tr;save();render();});
 var vse=document.getElementById('vse'),ab=document.getElementById('allbtn'),ar=document.getElementById('allarr');
 function setAll(o){vse.hidden=!o;ab.setAttribute('aria-expanded',o?'true':'false');ar.textContent=o?'скрыть':'открыть';}
