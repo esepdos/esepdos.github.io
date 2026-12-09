@@ -16,7 +16,7 @@
   :root{--teal:#1f9e90;--tealbg:#e8f6f4;--ink:#12161c;--hint:#5b6470;--line:#e4e7eb;--bg:#f6f7f9;--warn:#b7791f;--warnbg:#fdf4e3;--red:#c0563b}
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:900px;margin:0 auto;padding:0 18px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}@media (min-width:960px){.wrap{padding:0 32px}main.wrap .box>p:not(.vyvod),main.wrap .box>ul,main.wrap .box>ol,main.wrap>p,main.wrap .lead{max-width:760px}}
   header{position:sticky;top:0;z-index:30;background:rgba(246,247,249,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
@@ -161,7 +161,8 @@ main{padding-bottom:24px}
 @media (min-width:1280px){
  .nums{display:none}
  .side{display:block;position:fixed;top:84px;width:150px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;line-height:1.3;z-index:5}
- .side.r{right:calc(50% - 450px - 166px)}
+ main.wrap{padding-right:200px}
+ .side.r{right:max(16px,calc(50% - 560px))}
  .side .sh{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--hint);margin:0 0 8px}
  .side a{display:block;color:var(--ink);text-decoration:none;font-weight:600;padding:6px 0;border-top:1px solid var(--line)}
  .side a:hover{color:var(--teal)}
@@ -170,7 +171,7 @@ main{padding-bottom:24px}
  .side.r a{color:#13675e;font-weight:700}
  .side.r a small{display:block;color:var(--hint);font-weight:500;font-size:11.5px}
 }
-@media (min-width:1440px){.side{width:196px;font-size:14px;padding:14px}.side.r{right:calc(50% - 450px - 222px)}}
+@media (min-width:1440px){main.wrap{padding-right:250px}.side{width:210px;font-size:14px;padding:14px}}
 @media print{.side,.nums{display:none!important}}
 </style>
 <style>.tagnote{margin:10px 0 0;font-size:13px;color:var(--hint);line-height:1.9}.tagnote .tag{margin:0 4px 0 0}.tagnote .tag+.tag,.tagnote .tag:nth-of-type(2){margin-left:10px}</style>
