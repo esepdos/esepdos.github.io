@@ -72,3 +72,18 @@ html[data-theme=dark] a.calc,html[data-theme=dark] .ql span{color:#0f2440!import
 html[data-theme=dark] main [style*="color:#2b323b"],html[data-theme=dark] main [style*="color:#12161c"]{color:var(--ink)!important}
 html[data-theme=dark] .out>div,html[data-theme=dark] .stats>div{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)}
 html[data-theme=dark] .who button,html[data-theme=dark] .too button{border-color:var(--line)!important}html[data-theme=dark] .who button[aria-pressed="true"],html[data-theme=dark] .too button[aria-pressed="true"]{background:#1e3350!important;border-color:#7fa6d6!important;color:#fff!important}
+/* Статьи на компьютере: колонка 880 и справа оглавление (sait.js) */
+.st-side{display:none}
+@media (min-width:1100px){
+html.s2 main.wrap{display:flex;align-items:flex-start;gap:44px}
+html.s2 .st-col{flex:1 1 auto;max-width:920px;min-width:0}
+html.s2 main.wrap .st-col .box>p:not(.vyvod),html.s2 main.wrap .st-col .box>ul,html.s2 main.wrap .st-col .box>ol,html.s2 main.wrap .st-col>p,html.s2 main.wrap .st-col .lead{max-width:none}
+html.s2 .st-side{display:flex;flex-direction:column;gap:14px;flex:0 0 260px;margin-left:auto;position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto;margin-top:18px;font-size:14px}
+.st-side .sb{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:14px}
+.st-t{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--hint);margin:0 0 8px}
+.st-toc{margin:0;padding:0 0 0 18px;line-height:1.35}.st-toc li{margin:0 0 7px}
+.st-toc a,.st-k a{color:var(--ink);text-decoration:none}.st-toc a:hover,.st-k a:hover,.st-n a:hover{text-decoration:underline}
+.st-n{margin:0}.st-n dt{font-size:12px;color:var(--hint);margin-top:8px}.st-n dt:first-child{margin-top:0}.st-n dd{margin:1px 0 0;font-weight:700}.st-n a{color:var(--teal);text-decoration:none}
+.st-k{list-style:none;margin:0;padding:0}.st-k li{border-top:1px solid var(--line)}.st-k li:first-child{border-top:0}.st-k a{display:block;padding:7px 0;font-weight:600}
+}
+html[data-theme=dark] .st-side .sb{background:var(--card)!important}
