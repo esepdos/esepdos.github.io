@@ -276,7 +276,6 @@
       <a class="all" href="/poleznoe.html">Всё полезное ›</a>
     </div></div>
     <a href="/o-nas.html">О нас</a>
-    <a href="#contacts">Контакты</a>
     <div class="mfoot">
       <a class="mlogin" href="https://app.esepdos.kz/">Войти в приложение</a>
       <a class="mtel" href="tel:+77052747373">+7 705 274 73 73</a>
@@ -316,9 +315,16 @@
   .m2 .dd-m a:hover{background:var(--bg)}
   .m2 .dd-m a.all{border-top:1px solid var(--line);border-radius:0;margin-top:6px;padding:12px 12px 6px!important}
   .m2 .dd:hover .ch{transform:rotate(180deg)}
-  .m2 .ch{display:none}
+  .m2>a,.m2 .dd-t{white-space:nowrap}
+  header .wrap{justify-content:flex-start}
+  .hright{margin-left:auto}
+  .m2{gap:24px!important;margin-left:56px}
+  .m2>a,.m2 .dd-t{color:var(--ink);font-weight:500}
+  .m2 .ch{width:12px;height:12px;margin-left:6px;vertical-align:middle;stroke-width:2.4;color:currentColor}
   .m2 .dd-m a.all{display:none!important}
-}</style>
+}
+@media (min-width:960px) and (max-width:1199px){.m2{gap:18px!important;margin-left:28px}}
+@media (min-width:960px) and (max-width:1099px){.m2{gap:14px!important;margin-left:20px}}</style>
     <script>document.addEventListener("DOMContentLoaded",function(){(function(){
   var old=document.getElementById('nav'), nav=old.cloneNode(true); old.parentNode.replaceChild(nav,old);
   var b=document.getElementById('burger');
