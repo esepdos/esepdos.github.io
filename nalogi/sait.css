@@ -1,0 +1,73 @@
+/* Вид как на всём сайте для страниц «Налогов»: поправки к шапке сайта и ночная тема. Переменные (--bg, --card, --line, --ink, --hint, --teal, --tealbg) из /cvet.css. */
+header .m2 .ch{background:none;padding:0;border-radius:0}
+html[data-theme=dark] .box,html[data-theme=dark] .it,html[data-theme=dark] .news,html[data-theme=dark] .card,html[data-theme=dark] .mc,
+html[data-theme=dark] .empty,html[data-theme=dark] .ghost,html[data-theme=dark] .in,html[data-theme=dark] .prn,html[data-theme=dark] .ysel,
+html[data-theme=dark] .side.r .sb,html[data-theme=dark] .tools a,html[data-theme=dark] .nums a,html[data-theme=dark] .me,
+html[data-theme=dark] table,html[data-theme=dark] details{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)}
+html[data-theme=dark] .search,html[data-theme=dark] .dd-m,html[data-theme=dark] .mode,html[data-theme=dark] .lo,html[data-theme=dark] .gr,html[data-theme=dark] .span{background:var(--bg)!important;border-color:var(--line)!important}
+html[data-theme=dark] .vyvod,html[data-theme=dark] .prod,html[data-theme=dark] .gm,html[data-theme=dark] .ok,html[data-theme=dark] .on,html[data-theme=dark] .day,
+html[data-theme=dark] .up,html[data-theme=dark] .sd,html[data-theme=dark] .li,html[data-theme=dark] .hbtn,html[data-theme=dark] .w-upr{background:var(--tealbg)!important;border-color:#2c5a53!important;color:#bfeae3!important}
+html[data-theme=dark] .mk,html[data-theme=dark] .pr,html[data-theme=dark] .lim,html[data-theme=dark] .expl,html[data-theme=dark] .w-zp{background:#33290c!important;border-color:#8a6d16!important;color:#f3d27a!important}
+html[data-theme=dark] .h,html[data-theme=dark] .lh,html[data-theme=dark] .pay,html[data-theme=dark] .w-av{background:#3a1d18!important;color:#ffbfae!important}
+html[data-theme=dark] .cat,html[data-theme=dark] .w-ip,html[data-theme=dark] .w-our,html[data-theme=dark] .w-nds{background:#2f2f2f!important;color:var(--ink)!important}
+html[data-theme=dark] td,html[data-theme=dark] th,html[data-theme=dark] tr{border-color:var(--line)!important;color:var(--ink)}
+html[data-theme=dark] th,html[data-theme=dark] .hint,html[data-theme=dark] small,html[data-theme=dark] .muted,html[data-theme=dark] .dates,html[data-theme=dark] .crumbs,html[data-theme=dark] .crumbs a,html[data-theme=dark] .disc{color:var(--hint)!important}
+html[data-theme=dark] a{color:var(--teal)}
+html[data-theme=dark] .it,html[data-theme=dark] .it h3,html[data-theme=dark] .card-l,html[data-theme=dark] .side.r a.nw,html[data-theme=dark] .tools a b{color:var(--ink)!important}
+html[data-theme=dark] .side.r a{color:#bfeae3}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea,html[data-theme=dark] button:not(.thbtn):not(.burger){background:var(--bg)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html[data-theme=dark] button.on,html[data-theme=dark] button[aria-pressed=true]{background:var(--tealbg)!important;border-color:var(--teal)!important;color:#bfeae3!important}
+html[data-theme=dark] .subnav{background:var(--card)}
+html[data-theme=dark] .modebar .mode{background:var(--card)!important}
+html[data-theme=dark] label,html[data-theme=dark] .todo,html[data-theme=dark] .tbl,html[data-theme=dark] .th,html[data-theme=dark] .qa,html[data-theme=dark] .full,html[data-theme=dark] .allq,
+html[data-theme=dark] .sumc,html[data-theme=dark] .toast,html[data-theme=dark] .r,html[data-theme=dark] .kto a,html[data-theme=dark] main [style*="background:#fff"]{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)}
+html[data-theme=dark] .chk,html[data-theme=dark] main i,html[data-theme=dark] .m.neu,html[data-theme=dark] .ln,html[data-theme=dark] .l-h,html[data-theme=dark] .l-d,html[data-theme=dark] .l-w,html[data-theme=dark] main span{color:inherit}
+html[data-theme=dark] main{color:var(--ink)}
+html[data-theme=dark] .m.down,html[data-theme=dark] .tag.now{color:#86e0a8!important}
+html[data-theme=dark] .tag.now{background:#123826!important}
+html[data-theme=dark] .full,html[data-theme=dark] .verdict,html[data-theme=dark] main span[style*="13675e"]{color:#bfeae3!important}
+html[data-theme=dark] a.src{color:#f3d27a!important}
+html[data-theme=dark]{--tealdk:#bfeae3;--green:#86e0a8;--redbg:#3a1d18}
+html[data-theme=dark] .box p,
+html[data-theme=dark] .box ul,
+html[data-theme=dark] .calc label,
+html[data-theme=dark] .calc label.chk,
+html[data-theme=dark] .cexp ol,
+html[data-theme=dark] .chk,
+html[data-theme=dark] .chkd b,
+html[data-theme=dark] .ctab,
+html[data-theme=dark] .gm ol,
+html[data-theme=dark] .hl span,
+html[data-theme=dark] .it p,
+html[data-theme=dark] .kal .chk,
+html[data-theme=dark] .kal .ev .t,
+html[data-theme=dark] .kal .hl,
+html[data-theme=dark] .kal .mc h3,
+html[data-theme=dark] .kal .ml,
+html[data-theme=dark] .lead,
+html[data-theme=dark] .lg2,
+html[data-theme=dark] .lml.gr,
+html[data-theme=dark] .more p,
+html[data-theme=dark] .mw .emp,
+html[data-theme=dark] .mw .t,
+html[data-theme=dark] .pm h4,
+html[data-theme=dark] .pr-brand b,
+html[data-theme=dark] .pr-cols,
+html[data-theme=dark] .pr-foot,
+html[data-theme=dark] .pr-list h2,
+html[data-theme=dark] .pr-year,
+html[data-theme=dark] .qa p,
+html[data-theme=dark] .span,
+html[data-theme=dark] .todo ol,
+html[data-theme=dark] .tr .m.neu,
+html[data-theme=dark] .tr .w i,
+html[data-theme=dark] .yr .box+.box h2,
+html[data-theme=dark] .yr .stats b,
+html[data-theme=dark] .ln,
+html[data-theme=dark] .l-h,
+html[data-theme=dark] .l-d,
+html[data-theme=dark] .l-w,
+html[data-theme=dark] .leg{color:var(--ink)!important}
+html[data-theme=dark] a.calc,html[data-theme=dark] .ql span{color:#0f2440!important}
+html[data-theme=dark] main [style*="color:#2b323b"],html[data-theme=dark] main [style*="color:#12161c"]{color:var(--ink)!important}
+html[data-theme=dark] .out>div,html[data-theme=dark] .stats>div{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)}
