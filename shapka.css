@@ -1,0 +1,49 @@
+/* Шапка с меню сайта для страниц «Полезного» (Полезное, Калькуляторы, калькуляторы, Госсайты, календарь праздников) и строка разделов «Полезного». Само меню вставляет «Сайт шаблоны\Сборка шаблонов сайта.py». */
+header{position:sticky;top:0;z-index:30;background:rgba(246,247,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand img{width:36px;height:36px;display:block}
+.brand b{display:block;font-size:17px;line-height:1.1}
+.brand small{display:block;font-size:12px;color:var(--hint)}
+.wm .w2{color:#1f9e90}
+html[data-theme=dark] .wm .w2{color:#4fd6c1}
+.hright{display:flex;align-items:center;gap:8px}
+.burger{width:40px;height:40px;border:0;border-radius:10px;background:transparent;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
+.burger i{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav{display:none;position:absolute;top:58px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(18,22,28,.08);padding:6px 18px 14px;flex-direction:column}
+.nav.open{display:flex}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.nav a:last-child{border-bottom:0}
+.nav a:hover{color:var(--teal)}
+.nav a.cur{color:var(--teal)}
+.dd-m{display:flex;flex-direction:column;padding-left:14px}
+.dd-m a{font-weight:500!important;font-size:15px!important}
+.dd-m a small{display:block;font-size:12px;font-weight:400;color:var(--hint);margin-top:2px;white-space:normal}
+.dd.open .dd-m{display:flex}
+@media (max-width:959px){.dd{border-bottom:1px solid var(--line)}.dd .dd-t,.dd-m a{border-bottom:0!important}.dd-m{padding-bottom:6px}}
+@media (min-width:960px){
+  header{background:rgba(255,255,255,.95);box-shadow:0 1px 0 var(--line),0 6px 18px rgba(18,22,28,.05)}
+  header .wrap{max-width:1440px;padding:0 40px}
+  .burger{display:none}
+  .nav{display:flex;position:static;flex-direction:row;gap:22px;padding:0;background:none;border:0;box-shadow:none}
+  .nav a{font-size:15px;padding:0;border:0;color:#2b323b}
+  .dd{position:relative}
+  .dd-m{display:none;position:absolute;top:100%;left:-14px;padding:8px 0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 24px rgba(18,22,28,.1);min-width:190px;z-index:20}
+  .dd-m a{padding:9px 14px!important;white-space:nowrap}
+  .dd:hover .dd-m,.dd:focus-within .dd-m{display:flex}
+  .dd::after{content:'';position:absolute;left:0;right:0;top:100%;height:10px}
+}
+/* строка разделов «Полезного» */
+.subnav{background:var(--card,#fff);border-bottom:1px solid var(--line)}
+.subnav .sw{max-width:1280px;margin:0 auto;padding:0 18px;display:flex;gap:4px;align-items:center;height:50px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.subnav .sw::-webkit-scrollbar{display:none}
+.subnav .sl{color:var(--hint);font-size:14px;font-weight:600;margin-right:6px}
+.subnav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;flex:0 0 auto}
+.subnav a:hover{color:var(--teal)}
+.subnav a.on{background:var(--tealbg);color:var(--teal)}
+.subnav a.sx{color:var(--teal);margin-left:auto}
+@media (min-width:960px){.subnav .sw{padding:0 40px}.subnav a{font-size:15px}}
+@media (min-width:1600px){.subnav .sw{max-width:1360px}}
