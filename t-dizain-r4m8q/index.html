@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Варианты дизайна главной (тест) | EsepDos</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#0f2440;--hint:#5b6470;--line:#e4e7eb;--acc:#17806f}
+html[data-theme=dark]{--bg:#181818;--card:#262626;--ink:#ececec;--hint:#a8a8a8;--line:#353535;--acc:#2ed3b5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.5}
+.top{max-width:1280px;margin:0 auto;padding:20px 20px 0}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--hint);font-size:15px;margin:0 0 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tabs button{font:inherit;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+html[data-theme=dark] .tabs button[aria-selected=true]{color:#0f2440}
+.tabs .sp{flex:1}
+.tabs .th{font-weight:500}
+.desc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:14px 0}
+.desc b{font-size:17px}
+.desc p{margin:6px 0 0;color:var(--hint);font-size:15px}
+.desc a{color:var(--acc);font-weight:600}
+.frame{max-width:1280px;margin:0 auto;padding:0 20px 24px}
+iframe{width:100%;height:78vh;border:1px solid var(--line);border-radius:14px;background:#fff}
+@media (max-width:700px){h1{font-size:21px}.tabs button{padding:9px 13px;font-size:14px}iframe{height:72vh}}
+</style>
+<script>
+(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t)})();
+</script>
+</head>
+<body>
+<div class="top">
+  <h1>Варианты дизайна главной EsepDos</h1>
+  <p class="sub">Тестовая страница, в поиске и меню её нет. Тексты везде как на нынешней главной, меняется только оформление. Посмотрите каждый вариант на телефоне и компьютере, днём и ночью.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-v="1" aria-selected="true">Вариант 1</button>
+    <button role="tab" data-v="2" aria-selected="false">Вариант 2</button>
+    <button role="tab" data-v="3" aria-selected="false">Вариант 3</button>
+    <button role="tab" data-v="4" aria-selected="false">Вариант 4</button>
+    <span class="sp"></span>
+    <button class="th" id="th" type="button">Ночь</button>
+  </div>
+  <div class="desc" id="desc"></div>
+</div>
+<div class="frame"><iframe id="fr" src="v1.html" title="Вариант главной"></iframe></div>
+<script>
+var D={
+1:['Нынешний, дошлифованный','Цвета и устройство как сейчас. Поправлено: кнопки темнее и читаются лучше, свой шрифт Inter с ровными цифрами, одинаковые скругления, заголовки разделов крупнее, на телефоне шапка без слогана и удобные ссылки в подвале, знак с крупным облачком. Самый простой переход.'],
+2:['С нуля: бумага, изумруд и шафран','Тёплый белый фон, изумрудные кнопки, золотой маркер на главном. Вместо телефона на первом экране отчёт финансиста: три цифры и что важно. Новый знак «две монеты». Самый большой переход: меняются цвета всего сайта, приложения и превью.'],
+3:['Тёмный первый экран и знак «монета-облачко»','Цвета нынешние, но первый экран и шапка тёмно-синие, как у банковских сервисов: строже и дороже. Карточки без рамок, с мягкой тенью. Новый знак: бирюзовая монета с хвостиком сообщения.'],
+4:['Строгий белый, всё по центру','Белый фон, крупный заголовок по центру, чёрные круглые кнопки, бирюзовый только ночью и в мелочах. Без цветных полос между разделами. Знак «e.» строчная буква с точкой. Похоже на современные американские сервисы учёта.']
+};
+var fr=document.getElementById('fr'),desc=document.getElementById('desc'),bs=document.querySelectorAll('[data-v]');
+function show(v){bs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.v==v)});fr.src='v'+v+'.html';
+desc.innerHTML='<b>Вариант '+v+'. '+D[v][0]+'</b><p>'+D[v][1]+' <a href="v'+v+'.html" target="_blank">Открыть отдельно ›</a></p>';
+try{history.replaceState(null,'','#'+v)}catch(e){}}
+bs.forEach(function(b){b.onclick=function(){show(b.dataset.v)}});
+var th=document.getElementById('th');
+function lab(){th.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'День':'Ночь'}
+th.onclick=function(){var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}lab();fr.contentWindow.location.reload()};
+lab();show((location.hash||'#1').slice(1)in D?(location.hash||'#1').slice(1):1);
+</script>
+</body>
+</html>
