@@ -7,13 +7,18 @@
 <title>Варианты дизайна главной (тест) | EsepDos</title>
 <link rel="icon" type="image/svg+xml" href="/logo.svg?v=2">
 <style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400 800;font-display:swap;src:url(/t-dizain-r4m8q/fonts/inter-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:Inter;font-style:normal;font-weight:400 800;font-display:swap;src:url(/t-dizain-r4m8q/fonts/inter-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-style:normal;font-weight:400 800;font-display:swap;src:url(/t-dizain-r4m8q/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-style:normal;font-weight:400 800;font-display:swap;src:url(/t-dizain-r4m8q/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--bg:#f6f7f9;--card:#fff;--ink:#0f2440;--hint:#5b6470;--line:#e4e7eb;--acc:#17806f}
 html[data-theme=dark]{--bg:#181818;--card:#262626;--ink:#ececec;--hint:#a8a8a8;--line:#353535;--acc:#2ed3b5}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
 .top{max-width:1280px;margin:0 auto;padding:20px 20px 0}
 h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}
 .sub{color:var(--hint);font-size:15px;margin:0 0 16px}
+.kz{font-size:14px;color:var(--hint);margin:-6px 0 14px}.kz b{color:var(--ink);font-size:17px;letter-spacing:.02em}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tabs button{font:inherit;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -41,6 +46,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 <div class="top">
   <h1>Варианты дизайна главной EsepDos</h1>
   <p class="sub">Тестовая страница, в поиске и меню её нет. Тексты везде как на нынешней главной, меняется только оформление. Ниже картинки каждого варианта, кнопка открывает его целиком: там можно листать страницу и включать ночь.</p>
+  <p class="kz">Шрифт Inter, проверка казахских букв: <b>Әә Ғғ Ққ Ңң Өө Ұұ Үү Һһ Іі ₸ 1 234 567</b></p>
   <div class="tabs" role="tablist">
     <button role="tab" data-v="1" aria-selected="true">Вариант 1</button>
     <button role="tab" data-v="2" aria-selected="false">Вариант 2</button>
