@@ -6,13 +6,11 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Варианты дизайна главной (тест) | EsepDos</title>
 <link rel="icon" type="image/svg+xml" href="/logo.svg?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#0f2440;--hint:#5b6470;--line:#e4e7eb;--acc:#17806f}
 html[data-theme=dark]{--bg:#181818;--card:#262626;--ink:#ececec;--hint:#a8a8a8;--line:#353535;--acc:#2ed3b5}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
 .top{max-width:1280px;margin:0 auto;padding:20px 20px 0}
 h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}
 .sub{color:var(--hint);font-size:15px;margin:0 0 16px}
@@ -26,9 +24,12 @@ html[data-theme=dark] .tabs button[aria-selected=true]{color:#0f2440}
 .desc b{font-size:17px}
 .desc p{margin:6px 0 0;color:var(--hint);font-size:15px}
 .desc a{color:var(--acc);font-weight:600}
-.frame{max-width:1280px;margin:0 auto;padding:0 20px 24px}
-iframe{width:100%;height:78vh;border:1px solid var(--line);border-radius:14px;background:#fff}
-@media (max-width:700px){h1{font-size:21px}.tabs button{padding:9px 13px;font-size:14px}iframe{height:72vh}}
+.frame{max-width:1280px;margin:0 auto;padding:0 20px 32px}
+.frame img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+.go{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:12px;margin:2px 0 14px}
+html[data-theme=dark] .go{color:#0f2440}
+.cap{font-size:13px;color:var(--hint);margin:-6px 0 14px}
+@media (max-width:700px){h1{font-size:21px}.tabs button{padding:9px 13px;font-size:14px}.go{display:block;text-align:center}}
 </style>
 <script>
 (function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
@@ -39,7 +40,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 <body>
 <div class="top">
   <h1>Варианты дизайна главной EsepDos</h1>
-  <p class="sub">Тестовая страница, в поиске и меню её нет. Тексты везде как на нынешней главной, меняется только оформление. Посмотрите каждый вариант на телефоне и компьютере, днём и ночью.</p>
+  <p class="sub">Тестовая страница, в поиске и меню её нет. Тексты везде как на нынешней главной, меняется только оформление. Ниже картинки каждого варианта, кнопка открывает его целиком: там можно листать страницу и включать ночь.</p>
   <div class="tabs" role="tablist">
     <button role="tab" data-v="1" aria-selected="true">Вариант 1</button>
     <button role="tab" data-v="2" aria-selected="false">Вариант 2</button>
@@ -50,23 +51,26 @@ document.documentElement.setAttribute('data-theme',t)})();
   </div>
   <div class="desc" id="desc"></div>
 </div>
-<div class="frame"><iframe id="fr" src="v1.html" title="Вариант главной"></iframe></div>
+<div class="frame" id="fr"></div>
 <script>
 var D={
-1:['Нынешний, дошлифованный','Цвета и устройство как сейчас. Поправлено: кнопки темнее и читаются лучше, свой шрифт Inter с ровными цифрами, одинаковые скругления, заголовки разделов крупнее, на телефоне шапка без слогана и удобные ссылки в подвале, знак с крупным облачком. Самый простой переход.'],
+1:['Нынешний, дошлифованный','Цвета и устройство как сейчас. Поправлено: кнопки темнее и читаются лучше, одинаковые скругления, заголовки разделов крупнее, на телефоне шапка без слогана и удобные ссылки в подвале, знак с крупным облачком. Самый простой переход.'],
 2:['С нуля: бумага, изумруд и шафран','Тёплый белый фон, изумрудные кнопки, золотой маркер на главном. Вместо телефона на первом экране отчёт финансиста: три цифры и что важно. Новый знак «две монеты». Самый большой переход: меняются цвета всего сайта, приложения и превью.'],
 3:['Тёмный первый экран и знак «монета-облачко»','Цвета нынешние, но первый экран и шапка тёмно-синие, как у банковских сервисов: строже и дороже. Карточки без рамок, с мягкой тенью. Новый знак: бирюзовая монета с хвостиком сообщения.'],
 4:['Строгий белый, всё по центру','Белый фон, крупный заголовок по центру, чёрные круглые кнопки, бирюзовый только ночью и в мелочах. Без цветных полос между разделами. Знак «e.» строчная буква с точкой. Похоже на современные американские сервисы учёта.']
 };
 var fr=document.getElementById('fr'),desc=document.getElementById('desc'),bs=document.querySelectorAll('[data-v]');
-function show(v){bs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.v==v)});fr.src='v'+v+'.html';
-desc.innerHTML='<b>Вариант '+v+'. '+D[v][0]+'</b><p>'+D[v][1]+' <a href="v'+v+'.html" target="_blank">Открыть отдельно ›</a></p>';
+function show(v){bs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.v==v)});
+desc.innerHTML='<b>Вариант '+v+'. '+D[v][0]+'</b><p>'+D[v][1]+'</p>';
+fr.innerHTML='<a class="go" href="v'+v+'.html">Открыть вариант '+v+' целиком ›</a>'+
+'<img src="shot-v'+v+'.jpg" alt="Вариант '+v+': компьютер днём, телефон днём и ночью" loading="lazy"><p class="cap">Компьютер днём, телефон днём и ночью</p>'+
+'<img src="shot-v'+v+'-noch.jpg" alt="Вариант '+v+': компьютер ночью" loading="lazy"><p class="cap">Компьютер ночью</p>';
 try{history.replaceState(null,'','#'+v)}catch(e){}}
 bs.forEach(function(b){b.onclick=function(){show(b.dataset.v)}});
 var th=document.getElementById('th');
 function lab(){th.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'День':'Ночь'}
 th.onclick=function(){var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
-document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}lab();fr.contentWindow.location.reload()};
+document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}lab()};
 lab();show((location.hash||'#1').slice(1)in D?(location.hash||'#1').slice(1):1);
 </script>
 </body>
