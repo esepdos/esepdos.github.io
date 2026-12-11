@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Вариант 8: Спокойный белый, телефон при прокрутке (тест) | EsepDos</title>
+<link rel="icon" href="/favicon.ico">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(/[?&]night/.test(location.search))t='dark';if(/[?&]day/.test(location.search))t='light';document.documentElement.setAttribute('data-theme',t);if(/[?&]still/.test(location.search))document.documentElement.classList.add('still')}catch(e){}})()</script>
+<style>
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/t-dizain-r4m8q/fonts/inter-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/t-dizain-r4m8q/fonts/inter-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/t-dizain-r4m8q/fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/t-dizain-r4m8q/fonts/inter-latin.woff2) format('woff2')}
+:root{--bg:#fff;--bg2:#f6f7f6;--card:#fff;--ink:#111;--hint:#6b6b6b;--grey:#a3a3a3;--line:#ececec;--acc:#1f7a4f;--acc2:#3fbf7f;--mint:#e7f5ee;--sky:#e6eef5;--sun:#f7e7a1;--on:#fff}
+html[data-theme=dark]{--bg:#181818;--bg2:#202020;--card:#232323;--ink:#ececec;--hint:#a8a8a8;--grey:#6c6c6c;--line:#333;--acc:#4fd18f;--acc2:#4fd18f;--mint:#1e2a24;--sky:#222222;--sun:#4a4325;--on:#111}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+.testbar{background:#fff3c4;color:#3d2f00;font-size:13px;text-align:center;padding:7px 12px}
+html[data-theme=dark] .testbar{background:#3a3320;color:#f3e3a6}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.b-acc{background:var(--acc);color:var(--on)}
+.b-q{color:var(--ink);background:transparent}
+.btn:focus-visible,.chip:focus-visible,.go:focus-visible{outline:3px solid #f0b45a;outline-offset:2px}
+.top{position:relative;background:linear-gradient(180deg,var(--mint) 0%,var(--sky) 45%,var(--bg) 100%);overflow:hidden}
+.nav{display:flex;align-items:center;gap:8px;padding:18px 32px;max-width:1240px;margin:0 auto}
+.nav img{height:30px;display:block}
+.nav .mid{flex:1;display:flex;justify-content:center;gap:4px}
+.nav .mid a{text-decoration:none;font-size:15px;font-weight:500;padding:8px 14px;border-radius:10px;color:var(--ink)}
+.nav .mid a:hover{background:rgba(127,127,127,.12)}
+.thb{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.hero{position:static;text-align:center;padding:84px 0 110px}
+.hero h1{font-size:68px;line-height:1.02;letter-spacing:-.045em;font-weight:700;max-width:900px;margin:0 auto}
+.hero h1 span{color:var(--grey)}
+.hero .lead{font-size:18px;color:var(--hint);max-width:600px;margin:22px auto 0}
+.box{position:relative;z-index:2;max-width:640px;margin:36px auto 0;background:var(--card);border-radius:20px;box-shadow:0 20px 50px -20px rgba(0,0,0,.18),0 0 0 1px var(--line);display:flex;align-items:center;padding:8px 8px 8px 22px;text-align:left}
+.box .ph{flex:1;font-size:17px;color:var(--hint);min-height:28px}
+.box .ph b{color:var(--ink);font-weight:500}
+.go{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--acc);color:var(--on);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chips{position:relative;z-index:2;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px auto 0;max-width:760px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;font:500 14px Inter,'Segoe UI',sans-serif;cursor:pointer}
+.chip i{font-style:normal;color:var(--acc)}
+.chip[aria-pressed=true]{border-color:var(--acc);background:var(--mint)}
+.ans{position:relative;z-index:2;max-width:640px;margin:18px auto 0;text-align:left;background:var(--card);border-radius:18px;padding:18px 20px;box-shadow:0 0 0 1px var(--line);display:none;font-size:16px}
+.ans.on{display:block;animation:up .4s ease both}
+.ans small{display:block;font-size:13px;color:var(--acc);font-weight:600;margin-bottom:4px}
+.ans a{color:var(--acc);font-weight:600}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.trust{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:34px;font-size:14px;color:var(--hint)}
+.trust i{width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--on);font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center}
+.fl{position:absolute;z-index:1;background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 14px 40px -18px rgba(0,0,0,.25);font-size:13px;opacity:.7;filter:blur(.4px);animation:fl 7s ease-in-out infinite}
+.fl b{display:block;font-size:18px;letter-spacing:-.02em}
+.fl span{color:var(--hint)}
+.fl.a{left:3%;top:210px}.fl.b{right:3.5%;top:180px;animation-delay:-2s}.fl.c{left:5%;bottom:90px;animation-delay:-4s}.fl.d{right:5%;bottom:120px;animation-delay:-1s}
+@media(max-width:1300px){.fl{display:none}}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.state{text-align:center;padding:130px 0 40px}
+.state h2{font-size:56px;line-height:1.05;letter-spacing:-.04em;font-weight:700}
+.state h2 span{color:var(--grey)}
+/* sticky phone */
+.how{display:grid;grid-template-columns:1fr 400px;gap:70px;align-items:start;margin-top:40px}
+.st{min-height:min(70vh,560px);display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .4s}
+.st.on{opacity:1}
+.st .k{display:inline-flex;align-self:flex-start;font-size:13px;font-weight:600;background:var(--mint);color:var(--acc);border-radius:8px;padding:5px 10px}
+.st h3{font-size:40px;line-height:1.08;letter-spacing:-.035em;font-weight:700;margin:14px 0 12px}
+.st p{font-size:18px;color:var(--hint);max-width:460px}
+.st .mini{display:none}
+.stick{position:sticky;top:10vh;height:80vh;display:flex;align-items:center;justify-content:center}
+.phone{width:330px;height:670px;max-height:78vh;border-radius:48px;background:var(--card);padding:10px;box-shadow:0 50px 90px -40px rgba(0,0,0,.4),0 0 0 1px var(--line)}
+.scr{position:relative;width:100%;height:100%;border-radius:40px;background:#f7f8f7;overflow:hidden;color:#111}
+.scr .t{text-align:center;padding:34px 16px 8px;font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1.15}
+.scr .t small{display:block;font-family:Inter,sans-serif;font-size:12px;color:#777;margin-top:6px}
+.sc{position:absolute;inset:110px 0 0;padding:14px;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(24px) scale(.98);transition:opacity .5s,transform .5s}
+.sc.on{opacity:1;transform:none}
+.m{background:#fff;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.4;box-shadow:0 1px 0 #ececec}
+.m small{display:block;color:#777;font-size:12px}
+.m .v{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.r{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid #f0f0f0}.r:last-child{border:0}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;background:#e7f5ee;color:#1f7a4f}
+.pill.y{background:#fbf1c7;color:#7a5b00}.pill.p{background:#f8e3ec;color:#8a2a52}
+.cols{display:flex;gap:8px;align-items:flex-end;height:150px;margin-top:6px}
+.cols i{flex:1;border-radius:12px 12px 4px 4px}
+.yes{display:flex;gap:6px;margin-top:8px}.yes span{flex:1;text-align:center;border-radius:10px;padding:8px;font-size:13px;font-weight:600;background:#1f7a4f;color:#fff}.yes span+span{background:#f0f0f0;color:#111}
+/* trio */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.tc{border-radius:24px;padding:30px;background:var(--bg2)}
+.tc .ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:40px}
+.tc h3{font-size:22px;letter-spacing:-.02em;margin-bottom:8px}
+.tc p{color:var(--hint);font-size:16px}
+.sec{margin-top:130px}
+.sec h2{font-size:44px;line-height:1.08;letter-spacing:-.035em;font-weight:700}
+.sec .sub{font-size:18px;color:var(--hint);margin-top:12px;max-width:620px}
+/* journal */
+.jl{margin-top:30px;border-top:1px solid var(--line)}
+.ji{display:grid;grid-template-columns:120px 1fr 120px;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.ji .d{font-size:14px;color:var(--hint)}
+.ji b{font-size:20px;font-weight:600;letter-spacing:-.015em}
+.ji .tg{justify-self:end;font-size:13px;font-weight:600;color:var(--acc)}
+.ji:hover b{color:var(--acc)}
+/* faq */
+.faq{margin-top:30px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:24px 40px 24px 0;font-weight:600;font-size:19px;position:relative;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:4px;top:20px;font-size:26px;font-weight:300;color:var(--hint)}
+details[open] summary:after{content:"–"}
+details p{padding:0 0 24px;color:var(--hint);font-size:17px;max-width:760px}
+.end{margin-top:130px;text-align:center;padding:100px 24px;border-radius:36px;background:linear-gradient(180deg,var(--sky),var(--mint))}
+.end h2{font-size:56px;letter-spacing:-.045em;line-height:1.04;font-weight:700}
+.end h2 span{color:var(--grey)}
+.end p{font-size:18px;color:var(--hint);margin:16px auto 28px;max-width:520px}
+footer{padding:50px 0;font-size:14px;color:var(--hint)}
+footer .fr{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:12px}
+footer a{text-decoration:none}
+@media(max-width:1000px){.fl{display:none}.nav .mid{display:none}.how{grid-template-columns:1fr}.stick{display:none}.st{min-height:0;opacity:1;padding:26px 0}.st .mini{display:block;margin-top:18px;max-width:340px}.st .mini .sc{position:static;opacity:1;transform:none;padding:0}.st .mini .scr{height:auto;border-radius:26px;padding:14px}.trio{grid-template-columns:1fr}}
+@media(max-width:640px){.wrap,.nav{padding-left:16px;padding-right:16px}.nav .sp{flex:1}.nav .b-q{display:none}
+.hero{padding:44px 0 70px}.hero h1{font-size:38px}.hero .lead{font-size:16px}.box{margin-top:26px}.box .ph{font-size:15px}
+.state{padding:80px 0 10px}.state h2{font-size:34px}.st h3{font-size:28px}.st p{font-size:16px}
+.sec{margin-top:80px}.sec h2{font-size:30px}.sec .sub{font-size:16px}
+.ji{grid-template-columns:1fr;gap:4px;padding:16px 0}.ji .tg{justify-self:start;order:-1}.ji b{font-size:17px}
+summary{font-size:17px}.end{padding:56px 18px;border-radius:26px;margin-top:80px}.end h2{font-size:34px}}
+html.still *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="testbar">Тестовый вариант 8: спокойный белый, по центру, телефон оживает при прокрутке. Цифры в примерах вымышленные.</div>
+<div class="top">
+ <nav class="nav" aria-label="Главное меню">
+  <a href="/t-dizain-r4m8q/"><img src="/t-dizain-r4m8q/logo-v1.svg" alt="EsepDos" id="lg"></a>
+  <div class="mid"><a href="/finansist.html">Финансист</a><a href="/tseny.html">Цены</a><a href="/nalogi/">Налоги</a><a href="/demo-vse.html">Демо</a><a href="/o-nas.html">О нас</a></div>
+  <span class="sp"></span>
+  <a class="btn b-q" href="https://app.esepdos.kz">Войти</a>
+  <button class="thb" id="thb" type="button"></button>
+  <a class="btn b-acc" href="/#calc">Начать</a>
+ </nav>
+ <header class="hero wrap">
+  <div class="fl a"><span>Прибыль, ноябрь</span><b>943 903 ₸</b></div>
+  <div class="fl b"><span>Kaspi QR</span><b>+18 500 ₸</b></div>
+  <div class="fl c"><span>Хватит на зарплату</span><b style="color:var(--acc)">Да, до 25.12</b></div>
+  <div class="fl d"><span>Чек разнесён</span><b>Материалы</b></div>
+  <h1>Финансист покажет, сколько зарабатывает ваш бизнес <span>и хватит ли денег на зарплату</span></h1>
+  <p class="lead">Персональный финансист каждую неделю сверяет банки и ваши программы учёта, а раз в месяц объясняет, куда ушли деньги. Нанимать своего не нужно.</p>
+  <div class="box"><div class="ph" id="ph" aria-live="polite">Что вас беспокоит в деньгах?</div><button class="go" type="button" id="go" aria-label="Спросить"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+  <div class="chips" id="chips">
+   <button class="chip" type="button" aria-pressed="false" data-a="0"><i>●</i>Не знаю прибыль</button>
+   <button class="chip" type="button" aria-pressed="false" data-a="1"><i>●</i>Деньги в разных местах</button>
+   <button class="chip" type="button" aria-pressed="false" data-a="2"><i>●</i>Зарплата вручную</button>
+   <button class="chip" type="button" aria-pressed="false" data-a="3"><i>●</i>Не хватает денег</button>
+   <button class="chip" type="button" aria-pressed="false" data-a="4"><i>●</i>Бросили таблицы</button>
+  </div>
+  <div class="ans" id="ans" aria-live="polite"></div>
+  <div class="trust"><i>А</i>Создатель EsepDos Арайлым Ахметова: 12 лет в бухгалтерии и финансах</div>
+ </header>
+</div>
+
+<main class="wrap">
+<div class="state"><h2>ИИ и программа считают.<br><span>Думает финансист.</span></h2></div>
+
+<section class="how" aria-label="Как это работает">
+ <div id="steps">
+  <div class="st" data-s="0"><span class="k">Шаг 1</span><h3>Разбираемся в вашем бизнесе</h3><p>Финансист изучает выписки за прошлые месяцы или данные из 1С и Altegio и настраивает учёт под вас.</p><div class="mini"></div></div>
+  <div class="st" data-s="1"><span class="k">Шаг 2</span><h3>Чек за 10 секунд</h3><p>Фото или текстом в приложении на телефоне, голосом через Telegram-бот. На казахском и русском.</p><div class="mini"></div></div>
+  <div class="st" data-s="2"><span class="k">Шаг 3</span><h3>Проверка каждую неделю</h3><p>Финансист утверждает чеки и накладные, сверяет с выписками банков и задаёт вопросы в приложении.</p><div class="mini"></div></div>
+  <div class="st" data-s="3"><span class="k">Шаг 4</span><h3>Итоги месяца и прогноз</h3><p>Отчёт и выводы, созвон, и платёжный календарь: хватит ли денег на зарплату, налоги и поставщиков.</p><div class="mini"></div></div>
+ </div>
+ <div class="stick"><div class="phone"><div class="scr"><div class="t">Ваши деньги под контролем<small>Пример, цифры вымышленные</small></div>
+  <div class="sc on" data-s="0"><div class="m"><small>Подключено</small><div class="r"><span>Kaspi Pay</span><span class="pill">6 мес.</span></div><div class="r"><span>Расчётный счёт</span><span class="pill">✓</span></div><div class="r"><span>Altegio</span><span class="pill">✓</span></div><div class="r"><span>Наличные</span><span class="pill y">журнал</span></div></div><div class="m"><small>Статьи под ваш бизнес</small>Материалы · Аренда · Мастера · Реклама · Налоги</div></div>
+  <div class="sc" data-s="1"><div class="m"><small>Голосовое</small>«Краска и окислитель, двенадцать четыреста»</div><div class="m"><small>Разнесено</small><b>Материалы</b> · 12 400 ₸ <span class="pill">готово</span></div><div class="m"><small>Фото чека</small><b>Аренда за декабрь</b> · 200 000 ₸ <span class="pill">готово</span></div></div>
+  <div class="sc" data-s="2"><div class="m"><small>Вопрос финансиста</small>Перевод 45 000 ₸ 12 ноября: это зарплата или личное?<div class="yes"><span>Зарплата</span><span>Личное</span></div></div><div class="m"><small>Сверка недели</small><div class="r"><span>Утверждено чеков</span><b>38</b></div><div class="r"><span>Найдено по выписке</span><b>3</b></div></div></div>
+  <div class="sc" data-s="3"><div class="m"><small>Прибыль, ноябрь</small><div class="v">943 903 ₸</div><div class="cols"><i style="height:55%;background:#cfe3f3"></i><i style="height:80%;background:#bfe6d2"></i><i style="height:40%;background:#f8d7e4"></i><i style="height:100%;background:#1f7a4f"></i></div></div><div class="m"><small>Прогноз</small>Денег хватит на зарплату и налоги до конца декабря <span class="pill">ок</span></div></div>
+ </div></div></div>
+</section>
+
+<section class="sec" aria-labelledby="tH">
+ <h2 id="tH">Три помощника в одном</h2>
+ <div class="trio">
+  <div class="tc"><div class="ic" style="background:var(--sky)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6v6H9z"/></svg></div><h3>ИИ</h3><p>Читает фото чеков, накладных и голосовые, на казахском и русском, и предлагает статью расхода. Без ручного ввода.</p></div>
+  <div class="tc"><div class="ic" style="background:var(--mint)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>Программа</h3><p>Сама считает выручку, прибыль, ОПиУ, ДДС и платёжный календарь, сверяет суммы, находит дубли и подтягивает данные из Altegio и выписок банков.</p></div>
+  <div class="tc"><div class="ic" style="background:var(--sun)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><h3>Ваш финансист</h3><p>Проверяет каждую цифру по выпискам, находит пропущенное, задаёт вопросы и говорит, что улучшить: где утекают деньги и что сократить.</p></div>
+ </div>
+</section>
+
+<section class="sec" aria-labelledby="jH">
+ <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><h2 id="jH">Налоги простым языком</h2><p class="sub">Что меняется в 2027 году и что делать бизнесу.</p></div><a class="btn b-q" href="/nalogi/" style="border:1px solid var(--line)">Все записи ›</a></div>
+ <div class="jl">
+  <a class="ji" href="/nalogi/dlya-biznesa-2027.html"><span class="d">03.12.2026</span><b>Налоги 2027: что изменится именно для вас</b><span class="tg">Главное</span></a>
+  <a class="ji" href="/nalogi/samozanyatyj-2027.html"><span class="d">09.12.2026</span><b>Самозанятый или ИП в 2027 году: кто может и сколько платить</b><span class="tg">ИП</span></a>
+  <a class="ji" href="/nalogi/bolnichnyj-2027.html"><span class="d">08.12.2026</span><b>Больничный в 2027 году: кто платит и сколько получите</b><span class="tg">Зарплата</span></a>
+  <a class="ji" href="/nalogi/kalendar-2027.html"><span class="d">08.12.2026</span><b>Налоговый календарь на 2027 год</b><span class="tg">Сроки</span></a>
+  <a class="ji" href="/nalogi/porog-nds-2027.html"><span class="d">02.12.2026</span><b>Порог НДС в 2027 году: 46 930 000 ₸ оборота</b><span class="tg">НДС</span></a>
+ </div>
+</section>
+
+<section class="sec" aria-labelledby="fH">
+ <h2 id="fH">Вопросы</h2>
+ <div class="faq">
+  <details><summary>Окупится ли это?</summary><p>Обещать сумму заранее было бы нечестно: она зависит от бизнеса. Обычно диагностика находит расходы, о которых владелец не знал, личные траты, смешанные с деньгами бизнеса, неоплаченные долги клиентов, лишние подписки и переплаты. Поэтому мы и предлагаем начать с диагностики: это неделя и небольшая сумма, а не договор на год.</p></details>
+  <details><summary>Чем финансист отличается от бухгалтера?</summary><p>Бухгалтер считает налоги и сдаёт отчёты государству. Финансист отвечает на вопросы владельца: сколько бизнес заработал, куда ушли деньги и хватит ли их в следующем месяце. Если бухгалтер у вас уже есть, мы работаем рядом с ним.</p></details>
+  <details><summary>Я забываю отправлять чеки. Это сработает?</summary><p>Да. Каждую неделю финансист сверяет выписки банков и находит всё, что не попало в приложение. Учёт не рассыпается, даже если вы пропустили неделю.</p></details>
+  <details><summary>Нужно что-то устанавливать?</summary><p>Нет. Приложение открывается в браузере на телефоне и компьютере (app.esepdos.kz), его можно поставить иконкой на экран. Telegram-бот для чеков и голосовых подключаем, если вам так удобнее.</p></details>
+ </div>
+</section>
+
+<div class="end"><h2>Начните с диагностики.<br><span>Неделя и 50 000 тг.</span></h2><p>Посмотрим, как устроены ваши деньги, и скажем, что наладить в первую очередь.</p><a class="btn b-acc" href="/#calc">Рассчитать стоимость</a> <a class="btn b-q" href="https://t.me/arailym_amerzhan">Написать в Telegram ›</a></div>
+</main>
+<footer class="wrap"><div class="fr"><a href="/finansist.html">Финансист</a><a href="/dokumenty.html">Документы</a><a href="/tseny.html">Цены</a><a href="/nalogi/">Налоги</a><a href="/kalkulyatory.html">Калькуляторы</a><a href="/o-nas.html">О нас</a><a href="/privacy.html">Конфиденциальность</a></div><div>© 2026 EsepDos. Данные хранятся в Казахстане.</div></footer>
+<script>
+(function(){
+var reduce=/[?&]still/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches;
+var H=document.documentElement,thb=document.getElementById('thb'),lg=document.getElementById('lg');
+var sun='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',moon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>';
+function lab(){var d=H.getAttribute('data-theme')==='dark';thb.innerHTML=d?sun:moon;thb.setAttribute('aria-label',d?'Дневная тема':'Ночная тема');lg.src=d?'/t-dizain-r4m8q/logo-v1-noch.svg':'/t-dizain-r4m8q/logo-v1.svg'}
+thb.onclick=function(){var t=H.getAttribute('data-theme')==='dark'?'light':'dark';H.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}lab()};lab();
+var Q=['Не понимаю, сколько бизнес заработал за месяц','Деньги в Kaspi, наличных и на личной карте','Зарплату мастерам считаю вручную','О нехватке денег узнаю в последний момент','Начинали учёт в таблицах и бросили'];
+var A=['Вы видите реальную прибыль: не «на счёту что-то есть», а сколько бизнес заработал за месяц. Раз в месяц финансист присылает отчёт и разбирает его с вами на созвоне.',
+'Сводим Kaspi, наличные, личную карту и программу учёта в одну картину. Каждую неделю финансист сверяет выписки банков и находит всё, что не попало в приложение.',
+'Сколько заработал каждый мастер или продавец, видно в приложении в любой день, а не после подсчёта в конце месяца.',
+'Платёжный календарь заранее покажет, хватит ли денег на зарплату, налоги и поставщиков.',
+'Здесь вы только отправляете чеки, а сверяет, разносит и объясняет цифры ваш финансист. Пропустили неделю: найдём по выписке.'];
+var ph=document.getElementById('ph'),ans=document.getElementById('ans'),chips=document.querySelectorAll('.chip'),tm=[],cur=0;
+function show(k){tm.forEach(clearTimeout);tm=[];cur=k;chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.a==k)});var s=Q[k],i=0;ans.classList.remove('on');
+ var fin=function(){ans.innerHTML='<small>Ваш финансист</small>'+A[k]+' <a href="/#calc">Начать с диагностики ›</a>';ans.classList.add('on')};
+ if(reduce){ph.innerHTML='<b>'+s+'</b>';fin();return}
+ (function ty(){ph.innerHTML='<b>'+s.slice(0,++i)+'</b>';if(i<s.length)tm.push(setTimeout(ty,20));else tm.push(setTimeout(fin,300))})()}
+chips.forEach(function(c){c.onclick=function(){show(+c.dataset.a)}});
+document.getElementById('go').onclick=function(){show((cur+1)%5)};
+var st=document.querySelectorAll('.st'),sc=document.querySelectorAll('.stick .sc');
+st.forEach(function(s,i){var c=sc[i].cloneNode(true);c.className='sc on';var w=document.createElement('div');w.className='scr';w.appendChild(c);s.querySelector('.mini').appendChild(w)});
+function act(i){st.forEach(function(s,j){s.classList.toggle('on',j==i)});sc.forEach(function(s,j){s.classList.toggle('on',j==i)})}
+act(0);
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)act(+e.target.dataset.s)})},{rootMargin:'-45% 0px -45% 0px'});st.forEach(function(s){io.observe(s)})}
+})();
+</script>
+</body>
+</html>
