@@ -31,3 +31,5 @@ html[data-theme=dark] .final{background:#1e1e1e}
 html[data-theme=dark] .final,html[data-theme=dark] .final h2,html[data-theme=dark] .final p{color:#ececec}
 html[data-theme=dark] .btn-gold{background:#2ed3b5;color:#0f2440}
 html[data-theme=dark] .btn-ghost{color:var(--teal);border-color:var(--teal)}
+/* ширина как на новой главной: 1140px на компьютере (кроме узких страниц оферты, политики, соглашения и оплаты, у них <main> без .wrap) */
+@media (min-width:960px){body:has(main.wrap) .wrap{max-width:1140px;padding-left:24px;padding-right:24px}}
