@@ -73,3 +73,6 @@ header{background:#fff!important;box-shadow:none!important;border-bottom:1px sol
   header .hright{margin-left:0!important}
 }
 html[data-theme=dark] header{background:var(--bg)!important;border-bottom-color:var(--line)!important}
+/* даты и сроки коралловые, как «до 10 января» на главной (14.12.2026); ночью как было */
+html:not([data-theme=dark]) .dl .d{color:#F08A6C!important}
+html:not([data-theme=dark]) .kal .day,html:not([data-theme=dark]) .mw .day{color:var(--coral)!important}

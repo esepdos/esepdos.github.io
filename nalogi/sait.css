@@ -25,7 +25,7 @@ html[data-theme=dark] .chk,html[data-theme=dark] main i,html[data-theme=dark] .m
 html[data-theme=dark] main{color:var(--ink)}
 html[data-theme=dark] .m.down,html[data-theme=dark] .tag.now{color:#86e0a8!important}
 html[data-theme=dark] .tag.now{background:#123826!important}
-html[data-theme=dark] .full,html[data-theme=dark] .verdict,html[data-theme=dark] main span[style*="13675e"]{color:#bfeae3!important}
+html[data-theme=dark] .full,html[data-theme=dark] .verdict,html[data-theme=dark] main span[style*="0F2440"]{color:#bfeae3!important}
 html[data-theme=dark] a.src{color:#f3d27a!important}
 html[data-theme=dark]{--tealdk:#bfeae3;--green:#86e0a8;--redbg:#3a1d18}
 html[data-theme=dark] .box p,
