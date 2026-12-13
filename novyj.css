@@ -76,3 +76,37 @@ html[data-theme=dark] header{background:var(--bg)!important;border-bottom-color:
 /* даты и сроки коралловые, как «до 10 января» на главной (14.12.2026); ночью как было */
 html:not([data-theme=dark]) .dl .d{color:#F08A6C!important}
 html:not([data-theme=dark]) .kal .day,html:not([data-theme=dark]) .mw .day{color:var(--coral)!important}
+.cab-btns span{background:#F7F1EA!important;color:#0F2440!important}
+/* ночь как ночь приложения v225 (макет 14.12.2026): фон #17181C, карточки #202227, текст светлый, без коричневого, зелёного и синего блоков; бирюза #35D0BA только для главного, коралл только мелочи */
+html[data-theme=dark]:root{color-scheme:dark;--bg:#17181C;--bg2:#17181C;--card:#202227;--line:#33353B;--ink:#ECEAE6;--hint:#A8A29C;--teal:#ECEAE6;--teal2:#F4EFE8;--tealbg:#2A2C31;--tealdk:#ECEAE6;--gold:#F4EFE8;--accent:#ECEAE6;--sand:#2A2C31;--navy:#E8E2D8;--coral:#F2A48F;--green:#6FD39A;--redbg:#2A2C31;--warnbg:#2A2C31;--warn:#E0B25A;--red:#F08A7A}
+html[data-theme=dark] body,html[data-theme=dark] header,html[data-theme=dark] main.wrap>section,html[data-theme=dark] .subnav{background:#17181C!important}
+html[data-theme=dark] header{border-bottom:1px solid #33353B!important}
+html[data-theme=dark] main.wrap>section{box-shadow:0 0 0 100vmax #17181C!important}
+html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3{color:#F4EFE8!important}
+html[data-theme=dark] p,html[data-theme=dark] li{color:#D9D6D0}
+/* карточки и цветные плашки: все одного тёмного цвета */
+html[data-theme=dark] .card,html[data-theme=dark] .final,html[data-theme=dark] .offer,html[data-theme=dark] .offer.best,html[data-theme=dark] .hl,html[data-theme=dark] .hl.warn,html[data-theme=dark] .ld-calc,html[data-theme=dark] .dl,html[data-theme=dark] .ch,html[data-theme=dark] .up,html[data-theme=dark] .sd,html[data-theme=dark] .li,html[data-theme=dark] .hbtn,html[data-theme=dark] .w-upr,html[data-theme=dark] .mk,html[data-theme=dark] .pr,html[data-theme=dark] .lim,html[data-theme=dark] .expl,html[data-theme=dark] .w-zp,html[data-theme=dark] .h,html[data-theme=dark] .lh,html[data-theme=dark] .pay,html[data-theme=dark] .w-av,html[data-theme=dark] .cat,html[data-theme=dark] .w-ip,html[data-theme=dark] .w-our,html[data-theme=dark] .w-nds,html[data-theme=dark] .alert,html[data-theme=dark] .note,html[data-theme=dark] .vyvod,html[data-theme=dark] .short,html[data-theme=dark] .sumc,html[data-theme=dark] .out>div,html[data-theme=dark] .stats>div,html[data-theme=dark] table,html[data-theme=dark] details,html[data-theme=dark] .side .box,html[data-theme=dark] aside.side,html[data-theme=dark] .cm-res .gift,html[data-theme=dark] [style*="#fff6d6"],html[data-theme=dark] main [style*="background:#"]{background:#202227!important;border-color:#33353B!important;color:#ECEAE6!important;box-shadow:none!important}
+html[data-theme=dark] .k,html[data-theme=dark] .mini,html[data-theme=dark] .cab-btns span,html[data-theme=dark] .seg,html[data-theme=dark] .tile{background:#2A2C31!important;color:#ECEAE6!important}
+/* ссылки светлые, не цветные */
+html[data-theme=dark] a,html[data-theme=dark] .lnk,html[data-theme=dark] .side.r a,html[data-theme=dark] .res,html[data-theme=dark] .name-note,html[data-theme=dark] .sig a,html[data-theme=dark] .cta-wa a,html[data-theme=dark] .full,html[data-theme=dark] .verdict,html[data-theme=dark] main span[style*="0F2440"],html[data-theme=dark] a.src{color:#ECEAE6!important}
+html[data-theme=dark] .nav>a,html[data-theme=dark] .nav>.dd>.dd-t,html[data-theme=dark] .subnav a{color:#A8A29C!important}
+html[data-theme=dark] .nav>a.cur,html[data-theme=dark] .nav>.dd>.dd-t.cur,html[data-theme=dark] .subnav a.on,html[data-theme=dark] .nav>a:hover,html[data-theme=dark] .subnav a:hover{color:#F4EFE8!important}
+/* кнопки: главная светлая с тёмно-синим текстом, вторая с рамкой */
+html[data-theme=dark] .btn-gold,html[data-theme=dark] .final .btn-gold,html[data-theme=dark] .hwa{background:#E8E2D8!important;color:#0F2440!important;box-shadow:none!important;border-color:#E8E2D8!important}
+html[data-theme=dark] .btn-gold:hover,html[data-theme=dark] .hwa:hover{background:#F4EFE8!important}
+html[data-theme=dark] .btn-ghost,html[data-theme=dark] .hbtn-in,html[data-theme=dark] header .btn-ghost{background:transparent!important;color:#ECEAE6!important;border-color:rgba(236,234,230,.45)!important}
+html[data-theme=dark] a.calc,html[data-theme=dark] .ql span{color:#0F2440!important}
+/* кнопки выбора (ИП, ТОО, есть работники, год, режим): светлая рамка, выбранная с заливкой */
+html[data-theme=dark] main button:not(.thbtn):not(.burger),html[data-theme=dark] .seg button,html[data-theme=dark] .who button,html[data-theme=dark] .too button,html[data-theme=dark] .cm-opts button{background:transparent!important;color:#ECEAE6!important;border:1.5px solid rgba(236,234,230,.35)!important}
+html[data-theme=dark] main button.on,html[data-theme=dark] main button[aria-pressed=true],html[data-theme=dark] .seg button.on,html[data-theme=dark] .who button[aria-pressed="true"],html[data-theme=dark] .too button[aria-pressed="true"],html[data-theme=dark] .cm-opts button.on{background:#E8E2D8!important;color:#0F2440!important;border-color:#E8E2D8!important}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:#2A2C31!important;color:#ECEAE6!important;border-color:#33353B!important}
+/* бирюза только для главного: дата срока и метки над блоками */
+html[data-theme=dark] .dl .d,html[data-theme=dark] .dl .k,html[data-theme=dark] .ch small,html[data-theme=dark] .eyebrow,html[data-theme=dark] .lbl,html[data-theme=dark] .side h4,html[data-theme=dark] .side .t,html[data-theme=dark] .st-side h4{color:#35D0BA!important}
+html[data-theme=dark] .kal .day,html[data-theme=dark] .mw .day{color:#35D0BA!important}
+/* коралл только мелочи */
+html[data-theme=dark] .brand .w1{color:#fff}html[data-theme=dark] .brand .w2,html[data-theme=dark] .fbrand .w2{color:#F2A48F}
+html[data-theme=dark] .tag.bad,html[data-theme=dark] .tag.urg{background:#4A2A22!important;color:#F2A48F!important}
+html[data-theme=dark] .tag.ok,html[data-theme=dark] .tag.good,html[data-theme=dark] .tag.now{background:#1E3326!important;color:#6FD39A!important}
+html[data-theme=dark] .final,html[data-theme=dark] .final h2,html[data-theme=dark] .final p{color:#ECEAE6}
+html[data-theme=dark] footer{background:#121315!important;border-top:1px solid #33353B}
+html[data-theme=dark] .buh{--bt:#ECEAE6!important}

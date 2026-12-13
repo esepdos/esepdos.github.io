@@ -99,12 +99,12 @@
   .intro .tour li.done::before{background:var(--teal);border-color:var(--teal)}
   .intro .tour ul{margin:0;padding:0}
   .intro .finq{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.35}
-  .intro .finq .av{width:38px;height:38px;border-radius:50%;flex:none;background:linear-gradient(135deg,#2fd1b2,#0f8a7d);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .intro .finq .av{width:38px;height:38px;border-radius:50%;flex:none;background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
   .intro .finq small{display:block;color:var(--hint);font-size:12px}
   .intro .finq button{flex:none;border:1.5px solid var(--teal);background:var(--card);color:var(--teal);font:inherit;font-weight:700;font-size:13px;border-radius:10px;padding:7px 10px;cursor:pointer}
   .intro .hide{display:block;margin:6px auto 0;border:0;background:none;color:var(--hint);font:inherit;font-size:12px;cursor:pointer}
 
-  .promo{margin:12px 16px 0;background:#1f9e90;color:#fff;font-weight:800;font-size:16px;line-height:1.35;padding:12px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(31,158,144,.3)}
+  .promo{margin:12px 16px 0;background:var(--teal);color:#fff;font-weight:800;font-size:16px;line-height:1.35;padding:12px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(31,158,144,.3)}
 
   /* Ночь (серая, как на сайте): только по кнопке, демо открывается светлым (03.12.2026) */
   html[data-theme=dark]{color-scheme:dark;--ink:#ececec;--hint:#a8a8a8;--line:#353535;--bg:#181818;--card:#262626;--tealbg:#16302c;--redbg:#3a1d18;--amberbg:#33290c;--amber:#f3d27a;--red:#ff8a7a;
@@ -119,6 +119,14 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://esepdos.kz/"}, {"@type": "ListItem", "position": 2, "name": "Демо", "item": "https://esepdos.kz/demo-vse.html"}, {"@type": "ListItem", "position": 3, "name": "Учебный центр", "item": "https://esepdos.kz/demo-center.html"}]}</script>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>h1,h2,h3{font-family:'Lora',Georgia,serif;font-weight:600;letter-spacing:-.01em}button,input,select,textarea{font-family:inherit}</style>
+<style>/* цвета как в приложении v225 (14.12.2026) */
+:root{--teal:#0F2440;--teal2:#1C3A63;--tealbg:#F7F1EA;--gold:#0F2440;--ink:#1B1B1F;--hint:#6A6460;--line:#E9E1D7;--bg:#FAF7F2;--card:#FFFFFF;--c-ok:#1E8E4E;--c-note:#0F2440;--c-me:#F7F1EA;--red:#C0392B;--redbg:#FBEDE7;--amber:#A96800}
+html[data-theme=dark]{--teal:#E8E2D8;--teal2:#F4EFE8;--tealbg:#2A2C31;--gold:#F4EFE8;--ink:#ECEAE6;--hint:#A8A29C;--line:#33353B;--bg:#17181C;--card:#202227;--c-ok:#6FD39A;--c-note:#ECEAE6;--c-me:#2A2C31;--red:#F08A7A;--redbg:#2A2C31;--amber:#E0B25A;--amberbg:#2A2C31}
+html[data-theme=dark] .chip.on,html[data-theme=dark] .tog button.yes,html[data-theme=dark] .btn-teal,html[data-theme=dark] .intro .finq .av{color:#0F2440!important}
+html[data-theme=dark] .promo{background:#202227!important;color:#ECEAE6!important;border:1px solid #33353B;box-shadow:none!important}
+html[data-theme=dark] .intro .wow{border-color:#33353B!important}html[data-theme=dark] .intro .wow b{color:#35D0BA!important}
+h1,h2,h3{color:var(--ink)}html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3{color:#fff}
+</style>
 </head>
 <body>
 <div class="app">
@@ -158,7 +166,7 @@
 
   // люди: в режиме «учителя» это наёмные учителя у собственника, в режиме «партнёры» двое совладельцев
   const P = [
-    { id: 'a', name: 'Айжан', color: '#1f9e90', subj: 'Английский', pay: 'pct', pct: 0.45 },
+    { id: 'a', name: 'Айжан', color: '#E36B4F', subj: 'Английский', pay: 'pct', pct: 0.45 },
     { id: 'm', name: 'Марина', color: '#8a5cc4', subj: 'Английский', pay: 'pct', pct: 0.45 },
     { id: 'e', name: 'Ерлан', color: '#c4703b', subj: 'Английский, индивидуально', pay: 'lesson', rate: 4000 },
   ];
@@ -175,7 +183,7 @@
   const PART_G = { 1: 'Английский: малыши', 2: 'Английский: дети', 3: 'Математика 5-6 класс', 4: 'Математика 7-8 класс', 5: 'Математика: ЕНТ', 6: 'Индивидуально', 7: 'Подготовка к школе' };
   const PART_WHO = { 1: 'a', 2: 'a', 3: 'm', 4: 'm', 5: 'm', 6: 'm', 7: 'a' };
   const NAMES = ['Алихан', 'Амина', 'Айсулу', 'Тимур', 'Дильназ', 'Арсен', 'Камила', 'Нурислам', 'Аяла', 'Санжар', 'Медина', 'Ислам', 'Жасмин', 'Ерасыл', 'Томирис', 'Данияр', 'Аружан', 'Алан', 'Сафия', 'Рамазан', 'Айым', 'Ансар', 'Малика', 'Бекжан', 'Зере', 'Адиль', 'Ясмин', 'Нурали', 'Дана', 'Мирас', 'Асель', 'Ильяс', 'Лейла', 'Алдияр', 'Мадина', 'Тамерлан', 'Карина', 'Олжас', 'Самира', 'Эмир', 'Айдана', 'Руслан'];
-  const COL = ['#3b82c4', '#c43b6e', '#5a9e3b', '#b7791f', '#8a5cc4', '#1f9e90', '#c4703b'];
+  const COL = ['#3b82c4', '#c43b6e', '#5a9e3b', '#b7791f', '#8a5cc4', '#E36B4F', '#c4703b'];
 
   const S = [];
   let sid = 1, ni = 0;
