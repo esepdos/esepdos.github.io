@@ -482,6 +482,36 @@
     .home-cols:not(:has(> div:last-child .card)) > div:first-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; align-items: start; }
     .home-cols:not(:has(> div:last-child .card)) > div:first-child > .dblk > h2 { margin-top: 0; }
   }
+
+  /* v226 рабочее место на компьютере: меню слева по группам, строка управления в одну линию (макет, выбор Арайлым 14.12.2026) */
+  .fn-logo, .fn-g, .fn-sect { display: none; }
+  nav button[hidden], nav [hidden] { display: none !important; }   /* v226: на компьютере display:flex показывал скрытые пункты меню (ошибка v223) */
+  @media (min-width: 1000px) {
+    body.fin:has(#finNav:not([hidden])) { padding-top: 0; padding-left: 236px; }
+    #finNav { top: 0; bottom: 0; left: 0; right: auto; width: 236px; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 1px; padding: 20px 14px; border-bottom: 0; border-right: 1px solid var(--line); overflow-y: auto; }
+    #finNav .fn-logo { display: block; order: -100; font-weight: 700; font-size: 22px; color: var(--accent); padding: 0 10px 14px; }
+    #finNav .fn-logo i { font-style: normal; color: var(--label); }
+    #finNav .fn-g { display: block; color: var(--label); font-size: 11.5px; letter-spacing: .12em; font-weight: 600; text-transform: uppercase; padding: 14px 10px 6px; }
+    #finNav .fn-g[hidden] { display: none; }
+    #finNav button { padding: 8px 10px; border-radius: 12px; font-size: 15px; color: var(--hint); justify-content: flex-start; text-align: left; box-shadow: none; }
+    #finNav button:hover { background: var(--field); }
+    #finNav button.on { background: var(--field); color: var(--gold); font-weight: 600; box-shadow: inset 3px 0 0 var(--coral); }
+    #finNav .nb { position: static; margin-left: auto; }
+    .fin-hd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .fin-hd > div { display: contents !important; }
+    .fin-hd > div:first-child > * { order: 3; margin: 0 !important; }
+    .fin-hd > div:first-child > :first-child { order: 0; flex: 0 1 auto !important; max-width: 360px; }
+    .fin-hd .fin-tabs > * { order: 1; margin: 0; }
+    .fin-hd .fin-tabs > [onclick^="screenToggle"] { order: 2; margin-left: auto; }
+    #finNav .fn-gc { order: 60; } #finNav .fn-sect { display: block; order: 61; }
+    #finNav .fn-cn { padding: 4px 10px 6px; font-weight: 600; color: var(--text); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #finNav .fn-s { padding: 7px 10px 7px 20px; border-radius: 12px; color: var(--hint); cursor: pointer; font-size: 14.5px; }
+    #finNav .fn-s:hover { background: var(--field); }
+    #finNav .fn-s.on { background: var(--field); color: var(--gold); font-weight: 600; box-shadow: inset 3px 0 0 var(--coral); }
+    #finNav .fn-s.off { opacity: .5; }
+    #finNav:has(.fn-s.on) button.on { background: none; box-shadow: none; color: var(--hint); font-weight: 400; }
+    .fin-sect-top { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -668,12 +698,12 @@
     .demo-bar .cta{background:var(--btn,#2ed3b5);color:var(--accent-text,#0f2440);border:0;border-radius:10px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
     .demo-ov{position:fixed;inset:0;z-index:100;background:var(--bg2,#0f1216);display:flex;flex-direction:column;justify-content:flex-start;padding:24px;gap:14px;overflow:auto}
     .demo-ov > *{width:100%;max-width:640px;margin-left:auto;margin-right:auto}
-    .demo-ov h1{margin:0 0 4px;font-size:24px}.demo-ov p{margin:0;color:var(--hint,#9aa0a6);line-height:1.4}
+    .demo-ov h1{margin:0 auto 4px;font-size:24px}.demo-ov p{margin:0 auto;color:var(--hint,#9aa0a6);line-height:1.4}
     .demo-card{background:var(--bg,#1a1e25);border-radius:16px;padding:16px;border:0;color:inherit;text-align:left;font:inherit}
     .demo-card b{display:block;font-size:18px;margin-bottom:4px}.demo-card span{color:var(--hint,#9aa0a6);font-size:14px;line-height:1.35}
     .demo-price table{width:100%;border-collapse:collapse;font-size:14px}.demo-price td{padding:6px 0;border-bottom:1px solid rgba(128,128,128,.2)}
     .demo-price td:last-child{text-align:right;white-space:nowrap;font-weight:600}.demo-price td[colspan]{text-align:left;white-space:normal;padding-top:12px}.demo-price h3{margin:14px 0 4px;font-size:15px}
-    .demo-pick{cursor:pointer;position:relative;padding-right:34px}.demo-pick::after{content:'›';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:26px;color:#2bb3a3}
+    .demo-pick{cursor:pointer;position:relative;padding-right:34px}.demo-pick::after{content:'›';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:26px;color:#9fb6d6}.light .demo-pick::after{color:#0F2440}.demo-back{color:#9fb6d6;text-decoration:none;font-size:14px}.light .demo-back{color:#0F2440}
     .demo-pick b{font-size:17px}
     .demo-kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
     .demo-kpi .t{background:var(--bg,#1a1e25);border-radius:16px;padding:14px;cursor:pointer;border:1px solid transparent;transition:border-color .15s}
@@ -757,7 +787,7 @@
 
   function chooser() {
     const ov = document.createElement('div'); ov.className = 'demo-ov';
-    ov.innerHTML = `<a href="./" style="color:#2bb3a3;text-decoration:none;font-size:14px">‹ О сервисе и цены</a>
+    ov.innerHTML = `<a href="./" class="demo-back">‹ О сервисе и цены</a>
       <div><div style="font-size:24px;font-weight:800">EsepDos</div><div style="color:var(--hint,#9aa0a6);font-size:14px">приложение · демо</div></div>
       <h1 style="font-size:24px;line-height:1.2;margin-top:6px">Выберите пример</h1>
       <p>Так будет выглядеть ваше приложение. Внутри работают все кнопки, цифры и имена вымышленные, изменения не сохраняются.</p>
@@ -900,6 +930,7 @@
 })();
 </script>
 <nav id="finNav" hidden>
+  <div class="fn-logo">Esep<i>Dos</i></div><div class="fn-g" data-g="boss">Руководитель</div><div class="fn-g" data-g="fin">Финансист</div><div class="fn-g fn-gc" data-g="cli">Разделы клиента</div><div class="fn-sect" id="finNavSect"></div>
   <button data-fv="boss" onclick="finNavGo('boss')" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/><path d="M12 13l-1.5 3 1.5 5 1.5-5z"/></svg>Руководитель</button>
   <button data-fv="team" onclick="finNavGo('team')" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.8 3.5 6"/></svg>Команда</button>
   <button data-fv="leads" onclick="finNavGo('leads')" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Заявки<span class="nb" id="finLeadNb" hidden></span></button>
@@ -5563,7 +5594,7 @@ function finTick(kind, key) {
 }
 function finDraw() {
   finNavDraw();
-  const finHead = `<div style="display:flex;gap:8px;align-items:flex-start">${finBossMode() ? `<button class="chip" style="flex:1;min-width:0;text-align:left;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" onclick="admOpen()">🔑 Администрирование</button>` : finPickBtn()}<button class="chip" style="flex:none" aria-label="Обновить" title="Обновить" onclick="FIN.data={};finDraw();finLoad();if(FIN.view==='close')finCloseLoad(true)">🔄</button>${dotsBtn()}${thmBtn()}</div>` + finTabsHtml();
+  const finHead = `<div class="fin-hd"><div style="display:flex;gap:8px;align-items:flex-start">${finBossMode() ? `<button class="chip" style="flex:1;min-width:0;text-align:left;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" onclick="admOpen()">🔑 Администрирование</button>` : finPickBtn()}<button class="chip" style="flex:none" aria-label="Обновить" title="Обновить" onclick="FIN.data={};finDraw();finLoad();if(FIN.view==='close')finCloseLoad(true)">🔄</button>${dotsBtn()}${thmBtn()}</div>` + finTabsHtml() + '</div>';   // v226 .fin-hd: на компьютере одна строка
   if (FIN.view === 'boss') { $app.innerHTML = finHead + finBossHtml(); return; }
   if (FIN.view === 'team') { $app.innerHTML = finHead + finTeamHtml(); return; }
   if (FIN.view === 'leads') { $app.innerHTML = finHead + finLeadsHtml(); return; }
@@ -5743,7 +5774,7 @@ function finSectHtml(tabs) {
     return sec[2] ? `<button class="chip ${sec === cur ? 'on' : ''}" style="font-weight:600" onclick="finTabGo('${sec[2][0]}')">${sec[1]}${n && sec[0] !== 'over' ? ` <span style="opacity:.7">${n}</span>` : ''}</button>`
       : `<button class="chip" disabled style="opacity:.45">${sec[1]} <span style="font-size:11px">скоро</span></button>`; }).join('');
   const sub = cur[2].length > 1 ? `<div class="chips" style="margin:-4px 0 12px;padding-left:10px;border-left:3px solid var(--accent)">${cur[2].map(k => `<button class="chip ${k === FIN.tab ? 'on' : ''}" onclick="finTabGo('${k}')">${name[k] || k}</button>`).join('')}</div>` : '';
-  return `<div class="chips fin-tabs" style="margin-bottom:10px">${top}</div>${sub}`;
+  return `<div class="chips fin-tabs fin-sect-top" style="margin-bottom:10px">${top}</div>${sub}`;   // v226 на компьютере разделы в меню слева
 }
 // v218 (вариант 1 «Пульт сверху», выбор Арайлым 12.12.2026): у клиента сверху Excel и плитки, каждая ведёт прямо в свой список
 function finPultHtml(d) {
@@ -6768,17 +6799,33 @@ function finNavCur() {
 // v140 шаг 3 (вариант 2 для администратора, решение Арайлым 05.12.2026): два режима, «Я руководитель» и «Я финансист»
 const FIN_BOSS_VIEWS = ['boss', 'team', 'leads', 'agents', 'assist', 'desk', 'adm', 'manage'];
 function finBossMode() { return BOSS() && FIN_BOSS_VIEWS.indexOf(FIN.view) >= 0; }
+const FIN_NAV_BG = ['boss', 'team', 'leads', 'agents', 'manage'];   // v226 группа «Руководитель» в меню слева
 function finNavDraw() {
   const n = document.getElementById('finNav'); if (!n) return;
   n.hidden = !FIN.on;
   const dc = deskCfg(BOSS() ? 'admin' : 'fin'), show = dc.nav.filter(x => x.on).map(x => x.k);   // v141 конструктор столов; v120 у руководителя всегда своё меню
   let cur = finNavCur(); if (show.indexOf(cur) < 0) cur = BOSS() && FIN_BOSS_VIEWS.indexOf(cur) >= 0 ? 'boss' : show.indexOf('ops') >= 0 && cur === 'bank' ? 'ops' : cur;
-  n.querySelectorAll('button').forEach(b => { b.hidden = show.indexOf(b.dataset.fv) < 0; b.style.order = show.indexOf(b.dataset.fv); b.classList.toggle('on', b.dataset.fv === cur); const it = dc.nav.find(x => x.k === b.dataset.fv); if (it) deskLabel(b, it.label || it.def); });
+  n.querySelectorAll('button').forEach(b => { b.hidden = show.indexOf(b.dataset.fv) < 0; b.style.order = show.indexOf(b.dataset.fv) + (FIN_NAV_BG.indexOf(b.dataset.fv) >= 0 ? 101 : 1); b.classList.toggle('on', b.dataset.fv === cur); const it = dc.nav.find(x => x.k === b.dataset.fv); if (it) deskLabel(b, it.label || it.def); });
+  n.querySelectorAll('.fn-gc').forEach(h => { h.hidden = finBossMode(); });
+  n.querySelectorAll('.fn-g:not(.fn-gc)').forEach(h => { const g = h.dataset.g === 'boss'; h.hidden = !show.some(k => (FIN_NAV_BG.indexOf(k) >= 0) === g); h.style.order = g ? 100 : 0; });   // v226 меню слева: сначала финансист, ниже руководитель
+  const fs = document.getElementById('finNavSect'); if (fs) fs.innerHTML = finNavSectHtml();   // v226 разделы клиента как в 1С (компьютер)
   const ln = document.getElementById('finLeadNb'); if (ln) { ln.hidden = !LEAD_NEW; ln.textContent = LEAD_NEW; }
   const acc = (ME && ME.clients || []).map(c => FIN.data[c.code]).filter(d => d && !d.error && d.mode !== 'invoices');
   const q = acc.reduce((a, d) => a + (d.chatNew || 0) + (d.qOpen || 0), 0), nb = document.getElementById('finQsNb');
   if (nb) { nb.hidden = !q; nb.textContent = q > 99 ? '99+' : q; }
 }
+// v226 (Арайлым 14.12.2026): на компьютере разделы клиента как в 1С в меню слева. Клиент: открытый или выбранный вверху.
+function finNavSectCode() { return FIN.view === 'panel' && FIN.cur && FIN.cur !== '*' ? FIN.cur : FIN.pick || ''; }
+function finNavSectHtml() {
+  if (finBossMode()) return '';
+  const code = finNavSectCode(), d = FIN.data[code] || {}, nm = code ? ((ME.clients || []).find(c => c.code === code) || {}).name || code : '';
+  const SECT = FIN_SECT.filter(x => x[2] && (d.alt !== false || x[2].some(k => FIN_NOALT_HIDE.indexOf(k) < 0)) && (d.os !== false || x[0] !== 'os'));
+  const open = FIN.view === 'panel' && FIN.cur === code;
+  const head = code ? `<div class="fn-cn" title="${esc(nm)}" onclick="finPickOpen()">🏢 ${esc(nm)} ▾</div>` : `<div class="fn-cn" onclick="finPickOpen()">Выберите клиента ▾</div>`;
+  return head + SECT.map(x => { const k = x[2].filter(t => d.alt !== false || FIN_NOALT_HIDE.indexOf(t) < 0)[0];
+    return `<div class="fn-s${!code ? ' off' : ''}${open && x[2].indexOf(FIN.tab) >= 0 ? ' on' : ''}" onclick="${code ? `finNavSectGo('${esc(code)}','${k}')` : 'finPickOpen()'}">${x[1]}</div>`; }).join('');
+}
+function finNavSectGo(code, tab) { FIN.view = 'panel'; FIN.cur = code; FIN.pick = code; finTabGo(tab); window.scrollTo(0, 0); }
 function finNavGo(v) {
   if (v === 'clients') { FIN.view = 'panel'; FIN.cur = '*'; } else FIN.view = v;
   if (v === 'today' || v === 'boss') FIN.pick = '';   // v120 на «Сегодня» снова все клиенты
