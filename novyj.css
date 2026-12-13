@@ -1,0 +1,33 @@
+/* Новое оформление EsepDos (как новая главная, 14.12.2026): тёмно-синий, коралловый, песочный, шрифты Golos Text и Lora.
+   Подключается после cvet.css только на страницах «Сайта» (не в /nalogi/). Ночная тема из cvet.css остаётся как была. */
+:root{--teal:#0F2440;--teal2:#1c3a63;--tealbg:#F7F1EA;--ink:#1B1B1F;--hint:#6A6460;--line:#E9E1D7;--bg:#FFFFFF;--card:#FFFFFF;--gold:#0F2440;--accent:#E36B4F;--coral:#E36B4F;--sand:#F7F1EA;--navy:#0F2440}
+body{font-family:'Golos Text',system-ui,sans-serif;background:#fff}
+h1,h2,h3{font-family:'Lora',Georgia,serif;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+/* кнопки */
+.btn-gold{background:var(--navy);color:#fff;box-shadow:none}
+.btn-gold:hover{background:#1c3a63}
+.btn-ghost{color:var(--navy);border-color:var(--navy)}
+/* мелкие акценты: коралловый вместо бирюзового */
+.svc-c b span,.svc-c i,.dd-h,.ok,ol.steps li::before{color:var(--coral)}
+ol.steps li::before{background:var(--coral);color:#fff}
+.review{border-left-color:var(--coral)}
+.res,.name-note{color:var(--navy)}
+.hwa{background:var(--navy)}
+.hwa:hover{background:#1c3a63}
+/* нижний блок: песочный, как на новой главной */
+.final{background:var(--sand)}
+.final,.final h2,.final p{color:var(--ink)}
+.final .btn-gold{background:var(--navy);color:#fff}
+/* подвал тёмно-синий */
+footer#contacts{background:#0F2440}
+/* кнопка WhatsApp справа внизу: остаётся зелёной, как на новой главной */
+.fab{background:#25d366!important;box-shadow:0 8px 22px rgba(37,211,102,.35)!important}
+.fab:hover{background:#1fb457!important}
+.cta-wa a{color:var(--navy)!important}
+/* ночная тема: возвращаем прежние цвета ночи (у неё свои переменные в cvet.css) */
+html[data-theme=dark] body{background:var(--bg)!important}
+html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3{color:#fff}
+html[data-theme=dark] .final{background:#1e1e1e}
+html[data-theme=dark] .final,html[data-theme=dark] .final h2,html[data-theme=dark] .final p{color:#ececec}
+html[data-theme=dark] .btn-gold{background:#2ed3b5;color:#0f2440}
+html[data-theme=dark] .btn-ghost{color:var(--teal);border-color:var(--teal)}
