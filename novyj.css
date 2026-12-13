@@ -110,3 +110,17 @@ html[data-theme=dark] .tag.ok,html[data-theme=dark] .tag.good,html[data-theme=da
 html[data-theme=dark] .final,html[data-theme=dark] .final h2,html[data-theme=dark] .final p{color:#ECEAE6}
 html[data-theme=dark] footer{background:#121315!important;border-top:1px solid #33353B}
 html[data-theme=dark] .buh{--bt:#ECEAE6!important}
+/* ночь: доделки после проверки всех страниц (14.12.2026): перебиваем старую бирюзу и коричневое из nalogi/sait.css и старых страниц */
+html[data-theme=dark] body{--tealdk:#ECEAE6;--redbg:#2A2C31;--green:#6FD39A;--tealbg:#2A2C31}
+html[data-theme=dark] body .up,html[data-theme=dark] body .sd,html[data-theme=dark] body .li,html[data-theme=dark] body .hbtn,html[data-theme=dark] body .w-upr,html[data-theme=dark] body .mk,html[data-theme=dark] body .pr,html[data-theme=dark] body .lim,html[data-theme=dark] body .expl,html[data-theme=dark] body .w-zp,html[data-theme=dark] body .h,html[data-theme=dark] body .lh,html[data-theme=dark] body .pay,html[data-theme=dark] body .w-av,html[data-theme=dark] body .b-new27{background:#202227!important;border-color:#33353B!important;color:#ECEAE6!important}
+html[data-theme=dark] body .full,html[data-theme=dark] body .verdict,html[data-theme=dark] body main span[style*="0F2440"],html[data-theme=dark] body a.src,html[data-theme=dark] body .side.r a,html[data-theme=dark] body .b-new27 a,html[data-theme=dark] body .fbk .fbs b{color:#ECEAE6!important}
+html[data-theme=dark] body .b-dl .d{color:#35D0BA!important}
+html[data-theme=dark] body button.on,html[data-theme=dark] body button[aria-pressed=true]{background:#E8E2D8!important;border-color:#E8E2D8!important;color:#0F2440!important}
+html[data-theme=dark] .msg.me{background:#2A2C31!important;color:#ECEAE6}html[data-theme=dark] .msg.bot{background:#202227!important;border:1px solid #33353B;color:#ECEAE6}html[data-theme=dark] .msg span{background:#2A2C31!important;color:#ECEAE6!important}
+html[data-theme=dark] .lead,html[data-theme=dark] .it p,html[data-theme=dark] .box p,html[data-theme=dark] .box ul,html[data-theme=dark] .chkd b,html[data-theme=dark] .gm ol,html[data-theme=dark] .kal .chk,html[data-theme=dark] .kal .ev .t,html[data-theme=dark] .kal .ml,html[data-theme=dark] .kal .hl{color:#D9D6D0!important}
+html[data-theme=dark] .file{background:#2A2C31!important;color:#ECEAE6}html[data-theme=dark] .cab{background:#202227!important;border-color:#33353B!important;color:#ECEAE6}html[data-theme=dark] .cab-h span{color:#A8A29C!important}
+html[data-theme=dark] main [style*="color:#2b323b"],html[data-theme=dark] main [style*="color:#5b6470"]{color:#D9D6D0!important}
+html[data-theme=dark] .price span,html[data-theme=dark] .doc span,html[data-theme=dark] .cab-sum span{color:#A8A29C!important}
+html[data-theme=dark] .cab-sum div,html[data-theme=dark] .cab-row i{background:#2A2C31!important}html[data-theme=dark] .cab .ok{color:#6FD39A!important}html[data-theme=dark] .cab .bad{color:#F08A7A!important}
+html[data-theme=dark] .cab-row span{color:#A8A29C!important}html[data-theme=dark] .cab-row{border-color:#33353B!important}
+.cab .ok{color:#1E8E4E!important}
