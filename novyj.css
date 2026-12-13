@@ -31,5 +31,27 @@ html[data-theme=dark] .final{background:#1e1e1e}
 html[data-theme=dark] .final,html[data-theme=dark] .final h2,html[data-theme=dark] .final p{color:#ececec}
 html[data-theme=dark] .btn-gold{background:#2ed3b5;color:#0f2440}
 html[data-theme=dark] .btn-ghost{color:var(--teal);border-color:var(--teal)}
-/* ширина как на новой главной: 1140px на компьютере (кроме узких страниц оферты, политики, соглашения и оплаты, у них <main> без .wrap) */
-@media (min-width:960px){body:has(main.wrap) .wrap{max-width:1140px;padding-left:24px;padding-right:24px}}
+/* ширина как на новой главной: 1140px на компьютере (кроме узких страниц оферты, политики, соглашения и оплаты, у них <main> без .wrap; и главной «Налогов» с колонкой справа) */
+@media (min-width:960px){body:has(main.wrap):not(:has(aside.side)) .wrap{max-width:1140px;padding-left:24px;padding-right:24px}}
+/* шапка как на новой главной (14.12.2026): высота 72, логотип 32, меню 15px обычным серым, наведение коралловое */
+@media (min-width:960px){
+  header .wrap{height:72px}
+  .brand .lgnew{height:32px}
+  .brand small{display:none}
+  .nav{gap:28px}
+  .nav>a,.nav>.dd>.dd-t{font-weight:400!important;color:#6A6460!important}
+  .nav>a:hover,.nav>.dd>.dd-t:hover,.nav>.dd:hover>.dd-t{color:var(--coral)!important}
+  .nav>a.cur,.nav>.dd>.dd-t.cur{color:var(--ink)!important}
+  html[data-theme=dark] .nav>a,html[data-theme=dark] .nav>.dd>.dd-t{color:#b9b9b9!important}
+  html[data-theme=dark] .nav>a.cur,html[data-theme=dark] .nav>.dd>.dd-t.cur{color:#fff!important}
+}
+/* вторая строка меню («Налоги: Все темы…», «Полезное: …»): шрифт как в меню главной */
+.subnav a{font-weight:400!important;color:#6A6460!important}
+.subnav a:hover{color:var(--coral)!important}
+.subnav a.on{color:var(--navy)!important;font-weight:500!important}
+.subnav .sl{font-weight:500}
+html[data-theme=dark] .subnav a{color:#b9b9b9!important}
+html[data-theme=dark] .subnav a.on{color:#fff!important}
+/* единые шрифты (14.12.2026): кнопки и поля как текст, ссылка «Открыть отдельно» в заголовке обычным шрифтом */
+button,input,select,textarea{font-family:inherit}
+.hrow a{font-family:'Golos Text',system-ui,sans-serif}
