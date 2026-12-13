@@ -31,8 +31,8 @@ html[data-theme=dark] .final{background:#1e1e1e}
 html[data-theme=dark] .final,html[data-theme=dark] .final h2,html[data-theme=dark] .final p{color:#ececec}
 html[data-theme=dark] .btn-gold{background:#2ed3b5;color:#0f2440}
 html[data-theme=dark] .btn-ghost{color:var(--teal);border-color:var(--teal)}
-/* ширина как на новой главной: 1140px на компьютере (кроме узких страниц оферты, политики, соглашения и оплаты, у них <main> без .wrap; и главной «Налогов» с колонкой справа) */
-@media (min-width:960px){body:has(main.wrap):not(:has(aside.side)) .wrap{max-width:1140px;padding-left:24px;padding-right:24px}}
+/* ширина как на новой главной: 1140px на компьютере (кроме узких страниц оферты, политики, соглашения и оплаты, у них <main> без .wrap) */
+@media (min-width:960px){body:has(main.wrap) .wrap{max-width:1140px;padding-left:24px;padding-right:24px}}
 /* шапка как на новой главной (14.12.2026): высота 72, логотип 32, меню 15px обычным серым, наведение коралловое */
 @media (min-width:960px){
   header .wrap{height:72px}
@@ -55,3 +55,21 @@ html[data-theme=dark] .subnav a.on{color:#fff!important}
 /* единые шрифты (14.12.2026): кнопки и поля как текст, ссылка «Открыть отдельно» в заголовке обычным шрифтом */
 button,input,select,textarea{font-family:inherit}
 .hrow a{font-family:'Golos Text',system-ui,sans-serif}
+/* главная «Налогов»: та же ширина 1140, колонка «Справочно» внутри неё справа */
+@media (min-width:1280px){
+  body:has(aside.side.r) main.wrap{padding-right:298px!important}
+  body:has(aside.side.r) .side.r{width:250px!important;right:calc(50% - 546px)!important}
+}
+@media (min-width:1440px){
+  body:has(aside.side.r) main.wrap{padding-right:318px!important}
+  body:has(aside.side.r) .side.r{width:270px!important}
+}
+/* шапка точно как на главной (14.12.2026): белый фон без тени, логотип 119x32, меню посередине, ширина 1140 и на узких страницах */
+header{background:#fff!important;box-shadow:none!important;border-bottom:1px solid #E9E1D7!important}
+@media (min-width:960px){
+  header .wrap{max-width:1140px!important;padding:0 24px!important;height:72px!important;justify-content:space-between!important}
+  header .brand .lgnew,header .brand img{height:32px!important;width:auto!important}
+  header .m2{margin-left:95px!important;margin-right:auto!important}
+  header .hright{margin-left:0!important}
+}
+html[data-theme=dark] header{background:var(--bg)!important;border-bottom-color:var(--line)!important}
