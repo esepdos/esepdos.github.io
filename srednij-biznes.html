@@ -1,472 +1,454 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Финансовый директор для ТОО: ОПиУ, ДДС | EsepDos</title>
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2">
-<link rel="icon" type="image/svg+xml" href="logo.svg?v=2">
-<link rel="icon" type="image/png" href="favicon.png?v=2">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<meta name="description" content="Финансовый директор на аутсорсе для ТОО с 1С: платёжный календарь, долги, ОПиУ и ДДС каждый месяц. Работаем вместе с вашим бухгалтером и вашей 1С.">
-<meta property="og:title" content="EsepDos: финдиректор для ТОО с 1С">
+<meta charset="UTF-8">
+<meta name="facebook-domain-verification" content="n6c0e4fdgcfmvhipf4hq1man9f410y" />
 <link rel="canonical" href="https://esepdos.kz/srednij-biznes.html">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Финансовый директор для ТОО и среднего бизнеса | EsepDos</title>
+<meta name="description" content="Для собственников ТОО и группы компаний: отчёт по каждой компании, прогноз денег и платёжный календарь. Работаем с выгрузкой из 1С. Диагностика за 50 000 тг.">
+<meta property="og:site_name" content="EsepDos">
+<meta property="og:title" content="EsepDos: финансист для ТОО и группы компаний">
 <meta property="og:image" content="https://esepdos.kz/og-esepdos-finansy.png">
+<link rel="icon" type="image/svg+xml" href="/logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
-  :root{--teal:#1f9e90;--teal2:#2bb3a3;--tealbg:#e8f6f4;--gold:#f4c542;--ink:#12161c;--hint:#5b6470;--line:#e4e7eb;--bg:#f6f7f9;--card:#fff}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:560px;margin:0 auto;padding:0 18px}
-  header{position:sticky;top:0;z-index:10;background:rgba(246,247,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
-  .mark{width:36px;height:36px;display:block}
-  .brand b{display:block;font-size:17px;line-height:1.1}
-  .brand small{display:block;font-size:12px;color:var(--hint)}
-  .hbtn{font-size:14px;font-weight:600;color:var(--teal);text-decoration:none;padding:8px 12px;border-radius:10px;background:var(--tealbg)}
-  .hright{display:flex;align-items:center;gap:8px}
-  .hwa{display:none;font-size:14px;font-weight:700;color:#fff;background:#25d366;text-decoration:none;padding:8px 14px;border-radius:10px}
-  .hlogin{font-size:14px;font-weight:600;color:var(--teal);text-decoration:none;padding:8px 6px}
-  @media (min-width:960px){.hwa{display:inline-block}}
-  .htel{display:none;font-size:15px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;padding:8px 4px}
-  @media (min-width:1240px){.htel{display:inline-block}}
-  .burger{width:40px;height:40px;border:0;border-radius:10px;background:transparent;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
-  .burger i{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
-  .burger[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  .burger[aria-expanded="true"] i:nth-child(2){opacity:0}
-  .burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  .nav{display:none;position:absolute;top:58px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(18,22,28,.08);padding:6px 18px 14px;flex-direction:column}
-  .nav.open{display:flex}
-  .nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;padding:12px 2px;border-bottom:1px solid var(--line)}
-  .nav a:last-child{border-bottom:0}
-  .nav a:hover{color:var(--teal)}
-  [id]{scroll-margin-top:70px}
-  .contacts{display:grid;grid-template-columns:1fr;gap:12px}
-  .contacts .card{margin:0}
-  .contacts h3{margin:0 0 10px}
-  .cline{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
-  .cline:first-of-type{border-top:0}
-  .cline .ic{width:22px;flex:none;text-align:center}
-  .cline a{color:var(--teal);font-weight:600;text-decoration:none}
-  .cline span.muted{display:block;font-size:13px}
-  .contacts .btn{font-size:16px;padding:13px 12px}
-  footer{background:#12161c;color:#aeb6bf;padding:34px 0 26px;font-size:14px;text-align:left}
-  footer a{color:#e6ebef;text-decoration:none}
-  footer a:hover{color:#fff;text-decoration:underline}
-  .fgrid{display:grid;grid-template-columns:1fr;gap:22px}
-  .fbrand{display:flex;gap:10px;align-items:center;margin-bottom:8px}
-  .fbrand b{color:#fff;font-size:17px}
-  .fgrid h4{color:#fff;font-size:14px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.05em}
-  .fgrid ul{list-style:none;margin:0;padding:0}
-  .fgrid li{padding:4px 0}
-  .legal{border-top:1px solid #2a3038;margin-top:24px;padding-top:16px;font-size:13px;color:#8a939d;display:flex;flex-wrap:wrap;gap:6px 14px}
-  section{padding:34px 0 6px}
-  h1{font-size:31px;line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
-  h2{font-size:23px;line-height:1.2;margin:0 0 14px}
-  .lead{font-size:17px;color:#2b323b;margin:0 0 22px}
-  .muted{color:var(--hint)}
-  .who{font-size:16px;font-weight:600;color:#2b323b;margin:0 0 10px}
-  .safe{font-size:14px;color:var(--hint);margin:12px 0 0}
-  h3.sub{font-size:19px;margin:26px 0 12px}
-  .kind{display:inline-block;font-size:12px;font-weight:700;color:var(--teal);background:var(--tealbg);padding:3px 10px;border-radius:999px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
-  .inc,.res{margin:0 0 8px;font-size:14px;color:#3a424c}
-  .item{border-bottom:1px solid var(--line);padding:10px 0}
-  .item:last-child{border-bottom:0}
-  .item .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  .item p{margin:4px 0 0;font-size:14px;color:var(--hint)}
-  .res{background:var(--tealbg);border-radius:10px;padding:8px 10px;color:#1d4a45}
-  .btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:17px;padding:16px 14px;border-radius:14px;border:0;cursor:pointer;font-family:inherit;width:100%}
-  .btn-gold{background:var(--gold);color:#1a1a1a;box-shadow:0 6px 18px rgba(244,197,66,.35)}
-  .cm{position:fixed;inset:0;background:rgba(18,22,28,.5);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}
-  .cm[hidden]{display:none}
-  .cm-box{background:#fff;width:100%;max-width:460px;max-height:92vh;overflow:auto;border-radius:20px;padding:20px 18px 16px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.25)}
-  .cm-x{position:absolute;top:10px;right:10px;border:0;background:#f1f3f5;border-radius:999px;width:34px;height:34px;font-size:20px;cursor:pointer}
-  .cm-head{display:flex;flex-direction:column;gap:2px;margin-bottom:10px;padding-right:40px}
-  .cm-head b{font-size:18px}
-  .cm-bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
-  .cm-bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .25s}
-  .cm-q{font-size:19px;font-weight:700;margin:0 0 12px;line-height:1.3}
-  .cm-opts{display:flex;flex-direction:column;gap:8px}
-  .cm-opts button{font:inherit;font-size:16px;text-align:left;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
-  .cm-opts button:hover{border-color:var(--teal)}
-  .cm-back{margin-top:12px;border:0;background:none;color:var(--teal);font:inherit;font-weight:600;cursor:pointer;padding:6px 0}
-  .cm-res .big{font-size:22px;font-weight:800;margin:2px 0 10px}
-  .cm-res .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
-  .cm-res .row:first-of-type{border-top:0}
-  .cm-res .row b{white-space:nowrap}
-  .cm-res .gift{background:#fff6d6;border:1.5px solid #f4c542;border-radius:12px;padding:9px 12px;font-weight:700;margin:10px 0}
-  .final .btn-ghost{margin-top:10px}
+:root{--night:#0E1F3A;--night2:#13284A;--on:#F3F5F8;--on2:#9FB0C6;--lineN:#22355A;--ink:#0E1726;--mute:#5B6678;--line:#DCE3EC;--stripe:#EEF2F7;--teal:#35D0BA;--tealD:#0E9A86;--warn:#E8794F}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.6 'Golos Text',system-ui,sans-serif}
+h1,h2,h3,.serif{font-family:'Literata',Georgia,serif;font-weight:500;letter-spacing:-.015em}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.tab{font-variant-numeric:tabular-nums}
 
-  .btn-teal{background:var(--teal);color:#fff;margin-top:10px}
-  .btn-ghost{background:var(--card);color:var(--teal);border:1.5px solid var(--teal);margin-top:10px}
-  .btn-wa{background:#25d366;color:#fff;margin-top:10px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
-  .name-note{display:flex;gap:10px;align-items:center;background:var(--tealbg);border-radius:14px;padding:12px 14px;font-size:14px;color:#1d4a45;margin-top:18px}
-  .me{display:flex;gap:14px;align-items:center;margin-bottom:12px}
-  .ava{width:76px;height:76px;border-radius:50%;flex:none;object-fit:cover;background:linear-gradient(135deg,#2fd1b2,#0f8a7d);color:#fff;font-size:32px;font-weight:700;display:flex;align-items:center;justify-content:center}
-  .me b{font-size:19px;display:block}
-  ul.facts{list-style:none;padding:0;margin:0}
-  ul.facts li{padding:8px 0 8px 28px;position:relative;border-top:1px solid var(--line)}
-  ul.facts li:first-child{border-top:0}
-  ul.facts.minus li::before{content:'•';color:#c0563b}
-  ul.facts li::before{content:'✓';position:absolute;left:4px;color:var(--teal);font-weight:700}
-  .split{display:grid;grid-template-columns:1fr;gap:10px}
-  .role{display:flex;gap:12px;align-items:flex-start}
-  .role .ic{font-size:26px;line-height:1}
-  .role b{display:block}
-  .gets{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .get{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-  .get .ic{font-size:24px}
-  .get.wide{grid-column:1/-1;background:var(--tealbg);border-color:#cdeae6}
-  .get b{display:block;margin:6px 0 2px;font-size:15px;line-height:1.25}
-  .get span{font-size:13px;color:var(--hint);line-height:1.35;display:block}
-  ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
-  ol.steps li{counter-increment:s;position:relative;padding:0 0 16px 46px}
-  ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
-  ol.steps b{display:block}
-  .demo{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
-  .demo .ic{font-size:28px}
-  .demo b{display:block;font-size:16px}
-  .demo span{font-size:13px;color:var(--hint);display:block;line-height:1.35}
-  .demo .arr{margin-left:auto;color:var(--teal);font-size:26px}
-  .review{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:16px;padding:18px}
-  .review p{margin:0 0 10px;font-size:16px}
-  table{width:100%;border-collapse:collapse;font-size:15px}
-  td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
-  td:last-child{text-align:right;white-space:nowrap;font-weight:700;padding-left:10px}
-  .old{text-decoration:line-through;color:var(--hint);font-weight:400;font-size:13px}
-  .sale{display:inline-block;margin-left:6px;background:var(--gold);color:#1a1a1a;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;vertical-align:middle}
-  td[colspan]{text-align:left;white-space:normal;padding-top:14px;font-weight:700;color:var(--teal)}
-  h3{font-size:17px;margin:4px 0 6px}
-  details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;padding:0 16px}
-  summary{list-style:none;cursor:pointer;padding:15px 26px 15px 0;font-weight:600;position:relative}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:'+';position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:24px;color:var(--teal);font-weight:400}
-  details[open] summary::after{content:'−'}
-  .faq[hidden]{display:none!important}
-  .faq-btn{display:block;margin:6px auto 0;font:inherit;font-weight:600;font-size:15px;color:var(--teal);background:var(--tealbg);border:0;border-radius:12px;padding:11px 18px;cursor:pointer}
-  details .b{padding:0 0 15px;color:#3a424c;font-size:15px}
-  .final{background:linear-gradient(135deg,#0f8a7d,#1f9e90);color:#fff;border-radius:20px;padding:20px 18px;margin:26px 0 10px}
-  .final h2{color:#fff;font-size:21px;margin-bottom:8px}
-  .final p{color:#d9f3ef;margin:0 0 14px;font-size:15px}
-  .final .btn{font-size:16px;padding:13px 12px}
-  @media (min-width:600px){h1{font-size:38px}.split{grid-template-columns:1fr 1fr}.split.three{grid-template-columns:1fr}.contacts{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}}
-  .hero-pic{display:flex;justify-content:center;margin:22px 0 4px}
-  .phone{width:250px;border-radius:34px;border:9px solid #12161c;overflow:hidden;box-shadow:0 24px 48px rgba(18,22,28,.2);background:#12161c}
-  .phone img{display:block;width:100%}
-  .shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin:6px 0 4px}
-  .shot{flex:0 0 78%;max-width:300px;scroll-snap-align:start;margin:0}
-  .shot img{display:block;width:100%;height:auto;border-radius:20px;border:6px solid #12161c;box-shadow:0 12px 28px rgba(18,22,28,.15)}
-  .shot figcaption{font-size:14px;color:#3a424c;margin-top:8px}
-  details.more{border:0;background:none;padding:0;margin:4px 0 0}
-  details.more summary{padding:8px 26px 4px 0;color:var(--teal);font-weight:600;font-size:15px}
-  .links .cline a{font-weight:600}
-  .sbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .btn.btn-sm{display:inline-block;width:auto;font-size:15px;font-weight:600;padding:9px 14px;border-radius:10px;margin:0;box-shadow:none}
-  @media (min-width:960px){
-    .wrap{max-width:1120px;padding:0 32px}
-    section{padding:56px 0 8px}
-    h1{font-size:50px}
-    h2{font-size:30px;margin-bottom:20px}
-    .lead{font-size:19px;max-width:560px}
-    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:64px}
-    .hero-btns{display:flex;gap:12px;max-width:560px}
-    .hero-btns .btn{margin-top:0}
-    .hero-pic{display:flex;justify-content:center;margin:0}
-    .shots{overflow:visible;justify-content:center;gap:28px}
-    .shot{flex:0 0 260px}
-    .phone{width:300px;border-radius:40px;border:10px solid #12161c;overflow:hidden;box-shadow:0 30px 60px rgba(18,22,28,.22);background:#12161c}
-    .phone img{display:block;width:100%}
-    .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-    .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
-    .gets{grid-template-columns:repeat(4,1fr);gap:14px}
-    .get{padding:18px}
-    ol.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-    ol.steps li{padding:46px 0 0 0}
-    .demos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-    .demo{margin-bottom:0;height:100%}
-    .prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-    .split.three{grid-template-columns:repeat(3,1fr)}
-    .faq{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
-    .final{text-align:center;padding:26px 32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center;max-width:760px;margin-left:auto;margin-right:auto}
-    .final h2,.final p{grid-column:1/-1}
-    .final h2{font-size:24px;margin:0}
-    .final p{margin:0 0 6px}
-    .final .btn{margin:0;max-width:none;padding:12px}
-    .burger{display:none}
-    .nav{display:flex;position:static;flex-direction:row;gap:22px;padding:0;background:none;border:0;box-shadow:none}
-    .nav a{font-size:15px;padding:0;border:0;color:#2b323b}
-    .nav a.nav-tel{display:none}
-    .contacts{grid-template-columns:repeat(3,1fr)}
-    .fgrid{grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px}
-  }
+header{position:absolute;top:0;left:0;right:0;z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px;color:var(--on)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 21px 'Golos Text',system-ui,sans-serif}
+.logo img{height:32px;width:auto;display:block}
+.flogo{height:26px;width:auto;display:block;margin-bottom:10px}
+.logo .d{color:var(--teal)}
+nav.menu{display:flex;gap:28px;font-size:15px}
+nav.menu a{text-decoration:none;color:var(--on2)}
+nav.menu a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font:600 15.5px 'Golos Text',system-ui,sans-serif;border-radius:10px;padding:14px 22px;transition:background .15s,border-color .15s;border:1px solid transparent;cursor:pointer}
+.btn-w{background:#fff;color:var(--night)}
+.btn-w:hover{background:#E4EAF2}
+.btn-ghost{color:var(--on);border-color:#3A5079}
+.btn-ghost:hover{border-color:var(--on2)}
+.btn-n{background:var(--night);color:#fff}
+.btn-n:hover{background:#1A3159}
+.bar .btn{padding:10px 16px;font-size:14px}
 
-  .fab{position:fixed;right:16px;bottom:16px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(18,22,28,.28);text-decoration:none;transition:transform .15s}
-  .fab:hover{transform:scale(1.06)}
-  @media (min-width:960px){.fab{right:28px;bottom:28px;width:62px;height:62px}}
-  h1.ph{font-size:30px;line-height:1.2;margin:0 0 14px}
-  .nav a.cur{color:var(--teal)}
-  .more-links{margin-top:6px}
-  .cta-end{text-align:center}
-  .cta-end p{margin:0 0 10px}
-  @media (min-width:960px){h1.ph{font-size:38px}.cta-end .btn{display:inline-block;min-width:260px;margin:6px}}
-  .dd-m{display:flex;flex-direction:column;padding-left:14px}
-  .dd-m a{font-weight:500!important;font-size:15px!important}
-  @media (max-width:959px){.dd{border-bottom:1px solid var(--line)}.dd .dd-t,.dd-m a{border-bottom:0!important}.dd-m{padding-bottom:6px}}
-  @media (min-width:960px){
-    .dd{position:relative}
-    .dd-m{display:none;position:absolute;top:100%;left:-14px;padding:8px 0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 24px rgba(18,22,28,.1);min-width:190px;z-index:20}
-    .dd-m a{padding:9px 14px!important;white-space:nowrap}
-    .dd:hover .dd-m,.dd:focus-within .dd-m{display:flex}
-    .dd::after{content:'';position:absolute;left:0;right:0;top:100%;height:10px}
-  }
-  .forwho{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-  @media (min-width:960px){.forwho{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.dd-m a small{display:block;font-size:12px;font-weight:400;color:var(--hint);margin-top:2px;white-space:normal}.dd.open .dd-m{display:flex}</style>
+/* Первый экран */
+.hero{background:radial-gradient(1200px 500px at 50% -10%,#1C3765 0,var(--night) 60%);color:var(--on);padding:150px 0 0;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(180deg,transparent,#fff 92%)}
+.center{text-align:center;max-width:880px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--lineN);border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--on2);margin-bottom:26px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(53,208,186,.15)}
+.hero h1{font-size:clamp(34px,5.2vw,64px);line-height:1.08;margin:0 0 22px;color:#fff;text-wrap:balance}
+.hero h1 em{font-style:italic;color:var(--teal)}
+.hero p.sub{font-size:19px;color:var(--on2);margin:0 auto 32px;max-width:52ch}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.small{font-size:13.5px;color:var(--on2);margin-top:14px}
+
+/* Экран отчёта */
+.screen{position:relative;z-index:1;margin:64px auto 0;max-width:1000px;background:#0B1830;border:1px solid var(--lineN);border-radius:16px 16px 0 0;box-shadow:0 -10px 80px rgba(53,208,186,.12),0 40px 80px rgba(0,0,0,.4);overflow:hidden}
+.scr-top{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--lineN);font-size:13px;color:var(--on2)}
+.scr-top i{width:10px;height:10px;border-radius:50%;background:#24395E}
+.scr-top span{margin-left:10px}
+.scr-body{display:grid;grid-template-columns:200px 1fr;min-height:380px}
+.scr-side{border-right:1px solid var(--lineN);padding:18px 14px;font-size:14px;color:var(--on2)}
+.scr-side div{padding:8px 10px;border-radius:8px;margin-bottom:2px}
+.scr-side .on{background:#152A4D;color:#fff}
+.scr-main{padding:22px 26px;color:var(--on)}
+.scr-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.scr-h b{font:500 22px 'Literata',Georgia,serif}
+.scr-h span{font-size:13px;color:var(--on2)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--lineN);border-radius:12px;overflow:hidden}
+.kpis div{padding:16px 18px}
+.kpis div+div{border-left:1px solid var(--lineN)}
+.kpis span{display:block;font-size:12.5px;color:var(--on2)}
+.kpis b{display:block;font:500 28px 'Literata',Georgia,serif;color:#fff;margin-top:4px}
+.kpis b.t{color:var(--teal)}
+.kpis small{font-size:12px;color:var(--teal)}
+.chart{margin-top:18px;border:1px solid var(--lineN);border-radius:12px;padding:16px 18px}
+.chart-h{display:flex;justify-content:space-between;font-size:13px;color:var(--on2);margin-bottom:10px}
+.chart svg{width:100%;height:120px;display:block}
+.fin-note{margin-top:14px;display:flex;gap:12px;align-items:flex-start;background:#102445;border:1px solid var(--lineN);border-radius:12px;padding:14px 16px;font-size:14.5px}
+.fin-note .av{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:var(--night);display:flex;align-items:center;justify-content:center;font:600 14px 'Literata',Georgia,serif}
+.fin-note b{color:var(--teal);font-weight:600}
+.scr-cap{position:relative;z-index:1;text-align:center;font-size:13px;color:var(--mute);padding:14px 0 0}
+
+/* Доверие */
+.trust{padding:40px 0 20px}
+.trust ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:10px 0}
+.trust li{padding:0 22px;font-size:15px;color:var(--mute)}
+.trust li+li{border-left:1px solid var(--line)}
+.trust b{color:var(--ink);font-weight:600}
+
+section{padding:96px 0}
+section.stripe{background:var(--stripe)}
+.label{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--tealD);font-weight:600;margin-bottom:14px}
+h2{font-size:clamp(30px,3.8vw,48px);line-height:1.12;margin:0 0 18px;max-width:22ch}
+.lead{font-size:18px;color:var(--mute);max-width:58ch;margin:0 0 44px}
+
+/* Боли: тонкие линии */
+.pains{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
+.pains div{padding:28px 28px 28px 0;border-bottom:1px solid var(--line);font:400 22px/1.4 'Literata',Georgia,serif}
+.pains div:nth-child(even){padding-left:28px;border-left:1px solid var(--line)}
+.pains div span{display:block;font:500 13px 'Golos Text',system-ui,sans-serif;color:var(--mute);margin-bottom:8px;letter-spacing:.06em}
+
+/* Ритм */
+.rhythm{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.rhythm>div{padding:30px}
+.rhythm>div+div{border-left:1px solid var(--line)}
+.rhythm .k{font-size:13px;color:var(--tealD);font-weight:600;text-transform:uppercase;letter-spacing:.1em}
+.rhythm h3{font-size:26px;margin:10px 0 12px}
+.rhythm ul{margin:0;padding-left:18px;color:#3a4558}
+.rhythm li{margin:6px 0}
+.you{margin-top:20px;font-size:16px;color:var(--mute)}
+.you b{color:var(--ink)}
+
+/* Отчёт */
+.rep{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.doc{border:1px solid var(--line);border-radius:16px;padding:28px;background:#fff;box-shadow:0 30px 60px -40px rgba(14,31,58,.4)}
+.doc-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:10px}
+.doc-h h3{margin:0;font-size:22px}
+.doc-h span{font-size:13px;color:var(--mute)}
+.rows{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rows td{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rows td:last-child{text-align:right}
+.rows .tot td{font:500 20px 'Literata',Georgia,serif;border-bottom:0;padding-top:14px}
+.rows .tot td:last-child{color:var(--tealD)}
+.ok-line{margin-top:14px;background:#E9F8F5;color:#0B6B5D;border-radius:10px;padding:12px 14px;font-size:14.5px}
+.doc-f{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--mute)}
+.doc-f b{color:var(--tealD)}
+.rep .txt h3{font-size:30px;margin:0 0 12px;line-height:1.2}
+.rep .txt p{color:#3a4558}
+.links{margin-top:24px;border-top:1px solid var(--line)}
+.links a{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
+.links a:hover{color:var(--tealD)}
+
+/* Финансист */
+.who{display:grid;grid-template-columns:280px 1fr;gap:56px;align-items:start}
+.photo{aspect-ratio:3/4;border-radius:16px;background:linear-gradient(160deg,var(--night),#1C3765);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--on2);font-size:13px;border:1px dashed #3A5079}
+.photo b{font:500 80px 'Literata',Georgia,serif;color:var(--teal);line-height:1}
+.who h2{margin-bottom:4px}
+.who .role{color:var(--tealD);font-weight:600;margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 22px}
+.stats div{padding:16px 0}
+.stats div+div{border-left:1px solid var(--line);padding-left:18px}
+.stats b{display:block;font:500 32px 'Literata',Georgia,serif}
+.stats span{font-size:13.5px;color:var(--mute)}
+.who p{color:#3a4558}
+
+/* Сравнение */
+.cmp{width:100%;border-collapse:collapse}
+.cmp th,.cmp td{padding:16px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:15.5px}
+.cmp th{font:500 19px 'Literata',Georgia,serif}
+.cmp td:first-child{color:var(--mute);width:18%}
+.cmp .us{background:var(--night);color:var(--on)}
+.cmp th.us{color:#fff;border-radius:12px 12px 0 0}
+.cmp td.us{border-bottom-color:var(--lineN)}
+
+/* Для кого */
+.for{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.for a{display:block;text-decoration:none;padding:30px 28px 30px 0;border-bottom:1px solid var(--line)}
+.for a+a{padding-left:28px;border-left:1px solid var(--line)}
+.for h3{font-size:24px;margin:0 0 8px}
+.for p{margin:0;color:var(--mute)}
+.for .go{display:inline-block;margin-top:14px;color:var(--tealD);font-weight:600}
+.for a:hover h3{color:var(--tealD)}
+.family{margin-top:22px;color:var(--mute)}
+.family a{color:var(--ink);font-weight:600}
+
+/* Программы */
+.progs{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px;background:#fff}
+.progs span{flex:1 1 auto;text-align:center;padding:18px 16px;font-weight:600;border-right:1px solid var(--line)}
+.progs span:last-child{border-right:0}
+
+/* Цены */
+.prices-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.ptable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ptable td{padding:15px 18px;border-bottom:1px solid var(--line)}
+.ptable td:last-child{text-align:right;font:500 20px 'Literata',Georgia,serif;white-space:nowrap}
+.ptable small{display:block;color:var(--mute);font-size:13px}
+.ptable tr.first td{background:var(--night);color:var(--on)}
+.ptable tr.first td:last-child{color:var(--teal)}
+.ptable tr.first small{color:var(--on2)}
+.pnote{font-size:14px;color:var(--mute);margin-top:12px}
+.calc{border:1px solid var(--line);border-radius:14px;padding:26px;background:#fff}
+.calc h3{font-size:24px;margin:0 0 10px}
+.calc label{display:block;font-size:14.5px;margin:14px 0 6px;color:var(--mute)}
+.calc select,.calc input[type=number]{width:100%;font:16px 'Golos Text',system-ui,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.calc .chk{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.calc .chk input{width:19px;height:19px;accent-color:var(--tealD)}
+.calc .res{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.calc .res b{display:block;font:500 40px 'Literata',Georgia,serif}
+.calc .res span{font-size:13.5px;color:var(--mute)}
+.calc .btn{width:100%;margin-top:18px}
+
+/* Вопросы */
+.faq{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font:500 20px 'Literata',Georgia,serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:12px;height:12px;flex:none;margin-top:8px;border-right:2px solid var(--tealD);border-bottom:2px solid var(--tealD);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{margin:0 0 22px;color:#3a4558;max-width:64ch}
+.docs{margin-top:40px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:20px 24px}
+.docs b{font:500 19px 'Literata',Georgia,serif}
+.docs a{color:var(--tealD);font-weight:600}
+
+.final{background:radial-gradient(900px 400px at 50% 120%,#1C3765 0,var(--night) 70%);color:var(--on);text-align:center;padding:110px 0}
+.final h2{color:#fff;margin:0 auto 16px}
+.final h2 em{color:var(--teal)}
+.final p{color:var(--on2);font-size:18px;max-width:48ch;margin:0 auto 30px}
+.final .alt{margin-top:20px;display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+.final .alt a{color:var(--on);font-weight:500}
+
+footer{background:var(--night);color:var(--on2);padding:30px 0 90px;font-size:14px;border-top:1px solid var(--lineN)}
+footer .cols{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  nav.menu{display:none}
+  .hero{padding-top:120px}
+  .scr-body{grid-template-columns:1fr}
+  .scr-side{display:none}
+  .rep,.who,.prices-grid{grid-template-columns:1fr;gap:32px}
+  .rhythm,.for,.pains{grid-template-columns:1fr}
+  .rhythm>div+div{border-left:0;border-top:1px solid var(--line)}
+  .for a+a{padding-left:0;border-left:0}
+  .pains div:nth-child(even){padding-left:0;border-left:0}
+  .who .photo{max-width:220px}
+  .cmp-wrap{overflow-x:auto}.cmp{min-width:560px}
+  section{padding:64px 0}
+}
+@media (max-width:520px){
+  .wrap{padding:0 18px}
+  .btn{width:100%}.bar .btn{width:auto}
+  .kpis{grid-template-columns:1fr}
+  .kpis div+div{border-left:0;border-top:1px solid var(--lineN)}
+  .scr-main{padding:16px}
+  .trust li{border-left:0!important;padding:4px 10px}
+  .stats{grid-template-columns:1fr}
+  .stats div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}}
+
+.cal{width:100%;border-collapse:collapse;font-size:14px}
+.cal th{text-align:left;font-weight:500;color:var(--on2);font-size:12.5px;padding:0 8px 8px 0;border-bottom:1px solid var(--lineN)}
+.cal td{padding:10px 8px 10px 0;border-bottom:1px solid var(--lineN);white-space:nowrap}
+.cal td:nth-child(4),.cal td:nth-child(5),.cal th:nth-child(4),.cal th:nth-child(5){text-align:right}
+.cal .in{color:var(--teal)}
+.cal .warn{color:var(--warn);font-weight:600}
+.scr-main{overflow-x:auto}
+@media (max-width:520px){.cal td:nth-child(3),.cal th:nth-child(3){display:none}.cal{font-size:13px}}
+</style>
+<style>.mnav{display:none;position:relative}.mnav summary{list-style:none;cursor:pointer;font-size:15px;padding:6px 11px;font-size:20px;line-height:1;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:#fff}.mnav summary::-webkit-details-marker{display:none}.mnav summary::after,.mnav summary::before{content:none!important;display:none!important}.mnav[open] summary{border-color:var(--ink)}.mnav div{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.12);padding:8px;min-width:220px;display:flex;flex-direction:column;z-index:30}.mnav div a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:16px}.mnav div a:hover{background:var(--sand,#f5f1ec)}@media (max-width:900px){.mnav{display:block}}@media (max-width:520px){header .bar{gap:8px}header .bar .btn{padding:10px 14px;font-size:14px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "EsepDos", "alternateName": ["ЕсепДос", "Есепдос"], "url": "https://esepdos.kz/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "EsepDos", "alternateName": ["ЕсепДос", "Есепдос", "Есеп Дос", "esepdos.kz"], "description": "Финансовый директор на аутсорсе для малого и среднего бизнеса: управленческий учёт, прибыль по точкам, платёжный календарь и прогноз денег в приложении. Финансист каждую неделю сверяет банки и программы учёта, раз в месяц присылает ОПиУ, ДДС и выводы.", "url": "https://esepdos.kz/", "telephone": "+77052747373", "email": "info@esepdos.kz", "openingHours": "Mo-Fr 10:00-18:00", "logo": "https://esepdos.kz/logo.svg", "address": {"@type": "PostalAddress", "addressLocality": "Алматы", "addressCountry": "KZ"}, "areaServed": [{"@type": "City", "name": "Алматы"}, {"@type": "Country", "name": "Казахстан"}], "founder": {"@type": "Person", "name": "Арайлым Ахметова", "jobTitle": "Бухгалтер и финансовый аналитик"}, "knowsLanguage": ["ru", "kk"], "makesOffer": [{"@type": "Offer", "name": "Финансовая диагностика за неделю", "price": "50000", "priceCurrency": "KZT"}]}</script>
 <!-- Яндекс Метрика: счётчик посещений сайта (только esepdos.kz, без Вебвизора) -->
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114790636,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a,button");if(!a)return;var h=a.getAttribute("href")||"";var g=h.indexOf("wa.me")>=0?"whatsapp":h.indexOf("tel:")===0?"phone":h==="#calc"?"calc":h.indexOf("app.esepdos.kz")>=0?"login":h.indexOf("demo")>=0?"demo":"";if(g)ym(114790636,"reachGoal",g);},true);</script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114790636" width="1" height="1" style="position:absolute;left:-9999px" alt=""></div></noscript>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Финансовый директор на аутсорсе для ТОО", "description": "Платёжный календарь, долги, ОПиУ и ДДС для ТОО с 1С и несколькими направлениями: еженедельная сверка и отчёт каждый месяц.", "serviceType": "Управленческий учёт", "areaServed": [{"@type": "City", "name": "Алматы"}, {"@type": "Country", "name": "Казахстан"}], "provider": {"@type": "ProfessionalService", "name": "EsepDos", "url": "https://esepdos.kz/", "telephone": "+77052747373", "address": {"@type": "PostalAddress", "addressLocality": "Алматы", "addressCountry": "KZ"}}, "offers": {"@type": "Offer", "name": "Финансовая диагностика за неделю", "price": "50000", "priceCurrency": "KZT"}}</script>
-<style>.dd-h{font-size:12px;font-weight:700;color:#1f9e90;text-transform:uppercase;letter-spacing:.04em;padding:10px 2px 2px}@media (min-width:960px){.dd-h{padding:8px 14px 2px}}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://esepdos.kz/"}, {"@type": "ListItem", "position": 2, "name": "Финансист", "item": "https://esepdos.kz/finansist.html"}, {"@type": "ListItem", "position": 3, "name": "Средний бизнес", "item": "https://esepdos.kz/srednij-biznes.html"}]}</script>
-<style id="wide">
-@media (min-width:960px){
-  body{background:#fff}
-  .wrap{max-width:1280px;padding:0 40px}
-  header{background:rgba(255,255,255,.95);box-shadow:0 1px 0 var(--line),0 6px 18px rgba(18,22,28,.05)}
-  header .wrap{max-width:1440px}
-  main.wrap>section{position:relative;padding:64px 0;background:var(--band,#fff);box-shadow:0 0 0 100vmax var(--band,#fff);clip-path:inset(0 -100vmax)}
-  main.wrap>section:nth-of-type(even){--band:var(--bg)}
-  main.wrap>section:nth-of-type(4),main.wrap>section.cta-end{--band:var(--tealbg)}
-  main.wrap>section.hero{--band:#fff;padding:72px 0 64px;grid-template-columns:1.1fr .9fr;gap:64px}
-  h1{font-size:46px}
-  .phone{width:340px;border-radius:44px}
-  section>p,section>.muted{max-width:760px}
-  .card,.get,.demo,.svc-c{background:#fff}
-}
-@media (min-width:1600px){.wrap{max-width:1360px}}
-</style>
-<script src="/cvet.js?v=3"></script>
-<link rel="stylesheet" href="/cvet.css?v=3">
 </head>
 <body>
-<header><div class="wrap">
-  <a class="brand" href="/"><img class="mark" src="logo.svg?v=2" width="36" height="36" alt="EsepDos"><div><b class="wm"><span class="w1">Esep</span><span class="w2">Dos</span></b><small><span style="white-space:nowrap">Друг в учёте.</span> <span style="white-space:nowrap">Партнёр в финансах</span></small></div></a>
-  <style>@media (max-width:959px){.dd-pol .dd-m{display:none!important}.dd-pol .dd-t{display:block}}</style>
-  <nav class="nav m2" id="nav" aria-label="Разделы">
-    <div class="dd"><a class="dd-t cur" href="/finansist.html" data-m2 aria-haspopup="true" aria-expanded="false">Услуги<svg class="ch" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="dd-m">
-      <a href="/finansist.html" class="cur" aria-current="page"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/></svg></span><span>Финансист<small>прибыль, деньги и прогноз для бизнеса</small></span></a>
-      <a href="/dokumenty.html"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span>Документы<small>счёт, АВР и накладная за минуту</small></span></a>
-    </div></div>
-    <a href="/demo-vse.html">Демо</a>
-    <a href="/tseny.html">Цены</a>
-    <a href="/nalogi/">Налоги</a>
-    <div class="dd"><a class="dd-t" href="/poleznoe.html" data-m2 aria-haspopup="true" aria-expanded="false">Полезное<svg class="ch" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="dd-m">
-      <a href="/dlya-buhgaltera.html"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span>Для бухгалтера<small>ставки, сроки, курсы на одном листе</small></span></a>
-      <a href="/kalkulyatory.html"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span><span>Калькуляторы<small>зарплата, прибыль и другие расчёты</small></span></a>
-      <a href="/prazdniki.html"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span>Календарь праздников<small>выходные и переносы 2026 и 2027</small></span></a>
-      <a href="/ssylki.html"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg></span><span>Госсайты и кабинеты<small>официальные сайты в одном месте</small></span></a>
-      <a class="all" href="/poleznoe.html">Всё полезное ›</a>
-    </div></div>
-    <a href="/o-nas.html">О нас</a>
-    <div class="mfoot">
-      <a class="mlogin" href="https://app.esepdos.kz/">Войти в приложение</a>
-      <a class="mtel" href="tel:+77052747373">+7 705 274 73 73</a>
-      <a class="mwa" href="https://wa.me/77052747373" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M12.05 2C6.53 2 2.06 6.47 2.06 11.99c0 1.76.46 3.48 1.34 5L2 22l5.13-1.35a9.95 9.95 0 004.92 1.26h.01c5.51 0 9.99-4.47 9.99-9.99A9.93 9.93 0 0012.05 2zm5.42 12.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg><span>WhatsApp</span></a>
-    </div>
-    <style>.m2 .ch{display:inline-block;vertical-align:-3px;margin-left:3px;transition:transform .2s;color:var(--hint)}
-.m2 .dd.open .ch{transform:rotate(180deg)}
-.m2 .dd-m a{display:flex!important;align-items:flex-start;gap:12px}
-.m2 .ic{flex:0 0 36px;height:36px;border-radius:10px;background:var(--tealbg);color:var(--teal);display:flex;align-items:center;justify-content:center}
-.m2 .dd-m a span:not(.ic){display:block;font-weight:600}
-.m2 .dd-m small{font-weight:400}
-.m2 .dd-m a.all{color:var(--teal)!important;font-size:14px!important;font-weight:700!important}
-.mfoot{display:none}
-.hlogin{border:1.5px solid var(--teal);border-radius:999px;padding:6px 16px!important}
-@media (max-width:959px){
-  .m2{position:fixed!important;top:58px;left:0;right:0;height:calc(100vh - 58px);height:calc(100dvh - 58px);background:#fff!important;overflow-y:auto;padding:0 0 24px!important;box-shadow:none!important;border:0!important}
-  .m2>a,.m2 .dd-t{display:flex!important;align-items:center;justify-content:space-between;font-size:18px!important;font-weight:600;padding:18px 20px!important;border-bottom:1px solid var(--line)!important}
-  .m2 .dd{border-bottom:0!important}
-  .m2 .ch{width:22px;height:22px;transform:rotate(-90deg)}
-  .m2 .dd.open .ch{transform:rotate(0)}
-  .m2 .dd-m{display:none!important;padding:4px 0 8px!important;background:var(--bg);border-bottom:1px solid var(--line)}
-  .m2 .dd.open .dd-m{display:flex!important}
-  .m2 .dd-m a{padding:12px 20px!important;border:0!important;font-size:16px!important}
-  .m2 .dd-m a.all{padding:10px 20px 10px 68px!important}
-  .mfoot{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 20px 10px}
-  .mfoot a{border:0!important}
-  .mlogin{display:block;width:100%;max-width:320px;text-align:center;background:var(--teal);color:#fff!important;font-size:17px!important;font-weight:700;padding:14px!important;border-radius:999px}
-  .mtel{font-size:18px!important;font-weight:700;padding:4px!important}
-  .mwa{display:flex!important;align-items:center;gap:8px;background:#25d366;color:#fff!important;font-weight:700;padding:10px 18px!important;border-radius:12px}
-  body.mopen{overflow:hidden}
-  body.mopen .fab{display:none}
-}
-@media (min-width:960px){
-  .m2 .dd-t{display:inline-flex;align-items:center}
-  .m2 .dd-m{min-width:330px;padding:10px!important;border-radius:16px!important;left:-20px!important;box-shadow:0 18px 40px rgba(18,22,28,.14)!important}
-  .m2 .dd-m a{padding:10px 12px!important;border-radius:12px;white-space:normal!important;font-size:15px!important}
-  .m2 .dd-m a:hover{background:var(--bg)}
-  .m2 .dd-m a.all{border-top:1px solid var(--line);border-radius:0;margin-top:6px;padding:12px 12px 6px!important}
-  .m2 .dd:hover .ch{transform:rotate(180deg)}
-  .m2>a,.m2 .dd-t{white-space:nowrap}
-  header .wrap{justify-content:flex-start}
-  .hright{margin-left:auto}
-  .m2{gap:24px!important;margin-left:56px}
-  .m2>a,.m2 .dd-t{color:var(--ink);font-weight:500}
-  .m2 .ch{width:12px;height:12px;margin-left:6px;vertical-align:middle;stroke-width:2.4;color:currentColor}
-  .m2 .dd-m a.all{display:none!important}
-}
-@media (min-width:960px) and (max-width:1199px){.m2{gap:18px!important;margin-left:28px}}
-@media (min-width:960px) and (max-width:1099px){.m2{gap:14px!important;margin-left:20px}}</style>
-    <script>document.addEventListener("DOMContentLoaded",function(){(function(){
-  var old=document.getElementById('nav'), nav=old.cloneNode(true); old.parentNode.replaceChild(nav,old);
-  var b=document.getElementById('burger');
-  function setOpen(o){nav.classList.toggle('open',o);b.setAttribute('aria-expanded',o);document.body.classList.toggle('mopen',o);}
-  b.onclick=function(){setOpen(!nav.classList.contains('open'))};
-  var mob=function(){return matchMedia('(max-width:959px)').matches};
-  nav.querySelectorAll('[data-m2]').forEach(function(a){a.addEventListener('click',function(e){
-    if(!mob() && a.closest('.dd').querySelector('.dd-m')){ if(!e.target.closest('.ch')) return; }
-    e.preventDefault(); var d=a.parentElement, o=d.classList.toggle('open'); a.setAttribute('aria-expanded',o);
-  })});
-  nav.querySelectorAll('a:not([data-m2])').forEach(function(a){a.addEventListener('click',function(){setOpen(false)})});
-  document.addEventListener('click',function(e){ if(!mob()) document.querySelectorAll('.m2 .dd.open').forEach(function(d){if(!d.contains(e.target))d.classList.remove('open')}) });
-})();});</script>
-  </nav>
-  <div class="hright">
-    <a class="hwa" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener">WhatsApp</a>
-    <a class="hlogin" href="https://app.esepdos.kz/">Войти</a>
-    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="EsepDos, на главную"><img src="/logo/logo-dark.svg" alt="EsepDos" width="119" height="32">
+    </a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="/">Главная</a>
+      <a href="#kak">Как работаем</a>
+      <a href="#ceny">Цены</a>
+      <a href="/dokumenty.html">Документы</a>
+      <a href="/nalogi/">Налоги</a>
+      <a href="/poleznoe.html">Полезное</a>
+      <a href="https://app.esepdos.kz/">Войти</a>
+    </nav>
+    <details class="mnav"><summary aria-label="Меню">☰</summary><div><a href="/">Главная</a><a href="#kak">Как работаем</a><a href="#ceny">Цены</a><a href="/dokumenty.html">Документы</a><a href="/nalogi/">Налоги</a><a href="/poleznoe.html">Полезное</a><a href="https://app.esepdos.kz/">Войти</a></div></details>
+    <a class="btn btn-w" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83%20%D0%B7%D0%B0%2050%20000%20%D1%82%D0%B3%20%D0%B4%D0%BB%D1%8F%20%D0%A2%D0%9E%D0%9E.">Диагностика</a>
   </div>
-</div></header>
+</header>
 
-<main class="wrap">
+<main id="top">
+  <section class="hero" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="center">
+        <div class="pill"><i></i>Для собственников ТОО и группы компаний</div>
+        <h1>Финансовый директор без найма в штат: <em>отчёт, прогноз денег</em> и платёжный календарь</h1>
+        <p class="sub">Несколько ТОО и ИП, 1С у бухгалтера, а вы видите только остатки на счетах. Финансист каждую неделю сверяет деньги и раз в месяц показывает собственнику прибыль и что будет с деньгами дальше.</p>
+        <div class="cta">
+          <a class="btn btn-w" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83%20%D0%B7%D0%B0%2050%20000%20%D1%82%D0%B3%20%D0%B4%D0%BB%D1%8F%20%D0%A2%D0%9E%D0%9E.">Диагностика за 50 000 тг</a>
+          <a class="btn btn-ghost" href="#kak">Как мы работаем</a>
+        </div>
+        <p class="small">Неделя разбора ваших выписок и выгрузки из 1С. Сумма засчитывается во внедрение.</p>
+      </div>
+
+      <div class="screen" role="figure" aria-label="Пример платёжного календаря">
+        <div class="scr-top"><i></i><i></i><i></i><span>EsepDos · Группа «Пример»: 2 ТОО и ИП</span></div>
+        <div class="scr-body">
+          <div class="scr-side">
+            <div>Сводка</div><div>Прибыль по компаниям</div><div>Движение денег</div><div class="on">Платёжный календарь</div><div>Прогноз</div><div>Долги и кредиты</div>
+          </div>
+          <div class="scr-main">
+            <div class="scr-h"><b>Платёжный календарь: декабрь</b><span>обновлён в понедельник</span></div>
+            <table class="cal tab">
+              <thead><tr><th>Дата</th><th>Платёж</th><th>Компания</th><th>Сумма</th><th>Остаток</th></tr></thead>
+              <tbody>
+                <tr><td>05.12</td><td>Оплата от покупателя</td><td>ТОО «Пример Трейд»</td><td class="in">+6 400 000</td><td>11 800 000</td></tr>
+                <tr><td>10.12</td><td>Зарплата</td><td>все</td><td>−7 900 000</td><td>3 900 000</td></tr>
+                <tr><td>15.12</td><td>Поставщик, предоплата</td><td>ТОО «Пример Трейд»</td><td>−4 200 000</td><td class="warn">−300 000</td></tr>
+                <tr><td>20.12</td><td>Аренда склада</td><td>ТОО «Пример Логистик»</td><td>−1 100 000</td><td class="warn">−1 400 000</td></tr>
+                <tr><td>25.12</td><td>Налоги</td><td>все</td><td>−1 600 000</td><td class="warn">−3 000 000</td></tr>
+              </tbody>
+            </table>
+            <div class="fin-note"><div class="av">А</div><div><b>Финансист:</b> 15 декабря не хватит 300 000. Предлагаю перенести предоплату поставщику на 18-е, после поступления от второго покупателя, или договориться об отсрочке.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <p class="scr-cap">Пример, данные вымышленные</p>
+
   <section>
-    <h1 class="ph">Финансовый директор на аутсорсе для ТОО</h1>
-    <p class="lead">Платёжный календарь, долги, ОПиУ и ДДС каждый месяц. Работаем вместе с вашим бухгалтером и вашей 1С, ничего не меняя.</p>
+    <div class="wrap">
+      <div class="label reveal">Знакомо?</div>
+      <h2 class="reveal">Бизнес растёт, а денег на рост не хватает</h2>
+      <div class="pains">
+        <div class="reveal"><span>01</span>«Несколько ТОО и ИП, данные в 1С у бухгалтера, а я вижу только остатки на счетах»</div>
+        <div class="reveal"><span>02</span>«Крупный заказ: закупка и зарплаты сейчас, а оплата от клиента через два месяца»</div>
+        <div class="reveal"><span>03</span>«Банк просит отчётность для кредита, а понятной отчётности нет»</div>
+        <div class="reveal"><span>04</span>«По бумагам прибыль есть, а в кассе пусто. Где деньги?»</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stripe" id="kak">
+    <div class="wrap">
+      <div class="label reveal">Как работаем</div>
+      <h2 class="reveal">Ваш бухгалтер остаётся. Мы работаем с его выгрузкой</h2>
+      <p class="lead reveal">Доступ в вашу 1С нам не нужен. Бухгалтер выгружает данные, финансист сверяет их с банками и превращает в отчёт для собственника.</p>
+      <div class="rhythm reveal">
+        <div><div class="k">Каждую неделю</div><h3>Сверка денег</h3><ul><li>Выписки банков по всем компаниям</li><li>Выгрузка из 1С от вашего бухгалтера</li><li>Платёжный календарь на месяц вперёд</li></ul></div>
+        <div><div class="k">До 10-го числа</div><h3>Отчёт собственнику</h3><ul><li>Прибыль и расходы по каждой компании</li><li>Движение денег, план и факт</li><li>Созвон: 1 раз в месяц, при обороте больше 50 млн 2 раза</li></ul></div>
+        <div><div class="k">Вперёд</div><h3>Прогноз и решения</h3><ul><li>Когда будет кассовый разрыв и как его закрыть</li><li>Хватит ли денег на зарплату, налоги и закупку</li><li>Отчётность в понятном виде для банка</li></ul></div>
+      </div>
+    </div>
   </section>
 
   <section>
-    <h2>Узнаёте себя?</h2>
-    <div class="card"><ul class="facts minus"><li>Отчёты из 1С есть, но по ним непонятно, сколько бизнес заработал</li><li>Деньги на счёте есть, а платить поставщикам и зарплату нечем</li><li>Долги покупателей растут, и никто за ними не следит</li><li>Финансовые решения принимаете «на глаз»</li></ul></div>
+    <div class="wrap rep">
+      <div class="doc reveal" role="figure" aria-label="Пример отчёта по компаниям">
+        <div class="doc-h"><h3>Прибыль по компаниям: ноябрь</h3><span>тг</span></div>
+        <table class="rows">
+          <tr><td>ТОО «Пример Трейд»</td><td>4 350 000</td></tr>
+          <tr><td>ТОО «Пример Логистик»</td><td>−620 000</td></tr>
+          <tr><td>ИП «Пример»</td><td>910 000</td></tr>
+          <tr class="tot"><td>Итого по группе</td><td>4 640 000</td></tr>
+        </table>
+        <div class="ok-line">Логистика в минусе третий месяц: аренда склада выросла, а цены для своих компаний не менялись. Предлагаю пересчитать внутренние цены.</div>
+        <div class="doc-f"><span><b>✓ Проверено финансистом</b>, 6 декабря</span><span>Пример, данные вымышленные</span></div>
+      </div>
+      <div class="txt reveal">
+        <div class="label">Для собственника</div>
+        <h3>Не 40 листов из 1С, а ответ, что делать</h3>
+        <p>Отчёт о прибыли и движении денег по каждой компании, план и факт, прогноз денег и платёжный календарь. Внизу выводы финансиста простыми словами. Все цифры в приложении в телефоне.</p>
+        <div class="links">
+          <a href="https://esepdos.kz/demo.html">Открыть демо приложения <span>→</span></a>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <div class="two"><div class="card"><h3>Что делает ваш финансист</h3><ul class="facts"><li>Каждую неделю сверяет банки и 1С и проверяет, что всё разнесено верно</li><li>Ведёт платёжный календарь и заранее предупреждает о кассовом разрыве</li><li>Следит за долгами покупателей и перед поставщиками</li><li>Раз в месяц готовит ОПиУ и ДДС, план-факт и выводы, два созвона в месяц</li><li>Вашему бухгалтеру ничего вносить не нужно: иногда он отвечает на наши вопросы</li></ul></div>
-    <div class="card"><h3>Что вы получаете</h3><ul class="facts"><li>Прибыль по направлениям, точкам или проектам</li><li>Платёжный календарь на месяц вперёд</li><li>Понятный отчёт для собственника, а не для налоговой</li><li>Если нужно, финансовую модель и план на год (по договорённости)</li></ul></div></div>
+  <section class="stripe">
+    <div class="wrap who">
+      <img class="photo reveal" src="/foto-arajlym-3x4.jpg" width="600" height="800" alt="Арайлым Ахметова" style="border:0;padding:0;object-fit:cover;width:100%;height:auto;display:block">
+      <div class="reveal">
+        <div class="label">Кто ведёт ваши финансы</div>
+        <h2>Арайлым</h2>
+        <div class="role">Создала EsepDos, чтобы у бизнеса был свой финансовый директор</div>
+        <div class="stats"><div><b>12 лет</b><span>в бухгалтерии и финансах</span></div><div><b>30+</b><span>бизнесов, где вела учёт</span></div><div><b>Главбух</b><span>на производстве</span></div></div>
+        <p>Высшее экономическое образование. Была главным бухгалтером на производстве и заместителем главного бухгалтера в компании с представительствами по всему Казахстану. Собирала управленческие отчёты, работала с банками по кредитам, защищала бизнес на уровне руководства ДГД вплоть до снятия блокировки ИС ЭСФ.</p>
+        <p><b>Учёт ведёт команда EsepDos, а за результат отвечаю я.</b></p>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>Посмотрите демо</h2>
-    <p class="muted" style="margin-top:-6px">Так будет выглядеть ваше приложение. Цифры и имена вымышленные.</p>
-    <div class="demos"><a class="demo" href="demo-mid.html"><div class="ic">🏢</div><div><b>Средний бизнес</b><span>ТОО с 1С, опт, производство: платёжный календарь, долги, ОПиУ, ДДС, план-факт</span></div><div class="arr">›</div></a></div>
+  <section id="ceny">
+    <div class="wrap">
+      <div class="label reveal">Цены</div>
+      <h2 class="reveal">Первый шаг: неделя диагностики</h2>
+      <p class="lead reveal">Точную сумму называем до начала работы, и без вашего согласия она не меняется.</p>
+      <div class="prices-grid">
+        <div class="reveal">
+          <table class="ptable">
+            <tr class="first"><td>Диагностика за неделю<small>разбираем выписки и выгрузку из 1С, засчитывается во внедрение</small></td><td>50 000</td></tr>
+            <tr><td>Оборот 20-50 млн тг в месяц<small>созвон 1 раз в месяц</small></td><td>150 000</td></tr>
+            <tr><td>Оборот больше 50 млн тг в месяц<small>созвон 2 раза в месяц</small></td><td>от 300 000</td></tr>
+          </table>
+          <p class="pnote">Сопровождение в месяц, тг. Внедрение считаем после диагностики. Оборот меньше 20 млн: <a href="/#ceny">цены на главной</a>.</p>
+        </div>
+        <div class="calc reveal" id="calc">
+          <h3>Рассчитать стоимость</h3>
+          <label for="ob">Оборот в месяц</label>
+          <select id="ob">
+            <option value="150000" selected>20-50 млн тг</option>
+            <option value="300000">больше 50 млн тг</option>
+          </select>
+          <div class="res"><span>Сопровождение в месяц</span><b class="tab" id="sum">150 000 тг</b><span>Плюс внедрение, считаем после диагностики.</span></div>
+          <a class="btn btn-n" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83%20%D0%B7%D0%B0%2050%20000%20%D1%82%D0%B3%20%D0%B4%D0%BB%D1%8F%20%D0%A2%D0%9E%D0%9E.">Диагностика за 50 000 тг</a>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="cta-end"><div class="card">
-    <p><b>Первый шаг: финансовая диагностика за неделю, 50 000 тг</b></p>
-    <p class="muted">Разбираем 1С или выписки и показываем, где теряются деньги. Засчитывается во внедрение, если продолжаем.</p>
-    <a class="btn btn-gold" href="#calc">Рассчитать стоимость</a>
-    <a class="btn btn-wa" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener">Написать в WhatsApp</a>
-  </div></section>
+  <section class="stripe" id="voprosy">
+    <div class="wrap faq">
+      <div class="label reveal">Вопросы</div>
+      <h2 class="reveal">Что спрашивают собственники</h2>
+      <details><summary>Нужен ли вам доступ в нашу 1С?</summary><p>Нет. Работаем с выгрузкой: ваш бухгалтер выгружает данные, мы сверяем их с банками. Посторонних в вашей 1С не будет.</p></details>
+      <details><summary>Вы заменяете нашего бухгалтера?</summary><p>Нет. Бухгалтер ведёт налоговый учёт и сдаёт отчётность. Финансист отвечает собственнику, сколько заработала каждая компания и что будет с деньгами дальше.</p></details>
+      <details><summary>Кто увидит наши данные?</summary><p>Сервер в Казахстане. Видите вы, ваш финансист и те, кого вы назовёте. Подписываем NDA. Все данные можно в любой момент скачать одним файлом Excel.</p></details>
+      <details><summary>Внедрение опять на полгода?</summary><p>Начинаем с недели диагностики. По её итогам называем срок и сумму внедрения до начала работы.</p></details>
+      <details><summary>Вы знаете нашу специфику?</summary><p>На диагностике разбираем именно ваши компании и ваши выписки. Если специфика не наша, скажем об этом сразу.</p></details>
+    </div>
+  </section>
 
+  <section class="final">
+    <div class="wrap">
+      <h2>Начните с <em>недели диагностики</em></h2>
+      <p>Пришлите выписки банков и выгрузку из 1С. Через неделю покажем, сколько зарабатывает каждая компания и где застряли деньги.</p>
+      <div class="cta"><a class="btn btn-w" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83%20%D0%B7%D0%B0%2050%20000%20%D1%82%D0%B3%20%D0%B4%D0%BB%D1%8F%20%D0%A2%D0%9E%D0%9E.">Диагностика за 50 000 тг</a></div>
+      <div class="alt"><a href="https://wa.me/77052747373">WhatsApp</a><a href="https://t.me/arailym_amerzhan">Telegram</a><a href="tel:+77052747373">+7 705 274 73 73</a></div>
+    </div>
+  </section>
 </main>
-<div class="cm" id="calcModal" hidden>
-  <div class="cm-box">
-    <button class="cm-x" id="cmClose" aria-label="Закрыть">×</button>
-    <div class="cm-head"><b>Рассчитать стоимость</b><span class="muted" id="cmStep"></span></div>
-    <div class="cm-bar"><i id="cmBar"></i></div>
-    <div id="cmBody"></div>
-    <button class="cm-back" id="cmBack" hidden>‹ Назад</button>
-  </div>
-</div>
 
-
-<footer id="contacts">
-  <style>
-  .fgrid .fbrand+div{max-width:420px}
-  .legal{align-items:baseline}.pay-logos{display:inline-flex;gap:6px;align-self:center}.pay-logos img{display:block}.legal .lg-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-left:auto}.legal .lg-links a{color:#8a939d}.legal .lg-links a:hover{color:#fff}
-  @media (max-width:599px){.fgrid{grid-template-columns:1fr 1fr;gap:22px 16px}.fgrid>div:first-child,.fgrid>div:nth-child(4){grid-column:1/-1}}
-  @media (min-width:600px) and (max-width:959px){.fgrid{grid-template-columns:1fr 1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
-  @media (min-width:960px){.fgrid{grid-template-columns:1.6fr 1fr 1fr 1.2fr}}
-  @media (max-width:959px){.legal .lg-links{margin-left:0;width:100%}footer{padding-bottom:84px}}
-  </style>
-  <div class="wrap">
-    <div class="fgrid">
-      <div>
-        <div class="fbrand"><img class="mark" src="/logo-noch.svg?v=2" alt="" width="32" height="32"><b class="wm"><span class="w1">Esep</span><span class="w2">Dos</span></b></div>
-        <div>EsepDos (ЕсепДос): финансовый директор на аутсорсе для малого и среднего бизнеса и для семей. Ваш финансист считает прибыль по точкам, платёжный календарь и прогноз денег, всё в одном приложении.</div>
-      </div>
-      <div>
-        <h4>Услуги</h4>
-        <ul>
-          <li><a href="/malyj-biznes.html">Малый бизнес</a></li>
-          <li><a href="/srednij-biznes.html">Средний бизнес</a></li>
-          <li><a href="/lichnye-finansy.html">Личные финансы</a></li>
-          <li><a href="/dokumenty.html">EsepDos Документы</a></li>
-          <li><a href="/tseny.html">Цены</a></li>
-          <li><a href="/demo-vse.html">Демо</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>О нас</h4>
-        <ul>
-          <li><a href="/#how">Как работает</a></li>
-          <li><a href="/o-nas.html">О нас</a></li>
-          <li><a href="/poleznoe.html">Полезное</a></li>
-          <li><a href="/#faq">Вопросы и ответы</a></li>
-          <li><a href="https://app.esepdos.kz/">Войти в приложение</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Контакты</h4>
-        <ul>
-          <li><a href="tel:+77052747373">+7 705 274 73 73</a></li>
-          <li><a href="mailto:info@esepdos.kz">info@esepdos.kz</a></li>
-          <li><a href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" data-wa>WhatsApp</a> · <a href="https://t.me/arailym_amerzhan?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" data-cta>Telegram</a></li>
-          <li><a href="https://t.me/aray_finance_bot" target="_blank" rel="noopener">Бот в Telegram</a></li>
-          <li>Пн-Пт, 10:00-18:00</li>
-          <li>Алматы, Казахстан</li>
-        </ul>
-      </div>
-    </div>
-    <div class="legal">
-      <span class="pay-logos"><img src="/visa.svg" alt="Visa" width="50" height="21"> <img src="/mastercard.svg" alt="Mastercard" width="34" height="21"></span>
-      <span>© 2026 EsepDos</span>
-      <span>ИП Арайлым, г. Алматы</span>
-      <span class="lg-links"><a href="/oferta.html">Публичная оферта</a><a href="/oplata.html">Оплата и возврат</a><a href="/privacy.html">Политика конфиденциальности</a><a href="/terms.html">Пользовательское соглашение</a><a href="/o-nas.html#privacy">Конфиденциальность и NDA</a></span>
-    </div>
+<footer>
+  <div class="wrap cols">
+    <div><img class="flogo" src="/logo/logo-dark.svg" alt="EsepDos" width="97" height="26"><b>EsepDos</b>: финансовый директор на аутсорсе для малого и среднего бизнеса.<br>ИП Арайлым, Алматы. Пн-Пт, 10:00-18:00</div>
+    <div><a href="/" style="color:var(--on2)">Главная</a> · <a href="https://esepdos.kz/oferta.html" style="color:var(--on2)">Оферта</a> · <a href="https://esepdos.kz/privacy.html" style="color:var(--on2)">Конфиденциальность</a></div>
   </div>
 </footer>
 
 <script>
-  // Контакт для заявок, фото и отзыв: заполнить здесь
-  const CONTACT = 'https://t.me/arailym_amerzhan';
-  const WA = 'https://wa.me/77052747373';
-  const CTA_TEXT = 'Здравствуйте! Хочу обсудить учёт для моего бизнеса.';
-  const PHOTO = '';       // фото рядом с этой страницей
-  const REVIEW = { text: '', who: '' };
-  const faqBtn = document.getElementById('faqBtn');
-  if (faqBtn) faqBtn.onclick = () => { document.getElementById('faqMore').hidden = false; faqBtn.remove(); };   // отзыв клиента (только с его согласия)
-
-  // Меню в шапке на телефоне
-  const burger = document.getElementById('burger'), nav = document.getElementById('nav');
-  burger.onclick = () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); };
-  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
-
-  document.querySelectorAll('[data-cta]').forEach(a => {
-    a.href = CONTACT + '?text=' + encodeURIComponent(CTA_TEXT);
-    a.target = '_blank'; a.rel = 'noopener';
-  });
-  document.querySelectorAll('[data-wa]').forEach(a => {
-    a.href = WA + '?text=' + encodeURIComponent(CTA_TEXT);
-    a.target = '_blank'; a.rel = 'noopener';
-  });
-
-  // Калькулятор стоимости: общий файл /calc.js
+(function(){
+  var ob=document.getElementById('ob'),out=document.getElementById('sum');
+  function f(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+  function calc(){var base=+ob.value;out.textContent=(base>=300000?'от ':'')+f(base)+' тг';}
+  ob.addEventListener('change',calc);calc();
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})}
+  else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})}
+})();
 </script>
-
-<a class="fab" href="https://wa.me/77052747373?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="Написать в WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
-<script>document.querySelectorAll(".dd-t[data-menu]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var d=a.parentElement;var o=d.classList.toggle("open");a.setAttribute("aria-expanded",o)})});document.addEventListener("click",function(e){document.querySelectorAll(".dd.open").forEach(function(d){if(!d.contains(e.target))d.classList.remove("open")})});</script>
-<script src="/calc.js" defer></script>
 </body>
 </html>
