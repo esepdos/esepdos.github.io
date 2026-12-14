@@ -33,10 +33,10 @@ html[data-theme=dark] .btn-gold{background:#2ed3b5;color:#0f2440}
 html[data-theme=dark] .btn-ghost{color:var(--teal);border-color:var(--teal)}
 /* ширина как на новой главной: 1140px на компьютере (кроме узких страниц оферты, политики, соглашения и оплаты, у них <main> без .wrap) */
 @media (min-width:960px){body:has(main.wrap) .wrap{max-width:1140px;padding-left:24px;padding-right:24px}}
-/* шапка как на новой главной (14.12.2026): высота 72, логотип 32, меню 15px обычным серым, наведение коралловое */
+/* шапка как на новой главной (14.12.2026): высота 60, логотип 28 (было 72 и 32), меню 15px обычным серым, наведение коралловое */
 @media (min-width:960px){
-  header .wrap{height:72px}
-  .brand .lgnew{height:32px}
+  header .wrap{height:60px}
+  .brand .lgnew{height:28px}
   .brand small{display:none}
   .nav{gap:28px}
   .nav>a,.nav>.dd>.dd-t{font-weight:400!important;color:#6A6460!important}
@@ -67,8 +67,8 @@ button,input,select,textarea{font-family:inherit}
 /* шапка точно как на главной (14.12.2026): белый фон без тени, логотип 119x32, меню посередине, ширина 1140 и на узких страницах */
 header{background:#fff!important;box-shadow:none!important;border-bottom:1px solid #E9E1D7!important}
 @media (min-width:960px){
-  header .wrap{max-width:1140px!important;padding:0 24px!important;height:72px!important;justify-content:space-between!important}
-  header .brand .lgnew,header .brand img{height:32px!important;width:auto!important}
+  header .wrap{max-width:1140px!important;padding:0 24px!important;height:60px!important;justify-content:space-between!important}
+  header .brand .lgnew,header .brand img{height:28px!important;width:auto!important}
   header .m2{margin-left:95px!important;margin-right:auto!important}
   header .hright{margin-left:0!important}
 }
