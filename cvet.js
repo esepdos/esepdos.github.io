@@ -1,5 +1,3 @@
-/* ЗАГЛУШКА 15.12.2026: пока сайт закрыт, все страницы ведут на /zaglushka.html. Открыть сайт: ZAKRYTO=false (или убрать этот блок) и вернуть index.html, srednij-biznes.html. */
-(function(){var ZAKRYTO=true,OPEN=['/zaglushka.html','/oferta.html','/oplata.html','/privacy.html','/terms.html'];if(ZAKRYTO&&OPEN.indexOf(location.pathname)<0){location.replace('/zaglushka.html')}})();
 /* День и ночь на сайте EsepDos: два режима, первый заход по теме устройства, выбор в localStorage 'theme'. */
 (function(){
   var D=document.documentElement, t;
