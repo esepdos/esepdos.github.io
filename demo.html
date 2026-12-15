@@ -745,6 +745,15 @@
       expenses: [{ id: 'D-0013', what: 'хозтовары', sum: 7400 }, { id: 'D-0015', what: 'вода и чай', sum: 2600 }], taken: [{ sum: 20000 }], todayDocs: [{ id: 'D-0013', what: 'хозтовары', sum: 7400, payment: 'Наличные' }, { id: 'D-0015', what: 'вода и чай', sum: 2600, payment: 'Наличные' }, { id: 'D-0016', what: 'швабра', sum: 2000, payment: 'Kaspi' }], gave: [{ sum: 15000, note: 'Аванс Мастер' }], expected: 38000, counted: null, history: [] }),
     dayClose: r => ({ closed:'📒 Закрытие дня (демо)\nНа начало наличными: 35 000 ₸\n\nПриходы: наличные 48 000, Kaspi 126 000, Народный 35 000\nИтого: 209 000 ₸\n\nРасходы сегодня: хозтовары 7 400, вода и чай 2 600 (Наличные), швабра 2 000 (Kaspi)\nВыдано: Аванс Мастер 15 000\n\nВ кассе по факту: ' + (r.cash || 0) + ' ₸, должно быть 38 000 ₸' }),
     chatList: () => ({ me: 'own', canWrite: true, messages: CHAT, threads: [] }),
+    // 16.12.2026: «Деньги и мастера» (без этого экран показывал ошибку); вымышленные цифры
+    money: () => { const last = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      return { month: iso(now).slice(0, 7), days: last, day: now.getDate(),
+        balances: SHOP ? [{ acc: 'Kaspi Pay', at: ru(day(-1)), sum: 1180000 }, { acc: 'Halyk Bank', at: ru(day(-2)), sum: 286000 }] : [{ acc: 'Kaspi Pay', at: ru(day(-1)), sum: 1240000 }, { acc: 'Halyk Bank', at: ru(day(-2)), sum: 312000 }],
+        cash: { at: ru(now), sum: SHOP ? 43000 : 38000 },
+        planZp: SHOP ? 980000 : 1450000, plan: SHOP ? 1650000 : 1380000, spent: SHOP ? 1120000 : 905000, planRev: SHOP ? 5200000 : 3900000,
+        planLines: SHOP ? [{ name: 'Аренда магазина', sum: 650000 }, { name: 'Закуп товара', sum: 700000 }, { name: 'Реклама', sum: 180000 }, { name: 'Прочие расходы', sum: 120000 }]
+          : [{ name: 'Аренда', sum: 600000 }, { name: 'Расходники и материалы', sum: 420000 }, { name: 'Реклама', sum: 220000 }, { name: 'Прочие расходы', sum: 140000 }],
+        installments: [], planTax: SHOP ? 150000 : 120000 }; },
     daily: r => ({ from: r.from, to: r.to, records: days.length, days: days.filter(x => x.date >= r.from && x.date <= r.to), staff: [], tabel: [], goods: r.goods ? { sum: GOODS } : undefined }),
   };
   const DEMO_SAVE = { ok: true, demo: true };
@@ -1034,7 +1043,7 @@ const BOT_NAME = 'aray_finance_bot';
 let WEB_AUTH = IN_TG ? '' : (localStorage.getItem('webAuth') || '');
 const $app = document.getElementById('app');
 const $nav = document.getElementById('nav');
-// v138: тексты и настройки Podo только у Podo, блоки Altegio только у клиентов с Altegio
+// v138: тексты и настройки клиента А только у клиента А, блоки Altegio только у клиентов с Altegio
 // v139 Ф1: BOSS = руководитель (Арайлым). Нанятый финансист (ME.user.fin) работает как администратор, но без управления, Агентов, Ассистента и балансов ИИ
 const IS_BOSS = () => !!(ME && ME.user && ME.user.admin && !ME.user.fin);
 // v218 (решение Арайлым 12.12.2026): два режима одного входа, «Я руководитель» и «Я финансист» (видно как нанятому финансисту); права на сервере те же
@@ -1042,7 +1051,7 @@ let FIN_MODE = (() => { try { return localStorage.getItem('esepdosMode') || 'bos
 const BOSS = () => IS_BOSS() && FIN_MODE !== 'fin';
 function finModeSet(m) { FIN_MODE = m; try { localStorage.setItem('esepdosMode', m); } catch (e) { /* не критично */ }
   FIN.cur = '*'; FIN.pick = BOSS() ? '' : finPickSaved(); FIN.view = deskFirst(BOSS() ? 'admin' : 'fin'); if (FIN.view === 'agents') finAgLoad(); finDraw(); window.scrollTo(0, 0); }
-const PODO = () => !!(ME && ME.client && ME.client.podo), ALT = () => !!(ME && ME.client && (ME.client.alt || ME.client.podo)), OSON = () => !(ME && ME.client && ME.client.os === false);   // v222 «Основные средства» выключены у клиента
+const CL1 = () => !!(ME && ME.client && ME.client.cl1), ALT = () => !!(ME && ME.client && (ME.client.alt || ME.client.cl1)), OSON = () => !(ME && ME.client && ME.client.os === false);   // v222 «Основные средства» выключены у клиента
 let ME = null, TAB = 'home', DOCFILTER = 'На проверке', MONTH = monthNow(), PENDING_FILES = [], CUR = null;
 let CLIENT = new URLSearchParams(location.search).get('client') || localStorage.getItem(LS_CLIENT) || '';
 
@@ -1688,11 +1697,11 @@ function drawReports() {
       ${dBlock('Поступления', 'Принятые оплаты (поступления)')}
       ${dBlock('Выплаты', 'Выплаты')}
       ${dBlock('Инвестиции', 'Оборудование')}
-      ${dBlock('Финансы', PODO() ? 'Кредиты и собственница' : 'Кредиты и собственник')}
+      ${dBlock('Финансы', CL1() ? 'Кредиты и собственница' : 'Кредиты и собственник')}
       <tr class="g"><td>Остаток на конец</td><td class="n">${tg0(endSum)}</td></tr>
       ${chkRows(R, dIdx)}
     </tbody></table>
-    ${PODO() ? '<div class="muted" style="margin-top:6px">Остаток это счёт Kaspi Pay: выручка с него каждый день уходит на карту собственника.</div>' : ''}` : '<div class="muted">За этот период движения денег нет (будет после внесения журнала).</div>';
+    ${CL1() ? '<div class="muted" style="margin-top:6px">Остаток это счёт Kaspi Pay: выручка с него каждый день уходит на карту собственника.</div>' : ''}` : '<div class="muted">За этот период движения денег нет (будет после внесения журнала).</div>';
   const L = loansCalc(R);
   const period = PFROM === PTO ? mLabel(PFROM) : mLabel(PFROM) + ' - ' + mLabel(PTO);
 
@@ -1714,7 +1723,7 @@ function drawReports() {
       <div class="card"><div class="muted">Выручка</div><div class="big" style="font-size:20px">${hasFact ? tg0(F.rev) : 'нет факта'}</div><div class="muted">план ${tg0(P.rev)} ${dev(F.rev, P.rev, true)}</div></div>
       <div class="card"><div class="muted">Чистая прибыль</div><div class="big" style="font-size:20px">${hasFact ? tg0(F.net) : 'нет факта'}</div><div class="muted">план ${tg0(P.net)} ${dev(F.net, P.net, true)}</div><div class="muted" style="font-size:11px">по записанным расходам, возможна погрешность</div></div>
     </div>
-    ${PODO() ? `<div class="card">
+    ${CL1() ? `<div class="card">
       <div class="kv"><span>ЗП собственника (35% своих услуг)</span><b>${tg0(hasFact ? F.zp : P.zp)}</b></div>
       <div class="kv"><span>Прибыль после ЗП собственника</span><b class="${(hasFact ? F.norm : P.norm) < 0 ? 'over' : ''}">${tg0(hasFact ? F.norm : P.norm)}</b></div>
     </div>` : ''}
@@ -1753,9 +1762,9 @@ function drawReports() {
       ${row('Операционная прибыль', F.ebitda, P.ebitda, 'g', true)}
       ${grpBlock('Амортизация и налог', 'Налог и износ оборудования', F.bt, P.bt)}
       ${row('Чистая прибыль', F.net, P.net, 'g', true)}
-      ${PODO() ? row('ЗП собственника (35%)', F.zp, P.zp, 'sub') : ''}
-      ${PODO() && (F.adj || P.adj) ? row('ЗП вне журнала', F.adj, P.adj, 'sub') : ''}
-      ${PODO() ? row('Прибыль после ЗП собственника', F.norm, P.norm, 'g', true) : ''}
+      ${CL1() ? row('ЗП собственника (35%)', F.zp, P.zp, 'sub') : ''}
+      ${CL1() && (F.adj || P.adj) ? row('ЗП вне журнала', F.adj, P.adj, 'sub') : ''}
+      ${CL1() ? row('Прибыль после ЗП собственника', F.norm, P.norm, 'g', true) : ''}
     </tbody></table></div>`)}
 
     ${block('dds', `Движение денег (ДДС) · ${esc(period)}`, dIdx.length ? 'на конец ' + tg0(endSum) : 'нет данных', `<div class="card" style="padding:10px">${ddsHtml}</div>`)}
@@ -1808,8 +1817,8 @@ function drawMain() {
   const endL = R.lines.find(l => l.sec === 'ДДС' && l.grp === 'Остаток на конец'), endV = endL ? endL.fact[i] : null;
   // счёт Kaspi Pay обнуляется каждый день, поэтому при нулевом остатке показываем, сколько ушло собственнице
   const toOwner = Math.abs(R.lines.filter(l => l.sec === 'ДДС' && l.grp === 'Финансы' && /собственниц/i.test(l.name)).reduce((s, l) => s + (l.fact[i] || 0), 0));
-  const moneyCard = endV ? `<div class="muted">Деньги на конец</div><div class="big" style="font-size:20px">${tg0(endV)}</div><div class="muted">${PODO() ? 'счёт Kaspi Pay' : 'по журналу'}</div>`
-    : !PODO() ? `<div class="muted">Деньги на конец</div><div class="big" style="font-size:20px">—</div>` : `<div class="muted">Переведено собственнику</div><div class="big" style="font-size:20px">${toOwner ? tg0(toOwner) : '—'}</div><div class="muted">с Kaspi Pay за месяц</div>`;
+  const moneyCard = endV ? `<div class="muted">Деньги на конец</div><div class="big" style="font-size:20px">${tg0(endV)}</div><div class="muted">${CL1() ? 'счёт Kaspi Pay' : 'по журналу'}</div>`
+    : !CL1() ? `<div class="muted">Деньги на конец</div><div class="big" style="font-size:20px">—</div>` : `<div class="muted">Переведено собственнику</div><div class="big" style="font-size:20px">${toOwner ? tg0(toOwner) : '—'}</div><div class="muted">с Kaspi Pay за месяц</div>`;
   const L = loansCalc(R);
   const pos = fm.indexOf(MMONTH);
   $app.innerHTML = `
@@ -1823,7 +1832,7 @@ function drawMain() {
       <div class="card doc" data-go="fin"><div class="muted">Операционная прибыль</div><div class="big" style="font-size:20px">${tg0(F.ebitda)}</div><div class="muted">${k(F.ebitda, P.ebitda, true)}</div></div>
       <div class="card doc" data-go="fin">${moneyCard}</div>
     </div>
-    ${PODO() ? `<div class="card">
+    ${CL1() ? `<div class="card">
       <div class="kv"><span>ЗП собственника (35% своих услуг)</span><b>${tg0(F.zp)}</b></div>
       <div class="kv"><span>Прибыль после ЗП собственника</span><b class="${F.norm < 0 ? 'over' : ''}">${tg0(F.norm)}</b></div>
     </div>` : ''}
@@ -2203,11 +2212,11 @@ const PANS = [
   ['Не траты', 'На бизнес с личной карты', 'Расходы бизнеса (оплачено с личной карты)'], ['Пришло', 'От бизнеса', 'Доход от бизнеса'],
   ['Пришло', 'От бизнеса', 'Оплата клиента за услуги'], ['Пришло', 'Прочие поступления', 'Переводы от семьи'], ['Пришло', 'Прочие поступления', 'Возврат долга мне'], ['Траты', 'Не определено', 'Кэшбэк Freedom'],
 ];
-// v138: у Podo свои статьи (имена семьи, «центр»); у остальных те же статьи без имён и с «бизнесом»
-const PANS_PODO_ONLY = /Ерлан|Ребёнок 1|Ребёнок 2|Ребёнок 4|Ребёнок 3|мама|папа|центра \(|^Оплата клиента/;
+// v138: у клиента А свои статьи (имена семьи, «центр»); у остальных те же статьи без имён и с «бизнесом»
+const PANS_CL1_ONLY = /Ерлан|Ребёнок 1|Ребёнок 2|Ребёнок 4|Ребёнок 3|мама|папа|центра \(|^Оплата клиента/;
 const PANS_GEN_ONLY = ['Дети: на карту', 'Дети: обучение', 'Помощь семье', 'Кредит за родственника', 'Расходы бизнеса (оплачено с личной карты)', 'Доход от бизнеса'];
-const pansList = () => PODO() ? PANS.filter(x => !PANS_GEN_ONLY.includes(x[2])) : PANS.filter(x => !PANS_PODO_ONLY.test(x[2]));
-const pGrp = g => PODO() ? g : ({ 'На бизнес с личной карты': 'За бизнес с личной карты', 'Наличные (ЗП, аренда, кредит Ерлана)': 'Наличные', 'От бизнеса': 'От бизнеса' })[g] || g;
+const pansList = () => CL1() ? PANS.filter(x => !PANS_GEN_ONLY.includes(x[2])) : PANS.filter(x => !PANS_CL1_ONLY.test(x[2]));
+const pGrp = g => CL1() ? g : ({ 'На бизнес с личной карты': 'За бизнес с личной карты', 'Наличные (ЗП, аренда, кредит Ерлана)': 'Наличные', 'От бизнеса': 'От бизнеса' })[g] || g;
 // Ответы из «Разобрать» сразу пересчитывают цифры: сумма переходит из «не определено» в выбранную статью
 function personalRows(D) {
   const rows = D.rows.map(r => Object.assign({}, r));
@@ -2657,8 +2666,8 @@ function drawPersonal() {
     <div class="grid2">
       <div class="card"><div class="muted">Пришло</div><div class="big" style="font-size:20px">${tg0(came)}</div></div>
       <div class="card"><div class="muted">Личные траты</div><div class="big gold" style="font-size:20px">${tg0(spent)}</div><div class="muted">${perMonth.replace(' · ', '')}</div></div>
-      <div class="card"><div class="muted">${PODO() ? 'Оплатила за бизнес' : 'Оплачено за бизнес'}</div><div class="big" style="font-size:20px">${tg0(forCenter)}</div><div class="muted">${PODO() ? 'реклама, материалы, ЗП с её карты' : 'расходы бизнеса с личной карты'}</div></div>
-      <div class="card"><div class="muted">Наличные</div><div class="big" style="font-size:20px">${tg0(cashOut)}</div><div class="muted">сняла с карт. Не трата${PODO() ? ': на что ушли, уже учтено (ЗП и аренда в журнале центра, кредит Ерлана в тратах)' : ''}</div></div>
+      <div class="card"><div class="muted">${CL1() ? 'Оплатила за бизнес' : 'Оплачено за бизнес'}</div><div class="big" style="font-size:20px">${tg0(forCenter)}</div><div class="muted">${CL1() ? 'реклама, материалы, ЗП с её карты' : 'расходы бизнеса с личной карты'}</div></div>
+      <div class="card"><div class="muted">Наличные</div><div class="big" style="font-size:20px">${tg0(cashOut)}</div><div class="muted">сняла с карт. Не трата${CL1() ? ': на что ушли, уже учтено (ЗП и аренда в журнале центра, кредит Ерлана в тратах)' : ''}</div></div>
       <div class="card" style="grid-column:1 / -1"><div class="row"><span class="muted">${saved >= 0 ? 'Отложено на Kaspi Депозит' : 'Снято с Kaspi Депозита'}</span><b>${tg0(Math.abs(saved))}</b></div></div>
     </div>
     <div class="chips seg mode" style="margin-top:10px">
@@ -2674,7 +2683,7 @@ function drawPersonal() {
     ${PTAB !== 'main' ? '' : block('pmon', 'По месяцам', '', `<div class="card"><div class="lg">${PORDER.map(g => `<span style="--c:${PCOL[g]}">${esc(g)}</span>`).join('')}</div>${stackBars(bars, ms.map(m => MSHORT[Number(m.slice(5)) - 1]), { on: PM })}<div class="muted" style="margin-top:6px">Нажмите на столбик, чтобы открыть месяц.</div></div>`)}
     ${PTAB === 'kids' ? `<h2>Дети · ${tg0(kidsTot)}</h2>` + kidsHtml : ''}
     ${PTAB === 'main' && credits.length ? block('pcred', 'Обязательные платежи', tg0(mustTot) + '/мес', credHtml) : ''}
-    ${PTAB !== 'main' ? '' : block('pnot', 'Не личные траты', tg0(other), `<div class="card">${Object.entries(nt).filter(([, v]) => Math.abs(v) >= 1).map(([g, v]) => `<div class="kv"><span>${esc(pGrp(g))}</span><b>${tg0(v)}</b></div>`).join('') || '<div class="muted">Нет</div>'}<div class="muted" style="margin-top:6px">${PODO() ? 'Расходы центра с личной карты, наличные на ЗП, аренду и кредит Ерлана' : 'Расходы бизнеса с личной карты, снятые наличные'}, долги и обмен (перевела, вернули): в личные траты не входят.</div></div>`)}
+    ${PTAB !== 'main' ? '' : block('pnot', 'Не личные траты', tg0(other), `<div class="card">${Object.entries(nt).filter(([, v]) => Math.abs(v) >= 1).map(([g, v]) => `<div class="kv"><span>${esc(pGrp(g))}</span><b>${tg0(v)}</b></div>`).join('') || '<div class="muted">Нет</div>'}<div class="muted" style="margin-top:6px">${CL1() ? 'Расходы центра с личной карты, наличные на ЗП, аренду и кредит Ерлана' : 'Расходы бизнеса с личной карты, снятые наличные'}, долги и обмен (перевела, вернули): в личные траты не входят.</div></div>`)}
     `}
     <div class="muted" style="padding:0 6px">По выпискам карт; обновляет финансист.</div>`;
   bindToggles(drawPersonal);
@@ -2723,7 +2732,7 @@ function bizItems(R) {
   const mg = F.rev ? Math.round(F.net / F.rev * 100) : 0, nc = ch(F.net, Fp && Fp.net);
   add(mg < 15 ? 'bad' : mg < 30 ? 'warn' : 'ok', 'Чистая прибыль', tg0(F.net), `рентабельность ${mg}%${nc !== null ? `, ${sg(nc)} к прошлому месяцу` : ''}.`, mg < 15 ? 9 : nc !== null && nc <= -15 ? 7 : 2);
   const bep = F.rev && F.rev > F.vr ? F.fx / (1 - F.vr / F.rev) : 0;
-  if (bep) { const z = F.rev / bep; add(z < 1.2 ? 'bad' : z < 1.5 ? 'warn' : 'ok', 'Точка безубыточности', tg0(bep), `запас прочности ${z.toFixed(1).replace('.', ',')}×: выручка может упасть на ${Math.max(0, Math.round((1 - 1 / z) * 100))}%, и ${PODO() ? 'центр' : 'бизнес'} останется без убытка.`, z < 1.5 ? 8 : 1); }
+  if (bep) { const z = F.rev / bep; add(z < 1.2 ? 'bad' : z < 1.5 ? 'warn' : 'ok', 'Точка безубыточности', tg0(bep), `запас прочности ${z.toFixed(1).replace('.', ',')}×: выручка может упасть на ${Math.max(0, Math.round((1 - 1 / z) * 100))}%, и ${CL1() ? 'центр' : 'бизнес'} останется без убытка.`, z < 1.5 ? 8 : 1); }
   if (F.ownServ && F.rev) { const o = Math.round(F.ownServ / F.rev * 100); add(o > 50 ? 'bad' : o > 35 ? 'warn' : 'ok', 'Зависимость от собственницы', o + '%', `выручки делает она сама. ${o > 50 ? 'Если заболеет, доход упадет примерно вдвое: нужна подушка и второй сильный мастер.' : ''}`, o > 50 ? 7 : 2); }
   if (F.norm < 0) add('bad', 'Прибыль после ЗП собственницы', tg0(F.norm), 'центр без ее зарплаты в минусе: расходы выше, чем может нести бизнес.', 10);
   X.alerts.slice(0, 4).forEach(a => add('bad', a.t, (a.d > 0 ? '+' : '') + tg0(a.d), a.d < 0 ? 'меньше плана за месяц.' : 'больше плана за месяц.', 6));
@@ -2946,7 +2955,7 @@ function drawBuyOrder() {
 // ====== Расход без чека (форма) ======
 // v62 «Расход без чека» как «Новая операция» в ПланФакте (решение Арайлым 03.12.2026): сумма крупно, счёт кнопками,
 // статья по желанию (тогда обязателен комментарий), у собственника с личными финансами «Бизнес / Личное», ниже «одной строкой»
-const PAY_ACC = [['Kaspi Pay', 'Kaspi'], ['Kaspi Gold', 'Kaspi'], ['Halyk бизнес', 'Перевод'], ['Halyk личный', 'Личная карта'], ['Freedom личный', 'Личная карта'], ['Наличные', 'Наличные']];   // v72 счета Podo: Halyk бизнес, личные Halyk и Freedom (03.12.2026)
+const PAY_ACC = [['Kaspi Pay', 'Kaspi'], ['Kaspi Gold', 'Kaspi'], ['Halyk бизнес', 'Перевод'], ['Halyk личный', 'Личная карта'], ['Freedom личный', 'Личная карта'], ['Наличные', 'Наличные']];   // v72 счета клиента А: Halyk бизнес, личные Halyk и Freedom (03.12.2026)
 function renderManual() {
   const today = new Date(), d = String(today.getDate()).padStart(2, '0') + '.' + String(today.getMonth() + 1).padStart(2, '0') + '.' + today.getFullYear();
   const P = ME.user.personal && ME.user.approver && !ME.user.fin;   // v139 личный расход вносит клиент, не финансист
@@ -3709,7 +3718,7 @@ function fabOpen() {
       A ? ['s', '✅', 'Задача сотруднику', 'увидит в «Сводке», придёт сообщение', () => fabGoTo('ask', 'tkText', 400)] : null]],
     ['Товары', [alt ? ['t', '🚚', 'Заказ поставщику', 'что заканчивается, отправить в WhatsApp', () => goFrom('buy')] : null, alt ? ['t', '📦', 'Приход товара', 'ввести товары и количество, сразу в Altegio', () => goFrom('stin')] : null,
       alt ? ['t', '🧴', 'Взять в работу', 'товар с продажи на процедуры', () => goFrom('stuse')] : null,
-      alt && !PODO() ? ['t', '🔁', 'Перемещение товара', 'между складами Altegio', () => goFrom('stmove')] : null,   /* v199 у Podo один склад */ ['t', '📷', alt ? 'Приход по фото накладной' : 'Приход товара', 'фото накладной от поставщика', up]]],
+      alt && !CL1() ? ['t', '🔁', 'Перемещение товара', 'между складами Altegio', () => goFrom('stmove')] : null,   /* v199 у клиента А один склад */ ['t', '📷', alt ? 'Приход по фото накладной' : 'Приход товара', 'фото накладной от поставщика', up]]],
   ].map(([h, L]) => [h, L.filter(Boolean)]).filter(([, L]) => L.length);
   const all = quick.concat(...S.map(x => x[1]));
   let k = 0; const it = x => `<button class="fab-it" data-i="${k++}"><span class="fab-ic ${x[0]}">${x[1]}</span><span><b>${x[2]}</b><small>${x[3]}</small></span><span class="chev">›</span></button>`;
@@ -5828,16 +5837,16 @@ async function finMoney() { finLeave(); if (FIN.cur && FIN.cur !== '*' && FIN.cu
 const FIN_NOALT_T = { 'w:sv': 'Сверка: банк и касса по выпискам', 'm:rec': 'Сверка сошлась: остатки выписок и банка' };
 // v222 (v113, макет одобрен Арайлым 13.12.2026) «Что есть у клиента»: переключатели в «Справочниках». Выключенное прячет экраны, данные не стираются
 function finFeatHtml(d) {
-  const code = esc(FIN.cur), podo = !!d.podo || FIN.cur === 'podo';
-  const sw = (on, js, lock) => `<button class="chip${on ? ' on' : ''}" ${lock ? 'disabled title="У Podo Altegio выключить нельзя"' : `onclick="${js}"`} style="min-width:64px">${on ? 'вкл' : 'выкл'}</button>`;
+  const code = esc(FIN.cur), cl1 = !!d.cl1 || FIN.cur === 'cl1';
+  const sw = (on, js, lock) => `<button class="chip${on ? ' on' : ''}" ${lock ? 'disabled title="У клиента А Altegio выключить нельзя"' : `onclick="${js}"`} style="min-width:64px">${on ? 'вкл' : 'выкл'}</button>`;
   const row = (t, hint, ctl) => `<div class="row" style="padding:8px 0;border-top:1px solid var(--line);align-items:center"><span>${t}<div class="muted" style="font-size:12px">${hint}</div></span>${ctl}</div>`;
   const alt = d.alt !== false, os = d.os !== false;
   return `<div class="card" style="margin-bottom:10px"><b>Что есть у клиента</b><div class="muted" style="font-size:12px;margin:2px 0 4px">Выключенное прячет экраны у финансиста и клиента. Данные не удаляются.</div>
-    ${row('Altegio', 'Закупка, товары, мастера, по дням', sw(alt, `finFeatSet('${code}','alt',${!alt})`, podo))}
+    ${row('Altegio', 'Закупка, товары, мастера, по дням', sw(alt, `finFeatSet('${code}','alt',${!alt})`, cl1))}
     ${alt ? row('ID филиала Altegio', 'Число из адреса филиала', `<input id="ffLoc" value="${esc(d.altLoc || '')}" inputmode="numeric" style="width:110px" onchange="finFeatSet('${code}','altLoc',this.value.trim())">`) : ''}
     ${row('Основные средства', 'Раздел «ОС» и амортизация', sw(os, `finFeatSet('${code}','os',${!os})`))}
     ${row('Налоговый режим', 'Для календаря сроков', `<select onchange="finTaxSet('${code}',this.value)" style="width:auto;padding:4px 8px"><option value="">не выбран</option>${Object.keys(TAX_MODE_T).map(k => `<option value="${k}"${k === String(d.tax || '').split(',')[0] ? ' selected' : ''}>${TAX_MODE_T[k]}</option>`).join('')}</select>`)}
-    ${podo ? '<div class="muted" style="font-size:12px;margin-top:6px">У Podo Altegio выключить нельзя</div>' : ''}</div>`;
+    ${cl1 ? '<div class="muted" style="font-size:12px;margin-top:6px">У клиента А Altegio выключить нельзя</div>' : ''}</div>`;
 }
 function finFeatSet(code, key, v) {
   const d = FIN.data[code] || {}, p = key === 'altLoc' ? { key: key, value: v } : { key: key, on: !!v };
