@@ -124,3 +124,8 @@ html[data-theme=dark] .price span,html[data-theme=dark] .doc span,html[data-them
 html[data-theme=dark] .cab-sum div,html[data-theme=dark] .cab-row i{background:#2A2C31!important}html[data-theme=dark] .cab .ok{color:#6FD39A!important}html[data-theme=dark] .cab .bad{color:#F08A7A!important}
 html[data-theme=dark] .cab-row span{color:#A8A29C!important}html[data-theme=dark] .cab-row{border-color:#33353B!important}
 .cab .ok{color:#1E8E4E!important}
+
+/* Логотип с текстом «учёт и финансы» (16.12.2026): на широком экране в шапке, на узком прежний знак; в подвале всегда с текстом */
+.brand .lgtx{display:none}
+@media (min-width:1100px){header .brand .lgnew{display:none!important}header .brand .lgtx.l{display:block;height:32px!important;width:auto!important;flex:none}html[data-theme=dark] header .brand .lgtx.l{display:none}html[data-theme=dark] header .brand .lgtx.d{display:block;height:32px!important;width:auto!important;flex:none}}
+.fbrand .lgnew[src*="logo-niz"]{height:48px!important;width:auto!important;max-width:100%}
