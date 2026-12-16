@@ -49,10 +49,43 @@
 - Политика конфиденциальности: https://esepdos.kz/privacy.html
 - Пользовательское соглашение: https://esepdos.kz/terms.html
 - Калькулятор прибыли и точки безубыточности: https://esepdos.kz/kalkulyator-pribyli.html
-- Калькулятор зарплаты 2026 (на руки и затраты работодателя): https://esepdos.kz/kalkulyator-zarplaty.html
+- Калькулятор зарплаты 2026 и 2027 (на руки и затраты работодателя): https://esepdos.kz/kalkulyator-zarplaty.html
 - Что меняется для бизнеса с 1 января 2027 (МЗП, МРП, ОПВР, взносы, что сделать до 31 декабря, калькулятор 2026/2027): https://esepdos.kz/nalogi/izmeneniya-2027.html
 - Калькулятор кассового разрыва (прогноз остатка денег на 6 месяцев): https://esepdos.kz/kalkulyator-kassovogo-razryva.html
-- Калькулятор НДС 2026 (ставка 16%, сравнение поставщиков, порог 10 000 МРП): https://esepdos.kz/kalkulyator-nds.html
+- Калькулятор НДС (ставка 16%, сравнение поставщиков, порог 10 000 МРП): https://esepdos.kz/kalkulyator-nds.html
 - Полезное (калькуляторы и ссылки): https://esepdos.kz/poleznoe.html
 - Все калькуляторы: https://esepdos.kz/kalkulyatory.html
 - Госсайты и кабинеты для бухгалтера (ИСНА, ИС ЭСФ, поиск по БИН): https://esepdos.kz/ssylki.html
+
+## Налоги простым языком (разъяснения для владельцев бизнеса в Казахстане, по НК РК 2026-2027)
+- Все темы: https://esepdos.kz/nalogi/
+- Больничный в 2027 году: https://esepdos.kz/nalogi/bolnichnyj-2027.html
+- Дивиденды из ТОО: налог 5% и как владельцу получить свой доход: https://esepdos.kz/nalogi/dividendy-too.html
+- Налоги 2027 для вашего бизнеса: https://esepdos.kz/nalogi/dlya-biznesa-2027.html
+- Два МРП в 2027 году: 4 693 ₸ и 4 325 ₸: https://esepdos.kz/nalogi/dva-mrp-2027.html
+- Единый платёж с зарплаты в 2027 году: 25,8%: https://esepdos.kz/nalogi/edinyj-platezh-2027.html
+- Нужно ли выписывать ЭСФ, если вы не на НДС: https://esepdos.kz/nalogi/esf-bez-nds.html
+- Почему могут приостановить выписку ЭСФ: https://esepdos.kz/nalogi/esf-priostanovka.html
+- Налоговый календарь: сроки отчётов и налогов: https://esepdos.kz/nalogi/kalendar-2027.html
+- Видит ли налоговая оплаты через Kaspi QR и терминал: https://esepdos.kz/nalogi/kaspi-qr-nalogovaya.html
+- КПН 10% для школ, садиков и клиник с 2027 года: https://esepdos.kz/nalogi/kpn-socsfera-2027.html
+- Льготы по налогам за пенсионеров, инвалидов и студентов: https://esepdos.kz/nalogi/lgoty-sotrudnikov.html
+- Маркировка товаров в 2027 году: что и с какой даты: https://esepdos.kz/nalogi/markirovka-2027.html
+- МЗП 110 000 ₸ и МРП 4 693 ₸ с 1 января 2027 года: https://esepdos.kz/nalogi/mzp-mrp-2027.html
+- НДС 16%: как выделить его из суммы: https://esepdos.kz/nalogi/nds-16-vydelit.html
+- НДС на лекарства и медуслуги 10% с 2027 года: https://esepdos.kz/nalogi/nds-medicina-2027.html
+- Что будет, если не уплатить налог вовремя: https://esepdos.kz/nalogi/neuplata-peni.html
+- Отпускные в 2027 году: сколько получите и когда выгоднее уйти в отпуск: https://esepdos.kz/nalogi/otpusknye-2027.html
+- Пенсионные накопления с 2027 года: гарантия без учёта инфляции: https://esepdos.kz/nalogi/pensii-garantiya-2027.html
+- Новый план счетов с 2027 года: что поменять в 1С: https://esepdos.kz/nalogi/plan-schetov-2027.html
+- Порог НДС в 2027 году: 46 930 000 ₸ оборота: https://esepdos.kz/nalogi/porog-nds-2027.html
+- Пособия с 2027 года: потеря работы, уход за ребёнком, согласие на проверку: https://esepdos.kz/nalogi/posobiya-2027.html
+- Календарь на 2026 и 2027 год: праздники и выходные в Казахстане: https://esepdos.kz/nalogi/prazdniki.html
+- Признак происхождения товара в ЭСФ: https://esepdos.kz/nalogi/priznak-proishozhdeniya.html
+- Самозанятый или ИП в 2027 году: кто может и сколько платить: https://esepdos.kz/nalogi/samozanyatyj-2027.html
+- Сроки налогов по режимам: https://esepdos.kz/nalogi/sroki-nalogov.html
+- Сколько стоит сотрудник работодателю в 2027 году: https://esepdos.kz/nalogi/stoimost-sotrudnika-2027.html
+- Трудовой кодекс 2026-2027: что изменилось для работодателя: https://esepdos.kz/nalogi/trudovoj-kodeks-2027.html
+- Кто может работать на упрощённой декларации: лимиты и запреты: https://esepdos.kz/nalogi/uproshchenka-limity.html
+- Базовый вычет 30 МРП в 2027 году: 140 790 ₸ в месяц: https://esepdos.kz/nalogi/vychet-30-mrp.html
+- Взносы ИП за себя в 2027 году: 29 150 ₸ в месяц: https://esepdos.kz/nalogi/vznosy-ip-2027.html
