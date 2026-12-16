@@ -129,3 +129,5 @@ html[data-theme=dark] .cab-row span{color:#A8A29C!important}html[data-theme=dark
 .brand .lgtx{display:none}
 @media (min-width:1100px){header .brand .lgnew{display:none!important}header .brand .lgtx.l{display:block;height:32px!important;width:auto!important;flex:none}html[data-theme=dark] header .brand .lgtx.l{display:none}html[data-theme=dark] header .brand .lgtx.d{display:block;height:32px!important;width:auto!important;flex:none}}
 .fbrand .lgnew[src*="logo-niz"]{height:48px!important;width:auto!important;max-width:100%}
+/* подменю «Налоги:» по ширине шапки, начало ровно под логотипом (17.12.2026) */
+@media (min-width:960px){.subnav .sw{max-width:1140px!important;padding:0 24px!important}}
