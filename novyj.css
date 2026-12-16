@@ -131,3 +131,8 @@ html[data-theme=dark] .cab-row span{color:#A8A29C!important}html[data-theme=dark
 .fbrand .lgnew[src*="logo-niz"]{height:48px!important;width:auto!important;max-width:100%}
 /* подменю «Налоги:» по ширине шапки, начало ровно под логотипом (17.12.2026) */
 @media (min-width:960px){.subnav .sw{max-width:1140px!important;padding:0 24px!important}}
+/* кнопки WhatsApp с текстом: тёмно-зелёный фон, белый текст читается (аудит п.7, 17.12.2026); круглый значок .fab без текста остаётся ярким */
+html:not([data-theme=dark]) .btn-wa,html:not([data-theme=dark]) .mwa,html:not([data-theme=dark]) .cta a[href*="wa.me"]{background:#128C4A!important;color:#fff!important}
+html[data-theme=dark] .btn-wa,html[data-theme=dark] .mwa,html[data-theme=dark] .cta a[href*="wa.me"]{background:#128C4A!important;color:#fff!important}
+/* подвал на телефоне: ссылки с зоной нажатия не меньше 32px (аудит п.22, 17.12.2026) */
+@media (max-width:700px){footer#contacts .fgrid a,footer#contacts .legal a{display:inline-block;padding-top:7px;padding-bottom:7px}}
