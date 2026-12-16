@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nomad Kids (пример магазина): EsepDos</title>
 <meta property="og:title" content="EsepDos Приложение: учёт и отчёты">
+<meta property="og:image" content="https://esepdos.kz/og-esepdos-znak.png">
+<meta property="og:image:width" content="290">
+<meta property="og:image:height" content="290">
 <meta name="description" content="Учёт, отчёты и вопросы финансисту">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="apple-touch-icon" href="/logo/apple-touch-icon.png">
@@ -1266,6 +1269,8 @@ function showNoAccess(j) {
 }
 
 // «Документы / Закупка» одной кнопкой внизу (у кого есть «Аналитика»)
+// v244 права сотрудника (решение Арайлым 17.12.2026): rights приходит с сервера только у «Загружает»; нет списка = всё, как раньше
+function can(k) { const r = ME && ME.user && ME.user.rights; return !r || r.indexOf(k) >= 0 || (k === 'xls' && r.indexOf('xlsfull') >= 0); }
 function docBuyChips(on) {
   // v169 (просьба Арайлым 10.12.2026): у сотрудника вкладка «Работа»: документы, закупка, зарплата, журнал операций, клиенты за день
   if (ME && ME.user && !ME.user.approver) return '';   // v170 у сотрудника «Работа» открывается меню разделов (renderWork)
@@ -1327,19 +1332,19 @@ function renderWork() {
   let need = 0; try { const g = alt ? (BUYDATA || cget(ckey('goods', {}))) : null; if (g) need = buyView(g, 'all').filter(x => !x.idle && ['zero', 'low'].includes(buyGrp(x))).length; } catch (e) {}
   const bd = (t, k) => t ? `<span class="wk-bd ${k}">${t}</span>` : '<span class="muted" style="font-size:20px">›</span>';
   const row = (k, ic, cl, t, sub, b) => `<div class="wk-r" data-wk="${k}"><span class="wk-ic ${cl}">${ic}</span><div style="flex:1;min-width:0"><b>${t}</b><div class="muted">${sub}</div></div>${b}</div>`;
-  const sec = (t, rows) => `<div class="wk-h">${t}</div><div class="card wk-g">${rows.filter(Boolean).join('')}</div>`;
+  const sec = (t, rows) => rows.filter(Boolean).length ? `<div class="wk-h">${t}</div><div class="card wk-g">${rows.filter(Boolean).join('')}</div>` : '';
   $app.innerHTML = `<h1>Работа</h1>`
-    + sec('Деньги', [row('daylog', '📒', 't', 'Журнал операций', 'приходы и расходы по дням', bd()), alt ? row('visits', '🧾', 't', 'Клиенты за день', 'по мастерам, кто как оплатил', bd()) : '',
-        row('xls', '📊', 't', 'ДДС (Excel)', 'по дням и по месяцам', bd()) + `<div id="wkXls" hidden style="padding:0 14px 12px;margin-top:-6px">${cashXlsBtns()}</div>`])
-    + sec('Сотрудники', [row('pay', '🧮', 'a', 'Зарплата', 'начислить, выдать, аванс', `<span id="wkPay">${bd()}</span>`)])
-    + (alt ? sec('Товары', [row('buy', '🚚', 'p', 'Закупка', 'остатки, заказ поставщику', bd(need ? need + ' купить' : '', 'r'))]) : '')
+    + sec('Деньги', [can('log') ? row('daylog', '📒', 't', 'Журнал операций', 'приходы и расходы по дням', bd()) : '', alt && can('cash') ? row('visits', '🧾', 't', 'Клиенты за день', 'по мастерам, кто как оплатил', bd()) : '',
+        can('xls') ? row('xls', '📊', 't', 'ДДС (Excel)', 'по дням и по месяцам', bd()) + `<div id="wkXls" hidden style="padding:0 14px 12px;margin-top:-6px">${cashXlsBtns()}</div>` : ''])
+    + sec('Сотрудники', [can('pay') && row('pay', '🧮', 'a', 'Зарплата', 'начислить, выдать, аванс', `<span id="wkPay">${bd()}</span>`)])
+    + (alt && can('buy') ? sec('Товары', [row('buy', '🚚', 'p', 'Закупка', 'остатки, заказ поставщику', bd(need ? need + ' купить' : '', 'r'))]) : '')
     + sec('Документы', [row('docs', '📄', 'c', 'Мои документы', 'чеки и накладные, расход без чека', bd(rej ? 'отклонено ' + rej : wait ? wait + ' на проверке' : '', rej ? 'r' : 'n'))]);
   $app.querySelectorAll('[data-wk]').forEach(r => r.onclick = () => { const k = r.dataset.wk;
     if (k === 'xls') { const x = document.getElementById('wkXls'); x.hidden = !x.hidden; return; }
     if (k === 'visits') { wkVisits(); return; }
     if (k === 'docs') DOCFILTER = rej ? 'Отклонён' : 'На проверке';
     goFrom(k); });
-  api('pay', { lite: 1 }).then(r => { const el = document.getElementById('wkPay'); if (!el || TAB !== 'work') return; const L = r.list || [], n = st => L.filter(x => x.st === st).length;
+  if (can('pay')) api('pay', { lite: 1 }).then(r => { const el = document.getElementById('wkPay'); if (!el || TAB !== 'work') return; const L = r.list || [], n = st => L.filter(x => x.st === st).length;
     el.innerHTML = n('Согласовано') ? bd(n('Согласовано') + ' выдать', 'g') : n('Возвращено') ? bd('поправить', 'r') : n('На согласовании') ? bd('на согласовании', 'n') : bd(); }).catch(() => {});
 }
 function dcVisits(d) { const b = TAB, ch = BACKTO ? BACKCH.concat([BACKTO]) : []; openVisits(d); BACKTO = b; BACKCH = ch; finBackBar(); if (tg) tg.BackButton.show(); }   // v175 из закрытия смены
@@ -3708,6 +3713,10 @@ function fabOpen() {
   const A = ME.user.approver, U = !A && !ME.user.admin, alt = ALT();
   const up = () => goFrom('upload'), man = () => goFrom('manual');
   const cashOut = () => { go('home'); let n = 0; const t = setInterval(() => { const e = document.getElementById('cxWhat'); if (e || ++n > 20) { clearInterval(t); if (e) { e.scrollIntoView({ behavior: 'smooth', block: 'center' }); e.focus(); } } }, 250); };
+  // v244 пункты «+» по правам сотрудника
+  const FABR = { 'Расход': 'cash', 'Закрыть смену': 'cash', 'Закрыть день по тетради': 'cash', 'Начислить зарплату': 'pay', 'Выдать аванс': 'pay', 'Зарплата / аванс': 'pay',
+    'Заказ поставщику': 'buy', 'Взять в работу': 'buy', 'Перемещение товара': 'buy', 'Приход товара': alt ? 'buy' : '' };
+  const fabCan = x => A || !x || !FABR[x[2]] || can(FABR[x[2]]);
   const quick = A ? [['m', '📷', 'Чек', 'фото чека', up], ['m', '✍️', 'Расход', 'без чека', man]]
     : [['m', '💸', 'Расход', 'наличные, Kaspi, Halyk, чек по желанию', () => goFrom('exp')], U ? ['m', '✅', 'Закрыть смену', 'приходы, расходы, касса', () => goFrom('close')] : ['s', '👛', 'Зарплата / аванс', 'начислить, выдать, аванс', () => goFrom('pay')]];   // v200
   const S = [
@@ -3719,7 +3728,8 @@ function fabOpen() {
     ['Товары', [alt ? ['t', '🚚', 'Заказ поставщику', 'что заканчивается, отправить в WhatsApp', () => goFrom('buy')] : null, alt ? ['t', '📦', 'Приход товара', 'ввести товары и количество, сразу в Altegio', () => goFrom('stin')] : null,
       alt ? ['t', '🧴', 'Взять в работу', 'товар с продажи на процедуры', () => goFrom('stuse')] : null,
       alt && !CL1() ? ['t', '🔁', 'Перемещение товара', 'между складами Altegio', () => goFrom('stmove')] : null,   /* v199 у клиента один склад */ ['t', '📷', alt ? 'Приход по фото накладной' : 'Приход товара', 'фото накладной от поставщика', up]]],
-  ].map(([h, L]) => [h, L.filter(Boolean)]).filter(([, L]) => L.length);
+  ].map(([h, L]) => [h, L.filter(Boolean).filter(fabCan)]).filter(([, L]) => L.length);
+  quick.splice(0, quick.length, ...quick.filter(Boolean).filter(fabCan));
   const all = quick.concat(...S.map(x => x[1]));
   let k = 0; const it = x => `<button class="fab-it" data-i="${k++}"><span class="fab-ic ${x[0]}">${x[1]}</span><span><b>${x[2]}</b><small>${x[3]}</small></span><span class="chev">›</span></button>`;
   const ov = document.createElement('div'); ov.className = 'fab-ov';
@@ -4221,6 +4231,7 @@ function bindCash() {
 // v74 «Закрытие дня»: приходы по кассам (Altegio и по факту), расходы дня, выдано, пересчёт наличных; итог уходит финансисту и собственнику
 // v75 касса, приходы и расходы по дням в Excel: этот и прошлый месяц
 function cashXlsBtns() {
+  if (!can('xls')) return '';   // v244
   const t = new Date(), p = new Date(t.getFullYear(), t.getMonth() - 1, 1), k = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
   return `<div class="muted" style="margin-top:10px;font-size:13px">ДДС (Excel): приходы, расходы, касса</div><div class="chips" style="margin:6px 0 0">
     <button class="chip" onclick="cashXls('${k(t)}')">📥 ${MONTHS[t.getMonth()]}</button><button class="chip" onclick="cashXls('${k(p)}')">📥 ${MONTHS[p.getMonth()]}</button></div>`;
@@ -4607,6 +4618,7 @@ async function dpRun() {
   haptic('success'); DP = null; b.remove(); res.innerHTML += `<div class="grid2" style="margin-top:10px"><button class="btn sec" onclick="go('home')">На Сводку</button><button class="btn sec" onclick="go('daylog')">📒 Журнал операций</button></div>`;
 }
 async function fillCash() {
+  if (!can('cash')) { document.querySelectorAll('#app [data-b="cash"], #tdCashTop').forEach(e => e.remove()); return; }   // v244
   if (ALT() && (document.getElementById('tdInc') || document.getElementById('tdCash'))) incLoad();   // v73; v169 приходы нужны кассе и без блока «Приходы»
   const key = ckey('cash', {});
   const put = c => { if (!c || TAB !== 'home' || CUR) return; CASH = c; const el = document.getElementById('tdCash'); if (el && !el.contains(document.activeElement)) { el.innerHTML = cashHtml(c); bindCash(); cashTop(c); } };
@@ -5319,9 +5331,13 @@ function userForm(row) {
     <div class="card">
       <label class="muted">Telegram ID (номер с экрана «Нет доступа» у этого человека)</label><input id="uId" inputmode="numeric" value="${esc(u.id)}"${self ? ' disabled' : ''}>
       <label class="muted" style="display:block;margin-top:10px">Имя</label><input id="uName" value="${esc(u.name)}">
-      <label class="muted" style="display:block;margin-top:10px">Роль</label><select id="uRole"${self ? ' disabled' : ''} onchange="document.getElementById('uCliBox').hidden = this.value === 'Продавец'">${d.roles.map(r => `<option${r === u.role ? ' selected' : ''}>${esc(r)}</option>`).join('')}</select>
+      <label class="muted" style="display:block;margin-top:10px">Роль</label><select id="uRole"${self ? ' disabled' : ''} onchange="document.getElementById('uCliBox').hidden = this.value === 'Продавец'; document.getElementById('uRtBox').hidden = this.value !== 'Загружает'">${d.roles.map(r => `<option${r === u.role ? ' selected' : ''}>${esc(r)}</option>`).join('')}</select>
       <div id="uCliBox"${u.role === 'Продавец' ? ' hidden' : ''}><label class="muted" style="display:block;margin-top:10px">Клиент</label><select id="uCli">${d.clients.map(c => `<option value="${esc(c.code)}"${c.code === u.client ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
       <label style="display:flex;align-items:center;gap:8px;margin-top:12px"><input type="checkbox" id="uPers" style="width:auto"${u.personal ? ' checked' : ''}> Видит вкладку «Личное» (личные финансы собственника)</label>
+      <div id="uRtBox"${u.role === 'Загружает' ? '' : ' hidden'} style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px"><b>Что ведёт сотрудник</b>
+        <div class="muted" style="font-size:13px;margin:2px 0 6px">По ответу собственника. Чеки и накладные загружают все. Ничего не отмечали: как раньше, всё, кроме полного ДДС.</div>
+        ${(d.rightsList || []).map(r => { const w = String(u.rights || '').toLowerCase().split(/\s*[,;]\s*/), on = !u.rights ? r.k !== 'xlsfull' : w.indexOf(r.w) >= 0;
+          return `<label style="display:flex;align-items:flex-start;gap:8px;margin-top:6px"><input type="checkbox" data-rt="${r.k}" style="width:auto;margin-top:3px"${on ? ' checked' : ''}><span>${esc(r.t)}<div class="muted" style="font-size:12px">${esc(r.d)}</div></span></label>`; }).join('')}</div>
     </div>
     <div class="btns"><button class="btn" id="uSave">Сохранить</button></div>
     ${u.row && !self ? '<div class="btns"><button class="btn sec" id="uDel">Убрать доступ</button></div>' : ''}`;
@@ -5331,7 +5347,8 @@ function userForm(row) {
     this.disabled = true;
     try {
       const role = val('uRole');
-      USERS = await api('userSave', { row: u.row, was: u.id, id: val('uId'), name: val('uName'), role, client_code: role === 'Продавец' ? '' : val('uCli'), personal: document.getElementById('uPers').checked });
+      USERS = await api('userSave', { row: u.row, was: u.id, id: val('uId'), name: val('uName'), role, client_code: role === 'Продавец' ? '' : val('uCli'), personal: document.getElementById('uPers').checked,
+        rights: role === 'Загружает' ? [...document.querySelectorAll('[data-rt]')].filter(x => x.checked).map(x => x.dataset.rt) : null });
       toast('Сохранено'); usersDraw();
     } catch (e) { toast(e.message); this.disabled = false; }
   };
@@ -5588,11 +5605,39 @@ function dotsMenu(btn) {
   m.id = 'dotsPop';
   m.style.cssText = `position:fixed;top:${r.bottom + 6}px;right:${Math.max(8, innerWidth - r.right)}px;z-index:9999;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:4px;min-width:170px`;
   m.innerHTML = '<button class="chip" style="display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px" onclick="location.reload()">🔄 Обновить</button>'
-    + (ME && ME.user && ME.user.admin && !VIEW_AS && !window.DEMO ? '<button class="chip" style="display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px" onclick="tgLinkForm()">🤖 Подключить Telegram</button>' : '');
+    + (ME && ME.user && ME.user.admin && !VIEW_AS && !window.DEMO ? '<button class="chip" style="display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px" onclick="tgLinkForm()">🤖 Подключить Telegram</button>' : '')
+    + (ME && ME.user && ME.user.admin && !VIEW_AS && FIN.on && FIN.cur && FIN.cur !== '*' ? '<button class="chip" style="display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px" onclick="document.getElementById(\'dotsPop\').remove();staffRightsOpen()">👥 Права сотрудников</button>' : '');
   document.body.appendChild(m);
   setTimeout(() => document.addEventListener('click', function off(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener('click', off, true); } }, true), 0);
 }
 // v243 вход в бот «EsepDos мониторинг»: бот на /start даёт код из 6 цифр (15 минут), финансист вводит его здесь
+// v245 права сотрудников клиента: ставит финансист (и руководитель) по ответу собственника «кто из сотрудников что ведёт»
+async function staffRightsOpen(code) {
+  code = code || FIN.cur; if (!code || code === '*') return toast('Сначала выберите клиента');
+  const old = document.getElementById('srPop'); if (old) old.remove();
+  const w = document.createElement('div'); w.id = 'srPop';
+  w.style.cssText = 'position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 10px';
+  w.innerHTML = '<div class="card" style="max-width:560px;width:100%;margin:0"><div class="muted">Загружаю…</div></div>';
+  w.onclick = e => { if (e.target === w) w.remove(); };
+  document.body.appendChild(w);
+  const box = w.firstChild, nm = ((FIN.data[code] || {}).name) || (ME.clients.find(c => c.code === code) || {}).name || code;
+  const draw = d => {
+    box.innerHTML = `<div style="display:flex;align-items:center;gap:8px"><b style="flex:1">Права сотрудников: ${esc(nm)}</b><button class="chip" onclick="document.getElementById('srPop').remove()">✕</button></div>
+      <div class="muted" style="font-size:13px;margin:4px 0 8px">Ставим по ответу собственника: кто из сотрудников что ведёт. Чеки и накладные загружают все. Выключенное сотрудник не видит, сервер его не отдаёт.</div>`
+      + (d.staff.length ? d.staff.map(u => `<div style="border-top:1px solid var(--line);padding:10px 0"><b>${esc(u.name || u.id)}</b>${u.set ? '' : ' <span class="muted" style="font-size:12px">(ещё не настраивали: как раньше)</span>'}
+        ${d.rightsList.map(r => `<label style="display:flex;align-items:flex-start;gap:8px;margin-top:6px"><input type="checkbox" data-sr="${u.row}" data-k="${r.k}" style="width:auto;margin-top:3px"${u.rights.indexOf(r.k) >= 0 ? ' checked' : ''}><span>${esc(r.t)}<div class="muted" style="font-size:12px">${esc(r.d)}</div></span></label>`).join('')}
+        <button class="btn sec" data-srs="${u.row}" data-id="${esc(u.id)}" style="margin-top:8px">Сохранить для ${esc((u.name || '').split(' ')[0] || 'сотрудника')}</button></div>`).join('')
+        : '<div class="muted" style="border-top:1px solid var(--line);padding-top:10px">У клиента нет сотрудников с ролью «Загружает». Сотрудника добавляет руководитель EsepDos в «Пользователи».</div>');
+    box.querySelectorAll('[data-srs]').forEach(b => b.onclick = async function () {
+      const row = this.dataset.srs, rights = [...box.querySelectorAll(`[data-sr="${row}"]`)].filter(x => x.checked).map(x => x.dataset.k);
+      this.disabled = true;
+      try { draw(await apiFor(code, 'staffRightsSave', { row: Number(row), id: this.dataset.id, rights })); toast('Права сохранены'); }
+      catch (e) { toast(e.message); this.disabled = false; }
+    });
+  };
+  try { draw(await apiFor(code, 'staffRights', {})); }
+  catch (e) { box.innerHTML = `<div class="muted">Не загрузилось: ${esc(e.message)}</div><button class="chip" style="margin-top:8px" onclick="document.getElementById('srPop').remove()">Закрыть</button>`; }
+}
 function tgLinkForm() {
   const m = document.getElementById('dotsPop'); if (!m) return;
   m.style.minWidth = '240px';
@@ -7014,7 +7059,7 @@ function s1Def(d) {
     ['stock', 'Склад', [
       ['Склад', [['Товары, остатки и перемещения', G('stock')], ['Инвентаризация', null]]]], 'alt'],
     ['os', 'ОС', [['Основные средства', [['Список и амортизация', G('os')]]]], 'os'],
-    ['pay', 'Зарплата и кадры', [['Зарплата', [['Начисления, выплаты и ставки', G('zp')]]]]],
+    ['pay', 'Зарплата и кадры', [['Зарплата', [['Начисления, выплаты и ставки', G('zp')]]], ['Сотрудники', [['Что ведёт каждый сотрудник (права)', 'staffRightsOpen()']]]]],
     ['oper', 'Операции', [
       ['Разноска по статьям', [['Без статьи', G('ops', 'fresh'), nF], ['С подсказкой: проверить', G('ops', 'sugg'), nS], ['Не разнесены', G('ops', 'open')], ['Разнесены', G('ops', 'done')], ['Все операции', G('ops', 'all')]]],
       ['Закрытие периода', [['Закрытие месяца', CLOSE], ['Обновить отчёт месяца из журнала', G('pl')], ['Дата запрета правок: закрытый месяц', null]]],
@@ -8472,7 +8517,7 @@ function payWaitCard() {
     el.innerHTML = W.length ? `<h2>Зарплата на согласование (${W.length})</h2>` + W.map(payCmpHtml).join('') : ''; payBindOk(() => payWaitCard()); }).catch(() => {});
 }
 function payDoCard() {
-  const el = document.getElementById('tdPayDo'); if (!el || ME.user.approver || ME.user.admin) return;
+  const el = document.getElementById('tdPayDo'); if (!el || ME.user.approver || ME.user.admin || !can('pay')) return;
   api('pay', { lite: 1 }).then(r => { if (TAB !== 'home') return; const L = r.list || [], ok = L.filter(x => x.st === 'Согласовано'), bk = L.filter(x => x.st === 'Возвращено'), wt = L.filter(x => x.st === 'На согласовании');
     const tue = new Date().getDay() === WAGE_DAY, row = (ic, t, sub, cls) => `<div class="card" onclick="goFrom('pay')" style="cursor:pointer;display:flex;align-items:center;gap:10px"><span style="font-size:22px">${ic}</span><div style="flex:1"><b class="${cls || ''}">${t}</b><div class="muted" style="font-size:13px">${sub}</div></div><span class="muted" style="font-size:20px">›</span></div>`;
     el.innerHTML = ok.map(x => row('💵', `Выдать зарплату ${esc(x.who)}: ${tg0(x.total)}`, 'собственник согласовал')).join('')
