@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aru Beauty (пример салона): EsepDos</title>
 <meta property="og:title" content="EsepDos Приложение: учёт и отчёты">
 <meta name="description" content="Учёт, отчёты и вопросы финансисту">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="EsepDos">
-<meta name="robots" content="noindex"><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta name="robots" content="noindex"><script>try{if(!/demo-shop/.test(location.pathname)&&!/[?&]m=/.test(location.search)&&!sessionStorage.getItem('DEMO_MODE'))document.documentElement.classList.add('demo-choosing')}catch(e){}</script><style>html.demo-choosing body>*:not(.demo-ov){display:none!important}html.demo-choosing body{min-height:100vh}</style>
 <style>
   /* Свой вид EsepDos: темная тема по умолчанию, светлая ниже (html.light) */
   :root {
@@ -1043,7 +1043,7 @@ const BOT_NAME = 'aray_finance_bot';
 let WEB_AUTH = IN_TG ? '' : (localStorage.getItem('webAuth') || '');
 const $app = document.getElementById('app');
 const $nav = document.getElementById('nav');
-// v138: тексты и настройки клиента А только у клиента А, блоки Altegio только у клиентов с Altegio
+// v138: тексты и настройки клиента только у клиента, блоки Altegio только у клиентов с Altegio
 // v139 Ф1: BOSS = руководитель (Арайлым). Нанятый финансист (ME.user.fin) работает как администратор, но без управления, Агентов, Ассистента и балансов ИИ
 const IS_BOSS = () => !!(ME && ME.user && ME.user.admin && !ME.user.fin);
 // v218 (решение Арайлым 12.12.2026): два режима одного входа, «Я руководитель» и «Я финансист» (видно как нанятому финансисту); права на сервере те же
@@ -2212,7 +2212,7 @@ const PANS = [
   ['Не траты', 'На бизнес с личной карты', 'Расходы бизнеса (оплачено с личной карты)'], ['Пришло', 'От бизнеса', 'Доход от бизнеса'],
   ['Пришло', 'От бизнеса', 'Оплата клиента за услуги'], ['Пришло', 'Прочие поступления', 'Переводы от семьи'], ['Пришло', 'Прочие поступления', 'Возврат долга мне'], ['Траты', 'Не определено', 'Кэшбэк Freedom'],
 ];
-// v138: у клиента А свои статьи (имена семьи, «центр»); у остальных те же статьи без имён и с «бизнесом»
+// v138: у клиента свои статьи (имена семьи, «центр»); у остальных те же статьи без имён и с «бизнесом»
 const PANS_CL1_ONLY = /Ерлан|Ребёнок 1|Ребёнок 2|Ребёнок 4|Ребёнок 3|мама|папа|центра \(|^Оплата клиента/;
 const PANS_GEN_ONLY = ['Дети: на карту', 'Дети: обучение', 'Помощь семье', 'Кредит за родственника', 'Расходы бизнеса (оплачено с личной карты)', 'Доход от бизнеса'];
 const pansList = () => CL1() ? PANS.filter(x => !PANS_GEN_ONLY.includes(x[2])) : PANS.filter(x => !PANS_CL1_ONLY.test(x[2]));
@@ -2955,7 +2955,7 @@ function drawBuyOrder() {
 // ====== Расход без чека (форма) ======
 // v62 «Расход без чека» как «Новая операция» в ПланФакте (решение Арайлым 03.12.2026): сумма крупно, счёт кнопками,
 // статья по желанию (тогда обязателен комментарий), у собственника с личными финансами «Бизнес / Личное», ниже «одной строкой»
-const PAY_ACC = [['Kaspi Pay', 'Kaspi'], ['Kaspi Gold', 'Kaspi'], ['Halyk бизнес', 'Перевод'], ['Halyk личный', 'Личная карта'], ['Freedom личный', 'Личная карта'], ['Наличные', 'Наличные']];   // v72 счета клиента А: Halyk бизнес, личные Halyk и Freedom (03.12.2026)
+const PAY_ACC = [['Kaspi Pay', 'Kaspi'], ['Kaspi Gold', 'Kaspi'], ['Halyk бизнес', 'Перевод'], ['Halyk личный', 'Личная карта'], ['Freedom личный', 'Личная карта'], ['Наличные', 'Наличные']];   // v72 счета клиента: Halyk бизнес, личные Halyk и Freedom (03.12.2026)
 function renderManual() {
   const today = new Date(), d = String(today.getDate()).padStart(2, '0') + '.' + String(today.getMonth() + 1).padStart(2, '0') + '.' + today.getFullYear();
   const P = ME.user.personal && ME.user.approver && !ME.user.fin;   // v139 личный расход вносит клиент, не финансист
@@ -3718,7 +3718,7 @@ function fabOpen() {
       A ? ['s', '✅', 'Задача сотруднику', 'увидит в «Сводке», придёт сообщение', () => fabGoTo('ask', 'tkText', 400)] : null]],
     ['Товары', [alt ? ['t', '🚚', 'Заказ поставщику', 'что заканчивается, отправить в WhatsApp', () => goFrom('buy')] : null, alt ? ['t', '📦', 'Приход товара', 'ввести товары и количество, сразу в Altegio', () => goFrom('stin')] : null,
       alt ? ['t', '🧴', 'Взять в работу', 'товар с продажи на процедуры', () => goFrom('stuse')] : null,
-      alt && !CL1() ? ['t', '🔁', 'Перемещение товара', 'между складами Altegio', () => goFrom('stmove')] : null,   /* v199 у клиента А один склад */ ['t', '📷', alt ? 'Приход по фото накладной' : 'Приход товара', 'фото накладной от поставщика', up]]],
+      alt && !CL1() ? ['t', '🔁', 'Перемещение товара', 'между складами Altegio', () => goFrom('stmove')] : null,   /* v199 у клиента один склад */ ['t', '📷', alt ? 'Приход по фото накладной' : 'Приход товара', 'фото накладной от поставщика', up]]],
   ].map(([h, L]) => [h, L.filter(Boolean)]).filter(([, L]) => L.length);
   const all = quick.concat(...S.map(x => x[1]));
   let k = 0; const it = x => `<button class="fab-it" data-i="${k++}"><span class="fab-ic ${x[0]}">${x[1]}</span><span><b>${x[2]}</b><small>${x[3]}</small></span><span class="chev">›</span></button>`;
@@ -5587,9 +5587,29 @@ function dotsMenu(btn) {
   const r = btn.getBoundingClientRect(), m = document.createElement('div');
   m.id = 'dotsPop';
   m.style.cssText = `position:fixed;top:${r.bottom + 6}px;right:${Math.max(8, innerWidth - r.right)}px;z-index:9999;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:4px;min-width:170px`;
-  m.innerHTML = '<button class="chip" style="display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px" onclick="location.reload()">🔄 Обновить</button>';
+  m.innerHTML = '<button class="chip" style="display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px" onclick="location.reload()">🔄 Обновить</button>'
+    + (ME && ME.user && ME.user.admin && !VIEW_AS && !window.DEMO ? '<button class="chip" style="display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px" onclick="tgLinkForm()">🤖 Подключить Telegram</button>' : '');
   document.body.appendChild(m);
   setTimeout(() => document.addEventListener('click', function off(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener('click', off, true); } }, true), 0);
+}
+// v243 вход в бот «EsepDos мониторинг»: бот на /start даёт код из 6 цифр (15 минут), финансист вводит его здесь
+function tgLinkForm() {
+  const m = document.getElementById('dotsPop'); if (!m) return;
+  m.style.minWidth = '240px';
+  m.innerHTML = '<div style="padding:8px 10px"><b>Подключить Telegram</b><div class="muted" style="font-size:13px;margin:4px 0 8px">Напишите /start боту «EsepDos мониторинг», он даст код из 6 цифр. Код действует 15 минут.</div>'
+    + '<input id="tgCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456" style="width:100%;font-size:20px;letter-spacing:4px;text-align:center">'
+    + '<button class="btn" id="tgCodeGo" style="margin-top:8px;width:100%">Подключить</button><div id="tgCodeMsg" class="muted" style="font-size:13px;margin-top:6px"></div></div>';
+  const inp = document.getElementById('tgCode'), go = document.getElementById('tgCodeGo'), msg = document.getElementById('tgCodeMsg');
+  inp.focus();
+  const send = async () => {
+    const code = inp.value.replace(/\D/g, '');
+    if (code.length !== 6) { msg.textContent = 'Нужно 6 цифр'; return; }
+    go.disabled = true; msg.textContent = 'Отправляю…';
+    try { await api('tgLink', { code }); msg.textContent = '✓ Код принят. Бот подключит вас в течение минуты'; inp.value = ''; }
+    catch (e) { msg.textContent = e.message; }
+    finally { go.disabled = false; }
+  };
+  go.onclick = send; inp.onkeydown = e => { if (e.key === 'Enter') send(); };
 }
 function thmToggle() {
   setThemePref(document.documentElement.classList.contains('light') ? 'dark' : 'light');
@@ -5838,7 +5858,7 @@ const FIN_NOALT_T = { 'w:sv': 'Сверка: банк и касса по вып�
 // v222 (v113, макет одобрен Арайлым 13.12.2026) «Что есть у клиента»: переключатели в «Справочниках». Выключенное прячет экраны, данные не стираются
 function finFeatHtml(d) {
   const code = esc(FIN.cur), cl1 = !!d.cl1 || FIN.cur === 'cl1';
-  const sw = (on, js, lock) => `<button class="chip${on ? ' on' : ''}" ${lock ? 'disabled title="У клиента А Altegio выключить нельзя"' : `onclick="${js}"`} style="min-width:64px">${on ? 'вкл' : 'выкл'}</button>`;
+  const sw = (on, js, lock) => `<button class="chip${on ? ' on' : ''}" ${lock ? 'disabled title="Здесь Altegio выключить нельзя"' : `onclick="${js}"`} style="min-width:64px">${on ? 'вкл' : 'выкл'}</button>`;
   const row = (t, hint, ctl) => `<div class="row" style="padding:8px 0;border-top:1px solid var(--line);align-items:center"><span>${t}<div class="muted" style="font-size:12px">${hint}</div></span>${ctl}</div>`;
   const alt = d.alt !== false, os = d.os !== false;
   return `<div class="card" style="margin-bottom:10px"><b>Что есть у клиента</b><div class="muted" style="font-size:12px;margin:2px 0 4px">Выключенное прячет экраны у финансиста и клиента. Данные не удаляются.</div>
@@ -5846,7 +5866,7 @@ function finFeatHtml(d) {
     ${alt ? row('ID филиала Altegio', 'Число из адреса филиала', `<input id="ffLoc" value="${esc(d.altLoc || '')}" inputmode="numeric" style="width:110px" onchange="finFeatSet('${code}','altLoc',this.value.trim())">`) : ''}
     ${row('Основные средства', 'Раздел «ОС» и амортизация', sw(os, `finFeatSet('${code}','os',${!os})`))}
     ${row('Налоговый режим', 'Для календаря сроков', `<select onchange="finTaxSet('${code}',this.value)" style="width:auto;padding:4px 8px"><option value="">не выбран</option>${Object.keys(TAX_MODE_T).map(k => `<option value="${k}"${k === String(d.tax || '').split(',')[0] ? ' selected' : ''}>${TAX_MODE_T[k]}</option>`).join('')}</select>`)}
-    ${cl1 ? '<div class="muted" style="font-size:12px;margin-top:6px">У клиента А Altegio выключить нельзя</div>' : ''}</div>`;
+    ${cl1 ? '<div class="muted" style="font-size:12px;margin-top:6px">Здесь Altegio выключить нельзя</div>' : ''}</div>`;
 }
 function finFeatSet(code, key, v) {
   const d = FIN.data[code] || {}, p = key === 'altLoc' ? { key: key, value: v } : { key: key, on: !!v };
