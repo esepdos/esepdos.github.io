@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор декретных 2027 | EsepDos</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Калькулятор декретных 2027 для работницы и ИП: выплата по беременности и родам, пособие при рождении и выплата по уходу до 1,5 лет. Предел 7 МЗП.">
+<link rel="icon" type="image/svg+xml" href="/logo/favicon.svg?v=5">
+<link rel="icon" type="image/png" sizes="32x32" href="/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="/logo/apple-touch-icon.png">
+<meta property="og:title" content="Налоги простым языком">
+<meta property="og:description" content="Коротко, с выводом для владельца и ссылкой на закон">
+<style>
+  :root{--teal:#0F2440;--tealbg:#e8f6f4;--ink:#12161c;--hint:#5b6470;--line:#e4e7eb;--bg:#f6f7f9;--warn:#b7791f;--warnbg:#fdf4e3;--red:#c0563b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px}@media (min-width:960px){.wrap{max-width:1280px;padding:0 40px}main.wrap .box>p:not(.vyvod),main.wrap .box>ul,main.wrap .box>ol,main.wrap>p,main.wrap .lead{max-width:760px}}@media (min-width:1600px){.wrap{max-width:1360px}}
+  header{position:sticky;top:0;z-index:30;background:rgba(246,247,249,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+  .brand img{width:34px;height:34px}
+  .brand b{display:block;font-size:17px;line-height:1.1}.brand small{display:block;font-size:12px;color:var(--hint)}
+  .hbtn{font-size:14px;font-weight:600;color:var(--teal);text-decoration:none;padding:8px 12px;border-radius:10px;background:var(--tealbg)}
+  h1{font-size:28px;line-height:1.2;margin:24px 0 8px}
+  h2{font-size:20px;line-height:1.25;margin:30px 0 10px}
+  .lead{color:#2b323b;margin:0 0 16px;max-width:760px}
+  .search{position:sticky;top:58px;z-index:20;background:var(--bg);padding:8px 0 10px}
+  .search .in{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding-left:12px}
+  .search .in:focus-within{border-color:var(--teal)}
+  .search input{flex:1;border:0;outline:0;font:inherit;font-size:17px;padding:12px;background:transparent;min-width:0}
+  .cats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+  .cats button{font:inherit;font-size:14px;font-weight:600;color:var(--teal);padding:6px 11px;border-radius:10px;border:1.5px solid var(--tealbg);background:#fff;cursor:pointer}
+  .cats button.on{background:var(--tealbg);border-color:var(--teal);color:#0F2440}
+  .items{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  .it{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+  .it .top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+  .it h3{font-size:17px;line-height:1.3;margin:0 0 8px}
+  .it p{margin:0;font-size:15px;color:#2b323b}
+  .it p+p{margin-top:8px}
+  .vyvod{background:var(--tealbg);border-radius:12px;padding:10px 12px;margin-top:10px!important;color:#0f4f48!important}
+  details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+  summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--teal)}
+  details[open] summary{margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed;margin-top:6px}
+  td,th{padding:6px 5px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;overflow-wrap:anywhere}
+  td:first-child,th:first-child{text-align:left}
+  th{color:var(--hint);font-weight:600}
+  tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+  .wide td,.wide th{text-align:left}
+  .src{display:inline-block;margin-top:10px;margin-right:12px;font-size:13px;font-weight:600;color:var(--teal);text-decoration:none}
+  .src:hover{text-decoration:underline}
+  .chkd{font-size:12px;color:var(--hint);margin-top:6px!important}
+  .tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .tag.ok{background:var(--tealbg);color:#13675e}
+  .tag.pr{background:var(--warnbg);color:var(--warn)}
+  .tag.cat{background:#eef0f3;color:var(--hint)}
+  .soon{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  .soon li{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--hint)}
+  .empty{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;font-size:15px}
+  .empty a{color:var(--teal);font-weight:600}
+  .sig{margin:28px 0 10px;font-size:14px;color:#667}
+  .sig a{color:#0F2440;font-weight:600;text-decoration:none}
+  .disc{font-size:13px;color:var(--hint);margin:18px 0 0}.box .disc{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+  footer{padding:24px 0 34px;font-size:13px;color:var(--hint);text-align:center}
+  footer a{color:var(--teal)}
+  .fab{position:fixed;right:16px;bottom:16px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(18,22,28,.28);text-decoration:none;transition:transform .15s}
+  .fab:hover{transform:scale(1.06)}
+  @media (min-width:820px){h1{font-size:34px}}
+  @media (min-width:960px){.fab{right:28px;bottom:28px;width:62px;height:62px}}
+  .crumbs{font-size:13px;color:var(--hint);margin:14px 0 0}
+  .crumbs a{color:var(--hint)}
+  .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+  .box h2{margin:0 0 8px;font-size:18px}
+  .box p{margin:0;font-size:15px;color:#2b323b}.box p+p{margin-top:8px}
+  .box ul{margin:6px 0 0;padding-left:20px;font-size:15px;color:#2b323b}
+  .hist{list-style:none;padding:0!important;margin:0}
+  .hist li{position:relative;padding:0 0 12px 22px;border-left:2px solid var(--line);margin-left:6px}
+  .hist li:last-child{padding-bottom:0;border-left-color:transparent}
+  .hist li::before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--teal)}
+  .hist li.old::before{background:#d8dde3}
+  .hist time{display:block;font-size:13px;font-weight:700;color:var(--teal)}
+  .rel a{display:block;padding:8px 0;border-top:1px solid var(--line);color:var(--teal);font-weight:600;text-decoration:none;font-size:15px}
+  .rel a:first-of-type{border-top:0}
+
+  .mk{background:#fff7dc;border:1px solid #f1d58a;border-radius:12px;padding:8px 12px;margin:14px 0 0;font-size:13px;color:#6b4a12}
+  .mk a{color:#6b4a12;font-weight:700;margin-right:10px;white-space:nowrap}
+  .mk a.on{text-decoration:none;background:#f1d58a;border-radius:6px;padding:1px 6px}
+  .dates{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--hint);margin:0 0 14px}
+  .dates b{color:var(--ink);font-weight:600}
+  .news{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:0 0 16px}
+  .news h2{font-size:15px;margin:0 0 6px;color:var(--hint);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+  .news ul{list-style:none;margin:0;padding:0}
+  .news li{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
+  .news li:first-child{border-top:0}
+  .news time{flex:0 0 74px;font-size:13px;font-weight:700;color:var(--teal);padding-top:1px}
+  .news a{color:var(--ink);text-decoration:none}
+  .news a:hover{color:var(--teal);text-decoration:underline}
+  .news .ev{font-size:12px;color:var(--hint)}
+  .chkd b{font-weight:600;color:#2b323b}
+  .more{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:#fff;background:var(--teal);padding:7px 12px;border-radius:10px;text-decoration:none}
+  .prod{background:var(--tealbg);border-color:#cfe7e3}.prod p{margin:0 0 6px}.more.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal);margin-left:6px}
+  .gm{border:1.5px solid var(--teal)}
+  .gm ol{margin:6px 0 0;padding-left:22px;font-size:15px;color:#2b323b}
+  .gm li{margin:0 0 7px}
+  .gm li a{color:var(--teal);font-weight:600;white-space:nowrap;text-decoration:none}
+  [id]{scroll-margin-top:72px}
+  .hl-on{animation:hl 4s ease-out;border-radius:12px}
+  @keyframes hl{0%,60%{box-shadow:0 0 0 4px #12a38f;background-color:#fff1a8}100%{box-shadow:0 0 0 4px rgba(18,163,143,0)}}
+  tr.hl-on,tbody.hl-on{animation:none}
+  tr.hl-on>td,tbody.hl-on>tr>td{animation:hlt 4s ease-out}
+  @keyframes hlt{0%,60%{background-color:#fff1a8}100%{background-color:transparent}}
+</style>
+<!--fix-ux--><style>
+:root{--teal:#0F2440}
+td,th{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.sig a{color:#0F2440}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{padding-bottom:24px}
+@media (max-width:819px){.search{position:static}}
+@media (max-width:959px){.fab{width:46px;height:46px;right:12px;bottom:12px;opacity:.92}.fab svg{width:24px;height:24px}}
+a.law{color:inherit;text-decoration:underline;text-decoration-color:#9aa3ad;text-underline-offset:2px}a.law:hover{color:var(--teal)}
+</style><!--/fix-ux-->
+<style>
+.calc label{display:block;font-size:14px;font-weight:600;color:#2b323b;margin:10px 0 4px}
+.calc input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.calc input:focus{outline:0;border-color:var(--teal)}
+.calc .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.calc .quick button{font:inherit;font-size:14px;font-weight:600;color:var(--teal);background:#fff;border:1.5px solid var(--tealbg);border-radius:10px;padding:6px 11px;cursor:pointer}
+.calc .hint{font-size:13px;color:var(--hint);margin-top:4px!important}
+.res{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.res div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.res b{display:block;font-size:20px;line-height:1.2}
+.res span{font-size:13px;color:var(--hint)}
+.res .big{grid-column:1/-1;background:var(--tealbg)}
+.res .big b{color:#0f4f48;font-size:24px}
+.expl{margin-top:12px!important;background:var(--warnbg);border-radius:12px;padding:10px 12px;color:#5a3d0c!important}
+.expl.up{background:var(--tealbg);color:#0f4f48!important}
+.err{color:var(--red)!important;font-weight:600}
+td.m{color:var(--red);font-weight:600}td.p{color:#0F2440;font-weight:600}
+@media print{.fab,.calc .quick{display:none}}
+.mode{display:flex;gap:6px;background:var(--bg);border-radius:12px;padding:4px;margin-top:4px}
+.mode label{flex:1;margin:0!important;text-align:center;font-size:14px;font-weight:600;padding:8px 6px;border-radius:9px;cursor:pointer;color:var(--hint)}
+.mode input{position:absolute;opacity:0;width:1px;height:1px}
+.mode label:has(input:checked){background:#fff;color:var(--teal);box-shadow:0 1px 4px rgba(18,22,28,.12)}
+.dwrap{position:relative}.df{position:relative}.df input{padding:10px 36px 10px 10px;font-size:16px}.dic{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:34px;height:38px;border:0;background:transparent;color:var(--hint);cursor:pointer;border-radius:9px;display:flex;align-items:center;justify-content:center}.dic:hover{color:var(--teal)}.df input.bad{border-color:var(--red)}.cal{position:absolute;z-index:20;top:100%;left:0;margin-top:6px;width:330px;max-width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff;box-shadow:0 8px 24px rgba(18,22,28,.16)}.cal.r{left:auto;right:0}.cal[hidden]{display:none}
+.chd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.chd span{font-weight:700}
+.chd button{font:inherit;font-size:20px;width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--teal);cursor:pointer}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.cwd span{font-size:12px;color:var(--hint);text-align:center;padding:2px 0}
+.cd{font:inherit;font-size:15px;height:38px;border-radius:9px;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:0}
+.cd.o{color:#9aa3ad}.cd.h{background:#fdecec;color:var(--red)}
+.cd.in{background:var(--tealbg);color:#0f4f48}.cd.in.o{color:#7d8790;text-decoration:line-through}.cd.in.h{background:#fdecec;color:var(--red);text-decoration:line-through}
+.cd.e{background:var(--teal)!important;color:#fff!important;text-decoration:none!important}.cd.td{box-shadow:inset 0 0 0 1.5px var(--teal)}
+.clg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--hint);margin-top:8px}.clg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.clg .lh{background:#fdecec}.clg .lo{background:var(--bg)}.clg .li{background:var(--tealbg)}
+.span{margin:8px 0 0!important;font-size:14.5px;color:#2b323b;background:var(--bg);border-radius:10px;padding:8px 12px}
+.cexp{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+.cexp h3{font-size:16px;margin:0 0 8px}
+.cexp ol{margin:0;padding-left:22px;font-size:14.5px;line-height:1.5;color:#2b323b}
+.cexp li{margin:0 0 10px}
+.cexp li b.t{display:block;color:var(--ink)}
+.cexp .lim{background:var(--warnbg);color:#5a3d0c;border-radius:8px;padding:2px 6px}
+.cexp .ok{background:var(--tealbg);color:#0f4f48;border-radius:8px;padding:2px 6px}
+.cpy{font:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--teal);border:0;border-radius:12px;padding:10px 16px;cursor:pointer;margin-top:4px}.cpy:hover{filter:brightness(1.08)}.cpy.ok{background:#0f4f48}.lml{margin:8px 0 0!important;font-size:14.5px;font-weight:600;border-radius:10px;padding:8px 12px}.lml.lim{background:var(--warnbg);color:#5a3d0c}.lml.ok{background:var(--tealbg);color:#0f4f48}.calc label.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px;color:#2b323b;margin:10px 0 0;cursor:pointer}.calc label.chk input{width:18px;height:18px;padding:0;margin:2px 0 0;flex:none;accent-color:var(--teal)}#cgr .cd[data-tip]{cursor:pointer}.tipx{position:fixed;z-index:100;display:none;max-width:260px;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:7px 10px;border-radius:9px;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}.lml.gr{background:var(--bg);color:#2b323b;font-weight:500}.lml a.tofull{display:inline-block;color:var(--teal);font-weight:600;text-decoration:none;margin-top:2px}.lml a.tofull:hover{text-decoration:underline}.ctab{width:100%;border-collapse:collapse;font-size:14.5px;color:#2b323b}.ctab td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}.ctab td:last-child{text-align:right;white-space:nowrap;padding-left:10px;font-variant-numeric:tabular-nums}.ctab .sub{display:block;font-size:12.5px;color:var(--hint)}.ctab .sub.lim{color:#8a5a0c}.ctab tr.sum td{font-weight:700;color:var(--ink)}.ctab tr.big td{font-size:16px;color:#0f4f48;border-bottom:0}.ctab tr.ded td{color:var(--hint)}.cexp p.cn{margin:10px 0 0!important;line-height:1.5}.fullc{margin-top:10px}.fullc summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14.5px;padding:6px 0}.fullc .ctab{margin-top:4px}.res .big{grid-column:auto}.ctab tr.mh td{font-weight:700;color:var(--teal);padding-top:12px}.cexp li.hint{list-style:none;margin-left:-22px}
+.cexp .mh{font-weight:700;color:var(--teal);margin-top:4px}
+@media (min-width:860px){.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.cexp{margin-top:0;border-top:0;padding-top:0;border-left:1px dashed var(--line);padding-left:20px;position:sticky;top:76px}}
+</style>
+<script src="/cvet.js?v=6"></script>
+<link rel="stylesheet" href="/shapka.css?v=1">
+<link rel="stylesheet" href="/cvet.css?v=4">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/novyj.css?v=18">
+<link rel="stylesheet" href="/nalogi/sait.css?v=6">
+<script src="/nalogi/sait.js?v=2" defer></script>
+<style>.brand .lgnew{width:auto;height:36px;display:block;flex:none}.fbrand .lgnew{width:auto;height:32px;display:block}@media (max-width:600px){.brand .lgnew{height:28px}.brand small{display:none}}</style>
+<style>.calc select.sel{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}.calc select.sel:focus{outline:0;border-color:var(--teal)}.res div b{font-variant-numeric:tabular-nums}.res .big{grid-column:1/-1!important}html[data-theme=dark] .res .big b{color:#F4EFE8}</style>
+</head>
+<body>
+
+
+
+
+
+
+
+<header><div class="wrap">
+  <a class="brand" href="/"><img class="lgnew" src="/logo/logo.svg?v=2" width="134" height="36" alt="EsepDos"><img class="lgtx l" src="/logo/logo-tekst.svg" width="197" height="32" alt=""><img class="lgtx d" src="/logo/logo-tekst-dark.svg" width="197" height="32" alt=""><div></div></a>
+  <nav class="nav m2" id="nav" aria-label="Разделы">
+    <div class="dd"><a class="dd-t" href="/finansist.html" data-m2 aria-haspopup="true" aria-expanded="false">Услуги<svg class="ch" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="dd-m">
+      <a href="/finansist.html"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/></svg></span><span>Финансист<small>прибыль, деньги и прогноз для бизнеса</small></span></a>
+      <a href="/dokumenty.html"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span>Документы<small>счёт, АВР и накладная за минуту</small></span></a>
+    </div></div>
+    <a href="/demo-vse.html">Демо</a>
+    <a href="/tseny.html">Цены</a>
+    <a href="/nalogi/" class="cur" aria-current="page">Налоги</a>
+    <div class="dd"><a class="dd-t" href="/poleznoe.html" data-m2 aria-haspopup="true" aria-expanded="false">Полезное<svg class="ch" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="dd-m">
+      <a href="/dlya-buhgaltera.html"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span>Для бухгалтера<small>ставки, сроки, курсы на одном листе</small></span></a>
+      <a href="/kalkulyatory.html"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span><span>Калькуляторы<small>зарплата, прибыль и другие расчёты</small></span></a>
+      <a href="/prazdniki.html"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span>Календарь праздников<small>выходные и переносы 2026 и 2027</small></span></a>
+      <a href="/ssylki.html"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg></span><span>Госсайты и кабинеты<small>официальные сайты в одном месте</small></span></a>
+      <a class="all" href="/poleznoe.html">Всё полезное ›</a>
+    </div></div>
+    <a href="/o-nas.html">О нас</a>
+    <div class="mfoot">
+      <a class="mlogin" href="https://app.esepdos.kz/">Войти в приложение</a>
+      <a class="mtel" href="tel:+77052747373">+7 705 274 73 73</a>
+      <a class="mwa" href="https://wa.me/77052747373" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M12.05 2C6.53 2 2.06 6.47 2.06 11.99c0 1.76.46 3.48 1.34 5L2 22l5.13-1.35a9.95 9.95 0 004.92 1.26h.01c5.51 0 9.99-4.47 9.99-9.99A9.93 9.93 0 0012.05 2zm5.42 12.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg><span>WhatsApp</span></a>
+    </div>
+    <style>.m2 .ch{display:inline-block;vertical-align:-3px;margin-left:3px;transition:transform .2s;color:var(--hint)}
+.m2 .dd.open .ch{transform:rotate(180deg)}
+.m2 .dd-m a{display:flex!important;align-items:flex-start;gap:12px}
+.m2 .ic{flex:0 0 36px;height:36px;border-radius:10px;background:var(--tealbg);color:var(--teal);display:flex;align-items:center;justify-content:center}
+.m2 .dd-m a span:not(.ic){display:block;font-weight:600}
+.m2 .dd-m small{font-weight:400}
+.m2 .dd-m a.all{color:var(--teal)!important;font-size:14px!important;font-weight:700!important}
+.mfoot{display:none}
+.hlogin{border:1.5px solid var(--teal);border-radius:999px;padding:6px 16px!important}
+@media (max-width:959px){
+  .m2{position:fixed!important;top:58px;left:0;right:0;height:calc(100vh - 58px);height:calc(100dvh - 58px);background:#fff!important;overflow-y:auto;padding:0 0 24px!important;box-shadow:none!important;border:0!important}
+  .m2>a,.m2 .dd-t{display:flex!important;align-items:center;justify-content:space-between;font-size:18px!important;font-weight:600;padding:18px 20px!important;border-bottom:1px solid var(--line)!important}
+  .m2 .dd{border-bottom:0!important}
+  .m2 .ch{width:22px;height:22px;transform:rotate(-90deg)}
+  .m2 .dd.open .ch{transform:rotate(0)}
+  .m2 .dd-m{display:none!important;padding:4px 0 8px!important;background:var(--bg);border-bottom:1px solid var(--line)}
+  .m2 .dd.open .dd-m{display:flex!important}
+  .m2 .dd-m a{padding:12px 20px!important;border:0!important;font-size:16px!important}
+  .m2 .dd-m a.all{padding:10px 20px 10px 68px!important}
+  .mfoot{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 20px 10px}
+  .mfoot a{border:0!important}
+  .mlogin{display:block;width:100%;max-width:320px;text-align:center;background:var(--teal);color:#fff!important;font-size:17px!important;font-weight:700;padding:14px!important;border-radius:999px}
+  .mtel{font-size:18px!important;font-weight:700;padding:4px!important}
+  .mwa{display:flex!important;align-items:center;gap:8px;background:#25d366;color:#fff!important;font-weight:700;padding:10px 18px!important;border-radius:12px}
+  body.mopen{overflow:hidden}
+  body.mopen .fab{display:none}
+}
+@media (min-width:960px){
+  .m2 .dd-t{display:inline-flex;align-items:center}
+  .m2 .dd-m{min-width:330px;padding:10px!important;border-radius:16px!important;left:-20px!important;box-shadow:0 18px 40px rgba(18,22,28,.14)!important}
+  .m2 .dd-m a{padding:10px 12px!important;border-radius:12px;white-space:normal!important;font-size:15px!important}
+  .m2 .dd-m a:hover{background:var(--bg)}
+  .m2 .dd-m a.all{border-top:1px solid var(--line);border-radius:0;margin-top:6px;padding:12px 12px 6px!important}
+  .m2 .dd:hover .ch{transform:rotate(180deg)}
+  .m2>a,.m2 .dd-t{white-space:nowrap}
+  header .wrap{justify-content:flex-start}
+  .hright{margin-left:auto}
+  .m2{gap:24px!important;margin-left:56px}
+  .m2>a,.m2 .dd-t{color:var(--ink);font-weight:500}
+  .m2 .ch{width:12px;height:12px;margin-left:6px;vertical-align:middle;stroke-width:2.4;color:currentColor}
+  .m2 .dd-m a.all{display:none!important}
+}
+@media (min-width:960px) and (max-width:1199px){.m2{gap:18px!important;margin-left:28px}}
+@media (min-width:960px) and (max-width:1099px){.m2{gap:14px!important;margin-left:20px}}</style>
+    <script>document.addEventListener("DOMContentLoaded",function(){(function(){
+  var old=document.getElementById('nav'), nav=old.cloneNode(true); old.parentNode.replaceChild(nav,old);
+  var b=document.getElementById('burger');
+  function setOpen(o){nav.classList.toggle('open',o);b.setAttribute('aria-expanded',o);document.body.classList.toggle('mopen',o);}
+  b.onclick=function(){setOpen(!nav.classList.contains('open'))};
+  var mob=function(){return matchMedia('(max-width:959px)').matches};
+  nav.querySelectorAll('[data-m2]').forEach(function(a){a.addEventListener('click',function(e){
+    if(!mob() && a.closest('.dd').querySelector('.dd-m')){ if(!e.target.closest('.ch')) return; }
+    e.preventDefault(); var d=a.parentElement, o=d.classList.toggle('open'); a.setAttribute('aria-expanded',o);
+  })});
+  nav.querySelectorAll('a:not([data-m2])').forEach(function(a){a.addEventListener('click',function(){setOpen(false)})});
+  document.addEventListener('click',function(e){ if(!mob()) document.querySelectorAll('.m2 .dd.open').forEach(function(d){if(!d.contains(e.target))d.classList.remove('open')}) });
+})();});</script>
+  </nav>
+  <div class="hright"><button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button></div>
+</div></header>
+<nav class="subnav" aria-label="Разделы Налогов"><div class="sw"><span class="sl">Налоги:</span><a href="/t-nalogi-n9ckq/">Все темы</a><a href="/t-nalogi-n9ckq/kalendar-2027.html">Налоговый календарь</a><a href="/t-nalogi-n9ckq/izmeneniya-2027.html">Что меняется в 2027</a><a href="/t-nalogi-n9ckq/stoimost-sotrudnika-2027.html">Сколько стоит сотрудник</a><a href="/t-nalogi-n9ckq/vznosy-ip-2027.html">Взносы ИП</a></div></nav>
+
+<main class="wrap">
+  <p class="crumbs"><a href="/t-nalogi-n9ckq/">Налоги</a> › <a href="/t-nalogi-n9ckq/vse-stati.html#rabotniki">Работники и пособия</a> › Пособия и пенсии</p>
+  <h1>Калькулятор декретных 2027: сколько получит мама</h1>
+  <p class="dates"><span><span class="tag ok">Действует</span></span><span>Опубликовано <b>18.12.2026</b></span><span>Суммы на 2027 год</span></p>
+  <div class="box gm">
+    <h2>Главное за минуту</h2>
+    <ol>
+      <li><b>Кто получает:</b> работница по найму и ИП, если с её дохода платились социальные отчисления (СО). Декретные перечисляет ГФСС (Государственный фонд социального страхования), не работодатель. <a href="#kak">как считают ↓</a></li>
+      <li><b>Декретные:</b> средний доход за 12 месяцев до декрета × 4,2 (126 дней отпуска). Делят всегда на 12, даже если СО платили не каждый месяц. Из суммы удерживают 10% пенсионных взносов. <a href="#kak">подробнее ↓</a></li>
+      <li><b>Предел:</b> в каждом месяце учитывают не больше 7 МЗП со всех мест работы вместе: 595&nbsp;000 ₸ за месяц 2026 года и 770&nbsp;000 ₸ за месяц 2027 года. <a href="#predel">подробнее ↓</a></li>
+      <li><b>При рождении:</b> разовое пособие из бюджета: 164&nbsp;350 ₸ на первого, второго и третьего ребёнка, 272&nbsp;475 ₸ на четвёртого и следующих. <a href="#rozhd">подробнее ↓</a></li>
+      <li><b>До 1,5 лет:</b> каждый месяц 40% среднего дохода за 24 месяца до родов, не больше 308&nbsp;000 ₸ и не меньше госпособия (24&nbsp;912 ₸ на первого ребёнка). С 2027 года эту выплату назначают маме. <a href="#uhod">подробнее ↓</a></li>
+      <li><b>ИП:</b> платит СО за себя с суммы от 110&nbsp;000 до 770&nbsp;000 ₸ в месяц, но не больше реального дохода. <a href="#ip">подробнее ↓</a></li>
+    </ol>
+  </div>
+  <div class="box">
+    <p class="vyvod"><b>Вывод для владельца:</b> декретные сотруднице платит ГФСС, но их размер зависит от вас. Платите соцотчисления с её зарплаты каждый месяц, полностью и вовремя: каждый пропущенный месяц уменьшает декретные.</p>
+    <p class="vyvod" style="margin-top:8px"><b>Будущей маме:</b> введите доход и месяц, с которого начнётся декрет. Калькулятор покажет все три выплаты: декретные, пособие при рождении и выплату до 1,5 лет.</p>
+  </div>
+
+  <div class="box calc" id="calc">
+    <h2>Калькулятор декретных 2027</h2>
+    <div class="cgrid"><div class="cin">
+    <div class="mode" role="radiogroup" aria-label="Кто получает"><label><input type="radio" name="who" value="r" checked> Работаю по найму</label><label><input type="radio" name="who" value="ip"> У меня ИП</label></div>
+    <label for="sal" id="sallbl">Зарплата в месяц до налогов, ₸</label>
+    <input id="sal" inputmode="numeric" placeholder="например, 400 000" autocomplete="off">
+    <p class="hint" id="salhint">Оклад по договору, до вычета налогов. Если работаете в двух местах, сложите зарплаты.</p>
+    <label for="dm">С какого месяца декрет</label>
+    <select id="dm" class="sel"></select>
+    <p class="hint">Отпуск начинается примерно с 30 недель беременности. Точную дату скажет врач.</p>
+    <label for="nm">Сколько месяцев подряд до декрета платились соцотчисления</label>
+    <select id="nm" class="sel"></select>
+    <p class="hint" id="nmhint">Работодатель платит их с каждой зарплаты. Если работаете меньше двух лет, выберите, сколько месяцев.</p>
+    <label for="kid">Какой это ребёнок по счёту</label>
+    <select id="kid" class="sel"><option value="1">Первый</option><option value="2">Второй</option><option value="3">Третий</option><option value="4">Четвёртый или следующий</option></select>
+    <label class="chk"><input type="checkbox" id="d140"> <span>Двойня или осложнённые роды: отпуск 140 дней вместо 126</span></label>
+    <div id="out" aria-live="polite"></div>
+    </div><div class="cexp"><h3>Как посчитали</h3><div id="steps"><p class="hint">Введите доход, и здесь появится расчёт по шагам.</p></div></div></div>
+  </div>
+
+  <div class="box" id="kak">
+    <h2>Как считают декретные</h2>
+    <ol>
+      <li><b>Берут доход за 12 месяцев до декрета,</b> с которого платились СО. Месяц, в котором начался декрет, не входит. У работника это зарплата минус 10% пенсионных взносов, у ИП сумма, с которой он сам платил СО.</li>
+      <li><b>Делят на 12.</b> Всегда на 12, даже если СО платили только 4 или 5 месяцев. Поэтому чем меньше месяцев с отчислениями, тем меньше декретные.</li>
+      <li><b>Умножают на 4,2:</b> это 126 дней отпуска, делённые на 30. При двойне или осложнённых родах 140 дней, коэффициент 4,67.</li>
+      <li><b>Удерживают 10% пенсионных взносов,</b> остальное приходит на карту одной суммой.</li>
+    </ol>
+    <p><b>Пример.</b> Зарплата 400&nbsp;000 ₸ весь год, декрет с июня 2027. Доход для СО 360&nbsp;000 ₸ в месяц. Декретные: 360&nbsp;000 × 4,2 = 1&nbsp;512&nbsp;000 ₸, на руки 1&nbsp;360&nbsp;800 ₸.</p>
+  </div>
+
+  <div class="box" id="predel">
+    <h2>Предел 7 МЗП: почему максимум зависит от месяца декрета</h2>
+    <p>В каждом месяце в расчёт берут не больше 7 МЗП того года, к которому относится месяц: 595&nbsp;000 ₸ за месяцы 2026 года и 770&nbsp;000 ₸ за месяцы 2027 года. С апреля 2025 года предел считают на все места работы вместе: две работы или работа плюс своё ИП декретные выше предела не поднимут.</p>
+    <p>Поэтому для декрета в 2027 году максимум ниже, чем 770&nbsp;000 × 4,2. Например, при декрете с июня 2027 в расчёт попадают 7 месяцев 2026 года и 5 месяцев 2027 года, и максимум декретных 2&nbsp;805&nbsp;250 ₸ до удержания. Полные 3&nbsp;234&nbsp;000 ₸ получатся только при декрете с января 2028 года.</p>
+  </div>
+
+  <div class="box" id="rozhd">
+    <h2>Пособие при рождении</h2>
+    <p>Платят из бюджета, один раз, без удержаний. Сумма зависит от того, какой это ребёнок по счёту: на первого, второго и третьего 38 МРП, на четвёртого и следующих 63 МРП. В 2027 году пособия семьям с детьми считают по МРП 4&nbsp;325 ₸, поэтому выходит 164&nbsp;350 ₸ и 272&nbsp;475 ₸.</p>
+  </div>
+
+  <div class="box" id="uhod">
+    <h2>Выплата по уходу до 1,5 лет</h2>
+    <p>ГФСС платит каждый месяц, пока ребёнку не исполнится 1,5 года. Берут доход с СО за 24 месяца до месяца родов, делят на 24 и берут 40%. Месяцы самого декрета входят в эти 24 месяца без дохода: в отпуске СО не платят. Удерживают 10% пенсионных взносов.</p>
+    <p>Больше 308&nbsp;000 ₸ в месяц (40% от 7 МЗП) не платят. Если по расчёту выходит меньше госпособия, платят госпособие: 24&nbsp;912 ₸ на первого ребёнка, 29&nbsp;453 ₸ на второго, 33&nbsp;951 ₸ на третьего, 38&nbsp;493 ₸ на четвёртого и следующих. С 2027 года выплату ГФСС назначают маме, отцу только если мать умерла и выплату ей не назначили.</p>
+  </div>
+
+  <div class="box" id="ip">
+    <h2>Если у мамы ИП</h2>
+    <p>ИП платит СО 5% за себя с суммы, которую выбирает сам: от 1 до 7 МЗП в месяц, в 2027 году от 110&nbsp;000 до 770&nbsp;000 ₸ (СО от 5&nbsp;500 до 38&nbsp;500 ₸). Сумма не может быть больше реального дохода ИП. Чем она выше, тем больше декретные.</p>
+    <ul>
+      <li>Если взносы начались или выросли уже во время беременности, ГФСС может попросить выписки банка и чеки, чтобы убедиться, что доход настоящий.</li>
+      <li>Последний месяц перед декретом оплатите до подачи заявления: взносы, которые придут позже, в расчёт не возьмут.</li>
+      <li>Если мама одновременно работает по найму, месяцы работы тоже идут в расчёт, но вместе с ИП не больше 7 МЗП в месяц.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>Кого касается</h2>
+    <p>Мам, которые работают по трудовому договору или как ИП и за которых платились социальные отчисления. Калькулятор считает примерно: он берёт одинаковый доход за каждый месяц и считает роды через два месяца после начала декрета. Точную сумму назначит ГФСС по своим данным.</p>
+  </div>
+  <div class="box">
+    <h2>Источник</h2>
+    <p style="margin-top:4px">Социальный кодекс: <a class="src" href="https://adilet.zan.kz/rus/docs/K2300000224" target="_blank" rel="noopener">ст. 76, 78, 80, 82, 84, 85, 244, 245 ›</a></p>
+    <p><a class="src" href="https://adilet.zan.kz/rus/docs/Z2600000306" target="_blank" rel="noopener">Закон № 306-VIII от 11.06.2026 (выплата по уходу маме) ›</a></p>
+    <p style="font-size:13px;color:var(--hint);margin:10px 0 0">Социальный кодекс № 224-VII в редакции 06.09.2026. Предел 7 МЗП на все места работы: Правила назначения социальных выплат, изменения с апреля 2025 года.</p>
+    <p class="disc">Страница для общего ознакомления, это не консультация. Сверено с официальным текстом на дату обновления.</p>
+  </div>
+  <div class="box">
+    <h2>История изменений</h2>
+    <ul class="hist">
+      <li><time>18.12.2026</time>Добавили на сайт, сверили с Социальным кодексом.</li>
+    </ul>
+  </div>
+  <div class="box rel">
+    <h2>Ещё по теме</h2>
+    <a href="/t-nalogi-n9ckq/posobiya-2027.html">Пособия с 2027 года: потеря работы, уход за ребёнком, проверка счетов ›</a>
+    <a href="/t-nalogi-n9ckq/vznosy-ip-2027.html">Взносы ИП за себя в 2027 году ›</a>
+    <a href="/t-nalogi-n9ckq/bolnichnyj-2027.html">Больничный в 2027 году: кто платит и сколько получите ›</a>
+    <a href="/t-nalogi-n9ckq/mzp-mrp-2027.html">МЗП 110 000 ₸ и МРП 4 693 ₸ с 1 января 2027 года ›</a>
+  </div>
+
+  <p class="sig">EsepDos: финансист на аутсорсе для малого и среднего бизнеса. <a href="/">Подробнее ›</a></p>
+</main>
+<footer>© 2026 EsepDos · <a href="/">esepdos.kz</a> · <a href="/privacy.html">Политика конфиденциальности</a></footer>
+<script>document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var el=document.getElementById(a.getAttribute("href").slice(1));if(!el)return;el.classList.remove("hl-on");void el.offsetWidth;el.classList.add("hl-on");setTimeout(function(){el.classList.remove("hl-on")},4100)});</script>
+<!--gm-js--><style>
+.gm-soft{animation:gmsoft 2.4s ease-out}
+@keyframes gmsoft{0%,40%{box-shadow:0 0 0 3px rgba(31,158,144,.4)}100%{box-shadow:0 0 0 3px rgba(31,158,144,0)}}
+tr.gm-soft,tbody.gm-soft{animation:gmrow 2.4s ease-out}
+@keyframes gmrow{0%,40%{background:#e8f6f4}100%{background:transparent}}
+.gm-back{position:fixed;left:12px;bottom:14px;z-index:40;font:inherit;font-size:14px;font-weight:700;color:#fff;background:var(--teal);border:0;border-radius:999px;padding:10px 14px;box-shadow:0 6px 18px rgba(18,22,28,.25);cursor:pointer;animation:gmin .25s ease-out}
+@keyframes gmin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media print{.gm-back{display:none}}
+</style>
+<script>
+(function(){
+var h=[].filter.call(document.querySelectorAll('h2'),function(x){return x.textContent.indexOf('Главное за минуту')>=0})[0];if(!h)return;
+var box=h.parentElement,back=null,from=null,lock=0;
+function hideBack(){if(back){back.remove();back=null}}
+function soft(el){el.classList.remove('gm-soft','hl-on');void el.offsetWidth;el.classList.add('gm-soft');setTimeout(function(){el.classList.remove('gm-soft')},2500)}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function go(el,done){lock=Date.now()+1600;var r=el.getBoundingClientRect(),vh=window.innerHeight,y0=window.pageYOffset,y=y0+r.top;
+ y=r.height<vh*0.6?y-(vh-r.height)/2:y-90;y=Math.max(0,Math.min(y,document.documentElement.scrollHeight-vh));
+ var d=y-y0,T=800,t0=Date.now();
+ var iv=setInterval(function(){var p=Math.min(1,(Date.now()-t0)/T);window.scrollTo(0,y0+d*ease(p));if(p>=1){clearInterval(iv);if(done)done()}},16)}
+[].forEach.call(box.querySelectorAll('a[href^="#"]'),function(a){
+ var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+ a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();from=a.closest('li')||a;hideBack();
+  var shown=false;go(t,function(){if(!shown){shown=true;soft(t)}});
+  back=document.createElement('button');back.type='button';back.className='gm-back';back.textContent='↑ К главному';
+  back.onclick=function(){hideBack();var f=from,s2=false;go(f,function(){if(!s2){s2=true;soft(f)}})};document.body.appendChild(back)});
+});
+window.addEventListener('scroll',function(){if(back&&Date.now()>lock&&box.getBoundingClientRect().bottom>60)hideBack()},{passive:true});
+})();
+</script><!--/gm-js-->
+<script>
+(function(){
+  var MZP={2024:85000,2025:85000,2026:85000,2027:110000}, MRP=4325;
+  var MN=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+  var ML=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];
+  var MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  var $=function(id){return document.getElementById(id)};
+  var sp=function(v){return Math.round(v).toLocaleString('ru-RU').replace(/[  ,]/g,' ')};
+  var t=function(v){return sp(v)+' ₸'};
+  var mname=function(k){return MN[k%12]+' '+Math.floor(k/12)};
+  var dm=$('dm'), nm=$('nm');
+  for(var m=0;m<10;m++){var o=document.createElement('option');o.value=2027*12+m;o.textContent=MN[m].charAt(0).toUpperCase()+MN[m].slice(1)+' 2027';if(m===5)o.selected=true;dm.appendChild(o)}
+  for(var n=24;n>=0;n--){var o2=document.createElement('option');o2.value=n;o2.textContent=n===24?'24 и больше (2 года)':n===0?'Не платились':n+' мес.';nm.appendChild(o2)}
+  function who(){return document.querySelector('input[name=who]:checked').value}
+  function base(k,inc){var y=Math.floor(k/12),z=MZP[y]||MZP[2027],obj=who()==='ip'?inc:inc-Math.round(inc*0.1);return Math.min(Math.max(obj,z),7*z)}
+  function calc(){
+    var inc=parseFloat(String($('sal').value).replace(/\D/g,''))||0, d=+dm.value, N=+nm.value, kid=+$('kid').value, k140=$('d140').checked;
+    var coef=k140?140/30:4.2, b=d+2, gmin=Math.round([0,5.76,6.81,7.85,8.90][kid]*MRP), birth=(kid>=4?63:38)*MRP;
+    var out=$('out'), st=$('steps');
+    if(!inc&&N>0){out.innerHTML='';st.innerHTML='<p class="hint">Введите доход, и здесь появится расчёт по шагам.</p>';return}
+    var paid=function(k){return k<d&&k>=d-N};
+    var s12=0,n12=0,mx12=0,rows12=[];
+    for(var k=d-12;k<d;k++){var z=7*(MZP[Math.floor(k/12)]||MZP[2027]);mx12+=z;if(paid(k)){var v=base(k,inc);s12+=v;n12++;rows12.push([k,v])}}
+    var mg=Math.round(s12/12*coef), mo=Math.round(mg*0.1), mn=mg-mo, mmax=Math.round(mx12/12*coef);
+    var s24=0,n24=0;
+    for(var j=b-24;j<b;j++){if(paid(j)){s24+=base(j,inc);n24++}}
+    var cg=Math.min(Math.round(s24/24*0.4),308000), useMin=cg<gmin, cn=useMin?gmin:cg-Math.round(cg*0.1), c18=cn*18;
+    var tot=mn+birth+c18;
+    out.innerHTML='<div class="res"><div class="big"><span>Всего за декрет и 1,5 года, на руки</span><b>'+t(tot)+'</b></div>'+
+      '<div><span>Декретные, один раз</span><b>'+t(mn)+'</b></div>'+
+      '<div><span>При рождении, один раз</span><b>'+t(birth)+'</b></div>'+
+      '<div><span>До 1,5 лет, в месяц</span><b>'+t(cn)+'</b></div>'+
+      '<div><span>До 1,5 лет, за 18 месяцев</span><b>'+t(c18)+'</b></div></div>'+
+      (N===0?'<p class="expl">Без соцотчислений декретных из ГФСС нет. Остаются пособие при рождении и госпособие по уходу.</p>':'')+
+      (N>0&&N<12?'<p class="expl">Соцотчисления платились '+N+' мес. из 12, а делят всё равно на 12. Каждый недостающий месяц уменьшает декретные.</p>':'')+
+      (N>0&&mg>=mmax-1?'<p class="expl up">Это максимум для декрета с '+MG[d%12]+' '+Math.floor(d/12)+': больше не дадут даже с большим доходом.</p>':'');
+    var h='<ol>';
+    h+='<li><b class="t">Доход для расчёта в месяц</b>'+(who()==='ip'?'Сумма, с которой ИП платит СО: от 1 до 7 МЗП.':'Зарплата минус 10% пенсионных взносов, от 1 до 7 МЗП.')+(rows12.length?' За месяцы 2026 года: '+t(base(2026*12,inc))+', за месяцы 2027 года: '+t(base(2027*12,inc))+'.':'')+'</li>';
+    h+='<li><b class="t">Декретные</b>12 месяцев до декрета: '+mname(d-12)+' - '+mname(d-1)+'. С отчислениями '+n12+' мес., доход '+t(s12)+'.<br>'+t(s12)+' / 12 × '+(k140?'4,67':'4,2')+' = '+t(mg)+'.<br>Минус 10% пенсионных '+t(mo)+'. <b>На руки '+t(mn)+'.</b></li>';
+    h+='<li><b class="t">При рождении</b>'+(kid>=4?'63':'38')+' МРП × 4&nbsp;325 = <b>'+t(birth)+'</b>, без удержаний.</li>';
+    h+='<li><b class="t">До 1,5 лет</b>Роды примерно в '+ML[b%12]+(Math.floor(b/12)!==2027?' '+Math.floor(b/12)+' года':'')+'. 24 месяца до родов: '+mname(b-24)+' - '+mname(b-1)+', с отчислениями '+n24+' мес., доход '+t(s24)+'.<br>'+t(s24)+' / 24 × 40% = '+t(cg)+(cg>=308000?' (предел 308&nbsp;000)':'')+'.<br>'+(useMin?'Это меньше госпособия, поэтому платят госпособие: <b>'+t(gmin)+' в месяц</b>.':'Минус 10% пенсионных. <b>На руки '+t(cn)+' в месяц</b>, за 18 месяцев '+t(c18)+'.')+'</li>';
+    h+='</ol>';
+    st.innerHTML=h;
+  }
+  document.querySelectorAll('input[name=who]').forEach(function(r){r.onchange=function(){var ip=who()==='ip';$('sallbl').textContent=ip?'С какой суммы ИП платит соцотчисления, в месяц, ₸':'Зарплата в месяц до налогов, ₸';$('salhint').textContent=ip?'От 110 000 до 770 000 ₸ в 2027 году, но не больше реального дохода ИП.':'Оклад по договору, до вычета налогов. Если работаете в двух местах, сложите зарплаты.';$('nmhint').textContent=ip?'Сколько месяцев подряд ИП платил СО за себя.':'Работодатель платит их с каждой зарплаты. Если работаете меньше двух лет, выберите, сколько месяцев.';calc()}});
+  $('sal').addEventListener('input',function(e){var v=e.target.value.replace(/\D/g,'');e.target.value=v?sp(+v):'';calc()});
+  ['dm','nm','kid','d140'].forEach(function(id){$(id).onchange=calc});
+  calc();
+})();
+</script>
+</body>
+</html>
