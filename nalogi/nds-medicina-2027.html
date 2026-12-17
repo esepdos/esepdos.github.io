@@ -263,27 +263,33 @@ main{padding-bottom:24px}
   <p class="sig">EsepDos: финансист на аутсорсе для малого и среднего бизнеса. <a href="/">Подробнее ›</a></p>
 </main>
 <footer id="contacts">
-  <style>footer#contacts{background:#0F2440;color:#aeb6bf;padding:34px 0 26px;margin:0;border-top:0;font-size:14px;line-height:1.5;text-align:left}
+  <style>footer#contacts{background:#0F2440;color:#aeb6bf;padding:36px 0;margin:0;border-top:0;font-size:14px;line-height:1.5;text-align:left}
   footer#contacts>.wrap{max-width:1140px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box}
   footer#contacts a{color:#e6ebef;text-decoration:none}footer#contacts a:hover{color:#fff;text-decoration:underline}
   .fgrid{display:grid;grid-template-columns:1fr;gap:22px}.fbrand{display:flex;gap:10px;align-items:center;margin-bottom:8px}
-  footer#contacts h4{color:#fff;font-size:14px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.05em;font-family:inherit;font-weight:700}
+  footer#contacts h4{color:#fff;font-size:14px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.05em;font-family:inherit;font-weight:700}
   footer#contacts .fbrand .lgnew{height:48px;width:auto}
-  footer#contacts ul{list-style:none;margin:0;padding:0}footer#contacts li{padding:4px 0;margin:0}
-  footer#contacts .legal{border-top:1px solid #2a3038;margin-top:24px;padding-top:16px;font-size:13px;color:#8a939d;display:flex;flex-wrap:wrap;gap:6px 14px}
+  footer#contacts ul{list-style:none;margin:0;padding:0}footer#contacts li{padding:3px 0;margin:0;color:#aeb6bf}
+  footer#contacts .legal{border-top:1px solid #2a3038;margin-top:20px;padding-top:14px;font-size:13px;color:#8a939d;display:flex;flex-wrap:wrap;gap:6px 14px}
   .fbrand .lgnew{width:auto;height:32px;display:block}
   .fgrid .fbrand+div{max-width:420px}
   .legal{align-items:baseline}.pay-logos{display:inline-flex;gap:6px;align-self:center}.pay-logos img{display:block}.legal .lg-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-left:auto}.legal .lg-links a{color:#8a939d}.legal .lg-links a:hover{color:#fff}
-  @media (max-width:599px){.fgrid{grid-template-columns:1fr 1fr;gap:22px 16px}.fgrid>div:first-child,.fgrid>div:nth-child(4){grid-column:1/-1}}
-  @media (min-width:600px) and (max-width:959px){.fgrid{grid-template-columns:1fr 1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
-  @media (min-width:960px){.fgrid{grid-template-columns:1.6fr 1fr 1fr 1.2fr}}
-  @media (max-width:959px){.legal .lg-links{margin-left:0;width:100%}footer{padding-bottom:84px}}
+  footer#contacts .legal a{color:#8a939d}footer#contacts .legal a:hover{color:#fff}
+  .fsoon{color:#e6ebef}.fsoon b{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#E8664A;color:#fff;font-size:11px;font-weight:600;line-height:1.5;vertical-align:1px}
+  @media (max-width:599px){.fsoon>span{white-space:normal!important}.fsoon b{white-space:nowrap}}
+  .legal .lg-left{white-space:nowrap}
+  @media (max-width:599px){.fgrid{grid-template-columns:1fr 1fr;gap:22px 16px}.fgrid>div:first-child{grid-column:1/-1}.legal .lg-left{white-space:normal}}
+  @media (min-width:600px) and (max-width:959px){.fgrid{grid-template-columns:repeat(4,1fr);gap:26px 20px}.fgrid>div:first-child{grid-column:1/-1}}
+  @media (min-width:960px){.fgrid{grid-template-columns:1.8fr .9fr 1.1fr 1fr 1.05fr;gap:26px}}
+  @media (min-width:1100px){footer#contacts .legal{gap:8px 16px;font-size:12.5px}.legal .lg-links{flex-wrap:wrap;gap:6px 14px;margin-left:auto}}
+  @media (max-width:1099px){.legal .lg-links{margin-left:0;width:100%}}
+  @media (max-width:959px){footer{padding-bottom:84px}}
   </style>
   <div class="wrap">
     <div class="fgrid">
       <div>
         <div class="fbrand"><img class="lgnew" src="/logo/logo-niz-dark.svg" width="169" height="48" alt="EsepDos"></div>
-        <div>EsepDos (ЕсепДос): финансовый директор на аутсорсе для малого и среднего бизнеса и для семей. Ваш финансист считает прибыль по точкам, платёжный календарь и прогноз денег, всё в одном личном кабинете.</div>
+        <div>Платформа учёта и финансов для бизнеса в РК: персональный финансист, платёжный календарь, документы и сервисы в одной экосистеме.</div>
       </div>
       <div>
         <h4>Услуги</h4>
@@ -291,9 +297,16 @@ main{padding-bottom:24px}
           <li><a href="/malyj-biznes.html">Малый бизнес</a></li>
           <li><a href="/srednij-biznes.html">Средний бизнес</a></li>
           <li><a href="/lichnye-finansy.html">Личные финансы</a></li>
-          <li><a href="/dokumenty.html">EsepDos Документы</a></li>
           <li><a href="/tseny.html">Цены</a></li>
-          <li><a href="/demo-vse.html">Демо</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Сервисы</h4>
+        <ul>
+          <li><a href="https://app.esepdos.kz/">Личный кабинет</a></li>
+          <li><a href="/demo-vse.html">Демо кабинета</a></li>
+          <li><a href="/dokumenty.html">EsepDos Документы</a></li>
+          <li><a href="/nalogi/">Налоги 2027</a></li>
         </ul>
       </div>
       <div>
@@ -301,10 +314,7 @@ main{padding-bottom:24px}
         <ul>
           <li><a href="/#how">Как работает</a></li>
           <li><a href="/o-nas.html">О нас</a></li>
-          <li><a href="/nalogi/">Налоги 2027</a></li>
-          <li><a href="/kalkulyatory.html">Калькуляторы</a></li>
           <li><a href="/#faq">Вопросы и ответы</a></li>
-          <li><a href="https://app.esepdos.kz/">Войти в личный кабинет</a></li>
         </ul>
       </div>
       <div>
@@ -320,9 +330,8 @@ main{padding-bottom:24px}
     </div>
     <div class="legal">
       <!-- Visa и Mastercard скрыты до подключения Freedom Pay (17.12.2026): <span class="pay-logos"><img src="/visa.svg" alt="Visa" width="50" height="21"> <img src="/mastercard.svg" alt="Mastercard" width="34" height="21"></span> -->
-      <span>© 2026 EsepDos</span>
-      <span>ИП Ахметова Арайлым, г. Алматы · <a href="/oferta.html#rekvizity">Реквизиты</a></span>
-      <span class="lg-links"><a href="/oferta.html">Публичная оферта</a><a href="/oplata.html">Оплата и возврат</a><a href="/privacy.html">Политика конфиденциальности</a><a href="/terms.html">Пользовательское соглашение</a><a href="/o-nas.html#privacy">Конфиденциальность и NDA</a></span>
+      <span class="lg-left">© 2026 EsepDos · ИП Арайлым, г. Алматы · <a href="/oferta.html#rekvizity">Реквизиты</a></span>
+      <span class="lg-links"><a href="/oferta.html">Публичная оферта</a><a href="/privacy.html">Политика конфиденциальности</a><a href="/terms.html">Пользовательское соглашение</a><a href="/o-nas.html#privacy">Конфиденциальность и NDA</a></span>
     </div>
   </div>
 </footer>
