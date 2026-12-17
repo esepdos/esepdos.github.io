@@ -419,6 +419,11 @@ section#finansist{padding:44px 0}
         <p class="wex">Пример работы: <a href="#otchet">как выглядит отчёт за месяц</a></p>
       </div>
     </div>
+    <div class="wrap" id="otzyvy" data-otzyvy-wrap data-hide-empty hidden style="margin-top:48px">
+      <h2 style="margin:0">Что говорят <em>клиенты</em></h2>
+      <div class="rv-list" data-otzyvy="3"></div>
+      <p class="rv-more"><a href="/otzyvy.html">Все отзывы →</a></p>
+    </div>
   </section>
 
   <section style="padding:64px 0">
@@ -598,5 +603,20 @@ section#finansist{padding:44px 0}
   if (location.hash === '#zayavka') window.__ldShow();
 })();
 </script>
+<style>
+  .rv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:18px;margin-top:22px}
+  .rv{margin:0;background:var(--card,#fff);border:1px solid var(--line,#E9E1D7);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+  .rv figcaption{display:flex;align-items:center;gap:12px}
+  .rv-av{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:#fff}
+  .rv-c0{background:#DC6144}.rv-c1{background:#2F6F8F}.rv-c2{background:#4E8A5C}.rv-c3{background:#8A5A9E}.rv-c4{background:#C08A2E}
+  .rv-who b{display:block;font-size:15px;color:var(--ink,#1B1B1F)}
+  .rv-who span{display:block;font-size:13.5px;color:var(--hint,#6A6460)}
+  .rv blockquote{margin:0;font-size:16px;line-height:1.6;color:var(--ink,#1B1B1F)}
+  .rv-dt{font-style:normal;font-size:13px;color:var(--hint,#6A6460);margin-top:auto}
+  .rv-empty{color:var(--hint,#6A6460)}
+  .rv-more{margin:18px 0 0}.rv-more a{color:#B8492F;font-weight:600;text-decoration:none}
+  html[data-theme=dark] .rv-more a{color:#F2A48F}
+</style>
+<script src="/otzyvy.js?v=3" defer></script>
 </body>
 </html>
