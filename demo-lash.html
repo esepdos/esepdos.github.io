@@ -134,7 +134,7 @@ h1,h2,h3{color:var(--ink)}html[data-theme=dark] h1,html[data-theme=dark] h2,html
   <div class="promo">✨ Это пример. Под ваш бизнес сделаем свою версию: ваши статьи, отчёты и нужные именно вам функции.</div>
   <div class="intro" id="intro">
     <div class="wow"><b>🔎 Находка этого месяца</b>Не пришли 6 клиенток: −72 000 тг за ноябрь. Ещё 4 клиенткам пора на коррекцию: напомните и верните выручку.</div>
-    <div class="ba"><div><b>Было</b>тетрадь, Excel, выписки в WhatsApp, прибыль «на глаз»</div><div><b>Стало</b>всё в одном приложении, прибыль и прогноз денег, финансист проверяет</div></div>
+    <div class="ba"><div><b>Было</b>тетрадь, Excel, выписки в WhatsApp, прибыль «на глаз»</div><div><b>Стало</b>всё в одном личном кабинете, прибыль и прогноз денег, финансист проверяет</div></div>
     <div class="tour"><div class="th"><span>Что посмотреть за 1 минуту</span><span id="tourN">0 из 3</span></div><ul><li data-i="0">Переключите «Мастер Асель»: что видит мастер</li><li data-i="1">Нажмите «+» и запишите клиентку</li><li data-i="2">Откройте «Деньги»: сколько осталось вам</li></ul></div>
     <div class="finq"><div class="av">А</div><div style="flex:1"><small>Вопрос от вашего финансиста Алии</small>Перевод 15 000 тг от 20.11: это материалы или оплата клиентки?</div><button id="finAns">Ответить</button></div>
     <button class="hide" id="introHide">Скрыть подсказки</button>
@@ -240,7 +240,7 @@ h1,h2,h3{color:var(--ink)}html[data-theme=dark] h1,html[data-theme=dark] h2,html
     const week = AP.filter(a => a.d >= new Date(2026, 10, 23) && a.d <= new Date(2026, 10, 29) && mine(a));
     const doneSum = list.filter(a => a.st === 'done').reduce((t, a) => t + a.price, 0);
     V.innerHTML = `
-      ${ROLE === 'own' && dayOff === 0 ? '<div class="note">Так выглядит журнал записей студии в приложении EsepDos. Переключите вверху «Мастер Асель»: мастер видит только свои записи. Нажмите на запись или «+».</div>' : ''}
+      ${ROLE === 'own' && dayOff === 0 ? '<div class="note">Так выглядит журнал записей студии в личном кабинете EsepDos. Переключите вверху «Мастер Асель»: мастер видит только свои записи. Нажмите на запись или «+».</div>' : ''}
       <div class="chips">
         <button class="chip" id="prev">‹</button>
         <button class="chip on" style="min-width:170px">${dayOff === 0 ? 'Сегодня, ' : ''}${dname(d)}</button>

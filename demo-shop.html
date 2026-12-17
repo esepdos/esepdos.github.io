@@ -832,14 +832,14 @@
     <h3>Первый шаг: финансовая диагностика за неделю</h3>
     <p style="margin:0 0 6px">Разбираю ваши выписки или 1С и показываю, где теряются деньги и сколько реально зарабатывает каждая точка. <b>50 000 ₸</b>, засчитываются во внедрение, если продолжаем.</p>
     <h3>Внедрение (разово)</h3>
-    <p style="margin:0 0 6px">Подключаем к боту и приложению, настраиваем статьи расходов, разбираем выписки или берём данные из вашей 1С, вносим кредиты и обязательные платежи, показываем, как всем пользоваться.</p>
+    <p style="margin:0 0 6px">Подключаем личный кабинет (и Telegram-бот, если удобно), настраиваем статьи расходов, разбираем выписки или берём данные из вашей 1С, вносим кредиты и обязательные платежи, показываем, как всем пользоваться.</p>
     <div style="background:color-mix(in srgb,var(--btn,#2ed3b5) 14%,transparent);border:1.5px solid var(--btn,#2ed3b5);border-radius:12px;padding:10px 12px;font-weight:700;font-size:15px;margin:10px 0;color:inherit">🎁 До 31 декабря: первый месяц сопровождения в подарок</div>
     <p style="margin:0 0 6px"><b>От 50 000 ₸.</b> Точную сумму называем до начала работы.</p>
     <h3>Сопровождение в месяц</h3>
-    <p style="margin:0 0 6px">Каждую неделю ваш финансист разбирает выписки и чеки, задаёт вопросы по непонятным платежам и обновляет приложение, а раз в месяц присылает отчёт: сколько пришло, куда ушли деньги, сколько осталось.</p>
-    <p style="margin:0 0 6px"><b>Зачем регулярно.</b> Мы все люди: через 1-2 недели легко забыть отправить чек боту или совсем забросить учёт. Каждую неделю финансист сверяет выписки, находит пропущенное, задаёт вопросы и держит вас на контроле. Так учёт не бросается, а привычка закрепляется. Для бизнеса ОПиУ и ДДС в Excel каждый месяц входят в стоимость. Бухгалтерия и сдача налоговых отчётов в стоимость не входят, их можно добавить отдельно.</p>
+    <p style="margin:0 0 6px">Каждую неделю ваш финансист разбирает выписки и чеки, задаёт вопросы по непонятным платежам и обновляет цифры в личном кабинете, а раз в месяц присылает отчёт: сколько пришло, куда ушли деньги, сколько осталось.</p>
+    <p style="margin:0 0 6px"><b>Зачем регулярно.</b> Мы все люди: через 1-2 недели легко забыть отправить чек или совсем забросить учёт. Каждую неделю финансист сверяет выписки, находит пропущенное, задаёт вопросы и держит вас на контроле. Так учёт не бросается, а привычка закрепляется. Для бизнеса ОПиУ и ДДС в Excel каждый месяц входят в стоимость. Бухгалтерия и сдача налоговых отчётов в стоимость не входят, их можно добавить отдельно.</p>
     <p style="margin:0 0 6px"><b>Бизнес: от 40 000 ₸ в месяц.</b> Личные финансы: 20 000 ₸ в месяц. Точная сумма зависит от оборота, её показывает калькулятор на сайте. <a href="/tseny.html#calc" target="_top">Рассчитать стоимость ›</a></p>
-    <p style="margin:6px 0 0">Созвоны: личные финансы и малый бизнес 1 раз в месяц до 1 часа, средний бизнес 2 раза в месяц до 1 часа. Дополнительные встречи и выезд в офис по договорённости. Оборот до 1 млн? Есть облегчённый тариф «Старт», стоимость рассчитаем на сайте. Доработки приложения под ваш бизнес обсуждаются отдельно.</p>
+    <p style="margin:6px 0 0">Созвоны: личные финансы и малый бизнес 1 раз в месяц до 1 часа, средний бизнес 2 раза в месяц до 1 часа. Дополнительные встречи и выезд в офис по договорённости. Оборот до 1 млн? Есть облегчённый тариф «Старт», стоимость рассчитаем на сайте. Доработки личного кабинета под ваш бизнес обсуждаются отдельно.</p>
     <h3>Дополнительно</h3>
     <table><tr><td>Бухгалтерия: налоговая отчётность и её сдача</td><td>по договорённости</td></tr><tr><td>Обучение вашей команды вести отчёты самостоятельно</td><td>по договорённости</td></tr><tr><td>Финансовая модель (прибыль, точка безубыточности, план на год)</td><td>по договорённости</td></tr></table>
     <p style="margin:10px 0 0">Позже доступ можно дать и вашему бухгалтеру, финансисту, управляющему или другим сотрудникам: каждый видит только своё. Обсуждается лично.</p></div>`;
@@ -847,13 +847,13 @@
   // Куда ведёт кнопка «Хочу такое же приложение» и фото для блока «Учёт ведёт живой финансист»
   const CONTACT = 'https://t.me/arailym_amerzhan';   // Telegram для заявок; когда клиентов станет много, отдельный бот
   const PHOTO = '';     // файл фото рядом с demo.html, например 'arailym.jpg'
-  const CTA_TEXT = 'Здравствуйте! Посмотрел(а) демо EsepDos, хочу подключить такое же приложение.';
+  const CTA_TEXT = 'Здравствуйте! Посмотрел(а) демо EsepDos, хочу подключить такой же личный кабинет.';
   const ctaUrl = () => CONTACT + (CONTACT.includes('?') ? '&' : '?') + 'text=' + encodeURIComponent(CTA_TEXT);
   const CTA_BTN = !CONTACT ? '' : `<a class="btn demo-cta" href="#" data-cta style="display:block;text-align:center;text-decoration:none;background:var(--btn,#2ed3b5);color:var(--accent-text,#0f2440);font-weight:700;font-size:17px;padding:15px 12px;border-radius:14px;box-shadow:0 4px 14px rgba(244,197,66,.25)">Рассчитать стоимость для моего бизнеса</a>`;
   // Карточка «Хотите так же…»: после «3 из 3» на месте списка и внизу примера
   const WA_URL = 'https://wa.me/77052747373?text=' + encodeURIComponent('Здравствуйте! Посмотрел(а) демо EsepDos, хочу так же для своего ' + (MODE === 'self' ? 'бюджета.' : 'бизнеса.'));
   const wantHTML = () => '<div style="font-weight:800;font-size:17px;margin-bottom:4px">' + (MODE === 'self' ? 'Хотите так же для себя?' : 'Хотите так же для своего бизнеса?') + '</div>' +
-    '<div style="font-size:14px;line-height:1.4;opacity:.85;margin-bottom:10px">Настроим приложение под вас, а финансист будет вести учёт каждую неделю.</div>' +
+    '<div style="font-size:14px;line-height:1.4;opacity:.85;margin-bottom:10px">Настроим личный кабинет под вас, а финансист будет вести учёт каждую неделю.</div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap"><a href="' + WA_URL + '" target="_blank" rel="noopener" style="flex:1;min-width:140px;text-align:center;text-decoration:none;background:#25d366;color:#fff;font-weight:700;padding:12px 10px;border-radius:12px">Написать нам</a>' +
     '<a href="#" data-cta style="flex:1;min-width:140px;text-align:center;text-decoration:none;background:var(--btn,#2ed3b5);color:var(--accent-text,#0f2440);font-weight:700;padding:12px 10px;border-radius:12px">Рассчитать стоимость</a></div>';
   document.addEventListener('click', e => { const a = e.target.closest('[data-cta]'); if (!a) return; e.preventDefault(); location.href = './#calc'; });
@@ -875,9 +875,9 @@
   function chooser() {
     const ov = document.createElement('div'); ov.className = 'demo-ov';
     ov.innerHTML = `<a href="./" class="demo-back">‹ О сервисе и цены</a>
-      <div><div style="font-size:24px;font-weight:800">EsepDos</div><div style="color:var(--hint,#9aa0a6);font-size:14px">приложение · демо</div></div>
+      <div><div style="font-size:24px;font-weight:800">EsepDos</div><div style="color:var(--hint,#9aa0a6);font-size:14px">личный кабинет · демо</div></div>
       <h1 style="font-size:24px;line-height:1.2;margin-top:6px">Выберите пример</h1>
-      <p>Так будет выглядеть ваше приложение. Внутри работают все кнопки, цифры и имена вымышленные, изменения не сохраняются.</p>
+      <p>Так будет выглядеть ваш личный кабинет. Внутри работают все кнопки, цифры и имена вымышленные, изменения не сохраняются.</p>
       <button class="demo-card demo-pick" data-m="biz"><b>Салон красоты Aru Beauty</b><span>Услуги: выручка за день, прибыль, мастера и их процент. Салон работает в Altegio, данные подтягиваются оттуда</span></button>
       <button class="demo-card demo-pick" data-m="shop"><b>Магазин детской одежды Nomad Kids</b><span>Торговля: магазин, Kaspi Магазин и опт, остатки и что заказать, наценка</span></button>
       <button class="demo-card demo-pick" data-m="self"><b>Личные финансы семьи</b><span>Куда уходят деньги, лимиты, кредиты, подушка и цели</span></button>
@@ -6299,7 +6299,7 @@ function finOpsHtml(d) {
     ${op.bot ? `<div class="fin-op-h" style="color:var(--gold)">${op.bot.app ? '✍️ В приложении' : '🤖 В боте'} ${esc(op.bot.date.slice(0, 5))} ${esc(op.bot.by)} написал(а): «${esc(op.bot.text)}»${op.bot.personal ? '. Это личный расход: выберите статью «Личное…».' : op.bot.cat && !op.cat && (x.catsOut || []).indexOf(op.bot.cat) >= 0 ? '. Статья из бота подставлена, проверьте и нажмите ✓.' : ''}</div>` : ''}
     ${op.ai ? (() => { const g = FIN.ops.aiGrp[aiIx[aiK(op)]], n = g ? g.ids.length : 1, first = g && g.ids[0] === op.id;
       return `<div class="fin-op-h" style="color:var(--gold)">🤖 ИИ подставил статью «${esc(op.ai.cat)}» (уверенность ${esc(op.ai.conf)}${op.ai.why ? ', ' + esc(op.ai.why) : ''}). Проверьте и нажмите ✓.${n > 1 && first ? ` <button class="chip on" onclick="finAiOkAll(${aiIx[aiK(op)]})">✓ Верно для всех таких (${n})</button>` : n > 1 ? ' <span class="muted">Таких ещё ' + (n - 1) + ', кнопка у первой.</span>' : ''}</div>`; })() : ''}
-    ${op.st === 'Предложена' ? '<div class="fin-op-h muted">Статью подставило правило. Проверьте и нажмите ✓.</div>' : ''}${(() => { const c = op.comment.split('; ').filter(p => !/^Вопрос клиенту /.test(p)).join('; '); return (c ? `<div class="fin-op-h muted">📌 ${esc(c)}</div>` : '') + (op.why ? `<div class="fin-op-h muted">📌 ${esc(op.why)}</div>` : ''); })()}${qLine(op)}</div>`).join('');
+    ${op.st === 'Предложена' ? (op.src ? `<div class="fin-op-h" style="color:var(--gold)">📌 Откуда статья: ${esc(op.src)}. Проверьте и нажмите ✓.</div>` : '<div class="fin-op-h muted">Статью подставило правило. Проверьте и нажмите ✓.</div>') : ''}${(() => { const c = op.comment.split('; ').filter(p => !/^Вопрос клиенту /.test(p)).join('; '); return (c ? `<div class="fin-op-h muted">📌 ${esc(c)}</div>` : '') + (op.why ? `<div class="fin-op-h muted">📌 ${esc(op.why)}</div>` : ''); })()}${qLine(op)}</div>`).join('');
   const dl = (id, l) => `<datalist id="${id}">${(l || []).map(k => `<option value="${esc(k)}">`).join('')}</datalist>`;
   const keys = x.ops.length ? `<div class="muted fin-keys">С клавиатуры: выберите статью (можно начать печатать её название), <kbd>Enter</kbd> сохранить и перейти к следующей, <kbd>Ctrl</kbd>+<kbd>↓</kbd> пропустить, <kbd>Ctrl</kbd>+<kbd>↑</kbd> назад.</div>` : '';
   const cov = covHtml(x.cover, o.month ? o.month.replace('-', '') + '01' : '', o.month ? o.month.replace('-', '') + '31' : '');   // v130 пропущенные выписки

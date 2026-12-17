@@ -133,7 +133,7 @@ h1,h2,h3{color:var(--ink)}html[data-theme=dark] h1,html[data-theme=dark] h2,html
   <div class="promo">✨ Это пример. Под ваш бизнес сделаем свою версию: ваши статьи, отчёты и нужные именно вам функции.</div>
   <div class="intro" id="intro">
     <div class="wow"><b>🔎 Находка этого месяца</b>7 учеников оплатили, но не получили доступ, и ещё 7 ждут доплату 144 650 тг. Без учёта такие люди теряются.</div>
-    <div class="ba"><div><b>Было</b>тетрадь, Excel, выписки в WhatsApp, прибыль «на глаз»</div><div><b>Стало</b>всё в одном приложении, прибыль и прогноз денег, финансист проверяет</div></div>
+    <div class="ba"><div><b>Было</b>тетрадь, Excel, выписки в WhatsApp, прибыль «на глаз»</div><div><b>Стало</b>всё в одном личном кабинете, прибыль и прогноз денег, финансист проверяет</div></div>
     <div class="tour"><div class="th"><span>Что посмотреть за 1 минуту</span><span id="tourN">0 из 3</span></div><ul><li data-i="0">Найдите ученика по квитанции: введите 49 900</li><li data-i="1">Откройте «Потоки»: прибыль каждого потока</li><li data-i="2">Откройте ученика и отметьте доступ</li></ul></div>
     <div class="finq"><div class="av">А</div><div style="flex:1"><small>Вопрос от вашего финансиста Алии</small>Возврат 29 900 тг от 12.10: ученик ушёл с потока 6?</div><button id="finAns">Ответить</button></div>
     <button class="hide" id="introHide">Скрыть подсказки</button>
@@ -227,7 +227,7 @@ h1,h2,h3{color:var(--ink)}html[data-theme=dark] h1,html[data-theme=dark] h2,html
     const noacc = S.filter(x => !x.refund && x.paid >= x.price && !x.access);
     const all = STREAMS.map(streamMoney);
     V.innerHTML = `
-      <div class="note">Так выглядит учёт онлайн-курса в приложении EsepDos. Нажимайте всё: ученики, потоки, поиск по квитанции. Имена, номера и суммы вымышленные.</div>
+      <div class="note">Так выглядит учёт онлайн-курса в личном кабинете EsepDos. Нажимайте всё: ученики, потоки, поиск по квитанции. Имена, номера и суммы вымышленные.</div>
       <div class="tiles">
         <div class="tile hl"><div class="l">Поток 7, прибыль</div><div class="v">${tg(m.profit)}</div><div class="n">из ${tg(m.rev)} оплат</div></div>
         <div class="tile"><div class="l">Учеников в потоке 7</div><div class="v">${m.a.length}</div><div class="n">план ${cur.plan}</div></div>
