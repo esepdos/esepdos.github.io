@@ -107,7 +107,7 @@
     var ok=false,err='';
     try{var r=await fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});var j=await r.json().catch(function(){return{}});ok=!!j.ok;err=j.error||''}catch(x){}
     if(ok){f.style.display='none';document.getElementById('r-done').style.display='block';try{ym(114790636,'reachGoal','review')}catch(x){}}
-    else{msg.textContent=err||'Не получилось отправить. Попробуйте ещё раз или напишите нам в WhatsApp +7 705 274 73 73';btn.disabled=false;btn.textContent='Отправить отзыв'}
+    else{msg.textContent=err||'Не получилось отправить. Попробуйте ещё раз или напишите нам в WhatsApp +7 701 528 93 93';btn.disabled=false;btn.textContent='Отправить отзыв'}
   });
 })();
 </script>

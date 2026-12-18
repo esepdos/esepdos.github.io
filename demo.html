@@ -851,7 +851,7 @@
   const ctaUrl = () => CONTACT + (CONTACT.includes('?') ? '&' : '?') + 'text=' + encodeURIComponent(CTA_TEXT);
   const CTA_BTN = !CONTACT ? '' : `<a class="btn demo-cta" href="#" data-cta style="display:block;text-align:center;text-decoration:none;background:var(--btn,#2ed3b5);color:var(--accent-text,#0f2440);font-weight:700;font-size:17px;padding:15px 12px;border-radius:14px;box-shadow:0 4px 14px rgba(244,197,66,.25)">Рассчитать стоимость для моего бизнеса</a>`;
   // Карточка «Хотите так же…»: после «3 из 3» на месте списка и внизу примера
-  const WA_URL = 'https://wa.me/77052747373?text=' + encodeURIComponent('Здравствуйте! Посмотрел(а) демо EsepDos, хочу так же для своего ' + (MODE === 'self' ? 'бюджета.' : 'бизнеса.'));
+  const WA_URL = 'https://wa.me/77015289393?text=' + encodeURIComponent('Здравствуйте! Посмотрел(а) демо EsepDos, хочу так же для своего ' + (MODE === 'self' ? 'бюджета.' : 'бизнеса.'));
   const wantHTML = () => '<div style="font-weight:800;font-size:17px;margin-bottom:4px">' + (MODE === 'self' ? 'Хотите так же для себя?' : 'Хотите так же для своего бизнеса?') + '</div>' +
     '<div style="font-size:14px;line-height:1.4;opacity:.85;margin-bottom:10px">Настроим личный кабинет под вас, а финансист будет вести учёт каждую неделю.</div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap"><a href="' + WA_URL + '" target="_blank" rel="noopener" style="flex:1;min-width:140px;text-align:center;text-decoration:none;background:#25d366;color:#fff;font-weight:700;padding:12px 10px;border-radius:12px">Написать нам</a>' +
@@ -1260,7 +1260,7 @@ function showBlocked() {
 }
 function showPaused() {
   $nav.hidden = true;
-  const wa = 'https://wa.me/77052747373?text=' + encodeURIComponent('Здравствуйте! Пишу по приложению.');
+  const wa = 'https://wa.me/77015289393?text=' + encodeURIComponent('Здравствуйте! Пишу по приложению.');
   $app.innerHTML = `<div class="card center"><div style="font-size:42px">🛠</div><h1>Технические работы</h1><p>Мы обновляем приложение, скоро откроем.</p><p>Если что-то срочное, напишите финансисту.</p><p><a class="btn" href="${wa}" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700">Написать в WhatsApp</a></p></div>`;
 }
 function showNoAccess(j) {

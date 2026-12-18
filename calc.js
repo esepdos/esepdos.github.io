@@ -4,7 +4,7 @@
 (function () {
   const M = document.getElementById('calcModal'), B = document.getElementById('cmBody'), BAR = document.getElementById('cmBar'), ST = document.getElementById('cmStep'), BACK = document.getElementById('cmBack');
   if (!M || !B) return;
-  const WA = 'https://wa.me/77052747373';
+  const WA = 'https://wa.me/77015289393';
   const css = document.createElement('style');
   css.textContent = '.cm-opts button span{display:block;font-size:13px;color:var(--hint,#5b6470);margin-top:2px}' +
     '.cm-opts button.on{border-color:var(--teal);background:#e8f6f4}.cm-opts button.on span{color:var(--teal)}' +
