@@ -1090,14 +1090,17 @@ function impFull() { try { return !!(ME && ME.user && ME.user.admin && !VIEW_AS 
 function impBar() {
   let bar = document.getElementById('viewAsBar');
   const full = impFull();
-  if (!VIEW_AS && !full) { if (bar) bar.remove(); document.body.style.paddingTop = ''; return; }
+  if (!VIEW_AS && !full) { if (bar) bar.remove(); document.body.style.paddingTop = ''; $nav.style.top = ''; return; }
   if (!bar) { bar = document.createElement('div'); bar.id = 'viewAsBar'; document.body.insertBefore(bar, document.body.firstChild); }
   const cn = full ? ((ME.clients || []).find(c => c.code === CLIENT) || {}).name || (ME.client && ME.client.name) || CLIENT : '';
   bar.innerHTML = (VIEW_AS
     ? `<div style="min-width:0;flex:1"><div>Вы вошли как: <b>${esc(VIEW_AS.name)}</b></div><div style="font-size:13px;opacity:.8">${esc(VIEW_AS.role)}, ${esc(VIEW_AS.clientName)} · ${VIEW_AS.role === 'собственник' ? 'можно менять' : 'только просмотр'}</div></div>`
     : `<div style="min-width:0;flex:1"><div>Приложение клиента: <b>${esc(cn)}</b></div><div style="font-size:13px;opacity:.8">вы, полный доступ</div></div>`)
     + '<button class="imp-x" onclick="impExit()">✕ Выйти</button>';
-  document.body.style.paddingTop = bar.offsetHeight + 'px';   // полоса закреплена сверху, страница начинается под ней
+  // v248 на компьютере меню вверху: ставим его под полосу, иначе полоса закрывала меню и «+»
+  const wide = matchMedia('(min-width: 1000px)').matches, bh = bar.offsetHeight;
+  $nav.style.top = wide ? bh + 'px' : '';
+  document.body.style.paddingTop = (bh + (wide && !$nav.hidden ? $nav.offsetHeight : 0)) + 'px';   // полоса закреплена сверху, страница начинается под ней
 }
 function impExit() {
   try { sessionStorage.removeItem('esepdosFull'); } catch (e) { /* не критично */ }
@@ -4467,7 +4470,7 @@ function dpPay(s) { const t = s.toLowerCase(); return /нал/.test(t) ? 'Нал
 function dpParse(text) {
   const now = new Date(), days = []; let d = null, sec = '';
   const iso = (dd, mm, yy) => { let y = yy ? (String(yy).length === 2 ? 2000 + +yy : +yy) : now.getFullYear(); if (!yy && +mm > now.getMonth() + 1) y--; return y + '-' + String(mm).padStart(2, '0') + '-' + String(dd).padStart(2, '0'); };
-  const day = () => { if (!d) { d = { date: '', start: null, inc: {}, end: null, exps: [], takes: [], bad: [] }; days.push(d); } return d; };
+  const day = () => { if (!d) { d = { date: '', start: null, inc: {}, end: null, exps: [], takes: [], puts: [], bad: [] }; days.push(d); } return d; };
   String(text || '').replace(/\r/g, '').split('\n').map(l => l.replace(/[ёЁ]/g, 'е').replace(/\s+/g, ' ').trim()).filter(Boolean).forEach(l0 => {
     const dm = l0.match(/^(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?\.?$/);
     if (dm) { d = null; sec = ''; day().date = iso(dm[1], dm[2], dm[3]); return; }
@@ -4477,19 +4480,36 @@ function dpParse(text) {
     if (/^приход/.test(lo)) { sec = 'inc'; if (dpNum(l0) === null) return; }
     let l = l0;
     if (/^расход/.test(lo)) { sec = 'exp'; l = l0.replace(/^расходы?\s*:?\s*/i, ''); if (!l) return; }
-    const v = dpNum(l), ll = l.toLowerCase();
-    if (/^итог/.test(ll)) { x.inc.total = v; return; }
-    if (sec === 'inc' && /^(каспи|kaspi|нал|халык|halyk|qr)/.test(ll)) {
-      if (v === null) { x.bad.push(l0); return; }
-      const k = /^нал/.test(ll) ? 'cash' : /^(халык|halyk)/.test(ll) ? 'halyk' : 'kaspi'; x.inc[k] = (x.inc[k] || 0) + v; return;
-    }
-    if (v === null || !(v > 0)) { x.bad.push(l0); return; }
-    const what = l.replace(/(\d)[\s ](?=\d{3}\b)/g, '$1').replace(/\d+(?:[.,]\d{1,2})?\s*(тг|тенге|т)?\.?/gi, ' ').replace(/(^|\s)(нал[а-я]*|каспи|kaspi|халык|halyk|qr)\.?(?=\s|$)/gi, ' ').replace(/[:\-–]+/g, ' ').replace(/\s+/g, ' ').trim();
-    if (/забрал/i.test(l)) { x.takes.push({ who: what.replace(/забрала?/i, '').trim(), sum: v }); return; }
-    if (sec !== 'exp' && !dpPay(l)) { x.bad.push(l0); return; }
-    if (!what) { x.bad.push(l0); return; }
-    x.exps.push({ what: what.charAt(0).toUpperCase() + what.slice(1), sum: v, pay: dpPay(l) || '' });
+    // v249 «Зарплата 76000 нал + 785 каспи»: одна строка, несколько оплат; у части без названия название первой части
+    // v250 «… итого 76785» в конце строки: убрать и сверить с суммой частей; если хоть одна часть непонятна, на правку вся строка
+    let tot = null; const tm = /^итог/i.test(l) ? null : l.match(/[\s,;(]*итого\s*:?\s*([\d\s ]+)\s*(тг|тенге)?[\s.)]*$/i);
+    if (tm) { tot = dpNum(tm[1]); l = l.slice(0, tm.index).replace(/[\s,;(]+$/, ''); }
+    const parts = l.split(/\s*\+\s*/), s0 = { e: x.exps.length, p: x.puts.length, t: x.takes.length, b: x.bad.length, inc: JSON.stringify(x.inc) };
+    if (parts.length > 1 && parts.every(p => dpNum(p) !== null)) { const nm = parts[0].match(/^\D*/)[0].trim(); parts.forEach(p => dpLine(x, l0, /^\d/.test(p) && nm ? nm + ' ' + p : p)); }
+    else dpLine(x, l0, l);
+    const got = x.exps.slice(s0.e).concat(x.puts.slice(s0.p), x.takes.slice(s0.t)).reduce((s, e) => s + e.sum, 0);
+    const why = x.bad.length > s0.b ? x.bad[s0.b].why : tot !== null && tot !== got ? 'части дают ' + got + ', а итого ' + tot + ': проверьте суммы' : null;
+    if (why !== null) { x.exps.length = s0.e; x.puts.length = s0.p; x.takes.length = s0.t; x.inc = JSON.parse(s0.inc); x.bad.length = s0.b; x.bad.push({ l: l0, why: why }); }
   });
+  function dpLine(x, l0, l) {
+    const v = dpNum(l), ll = l.toLowerCase(), bad = why => { x.bad.push({ l: l0, why: why || '' }); };
+    if (/^итог/.test(ll)) { x.inc.total = v; return; }
+    // v249 несколько сумм в строке без «+»: не угадываем, просим переписать
+    if ((l.replace(/(\d)[\s ]\d{3}\b/g, m => m.replace(/\D/g, '')).match(/\d+/g) || []).filter(n => +n >= 100).length > 1) return bad('несколько сумм в одной строке: напишите через «+» или на двух строках');
+    if (sec === 'inc' && /^(каспи|kaspi|нал|халык|halyk|народ|qr)/.test(ll)) {   // v248 «Народный» это Halyk
+      if (v === null) return bad();
+      const k = /^нал/.test(ll) ? 'cash' : /^(халык|halyk|народ)/.test(ll) ? 'halyk' : 'kaspi'; x.inc[k] = (x.inc[k] || 0) + v; return;
+    }
+    if (v === null || !(v > 0)) return bad('нет суммы');
+    const what = l.replace(/(\d)[\s ](?=\d{3}\b)/g, '$1').replace(/\d+(?:[.,]\d{1,2})?\s*(тг|тенге|т)?\.?/gi, ' ').replace(/(^|\s)(нал[а-я]*|каспи|kaspi|халык|halyk|народ[а-я]*|qr)\.?(?=\s|$)/gi, ' ').replace(/[:\-–()]+/g, ' ').replace(/\s+/g, ' ').trim();
+    // v248 чаевые и размен: лишние наличные в кассе, «Внесли в кассу», не расход
+    // v250 «добавила», «положила», «сняла с Халыка (Каспи, карты, счёта)»: тоже внесли в кассу
+    if (/^(чаев|внесл|внесен|размен)/i.test(ll) || /(^|\s)(добавил|положил)/i.test(ll) || /(^|\s)снял[аи]?\s+(с|со)\s+(халык|halyk|народ|каспи|kaspi|карт|банк|сч[её]т)/i.test(ll)) { x.puts.push({ who: /^чаев/i.test(ll) ? 'Чаевые' : what, sum: v }); return; }
+    if (/забрал/i.test(l)) { x.takes.push({ who: what.replace(/забрала?/i, '').trim(), sum: v }); return; }
+    if (sec !== 'exp' && !dpPay(l)) return bad('не видно, расход это или приход');
+    if (!what) return bad('не написано, на что расход');
+    x.exps.push({ what: what.charAt(0).toUpperCase() + what.slice(1), sum: v, pay: dpPay(l) || '' });
+  }
   return days.filter(x => x.date || x.exps.length || x.end !== null);
 }
 // подбор оплат на сумму (какие безналичные оплаты пришли на Kaspi): все варианты до двух, чтобы понять, однозначно ли
@@ -4510,25 +4530,30 @@ function dpOpen() {
 Каспи 20000
 Нал 30000
 Халык 15000
-На конец дня наличными 68000
+На конец дня наличными 53000
 Расходы:
 Вода 2000 нал
 Такси 3000 каспи
-Собственник забрала 10000 нал</div>
-    <div class="muted" style="font-size:12px;margin:-4px 0 8px">На начало и на конец дня пишите, сколько наличных в кассе. В каждом расходе: на что, сумма и чем платили (нал, каспи, халык). Кто забрал деньги из кассы, пишите «забрала».</div>
+Зарплата 20000 нал + 500 каспи
+Собственник забрала 10000 нал
+Внесла 5000</div>
+    <div class="muted" style="font-size:12px;margin:-4px 0 8px">На начало и на конец дня пишите, сколько наличных в кассе. В строке одна сумма: на что, сумма и чем платили (нал, каспи, халык). Если платили частями, через «+». Кто забрал деньги из кассы, пишите «забрала», кто положил, «внесла».</div>
     <div class="card"><textarea id="dpT" rows="12" style="width:100%;resize:vertical;font-size:15px" placeholder="вставьте текст сюда">${esc(DP.text)}</textarea>
       <label style="display:block;text-align:center;cursor:pointer;padding:10px;border-radius:12px;border:1.5px dashed var(--line);font-weight:600;margin-top:8px">📷 Фото страницы (необязательно)<input id="dpF" type="file" accept="image/*" capture="environment" hidden></label>
       <div id="dpFt" class="muted" style="font-size:12px;margin-top:4px"></div>
       <button class="btn" id="dpGo" style="margin-top:8px">Разобрать</button></div>`;
   const $ = id => document.getElementById(id);
   $('dpF').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { DP.files = [await prepareFile(f)]; $('dpFt').textContent = 'Фото прикреплено, сохранится к первому расходу.'; } catch (x) { toast(x.message); } e.target.value = ''; };
-  $('dpGo').onclick = () => { DP.text = $('dpT').value; const days = dpParse(DP.text);
+  $('dpGo').onclick = () => { DP.text = $('dpT').value; dpStart(); };
+}
+function dpStart() {   // v249 разобрать DP.text (с первого экрана или после правки строк на экране проверки)
+    const days = dpParse(DP.text);
     if (!days.length) return toast('Не нашёл ни одного дня. Начните с даты, например 10.12');
     const now = ymd(new Date()), lim = ymd(new Date(Date.now() - 2 * 864e5));
     for (const x of days) { if (!x.date) x.date = DCDAY || now;
       if (x.date > now) return toast('Дата ' + x.date.slice(8) + '.' + x.date.slice(5, 7) + ' ещё не наступила');
       if (x.date < lim && !ME.user.admin) return toast('День ' + x.date.slice(8) + '.' + x.date.slice(5, 7) + ' старше двух дней: его вносит финансист'); }
-    days.sort((a, b) => a.date.localeCompare(b.date)); DP.days = days; dpLoad(); };
+    days.sort((a, b) => a.date.localeCompare(b.date)); DP.days = days; dpLoad();
 }
 async function dpLoad() {
   $app.innerHTML = `<h1>Отчёт дня текстом</h1><div class="card muted">Сверяю с Altegio и кассой…</div>`;
@@ -4547,8 +4572,9 @@ function dpCalc() {
     const have = c.todayDocs || [];
     x.exps.forEach(e => { e.dup = have.some(h => Math.round(h.sum) === e.sum && (!e.pay || h.payment === (PAY_ACC.find(p => p[0] === e.pay) || [])[1])); });
     x.takes.forEach(t => { t.dup = (c.taken || []).some(h => Math.round(h.sum) === t.sum); });
+    x.puts.forEach(t => { t.dup = (c.putIn || []).some(h => Math.round(h.sum) === t.sum); });
     x.appStart = k ? prevEnd : c.first || !c.last ? null : c.last.sum;   // следующий день начнётся с конца предыдущего из текста
-    const newOut = x.exps.filter(e => !e.dup && e.pay === 'Наличные').reduce((s, e) => s + e.sum, 0) + x.takes.filter(t => !t.dup).reduce((s, t) => s + t.sum, 0);
+    const newOut = x.exps.filter(e => !e.dup && e.pay === 'Наличные').reduce((s, e) => s + e.sum, 0) + x.takes.filter(t => !t.dup).reduce((s, t) => s + t.sum, 0) - x.puts.filter(t => !t.dup).reduce((s, t) => s + t.sum, 0);
     // первый день: «должно быть» считает сервер (с прошлого пересчёта); следующий: от конца предыдущего по тетради + нал Altegio − что уже есть за этот день
     const dayOut = (c.todayDocs || []).filter(d => d.payment === 'Наличные').reduce((s, d) => s + d.sum, 0) + (c.taken || []).filter(t => t.date === x.date).reduce((s, t) => s + t.sum, 0);
     const rangeOut = (c.expenses || []).reduce((s, e) => s + e.sum, 0) + (c.taken || []).reduce((s, e) => s + e.sum, 0) + (c.gave || []).reduce((s, e) => s + e.sum, 0) - (c.putIn || []).reduce((s, e) => s + e.sum, 0);
@@ -4586,17 +4612,23 @@ function dpDraw() {
       ${x.pickK ? `<div style="font-size:13px;margin:4px 0">Какие оплаты пришли на Каспи (нужно ${tg0(x.pickK)}, выбрано ${tg0(x.un.filter(p => x.sel[p.tx]).reduce((s, p) => s + p.sum, 0))}${x.pickBad ? '' : ' ✓'}):</div><div class="chips" style="margin:0 0 4px;flex-wrap:wrap">${x.un.map(p => `<button class="chip ${x.sel[p.tx] ? 'on' : ''}" style="padding:2px 8px;font-size:12px" data-sk="${k}" data-tx="${esc(p.tx)}">${esc(String(p._c || '').split(' ')[0])} ${tg0(p.sum)}</button>`).join('')}</div><div class="muted" style="font-size:12px">Остальные отмечу Halyk.</div>` : ''}
       ${x.marks.length ? `<div class="muted" style="font-size:13px">Отмечу безнал: ${DP.kacc} ${x.marks.filter(m => m.acc !== 'Halyk').length} опл., Halyk ${x.marks.filter(m => m.acc === 'Halyk').length} опл.</div>` : ''}${x.markNote ? `<div class="check-bad" style="font-size:13px">${esc(x.markNote)}</div>` : ''}
       <div style="margin-top:8px"><b>Расходы</b></div>${x.exps.length ? x.exps.map((e, i) => `<div style="margin:4px 0"><div class="kv"><span>${esc(e.what)}${e.dup ? ' <span class="muted">· уже внесён, пропущу</span>' : ''}</span><b>${tg0(e.sum)}</b></div>${e.dup ? '' : `<div class="chips" style="margin:0;flex-wrap:wrap">${PA.map(a => `<button class="chip ${e.pay === a ? 'on' : ''}" style="padding:2px 8px;font-size:12px" data-e="${k}:${i}" data-a="${a}">${a === 'Наличные' ? '💵 нал' : esc(a)}</button>`).join('')}${e.pay ? '' : '<span class="check-bad" style="font-size:12px;align-self:center">чем платили?</span>'}</div>`}</div>`).join('') : '<div class="muted">нет</div>'}
+      ${x.puts.map(t => `<div class="kv"><span>Внесли в кассу: ${esc(t.who)}${t.dup ? ' <span class="muted">· уже внесено</span>' : ''}</span><b>+${tg0(t.sum)}</b></div>`).join('')}
       ${x.takes.map(t => `<div class="kv"><span>Забрал собственник${t.who ? ': ' + esc(t.who) : ''}${t.dup ? ' <span class="muted">· уже внесено</span>' : ''}</span><b>${tg0(t.sum)}</b></div>`).join('')}
       ${x.have.n || x.have.take ? `<div class="muted" style="font-size:12px;margin-top:4px">Уже было в приложении за ${dm(x.date)}: ${x.have.n ? 'расходов ' + x.have.n + ' на ' + tg0(x.have.sum) : ''}${x.have.n && x.have.take ? ', ' : ''}${x.have.take ? 'забрал собственник ' + tg0(x.have.take) : ''}. Они тоже учтены.</div>` : ''}
       <div class="kv" style="margin-top:6px"><span>Должно быть в кассе</span><b>${x.should === null ? '?' : tg0(x.should)}</b></div>
       <div class="kv"><span>На конец по тетради</span><b>${x.end === null ? '<span class="check-bad">нет строки «На конец дня»</span>' : tg0(x.end)}${x.end !== null && x.should !== null ? (Math.round(x.end) === Math.round(x.should) ? ' <span style="color:var(--green,#16a34a)">✓</span>' : ` <span class="check-bad">${x.end > x.should ? 'лишние' : 'не хватает'} ${tg0(Math.abs(x.end - x.should))}</span>`) : ''}</b></div>
-      ${x.bad.length ? `<div class="check-bad" style="margin-top:6px;font-size:13px">Не понял строки, поправьте текст:<br>${x.bad.map(esc).join('<br>')}</div>` : ''}</div>`;
+      ${x.bad.length ? `<div class="check-bad" style="margin-top:8px;font-size:13px">Не понял строки, поправьте прямо здесь (одна сумма в строке или через «+»):</div>${x.bad.map(b => `<div style="margin:4px 0">${b.why ? `<div class="muted" style="font-size:12px">${esc(b.why)}</div>` : ''}<textarea class="dpFix" data-l="${esc(b.l)}" rows="2" style="width:100%;resize:vertical;font-size:15px">${esc(b.l)}</textarea></div>`).join('')}<button class="btn sec" data-refix style="margin-top:4px">Разобрать заново</button>` : ''}</div>`;
   });
   h += `<button class="btn" id="dpRun" ${bad ? 'disabled' : ''}>✅ Внести и закрыть ${DP.days.length > 1 ? DP.days.length + ' дня' : 'смену'}</button>${bad ? '<div class="muted" style="font-size:13px;margin-top:4px">Сначала поправьте то, что отмечено красным.</div>' : ''}<div id="dpRes" style="margin-top:8px"></div>`;
   $app.innerHTML = h;
   document.getElementById('dpK').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { DP.kacc = b.dataset.k; dpDraw(); } };
   $app.querySelectorAll('[data-sk]').forEach(b => b.onclick = () => { const x = DP.days[+b.dataset.sk]; x.sel[b.dataset.tx] = !x.sel[b.dataset.tx]; dpDraw(); });
   $app.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { const [k, i] = b.dataset.e.split(':'); DP.days[+k].exps[+i].pay = b.dataset.a; dpDraw(); });
+  // v249 правка непонятых строк на месте: заменить их в тексте и разобрать заново
+  $app.querySelectorAll('[data-refix]').forEach(b => b.onclick = () => {
+    const norm = s => s.replace(/[ёЁ]/g, 'е').replace(/\s+/g, ' ').trim(), L = String(DP.text || '').replace(/\r/g, '').split('\n'), used = {};
+    $app.querySelectorAll('.dpFix').forEach(t => { const i = L.findIndex((s, j) => !used[j] && norm(s) === t.dataset.l); if (i >= 0) { used[i] = 1; L[i] = t.value.trim(); } });
+    DP.text = L.join('\n'); dpStart(); });
   const run = document.getElementById('dpRun'); if (run) run.onclick = dpRun;
 }
 async function dpRun() {
@@ -4609,6 +4641,7 @@ async function dpRun() {
         await api('manual', { amount: e.sum, description: e.what + ' (' + e.pay + ')', payment: PAY_ACC.find(p => p[0] === e.pay)[1], date: dd, category: '', counterparty: '', files: files }); files = [];
         e.dup = true; log(`${dm}: расход ${esc(e.what)} ${tg0(e.sum)} ✓`); }
       for (const t of x.takes.filter(t => !t.dup)) { await api('cashSave', { kind: 'take', sum: t.sum, note: t.who, date: x.date }); t.dup = true; log(`${dm}: забрал собственник ${tg0(t.sum)} ✓`); }
+      for (const t of x.puts.filter(t => !t.dup)) { await api('cashSave', { kind: 'put', sum: t.sum, note: t.who, date: x.date }); t.dup = true; log(`${dm}: внесли в кассу ${esc(t.who)} ${tg0(t.sum)} ✓`); }
       for (const m of x.marks) await api('bankAcc', { date: x.date, tx: m.p.tx, acc: m.acc, sum: m.p.sum, who: m.p._c || '' });
       if (x.marks.length) log(`${dm}: безнал отмечен ✓`); x.marks = [];
       const r = await api('dayClose', { cash: String(x.end), facts: [], kgold: '', note: 'по отчёту из тетради', date: x.date });
@@ -5417,9 +5450,84 @@ async function invReconRun(pdf) {
   INVC.rb = bin; INVC.rf = (document.getElementById('rcF') || {}).value || ''; INVC.rt = (document.getElementById('rcT') || {}).value || '';   // Документы 06.12.2026: после «Посчитать» выбор не сбрасывается
   try { const r = await api('invRecon', { bin, from, to, pdf: !!pdf }); if (pdf) b64save(r, 'application/pdf'); else { INVC.rc = r; drawInvoices(); } } catch (e) { toast(e.message); }
 }
+// v258 (решение Арайлым 18.12.2026): настройки клиента Документов, только руководителю EsepDos
+async function invCfgOpen() {
+  loading('Загружаю настройки…'); let j;
+  try { j = await api('docsCfgGet'); } catch (e) { toast(e.message); return drawInvoices(); }
+  const f = (it, gi, ii) => { const id = 'cf' + gi + '_' + ii;
+    if (it.yn) return `<label class="row" style="padding:6px 0"><span>${esc(it.key)}</span><select id="${id}" data-k="${esc(it.key)}" data-o="${esc(it.value)}" style="width:auto"><option value=""${/^да$/i.test(it.value) || /^нет$/i.test(it.value) ? '' : ' selected'}>не задано</option><option value="да"${/^да$/i.test(it.value) ? ' selected' : ''}>да</option><option value="нет"${/^нет$/i.test(it.value) ? ' selected' : ''}>нет</option></select></label>`;
+    return `<div style="padding:4px 0"><div class="muted" style="font-size:12.5px">${esc(it.key)}</div><input id="${id}" data-k="${esc(it.key)}" data-o="${esc(it.value)}" value="${esc(it.value)}" style="width:100%"></div>`; };
+  $app.innerHTML = `<button class="chip" onclick="drawInvoices()">‹ Назад</button><h1>Настройки: ${esc(j.client)}</h1>
+    <div class="muted" style="font-size:13px;margin-bottom:8px">Видите только вы. Меняйте и нажмите «Сохранить». Каждое изменение записывается в журнал. Номера документов не уменьшайте: номера повторятся.</div>` +
+    j.groups.map((g, gi) => `<h2>${esc(g.name)}</h2><div class="card">${g.items.map((it, ii) => f(it, gi, ii)).join('')}</div>`).join('') +
+    `<div class="chips" style="margin:10px 0"><button class="chip on" onclick="invCfgSave()">Сохранить</button><button class="chip" onclick="drawInvoices()">Отмена</button></div>` +
+    (j.log.length ? `<h2>Последние изменения</h2><div class="card">${j.log.map(r => `<div style="padding:3px 0;font-size:13px">${esc(r[0])} · ${esc(r[1])}: <b>${esc(r[2])}</b> «${esc(r[3])}» → «${esc(r[4])}»</div>`).join('')}</div>` : '');
+  window.scrollTo(0, 0);
+}
+async function invCfgSave() {
+  const ch = {}; let down = '';
+  document.querySelectorAll('[data-k]').forEach(el => { const v = el.value.trim(); if (v !== el.dataset.o) { ch[el.dataset.k] = v; if (/^Последний номер/.test(el.dataset.k) && Number(v) < Number(el.dataset.o)) down = el.dataset.k; } });
+  if (!Object.keys(ch).length) return toast('Ничего не изменилось');
+  if (down && !confirm('«' + down + '» меньше прежнего: номера документов могут повториться. Сохранить?')) return;
+  try { const r = await api('docsCfgSet', { changes: ch }); toast('Сохранено: ' + r.saved); INVC.data = null; renderInvoices(); } catch (e) { toast(e.message); }
+}
+// v259 (макет кабинета Документов, выбор Арайлым «Список и ЭАВР» 18.12.2026): документы по месяцам, поиск, покупатель, «Показать ещё»,
+// метка ЭАВР по статусу, фильтры и счётчики «Что требует внимания», короткие ИП и ТОО
+function invShort(n) { return String(n || '').replace(/Индивидуальный предприниматель/gi, 'ИП').replace(/Товарищество с ограниченной ответственностью/gi, 'ТОО').replace(/Акционерное общество/gi, 'АО').replace(/\s+/g, ' ').trim(); }
+function invEavrHas(r) { return r.kind === 'Счёт' || r.kind === 'АВР'; }
+function invEavrSt(r) { const t = String(r.eavr || '').toLowerCase().replace(/ё/g, 'е').trim();   // v261 статус по первому слову после номера
+  if (!t) return 'none'; const w = (t.replace(/^№\s*\S+\s*/, '').match(/^[а-яa-z]+/) || [''])[0];
+  if (/^(отклон|отозван|аннулир)/.test(w)) return 'bad'; if (/^подтвержд/.test(w)) return 'ok'; if (/^бумажн/.test(w)) return 'paper'; return 'wait'; }
+function invEavrOn(j) { return !!(j.monthly || (j.rows || []).some(r => r.eavr)); }
+function invEavrMark(r) { const st = invEavrSt(r), no = (String(r.eavr).match(/№\s*(\S+)/) || [])[1];
+  const L = { none: ['b-wait', 'без ЭАВР'], wait: ['b-wait', 'ЭАВР ждёт покупателя'], ok: ['b-ok', 'ЭАВР подтверждён'], bad: ['b-bad', 'ЭАВР отклонён'], paper: ['', 'акт бумажный'] }[st];
+  const sty = st === 'bad' ? 'background:var(--bad);color:#fff;' : st === 'paper' ? 'background:var(--field);color:var(--muted,#888);' : '';
+  return `<span class="badge ${L[0]}" style="margin-right:4px;${sty}" title="${esc(r.eavr)}">${L[1]}${no && st !== 'none' ? ' №' + esc(no) : ''}</span>`; }
+function invPass(r, f) {
+  if (f === 'all') return true; if (f === 'unpaid') return !r.isPaid && r.kind !== 'Доверенность';
+  return invEavrHas(r) && invEavrSt(r) === f; }
+function invAttn(j) {
+  const R = j.rows || [], c = { unpaid: R.filter(r => invPass(r, 'unpaid') && (r.kind === 'Счёт' || ((r.kind === 'АВР' || r.kind === 'Накладная') && !r.link))).length };
+  if (invEavrOn(j)) ['none', 'wait', 'bad'].forEach(k => c[k] = R.filter(r => invPass(r, k)).length);
+  const L = [['unpaid', 'не оплачены'], ['none', 'без ЭАВР'], ['wait', 'ЭАВР ждёт покупателя'], ['bad', 'ЭАВР отклонён']].filter(x => c[x[0]]);
+  if (!L.length) return '';
+  return `<h2>Что требует внимания</h2><div class="chips" style="margin-bottom:10px">${L.map(x => `<button class="chip" onclick="INVC.f='${x[0]}';INVC.lim=15;drawInvoices();const e=document.getElementById('invList');if(e)e.scrollIntoView()"><b>${c[x[0]]}</b>&nbsp;${x[1]}</button>`).join('')}</div>`; }
+function invSearch(j) {
+  const bm = {}; (j.rows || []).forEach(r => { const k = invBk(r); if (k && !bm[k]) bm[k] = invShort(r.buyer); });   // v261 один покупатель = один БИН
+  const bs = Object.keys(bm).sort((a, b) => bm[a].localeCompare(bm[b], 'ru'));
+  return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><input id="invQ" placeholder="Поиск: покупатель или номер" value="${esc(INVC.q || '')}" style="flex:2;min-width:180px">
+    <select id="invB" style="flex:1;min-width:160px" onchange="INVC.b=this.value;INVC.lim=15;invListRedraw()"><option value="">Все покупатели</option>${bs.map(b => `<option value="${esc(b)}"${b === INVC.b ? ' selected' : ''}>${esc(bm[b])}</option>`).join('')}</select></div>`; }
+function invBk(r) { const b = String(r.bin || '').replace(/\D/g, ''); return b ? b.padStart(12, '0') : invShort(r.buyer).toLowerCase(); }
+function invListRedraw() { const j = INVC.data, e = document.getElementById('invList'); if (!j || !e) return; e.innerHTML = invListHtml(j, j.rows.filter(r => invPass(r, INVC.f))); }
+const INV_MON = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+function invListHtml(j, rows) {
+  const q = String(INVC.q || '').trim().toLowerCase();
+  rows = rows.filter(r => (!INVC.b || invBk(r) === INVC.b) && (!q || (r.buyer + ' ' + invShort(r.buyer) + ' ' + r.n + ' ' + (r.bin || '')).toLowerCase().indexOf(q) >= 0));
+  if (!rows.length) return (j.rows || []).length ? '<div class="card muted">Ничего не найдено</div>' : '<div class="card">Документов пока нет. Их делают в боте EsepDos Документы.</div>';
+  const lim = INVC.lim || 15, mk = r => { const m = String(r.date).match(/^\d{2}\.(\d{2})\.(\d{4})/); return m ? m[2] + '-' + m[1] : ''; }, tot = {};
+  rows.forEach(r => { const k = mk(r), t = tot[k] = tot[k] || { n: 0, s: 0 }; t.n++; if (r.kind !== 'Доверенность') t.s += Number(r.sum) || 0; });
+  let last = null, h = '';
+  rows.slice(0, lim).forEach(r => { const k = mk(r);
+    if (k !== last) { last = k; h += `<div class="inv-m"><b>${k ? INV_MON[Number(k.slice(5)) - 1] + ' ' + k.slice(0, 4) : 'Без даты'}</b><span class="muted">${tot[k].n} док. · ${money(tot[k].s)}</span></div>`; }
+    const pay = r.kind === 'Доверенность' ? '' : (r.isPaid ? `<span class="badge b-ok" style="margin-right:4px">Оплачен${r.paidSrc ? ' · ' + esc(r.paidSrc) : ''}</span>` : `<span class="badge b-wait" style="margin-right:4px">Не оплачен${r.paidSum ? ', оплачено ' + money(r.paidSum) : ''}</span>`);
+    const marks = invEavrHas(r) && (j.monthly || r.eavr) ? invEavrMark(r) : '', esf = j.monthly && r.kind !== 'Доверенность' ? (r.esf ? '<span class="badge b-ok" style="margin-right:4px">ЭСФ</span>' : '<span class="badge b-wait" style="margin-right:4px;opacity:.6">ЭСФ: нет</span>') : '';
+    const btn = (r.kind !== 'Доверенность' ? `<button class="chip" onclick="invPdfGet('${esc(r.n)}')">PDF</button>` : '') + ((r.kind === 'Счёт' || ((r.kind === 'АВР' || r.kind === 'Накладная') && !r.link)) && !r.isPaid ? `<button class="chip" onclick="invPayMark('${esc(r.n)}',${Number(r.sum) - Number(r.paidSum || 0)})">Оплачено</button>` : '');
+    h += `<div class="inv-r"><div class="inv-n"><b>${esc(r.kind)} № ${esc(r.n.replace(/^\D+-/, ''))}</b><span class="muted">${esc(r.date)}</span></div><div class="inv-b">${esc(invShort(r.buyer))}</div>
+      <div class="inv-s"><b>${r.sum ? money(r.sum) : ''}</b></div><div class="inv-t">${pay}${marks}${esf}</div><div class="inv-c chips">${btn}</div></div>`; });
+  if (rows.length > lim) h += `<div style="text-align:center;margin:10px 0"><button class="chip" onclick="INVC.lim=(INVC.lim||15)+15;invListRedraw()">Показать ещё (осталось ${rows.length - lim})</button></div>`;
+  return h; }
+(function () { const st = document.createElement('style'); st.textContent = `
+  .inv-m { display:flex; justify-content:space-between; gap:8px; margin:14px 2px 6px; font-size:14px; }
+  .inv-r { background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:12px; padding:8px 12px; margin-bottom:6px; display:grid; grid-template-columns: 175px minmax(140px,1fr) 115px auto auto; gap:4px 12px; align-items:center; }
+  .inv-r .inv-n { display:flex; flex-direction:column; line-height:1.25; } .inv-r .inv-b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .inv-r .inv-s { text-align:right; white-space:nowrap; }
+  .inv-r .inv-t { white-space:nowrap; } .inv-r .inv-c { justify-content:flex-end; margin:0; flex-wrap:nowrap; white-space:nowrap; }
+  @media (max-width: 1100px) and (min-width: 701px) { .inv-r { grid-template-columns: 160px minmax(120px,1fr) 110px auto; } .inv-r .inv-c { grid-column: 1 / 5; justify-content:flex-start; } }
+  @media (max-width: 700px) { .inv-r { grid-template-columns: 1fr auto; } .inv-r .inv-n { flex-direction:row; gap:8px; align-items:baseline; } .inv-r .inv-b { grid-column: 1 / 2; grid-row: 2; } .inv-r .inv-s { grid-row: 1; grid-column: 2; }
+    .inv-r .inv-b { white-space:normal; } .inv-r .inv-t { grid-column: 1 / 3; white-space:normal; } .inv-r .inv-c { grid-column: 1 / 3; justify-content:flex-start; } }`; document.head.appendChild(st); })();
+document.addEventListener('input', e => { if (e.target && e.target.id === 'invQ') { INVC.q = e.target.value; INVC.lim = 15; invListRedraw(); } });
 function invVatTop() {   // v128 порог НДС над документами; ответ сервера запоминается на клиента, чтобы не спрашивать при каждой перерисовке
   if (!ME.user.approver || TAB !== 'home' || document.getElementById('invVat')) return;
-  const code = ME.client.code, put = h => { if (h && ME.client.code === code && !document.getElementById('invVat')) $app.insertAdjacentHTML('afterbegin', `<div id="invVat" style="margin-bottom:2px">${h}</div>`); };
+  const code = ME.client.code, put = h => { if (h && ME.client.code === code && !document.getElementById('invVat')) { const sl = document.getElementById('invVatSlot'); (sl || $app).insertAdjacentHTML(sl ? 'beforeend' : 'afterbegin', `<div id="invVat" style="margin-bottom:2px">${h}</div>`); } };   // v259 после долга и «Кто должен»
   if (INVC.vatFor === code) return put(INVC.vatH);
   api('vatLimit').then(r => { INVC.vatFor = code; INVC.vatH = ownTaxVatHtml(r); put(INVC.vatH); }).catch(() => {});
 }
@@ -5428,11 +5536,11 @@ function drawInvoices() {
   const j = INVC.data; if (!j) return;
   const mark = (t, v) => v ? `<span class="badge b-ok" style="margin-right:4px">${t}</span>` : `<span class="badge b-wait" style="margin-right:4px;opacity:.6">${t}: нет</span>`;
   const sel = ME.clients.length > 1 ? `<select id="client" style="margin-bottom:10px;font-weight:600">${ME.clients.map(c => `<option value="${esc(c.code)}" ${c.code === ME.client.code ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>` : '';
-  const T = j.totals || { issued: 0, paid: 0, debt: 0 }, rows = j.rows.filter(r => INVC.f === 'all' || (INVC.f === 'unpaid' && !r.isPaid && r.kind !== 'Доверенность'));
+  const T = j.totals || { issued: 0, paid: 0, debt: 0 }, rows = j.rows.filter(r => invPass(r, INVC.f));
   const kpi = `<div class="fin-k"><div><b>${money(T.issued)}</b><span class="muted">выставлено</span></div><div><b style="color:var(--ok)">${money(T.paid)}</b><span class="muted">оплачено</span></div><div><b style="color:${T.debt > 0 ? 'var(--bad)' : 'var(--ok)'}">${money(T.debt)}</b><span class="muted">долг покупателей</span></div><div><b>${j.rows.length}</b><span class="muted">документов</span></div></div>`;
-  const deb = (j.debtors || []).length ? `<h2>Кто должен</h2><div class="card">${j.debtors.map(d => `<div class="row" style="padding:4px 0"><span>${esc(d.buyer)} <span class="muted" style="font-size:12px">· ${d.n} док., с ${esc(d.oldest)}</span></span><b style="color:var(--bad)">${money(d.sum)}</b></div>`).join('')}</div>` : '';
-  const tools = `<div class="chips" style="margin:6px 0 10px"><button class="chip ${INVC.f === 'all' ? 'on' : ''}" onclick="INVC.f='all';drawInvoices()">Все</button><button class="chip ${INVC.f === 'unpaid' ? 'on' : ''}" onclick="INVC.f='unpaid';drawInvoices()">Не оплачены</button>
-    <button class="chip" onclick="invExcel()">📥 Скачать в Excel</button><label class="chip" style="cursor:pointer">🏦 Загрузить выписку<input type="file" accept=".xlsx,.pdf" hidden onchange="invStatementUp(this)"></label></div>`;
+  const deb = (j.debtors || []).length ? `<h2>Кто должен</h2><div class="card">${j.debtors.map(d => `<div class="row" style="padding:4px 0"><span>${esc(invShort(d.buyer))} <span class="muted" style="font-size:12px">· ${d.n} док., с ${esc(d.oldest)}</span></span><b style="color:var(--bad);white-space:nowrap">${money(d.sum)}</b></div>`).join('')}</div>` : '';
+  const tools = `<div class="chips" style="margin:6px 0 10px"><button class="chip ${INVC.f === 'all' ? 'on' : ''}" onclick="INVC.f='all';drawInvoices()">Все</button><button class="chip ${INVC.f === 'unpaid' ? 'on' : ''}" onclick="INVC.f='unpaid';drawInvoices()">Не оплачены</button>${invEavrOn(j) ? [['none', 'Без ЭАВР'], ['wait', 'ЭАВР ждёт покупателя'], ['bad', 'ЭАВР отклонён']].map(x => `<button class="chip ${INVC.f === x[0] ? 'on' : ''}" onclick="INVC.f='${x[0]}';drawInvoices()">${x[1]}</button>`).join('') : ''}
+    <button class="chip" onclick="invExcel()">📥 Скачать в Excel</button>${ME.user.admin && !ME.user.fin && !ME.user.viewAs ? '<button class="chip" onclick="invCfgOpen()">⚙️ Настройки</button>' : ''}<label class="chip" style="cursor:pointer">🏦 Загрузить выписку<input type="file" accept=".xlsx,.pdf" hidden onchange="invStatementUp(this)"></label></div>`;
   const today = new Date().toISOString().slice(0, 10), y0 = today.slice(0, 4) + '-01-01';
   const rc = j.monthly ? `<h2>Акт сверки</h2><div class="card"><select id="rcB"><option value="">Покупатель…</option>${(j.buyerList || []).map(b => `<option value="${esc(b.bin)}"${b.bin === INVC.rb ? ' selected' : ''}>${esc(b.name)}</option>`).join('')}</select>
     <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><input id="rcF" type="date" value="${INVC.rf || y0}" style="flex:1;min-width:140px"><input id="rcT" type="date" value="${INVC.rt || today}" style="flex:1;min-width:140px"></div>
@@ -5440,12 +5548,8 @@ function drawInvoices() {
     ${INVC.rc ? `<div style="margin-top:6px">Сальдо на ${esc(INVC.rc.from)}: <b>${money(INVC.rc.calc.open)}</b> · отгрузили ${money(INVC.rc.calc.deb)} · оплатили ${money(INVC.rc.calc.cred)} · на ${esc(INVC.rc.to)}: <b>${money(INVC.rc.calc.close)}</b>${INVC.rc.calc.noOpen ? '<div class="muted" style="font-size:12px">Сальдо на начало не вводили: если до бота были долги, напишите боту «сальдо Альфа 150 000 на 01.01.2026».</div>' : ''}</div>` : ''}
     <div class="muted" style="font-size:12px;margin-top:4px">Перед актом проверьте, что все оплаты отмечены («Оплачено» у счёта или загрузите выписку).</div></div>` : '';
   $app.innerHTML = sel + `<h1>Продажи и документы</h1>
-    ${j.need && j.need.length ? `<div class="card" style="color:var(--warn,#e0a030)">⚠️ Не заполнены реквизиты: ${esc(j.need.join(', '))}.</div>` : ''}${kpi}${deb}${rc}<h2>Документы</h2>${tools}` +
-    (rows.length ? rows.map(r => `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(r.kind)} № ${esc(r.n.replace(/^\D+-/, ''))} от ${esc(r.date)}</b><b>${r.sum ? money(r.sum) : ''}</b></div>
-      <div style="margin-top:4px">${esc(r.buyer)}</div>
-      <div style="margin-top:6px">${r.kind === 'Доверенность' ? '' : (r.isPaid ? `<span class="badge b-ok" style="margin-right:4px">Оплачен${r.paidSrc ? ' · ' + esc(r.paidSrc) : ''}</span>` : `<span class="badge b-wait" style="margin-right:4px">Не оплачен${r.paidSum ? ', оплачено ' + money(r.paidSum) : ''}</span>`)}${j.monthly && r.kind !== 'Доверенность' ? mark('ЭАВР', r.eavr) + mark('ЭСФ', r.esf) : ''}</div>
-      <div class="chips" style="margin-top:6px">${r.kind !== 'Доверенность' ? `<button class="chip" onclick="invPdfGet('${esc(r.n)}')">PDF</button>` : ''}${(r.kind === 'Счёт' || ((r.kind === 'АВР' || r.kind === 'Накладная') && !r.link)) && !r.isPaid ? `<button class="chip" onclick="invPayMark('${esc(r.n)}',${Number(r.sum) - Number(r.paidSum || 0)})">Оплачено</button>` : ''}</div></div>`).join('')
-      : '<div class="card">Документов пока нет. Их делают в боте EsepDos Документы.</div>');
+    ${j.need && j.need.length ? `<div class="card" style="color:var(--warn,#e0a030)">⚠️ Не заполнены реквизиты: ${esc(j.need.join(', '))}.</div>` : ''}${kpi}${invAttn(j)}${deb}<div id="invVatSlot"></div>${rc}<h2>Документы</h2>${tools}${invSearch(j)}<div id="invList">` +
+    invListHtml(j, rows) + '</div>';
   const s2 = document.getElementById('client'); if (s2) s2.onchange = () => switchClient(s2.value);
   fbBanner(); usersEntry(); sheetsEntry();
   window.scrollTo(0, 0);
@@ -5704,7 +5808,7 @@ function roleRow(b) {
 function finEntry() {
   const old = document.getElementById('finSw'); if (old) old.remove();
   finBackBar();
-  if (!ME || !ME.user || !ME.user.admin || TAB !== 'home' || CUR || VIEW_AS) return;
+  if (!ME || !ME.user || !ME.user.admin || TAB !== 'home' || CUR || VIEW_AS || FIN.going) return;   // v260
   try { if (sessionStorage.getItem('esepdosFull')) return; } catch (e) { /* не критично */ }   // v92 полный доступ: остаёмся в приложении клиента
   // v39 (решение Арайлым 01.12): «Я: продавец» убрано, главный экран продавца: рабочее место финансиста
   if (!FIN.on) setTimeout(finOpen, 0);
@@ -5721,7 +5825,9 @@ function finOpen() {
 function finLeave() { FIN.on = false; document.body.classList.remove('fin'); $nav.hidden = false; finNavDraw(); finBackBar(); }
 async function finGo(tab, docId) {
   finLeave();
-  if (FIN.cur && FIN.cur !== '*' && FIN.cur !== CLIENT) await switchClient(FIN.cur);
+  // v260 (ошибка из «Макетов», Арайлым 18.12.2026): при смене клиента boot() рисует главную, а finEntry() ставил возврат в рабочее место,
+  // и «Открыть счета» у клиента «только счета» срабатывало со второго раза. Пока finGo сам меняет клиента, finEntry молчит.
+  if (FIN.cur && FIN.cur !== '*' && FIN.cur !== CLIENT) { FIN.going = true; try { await switchClient(FIN.cur); } finally { FIN.going = false; } }
   if (docId) return openDoc(docId);
   if (tab === 'sheets') return openSheets();
   go(tab || 'home');
